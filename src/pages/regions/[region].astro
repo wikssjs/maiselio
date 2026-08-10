@@ -7,6 +7,7 @@ import {
   type LocalRoute,
 } from '../../domain/local-routes';
 import type { Service, Territory } from '../../domain/schema';
+import { getCitiesForRegion } from '../../domain/territory-navigation';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
 interface Props {
@@ -17,13 +18,6 @@ interface Props {
 }
 
 export function getStaticPaths() {
-  const citySlugsByRegion: Record<string, readonly string[]> = {
-    'montreal-region': ['montreal'],
-    monteregie: ['longueuil'],
-    'capitale-nationale': ['quebec'],
-    laurentides: [],
-    outaouais: ['gatineau'],
-  };
   const territories = getTerritories();
   const services = getServices();
   const routes = buildLocalRoutes(getLocalPages(), services, territories);
@@ -37,7 +31,7 @@ export function getStaticPaths() {
         region,
         services,
         routes,
-        cities: cities.filter((city) => citySlugsByRegion[region.slug]?.includes(city.slug)),
+        cities: getCitiesForRegion(region.slug, cities),
       },
     }));
 }

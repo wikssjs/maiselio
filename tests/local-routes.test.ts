@@ -1,8 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import { getLocalPages, getServices, getTerritories } from '../src/domain/content';
 import { buildLocalRoutes, getServiceHrefForTerritory } from '../src/domain/local-routes';
+import { getCitiesForRegion } from '../src/domain/territory-navigation';
 
 describe('local service routes', () => {
+  it('lists Saint-Jérôme as an important Laurentides city', () => {
+    expect(getCitiesForRegion('laurentides', getTerritories())).toEqual([
+      expect.objectContaining({ slug: 'saint-jerome', name: 'Saint-Jérôme', kind: 'city' }),
+    ]);
+  });
+
   it('publishes exactly the sixteen approved pilot combinations', () => {
     const combinations = getLocalPages()
       .map((page) => `${page.service}:${page.territory}`)
@@ -58,5 +65,16 @@ describe('local service routes', () => {
       '/services/toiture/montreal/',
     );
     expect(getServiceHrefForTerritory('toiture', 'longueuil', routes)).toBe('/services/toiture/');
+  });
+
+  it('keeps Saint-Jérôme navigation separate from the local-page manifest', () => {
+    const routes = buildLocalRoutes(getLocalPages(), getServices(), getTerritories());
+
+    expect(routes.filter((route) => route.territory.slug === 'saint-jerome')).toEqual([]);
+    for (const service of getServices()) {
+      expect(getServiceHrefForTerritory(service.slug, 'saint-jerome', routes)).toBe(
+        `/services/${service.slug}/`,
+      );
+    }
   });
 });

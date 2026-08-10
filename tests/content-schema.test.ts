@@ -30,9 +30,10 @@ describe('content contracts', () => {
   });
 
   it('loads the pilot territories and resolves them by unique slug', () => {
-    expect(getTerritories()).toHaveLength(10);
+    expect(getTerritories()).toHaveLength(11);
     expect(getTerritory('montreal-region')?.kind).toBe('region');
     expect(getTerritory('quebec')?.kind).toBe('city');
+    expect(getTerritory('saint-jerome')).toMatchObject({ name: 'Saint-Jérôme', kind: 'city' });
     expect(getTerritory('inconnu')).toBeUndefined();
   });
 
