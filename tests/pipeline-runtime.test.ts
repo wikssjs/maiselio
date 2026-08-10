@@ -1,4 +1,4 @@
-import { mkdtemp, readdir, readFile, rm } from 'node:fs/promises';
+import { mkdir, mkdtemp, readdir, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
@@ -67,5 +67,22 @@ describe('pipeline runtime', () => {
 
     expect(JSON.parse(await readFile(outputPath, 'utf8'))).toEqual({ status: 'completed' });
     expect((await readdir(join(directory, 'nested'))).some((name) => name.includes('.tmp'))).toBe(false);
+  });
+
+  it('removes the temporary file and preserves the rename error when the destination is a directory', async () => {
+    const directory = await createTemporaryDirectory();
+    const destination = join(directory, 'destination');
+    await mkdir(destination);
+
+    let receivedError: unknown;
+    try {
+      await writeJsonAtomic(destination, { status: 'completed' });
+    } catch (error) {
+      receivedError = error;
+    }
+
+    expect(receivedError).toBeInstanceOf(Error);
+    expect((receivedError as Error).message).toContain('destination');
+    expect((await readdir(directory)).some((name) => name.includes('.tmp'))).toBe(false);
   });
 });
