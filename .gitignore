@@ -2,6 +2,7 @@ node_modules/
 dist/
 .astro/
 .wrangler/
+.worktrees/
 .env
 .env.*
 !.env.example
