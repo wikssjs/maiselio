@@ -166,9 +166,9 @@ describe('generated output scanner', () => {
     await expect(scanDist(root, { generatedRoot })).resolves.toMatchObject({ errors: [] });
   });
 
-  it('rejects two distinct reserved placeholder domains as generated sources', async () => {
+  it('rejects RFC 2606 placeholder domains as generated sources', async () => {
     const root = await fixtureDist({
-      'services/toiture/index.html': `<!doctype html><head>${canonical('services/toiture/')}</head><body><a href="/soumission/toiture/">Soumission</a><section data-service-section="sources"><a href="https://example.com/source-one">Placeholder one</a><a href="https://sources.example/source-two">Placeholder two</a></section><p>${Array.from({ length: 1500 }, () => 'mot').join(' ')}</p></body>`,
+      'services/toiture/index.html': `<!doctype html><head>${canonical('services/toiture/')}</head><body><a href="/soumission/toiture/">Soumission</a><section data-service-section="sources"><a href="https://example.com/source-one">Placeholder com</a><a href="https://example.org/source-two">Placeholder org</a><a href="https://sources.example.net/source-three">Placeholder net</a><a href="https://sources.example/source-four">Placeholder TLD</a></section><p>${Array.from({ length: 1500 }, () => 'mot').join(' ')}</p></body>`,
     });
     const generatedRoot = join(root, '.generated-fixtures');
     await mkdir(join(generatedRoot, 'services'), { recursive: true });

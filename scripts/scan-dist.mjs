@@ -11,6 +11,8 @@ const forbiddenVisiblePatterns = [
 
 const siteUrl = new URL('https://maiselio.ca/');
 const generationConfigPath = fileURLToPath(new URL('../pipeline/config/generation.json', import.meta.url));
+const reservedExampleDomains = ['example.com', 'example.org', 'example.net'];
+const reservedTopLevelDomains = ['example', 'invalid', 'test'];
 
 function removeNonRenderedContent(html) {
   return html
@@ -119,9 +121,10 @@ function isReservedSourceHostname(hostname) {
   if (
     normalized === 'localhost' ||
     normalized.endsWith('.localhost') ||
-    normalized === 'example.com' ||
-    normalized.endsWith('.example.com') ||
-    ['example', 'invalid', 'test'].some(
+    reservedExampleDomains.some(
+      (reservedDomain) => normalized === reservedDomain || normalized.endsWith(`.${reservedDomain}`),
+    ) ||
+    reservedTopLevelDomains.some(
       (reservedSuffix) => normalized === reservedSuffix || normalized.endsWith(`.${reservedSuffix}`),
     )
   ) {
