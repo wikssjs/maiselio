@@ -13,6 +13,7 @@ const siteUrl = new URL('https://maiselio.ca/');
 const generationConfigPath = fileURLToPath(new URL('../pipeline/config/generation.json', import.meta.url));
 const reservedExampleDomains = ['example.com', 'example.org', 'example.net'];
 const reservedTopLevelDomains = ['example', 'invalid', 'test'];
+const censusProvenanceLabel = 'Statistics Canada Census 2021';
 
 function removeNonRenderedContent(html) {
   return html
@@ -159,16 +160,14 @@ function sourceHrefs(html) {
   return [...new Set(hrefs)];
 }
 
-function hasCensusProvenance(html) {
+function provenanceMarkerTexts(html) {
   const rendered = removeNonRenderedContent(html);
   const paragraphs = rendered.match(/<p\b[^>]*>[\s\S]*?<\/p\s*>/gi) ?? [];
-  return paragraphs.some((paragraph) => {
+  return paragraphs.flatMap((paragraph) => {
     const openingTag = startTags(paragraph, 'p')[0];
-    return (
-      openingTag !== undefined &&
-      attributes(openingTag).has('data-content-provenance') &&
-      visibleText(paragraph).includes('Statistics Canada Census 2021')
-    );
+    return openingTag !== undefined && attributes(openingTag).has('data-content-provenance')
+      ? [visibleText(paragraph)]
+      : [];
   });
 }
 
@@ -267,8 +266,15 @@ export async function scanDist(root = resolve('dist'), { generatedRoot = resolve
       if ((generatedKind === 'service' || generatedKind === 'local') && sourceHrefs(html).length < 2) {
         errors.push(`${path}: at least two distinct HTTPS source links are required for generated content`);
       }
-      if ((generatedKind === 'region' || generatedKind === 'city') && !hasCensusProvenance(html)) {
+      const provenanceMarkers = provenanceMarkerTexts(html);
+      if (
+        (generatedKind === 'region' || generatedKind === 'city' || generatedKind === 'local') &&
+        !provenanceMarkers.some((text) => text === censusProvenanceLabel)
+      ) {
         errors.push(`${path}: Statistics Canada Census 2021 provenance is required for generated content`);
+      }
+      if (generatedKind === 'service' && provenanceMarkers.length > 0) {
+        errors.push(`${path}: generated service page must not contain data provenance`);
       }
     }
   }

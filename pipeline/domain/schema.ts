@@ -83,9 +83,11 @@ export const pageSourceSchema = z
   })
   .strict();
 
+export const DATA_PROVENANCE_LABEL = 'Statistics Canada Census 2021' as const;
+
 export const dataProvenanceSchema = z
   .object({
-    label: z.string().min(2),
+    label: z.literal(DATA_PROVENANCE_LABEL),
     censusYear: z.literal(2021),
   })
   .strict();

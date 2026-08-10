@@ -275,6 +275,17 @@ describe('generated page validation', () => {
     ).toThrow(/unrecognized|provenance/i);
   });
 
+  it('rejects a non-canonical CSV provenance label in the discriminated page schema', () => {
+    const page = makePage(cityJob);
+    expect(() =>
+      validateGeneratedPage(
+        { ...page, dataProvenance: { label: 'Statistics Canada Census 2021 — modified', censusYear: 2021 } },
+        cityJob,
+        limits,
+      ),
+    ).toThrow(/invalid generated page|provenance/i);
+  });
+
   it.each([serviceJob, localJob])('rejects $kind content with fewer than two dossier-backed links', (job) => {
     const page = makePage(job);
     expect(() => validateGeneratedPage({ ...page, sources: page.sources.slice(0, 1) }, job, limits)).toThrow(
@@ -382,6 +393,9 @@ describe('OpenAI Responses writer', () => {
       const prompt = JSON.stringify(body.input);
       expect(body.text.format.schema.required).toContain('dataProvenance');
       expect(body.text.format.schema.properties.dataProvenance.additionalProperties).toBe(false);
+      expect(body.text.format.schema.properties.dataProvenance.properties.label.enum).toEqual([
+        'Statistics Canada Census 2021',
+      ]);
       expect(strictObjectRequiredMismatches(body.text.format.schema)).toEqual([]);
       expect(prompt).toContain('municipalProfile');
       expect(prompt).toContain('Statistics Canada Census 2021');
@@ -464,6 +478,39 @@ describe('writing runner', () => {
 
     expect(summary).toEqual({ completed: 1, skipped: 0, failed: 0 });
     expect(writer.write).toHaveBeenCalledOnce();
+  });
+
+  it('rejects fake provenance from an injected writer before persisting the page', async () => {
+    const roots = await createRoots();
+    const writer = {
+      write: vi.fn(async () => ({
+        ...makePage(cityJob),
+        dataProvenance: { label: 'Recensement municipal non vérifié', censusYear: 2021 },
+      })),
+    };
+
+    const summary = await runWriting({ jobs: [cityJob], writer, concurrency: 1, force: false, roots });
+
+    expect(summary).toEqual({ completed: 0, skipped: 0, failed: 1 });
+    await expect(readFile(join(roots.generated, 'cities', 'montreal.json'), 'utf8')).rejects.toThrow();
+  });
+
+  it('regenerates a completed territorial page whose persisted provenance no longer matches the profile', async () => {
+    const roots = await createRoots();
+    const firstWriter = { write: vi.fn(async () => makePage(cityJob)) };
+    await runWriting({ jobs: [cityJob], writer: firstWriter, concurrency: 1, force: false, roots });
+
+    const generatedPath = join(roots.generated, 'cities', 'montreal.json');
+    const persisted = JSON.parse(await readFile(generatedPath, 'utf8'));
+    persisted.dataProvenance.label = 'Statistics Canada Census 2021 — modified';
+    await writeFile(generatedPath, `${JSON.stringify(persisted)}\n`, 'utf8');
+    const writer = { write: vi.fn(async () => makePage(cityJob, 'régénéré')) };
+
+    const summary = await runWriting({ jobs: [cityJob], writer, concurrency: 1, force: false, roots });
+
+    expect(summary).toEqual({ completed: 1, skipped: 0, failed: 0 });
+    expect(writer.write).toHaveBeenCalledOnce();
+    await expect(readFile(generatedPath, 'utf8')).resolves.toContain('Statistics Canada Census 2021');
   });
 
   it('does not reserve a batch signature for a rejected writer result', async () => {

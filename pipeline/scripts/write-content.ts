@@ -123,11 +123,12 @@ async function completedValidPage(
   if (store.get(job.id)?.status !== 'completed') return undefined;
   try {
     const dossiers = await loadRequiredDossiers(roots, job);
+    const municipalProfile = municipalProfileForWritingJob(job);
     return validateWriterOutput(
       JSON.parse(await readFile(generatedOutputPath(roots, job), 'utf8')),
       job,
       limits,
-      dossiers,
+      { dossiers, ...(municipalProfile ? { municipalProfile } : {}) },
     );
   } catch {
     return undefined;
@@ -144,7 +145,7 @@ function validateWriterOutput(
   candidate: unknown,
   job: WritingJob,
   limits: PageValidationLimits,
-  dossiers: readonly Dossier[],
+  context: WritingContext,
 ): GeneratedPage {
   const validationLimits = { ...limits, signatures: undefined };
   let page: GeneratedPage;
@@ -158,9 +159,18 @@ function validateWriterOutput(
     }
   }
 
-  const allowedSourceUrls = new Set(dossiers.flatMap(({ facts }) => facts.map(({ sourceUrl }) => sourceUrl)));
+  const allowedSourceUrls = new Set(context.dossiers.flatMap(({ facts }) => facts.map(({ sourceUrl }) => sourceUrl)));
   if (page.sources.some(({ url }) => !allowedSourceUrls.has(url))) {
     throw new Error(`Invalid generated source for writing job "${job.id}".`);
+  }
+  if (
+    job.kind !== 'service' &&
+    (!context.municipalProfile ||
+      !page.dataProvenance ||
+      page.dataProvenance.label !== context.municipalProfile.provenanceLabel ||
+      page.dataProvenance.censusYear !== context.municipalProfile.censusYear)
+  ) {
+    throw new Error(`Invalid data provenance for writing job "${job.id}".`);
   }
 
   if (limits.signatures) claimGeneratedPageSignature(page, limits.signatures, job.id);
@@ -194,11 +204,12 @@ export async function runWriting({
       await store.set(job.id, { status: 'pending', updatedAt: new Date().toISOString() });
       const dossiers = await loadRequiredDossiers(roots, job);
       const municipalProfile = municipalProfileForWritingJob(job);
-      const candidate = await writer.write(job, {
+      const context: WritingContext = {
         dossiers,
         ...(municipalProfile ? { municipalProfile } : {}),
-      });
-      const page = validateWriterOutput(candidate, job, { ...job.wordRange, signatures }, dossiers);
+      };
+      const candidate = await writer.write(job, context);
+      const page = validateWriterOutput(candidate, job, { ...job.wordRange, signatures }, context);
       claimedSignature = generatedPageSignature(page);
       await writeJsonAtomic(generatedOutputPath(roots, job), page);
       await store.set(job.id, { status: 'completed', updatedAt: new Date().toISOString() });

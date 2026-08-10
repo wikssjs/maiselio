@@ -1,4 +1,4 @@
-import type { WritingContext, WritingJob } from '../domain/schema';
+import { DATA_PROVENANCE_LABEL, type WritingContext, type WritingJob } from '../domain/schema';
 
 export const WRITING_SYSTEM_PROMPT = `Tu rédiges des pages de services en français du Québec.
 
@@ -66,7 +66,7 @@ const dataProvenanceProperty = {
   additionalProperties: false,
   required: ['label', 'censusYear'],
   properties: {
-    label: { type: 'string' },
+    label: { type: 'string', enum: [DATA_PROVENANCE_LABEL] },
     censusYear: { type: 'integer', enum: [2021] },
   },
 } as const;

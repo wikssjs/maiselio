@@ -100,3 +100,42 @@ The independent review of `4387acb..f1b65fc` found one Critical, one Important a
 All four findings were reproduced with six focused RED failures. Commit `951e3e1` fixes them by building a complete strict schema per page kind, centralizing dossier URL grounding before persistence and during resume, correcting the committed fixture, validating the marker's own text and using a 3+1 research failure summary. The focused review suite passed 54/54 before full verification.
 
 The follow-up review of `f1b65fc..951e3e1` found no Critical or Important issue and one Minor issue: the scanner's provenance marker search could match a class name instead of the exact attribute. A focused RED test reproduced the false positive; commit `dc474dc` now parses the opening tag and requires the exact `data-content-provenance` attribute. The scanner suite passed 17/17, then the final independent reviewer reported no Critical, Important or Minor issue and marked the branch ready to merge.
+
+## Review fix round 1/5 — exact provenance invariant
+
+The subsequent Important review finding was verified: the general generated-page schema accepted any non-empty provenance label, the runner validated only dossier URLs, and completed-page resume did not load the expected municipal profile. The HTML scanner also used substring matching for region/city only, so local pages escaped the provenance gate and prefixed or suffixed labels passed.
+
+RED evidence:
+
+```text
+npm.cmd test -- tests/pipeline-writing.test.ts tests/scan-dist.test.ts
+Test Files  2 failed (2)
+Tests       10 failed, 50 passed
+```
+
+The failures covered a non-canonical discriminated-schema label, the strict OpenAI JSON schema, injected-writer persistence, completed-page resume, missing and wrong local markers, prefixed and suffixed marker text, and forbidden service-page provenance.
+
+The fix defines `Statistics Canada Census 2021` as the literal generated-page label, uses the same enum in Structured Outputs, passes the canonical municipal profile through central runner validation for both new output and resume, and compares the complete provenance object before persistence or skip. The scanner now normalizes marker whitespace and requires exact text equality on generated region, city and local pages; any provenance marker on a generated service page is rejected.
+
+GREEN and full verification evidence:
+
+```text
+npm.cmd test -- tests/pipeline-writing.test.ts tests/scan-dist.test.ts
+Test Files  2 passed (2)
+Tests       60 passed (60)
+
+npm.cmd test
+Test Files  16 passed (16)
+Tests       197 passed (197)
+
+npx.cmd tsc --noEmit
+exit 0
+
+$env:XDG_CONFIG_HOME=(Join-Path (Get-Location) '.wrangler'); npm.cmd run qa
+Test Files  16 passed (16)
+Tests       197 passed (197)
+Astro       0 errors, 0 warnings, 1 pre-existing hint
+Scanner     38 HTML pages, 0 errors
+```
+
+The Minor finding about obsolete unconditional source rules in earlier plan sections remains deferred and recorded in the SDD ledger; it was intentionally excluded from this fix loop.

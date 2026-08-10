@@ -237,6 +237,87 @@ describe('generated output scanner', () => {
     ]);
   });
 
+  it.each([
+    ['missing', ''],
+    ['wrong', '<p data-content-provenance>Recensement municipal non vérifié</p>'],
+  ])('rejects %s CSV provenance on generated local pages', async (_case, marker) => {
+    const prose = Array.from({ length: 1800 }, () => 'mot').join(' ');
+    const sources = '<section data-service-section="sources"><a href="https://www.quebec.ca/habitation-territoire">Quebec.ca</a><a href="https://www.rbq.gouv.qc.ca/entrepreneur/">RBQ</a></section>';
+    const root = await fixtureDist({
+      'services/toiture/montreal/index.html': `<!doctype html><head>${canonical('services/toiture/montreal/')}</head><body><a href="/soumission/toiture/">Soumission</a>${marker}${sources}<p>${prose}</p></body>`,
+    });
+    const generatedRoot = join(root, '.generated-fixtures');
+    await mkdir(join(generatedRoot, 'local-pages'), { recursive: true });
+    await writeFile(join(generatedRoot, 'local-pages', 'toiture--montreal.json'), '{}', 'utf8');
+
+    const scanDist = await loadScanDist();
+    const result = await scanDist(root, { generatedRoot });
+
+    expect(result.errors).toEqual([
+      expect.stringContaining('services/toiture/montreal/index.html: Statistics Canada Census 2021 provenance'),
+    ]);
+  });
+
+  it.each([
+    'Statistics Canada Census 2021 — official',
+    'Official Statistics Canada Census 2021',
+  ])('rejects provenance marker text with extra prefix or suffix: %s', async (label) => {
+    const prose = Array.from({ length: 1500 }, () => 'mot').join(' ');
+    const root = await fixtureDist({
+      'villes/montreal/index.html': `<!doctype html><head>${canonical('villes/montreal/')}</head><body><p data-content-provenance>${label}</p><p>${prose}</p></body>`,
+    });
+    const generatedRoot = join(root, '.generated-fixtures');
+    await mkdir(join(generatedRoot, 'cities'), { recursive: true });
+    await writeFile(join(generatedRoot, 'cities', 'montreal.json'), '{}', 'utf8');
+
+    const scanDist = await loadScanDist();
+    const result = await scanDist(root, { generatedRoot });
+
+    expect(result.errors).toEqual([
+      expect.stringContaining('villes/montreal/index.html: Statistics Canada Census 2021 provenance'),
+    ]);
+  });
+
+  it('accepts exact normalized provenance on generated region, city and local pages', async () => {
+    const regionProse = Array.from({ length: 1500 }, () => 'mot').join(' ');
+    const localProse = Array.from({ length: 1800 }, () => 'mot').join(' ');
+    const marker = '<p data-content-provenance>  Statistics   Canada\n Census 2021  </p>';
+    const sources = '<section data-service-section="sources"><a href="https://www.quebec.ca/habitation-territoire">Quebec.ca</a><a href="https://www.rbq.gouv.qc.ca/entrepreneur/">RBQ</a></section>';
+    const root = await fixtureDist({
+      'regions/monteregie/index.html': `<!doctype html><head>${canonical('regions/monteregie/')}</head><body>${marker}<p>${regionProse}</p></body>`,
+      'villes/montreal/index.html': `<!doctype html><head>${canonical('villes/montreal/')}</head><body>${marker}<p>${regionProse}</p></body>`,
+      'services/toiture/montreal/index.html': `<!doctype html><head>${canonical('services/toiture/montreal/')}</head><body><a href="/soumission/toiture/">Soumission</a>${marker}${sources}<p>${localProse}</p></body>`,
+    });
+    const generatedRoot = join(root, '.generated-fixtures');
+    await mkdir(join(generatedRoot, 'regions'), { recursive: true });
+    await mkdir(join(generatedRoot, 'cities'), { recursive: true });
+    await mkdir(join(generatedRoot, 'local-pages'), { recursive: true });
+    await writeFile(join(generatedRoot, 'regions', 'monteregie.json'), '{}', 'utf8');
+    await writeFile(join(generatedRoot, 'cities', 'montreal.json'), '{}', 'utf8');
+    await writeFile(join(generatedRoot, 'local-pages', 'toiture--montreal.json'), '{}', 'utf8');
+
+    const scanDist = await loadScanDist();
+    await expect(scanDist(root, { generatedRoot })).resolves.toMatchObject({ errors: [] });
+  });
+
+  it('rejects a provenance marker on generated service pages', async () => {
+    const prose = Array.from({ length: 1500 }, () => 'mot').join(' ');
+    const sources = '<section data-service-section="sources"><a href="https://www.quebec.ca/habitation-territoire">Quebec.ca</a><a href="https://www.rbq.gouv.qc.ca/entrepreneur/">RBQ</a></section>';
+    const root = await fixtureDist({
+      'services/toiture/index.html': `<!doctype html><head>${canonical('services/toiture/')}</head><body><a href="/soumission/toiture/">Soumission</a><p data-content-provenance>Statistics Canada Census 2021</p>${sources}<p>${prose}</p></body>`,
+    });
+    const generatedRoot = join(root, '.generated-fixtures');
+    await mkdir(join(generatedRoot, 'services'), { recursive: true });
+    await writeFile(join(generatedRoot, 'services', 'toiture.json'), '{}', 'utf8');
+
+    const scanDist = await loadScanDist();
+    const result = await scanDist(root, { generatedRoot });
+
+    expect(result.errors).toEqual([
+      expect.stringContaining('services/toiture/index.html: generated service page must not contain data provenance'),
+    ]);
+  });
+
   it('keeps the linked-source minimum on generated service and local pages', async () => {
     const prose = Array.from({ length: 1800 }, () => 'mot').join(' ');
     const root = await fixtureDist({
