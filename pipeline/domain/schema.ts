@@ -2,12 +2,18 @@ import { z } from 'zod';
 
 const slugSchema = z.string().regex(/^[a-z0-9-]+$/);
 const dateSchema = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
+const deepSourceUrlSchema = z
+  .url()
+  .refine(
+    (sourceUrl) => URL.canParse(sourceUrl) && new URL(sourceUrl).pathname !== '/',
+    'Source URL must link to a deep page.',
+  );
 
 export const factSchema = z
   .object({
     statement: z.string().min(20),
     sourceLabel: z.string().min(2),
-    sourceUrl: z.url(),
+    sourceUrl: deepSourceUrlSchema,
     publishedAt: dateSchema.nullable(),
     consultedAt: dateSchema,
     scope: z.string().min(2),

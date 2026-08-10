@@ -260,6 +260,44 @@ describe('research prompts', () => {
       );
     },
   );
+
+  it.each(cases)('requires directly supported atomic facts for $job.kind research', ({ job }) => {
+    const prompt = buildResearchPrompt(job);
+
+    expect(prompt).toMatch(/URL.*page profonde.*contient directement le fait/is);
+    expect(prompt).toMatch(/jamais.*page d['’]accueil.*page d['’]index.*page de résultats de recherche/is);
+    expect(prompt).toMatch(/aucune extrapolation.*prix.*rénovation générale.*service/is);
+    expect(prompt).toMatch(/aucune conclusion.*marché.*impact.*bâtiment.*explicitement.*source/is);
+    expect(prompt).toMatch(/portée géographique exacte/is);
+    expect(prompt).toMatch(/municipal.*ne.*provincial.*régional/is);
+    expect(prompt).toMatch(/source exacte.*introuvable.*omet/i);
+    expect(prompt).toMatch(/faits atomiques/i);
+    expect(prompt).toMatch(/ne mêle.*donnée sourcée.*recommandation.*inférence/is);
+  });
+});
+
+describe('research source URLs', () => {
+  it('rejects manifest homepage URLs and accepts a real deep source page', () => {
+    const homepageDossier = {
+      ...validDossier,
+      facts: validDossier.facts.map((fact, index) =>
+        index === 0 ? { ...fact, sourceUrl: 'https://donnees.montreal.ca/' } : fact,
+      ),
+    };
+    const deepPageDossier = {
+      ...validDossier,
+      facts: validDossier.facts.map((fact, index) =>
+        index === 0
+          ? { ...fact, sourceUrl: 'https://donnees.montreal.ca/dataset/permis-construction' }
+          : fact,
+      ),
+    };
+
+    expect(() => dossierSchema.parse(homepageDossier)).toThrow();
+    expect(dossierSchema.parse(deepPageDossier).facts[0]?.sourceUrl).toBe(
+      'https://donnees.montreal.ca/dataset/permis-construction',
+    );
+  });
 });
 
 describe('research CLI', () => {

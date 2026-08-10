@@ -25,7 +25,14 @@ Include at least four useful, non-duplicative facts.`;
 
 export function buildResearchPrompt(job: ResearchJob): string {
   const common = `Contexte : cette recherche concerne la rénovation résidentielle et les services résidentiels (home services) au Québec. Elle doit fournir des faits concrets utiles aux propriétaires et aux pages sur la toiture, la thermopompe, les fondations et l'inspection de bâtiment.
-Exclusion : ne traite jamais d'emploi, de carrières ni d'offres d'emploi, et ignore les sites de recrutement.`;
+Exclusion : ne traite jamais d'emploi, de carrières ni d'offres d'emploi, et ignore les sites de recrutement.
+Règles de preuve :
+- Pour chaque fait, sourceUrl doit être l'URL d'une page profonde qui contient directement le fait, jamais une page d'accueil, une page d'index ou une page de résultats de recherche.
+- Ne fais aucune extrapolation d'un prix de rénovation générale vers un service précis.
+- N'ajoute aucune conclusion de marché ni aucun impact sur le bâtiment qui ne soit explicitement formulé par la source.
+- Respecte la portée géographique exacte : un fait ou programme municipal ne devient jamais provincial ou régional.
+- Si la source exacte est introuvable, omets le fait.
+- Produis des faits atomiques : ne mêle jamais une donnée sourcée à une recommandation ou une inférence.`;
 
   const assignment =
     job.kind === 'service'
