@@ -1,0 +1,86 @@
+---
+import type { Service } from '../domain/schema';
+
+interface Props {
+  service: Service;
+}
+
+const { service } = Astro.props;
+---
+
+<article class="service-card">
+  <p class="category">{service.category}</p>
+  <h3><a href={`/services/${service.slug}/`}>{service.name}</a></h3>
+  <p class="summary">{service.summary}</p>
+  <span class="card-arrow" aria-hidden="true">→</span>
+</article>
+
+<style>
+  .service-card {
+    position: relative;
+    min-height: 15rem;
+    padding: clamp(1.4rem, 3vw, 2rem);
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid #cbd8e8;
+    transition: border-color 160ms ease, transform 160ms ease;
+  }
+
+  .service-card:hover {
+    border-color: #1463ff;
+    transform: translateY(-0.2rem);
+  }
+
+  .category {
+    margin: 0 0 1.75rem;
+    color: #52677e;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  h3 {
+    margin: 0;
+    font-family: "Aptos Display", Arial, sans-serif;
+    font-size: clamp(1.55rem, 3vw, 2.1rem);
+    letter-spacing: -0.035em;
+    line-height: 1.05;
+  }
+
+  h3 a {
+    text-decoration: none;
+  }
+
+  h3 a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .summary {
+    max-width: 34rem;
+    margin: 1rem 2.5rem 0 0;
+    color: #52677e;
+    line-height: 1.6;
+  }
+
+  .card-arrow {
+    position: absolute;
+    right: 1.5rem;
+    bottom: 1.35rem;
+    color: #1463ff;
+    font-size: 1.4rem;
+    font-weight: 800;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .service-card {
+      transition: none;
+    }
+
+    .service-card:hover {
+      transform: none;
+    }
+  }
+</style>

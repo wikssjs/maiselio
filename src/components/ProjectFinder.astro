@@ -1,0 +1,216 @@
+---
+import type { Service, Territory } from '../domain/schema';
+
+interface Props {
+  services: readonly Service[];
+  territories: readonly Territory[];
+}
+
+const { services, territories } = Astro.props;
+---
+
+<div class="finder-shell">
+  <span class="registration-mark" aria-hidden="true"></span>
+  <div class="finder-heading">
+    <p>Ouvrir un guide</p>
+    <h2>Décrivez votre projet</h2>
+  </div>
+  <form data-project-finder action="/services/" method="get">
+    <div class="field">
+      <label for="project-service">Quel projet préparez-vous?</label>
+      <select id="project-service" name="service" required>
+        <option value="">Choisir un service</option>
+        {services.map((service) => <option value={service.slug}>{service.name}</option>)}
+      </select>
+    </div>
+    <div class="field">
+      <label for="project-territory">Où se trouve la propriété? <span>(facultatif)</span></label>
+      <select id="project-territory">
+        <option value="">Partout au Québec</option>
+        <optgroup label="Régions">
+          {territories.filter(({ kind }) => kind === 'region').map((territory) => (
+            <option value={territory.slug}>{territory.name}</option>
+          ))}
+        </optgroup>
+        <optgroup label="Villes">
+          {territories.filter(({ kind }) => kind === 'city').map((territory) => (
+            <option value={territory.slug}>{territory.name}</option>
+          ))}
+        </optgroup>
+      </select>
+    </div>
+    <button type="submit">Consulter le guide <span aria-hidden="true">→</span></button>
+  </form>
+  <p class="finder-note">Votre région reste dans ce navigateur et ne modifie pas l’adresse du guide.</p>
+</div>
+
+<script is:inline type="module">
+  document.querySelectorAll('[data-project-finder]').forEach((form) => {
+    if (!(form instanceof HTMLFormElement)) return;
+
+    const territorySelect = form.querySelector('#project-territory');
+    const rememberedTerritory = sessionStorage.getItem('maiselio:territory');
+    if (territorySelect instanceof HTMLSelectElement && rememberedTerritory) {
+      territorySelect.value = rememberedTerritory;
+    }
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const values = new FormData(form);
+      const service = values.get('service');
+      const territory = territorySelect instanceof HTMLSelectElement ? territorySelect.value : '';
+      if (typeof service !== 'string' || !service) return;
+
+      if (territory) {
+        sessionStorage.setItem('maiselio:territory', territory);
+      } else {
+        sessionStorage.removeItem('maiselio:territory');
+      }
+
+      window.location.assign(`/services/${encodeURIComponent(service)}/`);
+    });
+  });
+</script>
+
+<style>
+  .finder-shell {
+    position: relative;
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+    background: #ffffff;
+    border: 1px solid #cbd8e8;
+    box-shadow: 0 1.75rem 4.5rem rgb(16 36 62 / 14%);
+  }
+
+  .registration-mark {
+    position: absolute;
+    top: -1px;
+    left: clamp(1.5rem, 4vw, 2.5rem);
+    width: 5.5rem;
+    height: 0.35rem;
+    background: #ff6b61;
+  }
+
+  .finder-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.75rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid #cbd8e8;
+  }
+
+  .finder-heading p {
+    order: 2;
+    margin: 0 0 0.2rem;
+    color: #52677e;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  h2 {
+    margin: 0;
+    font-family: "Aptos Display", Arial, sans-serif;
+    font-size: clamp(1.7rem, 4vw, 2.3rem);
+    letter-spacing: -0.035em;
+    line-height: 1;
+  }
+
+  form {
+    position: relative;
+    display: grid;
+    gap: 1.15rem;
+  }
+
+  form::before {
+    content: '';
+    position: absolute;
+    top: 2.8rem;
+    bottom: 3.25rem;
+    left: 0.38rem;
+    width: 2px;
+    background: #1463ff;
+  }
+
+  .field {
+    position: relative;
+    padding-left: 1.5rem;
+  }
+
+  .field::before {
+    content: '';
+    position: absolute;
+    top: 2.55rem;
+    left: 0;
+    width: 0.8rem;
+    height: 0.8rem;
+    background: #ffffff;
+    border: 3px solid #1463ff;
+    border-radius: 50%;
+  }
+
+  label {
+    display: block;
+    margin-bottom: 0.45rem;
+    font-size: 0.92rem;
+    font-weight: 750;
+  }
+
+  label span {
+    color: #52677e;
+    font-weight: 500;
+  }
+
+  select,
+  button {
+    width: 100%;
+    min-height: 3.25rem;
+    border-radius: 0;
+    font: inherit;
+  }
+
+  select {
+    padding: 0.75rem 2.4rem 0.75rem 0.85rem;
+    color: #10243e;
+    background: #f6f9fd;
+    border: 1px solid #9eb2c8;
+  }
+
+  button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 0.2rem;
+    padding: 0.8rem 1rem;
+    color: #ffffff;
+    background: #1463ff;
+    border: 1px solid #1463ff;
+    cursor: pointer;
+    font-weight: 800;
+  }
+
+  button:hover {
+    background: #0d4ed1;
+  }
+
+  .finder-note {
+    margin: 0.85rem 0 0;
+    color: #667990;
+    font-size: 0.76rem;
+    line-height: 1.5;
+  }
+
+  @media (max-width: 32rem) {
+    .finder-heading {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    .finder-heading p {
+      order: -1;
+    }
+  }
+</style>

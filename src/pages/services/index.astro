@@ -1,0 +1,180 @@
+---
+import ServiceCard from '../../components/ServiceCard.astro';
+import { getServices } from '../../domain/content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const services = getServices();
+const categories = Object.entries(
+  Object.groupBy(services, (service) => service.category),
+).map(([name, groupedServices]) => ({ name, services: groupedServices ?? [] }));
+---
+
+<BaseLayout
+  title="Tous les services résidentiels | Maiselio"
+  description="Parcourez tous les guides Maiselio pour préparer vos travaux et projets résidentiels au Québec."
+  canonicalPath="/services/"
+>
+  <header class="directory-hero">
+    <div class="site-container directory-heading">
+      <div>
+        <p class="eyebrow">Répertoire Maiselio</p>
+        <h1>Tous les guides résidentiels</h1>
+      </div>
+      <p>
+        Choisissez la partie de votre maison ou le type de projet qui vous préoccupe. Chaque service
+        mène à un guide complet, accessible directement.
+      </p>
+    </div>
+  </header>
+
+  <div class="site-container directory" aria-label="Répertoire des services">
+    {categories.map((category, index) => (
+      <section class="directory-group" aria-labelledby={`directory-${index}`}>
+        <div class="group-heading">
+          <p>{category.services.length === 1 ? '1 guide' : `${category.services.length} guides`}</p>
+          <h2 id={`directory-${index}`}>{category.name}</h2>
+        </div>
+        <div class="service-grid">
+          {category.services.map((service) => <ServiceCard service={service} />)}
+        </div>
+      </section>
+    ))}
+  </div>
+
+  <section class="site-container directory-cta" aria-labelledby="directory-cta-title">
+    <div>
+      <p class="eyebrow">Vous hésitez?</p>
+      <h2 id="directory-cta-title">Revenez au chercheur de projet.</h2>
+    </div>
+    <a href="/#project-service">Décrire mon projet <span aria-hidden="true">→</span></a>
+  </section>
+</BaseLayout>
+
+<style>
+  .directory-hero {
+    padding-block: clamp(3.5rem, 8vw, 6.5rem);
+    background: #eaf2ff;
+    border-bottom: 1px solid #cbd8e8;
+  }
+
+  .directory-heading {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(18rem, 0.65fr);
+    align-items: end;
+    gap: clamp(2rem, 8vw, 7rem);
+  }
+
+  .eyebrow {
+    margin: 0 0 0.9rem;
+    color: #1463ff;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  h1,
+  h2 {
+    font-family: "Aptos Display", Arial, sans-serif;
+    letter-spacing: -0.045em;
+  }
+
+  h1 {
+    max-width: 12ch;
+    margin: 0;
+    font-size: clamp(3rem, 7vw, 5.6rem);
+    line-height: 0.95;
+  }
+
+  .directory-heading > p {
+    margin: 0;
+    color: #52677e;
+    font-size: 1.08rem;
+    line-height: 1.7;
+  }
+
+  .directory {
+    padding-block: clamp(4rem, 8vw, 7rem);
+  }
+
+  .directory-group {
+    display: grid;
+    grid-template-columns: minmax(11rem, 0.34fr) minmax(0, 1.66fr);
+    gap: clamp(1.5rem, 5vw, 4rem);
+    padding-block: 2rem;
+    border-top: 1px solid #cbd8e8;
+  }
+
+  .group-heading p {
+    margin: 0 0 0.45rem;
+    color: #52677e;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .group-heading h2 {
+    margin: 0;
+    font-size: clamp(1.7rem, 3vw, 2.4rem);
+    line-height: 1;
+  }
+
+  .service-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .directory-cta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    margin-bottom: clamp(1rem, 5vw, 4rem);
+    padding: clamp(2rem, 5vw, 4rem);
+    color: #ffffff;
+    background: #10243e;
+  }
+
+  .directory-cta .eyebrow {
+    color: #8db8ff;
+  }
+
+  .directory-cta h2 {
+    max-width: 16ch;
+    margin: 0;
+    font-size: clamp(2rem, 4vw, 3.3rem);
+    line-height: 1;
+  }
+
+  .directory-cta a {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.9rem 1.15rem;
+    color: #10243e;
+    background: #ffffff;
+    font-weight: 800;
+    text-decoration: none;
+  }
+
+  @media (max-width: 50rem) {
+    .directory-heading,
+    .directory-group {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 38rem) {
+    .service-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .directory-cta {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+  }
+</style>

@@ -1,45 +1,453 @@
 ---
+import ProjectFinder from '../components/ProjectFinder.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import TrustStrip from '../components/TrustStrip.astro';
+import { getServices, getTerritories } from '../domain/content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+
+const services = getServices();
+const territories = getTerritories();
+const categories = Object.entries(
+  Object.groupBy(services, (service) => service.category),
+).map(([name, groupedServices]) => ({ name, services: groupedServices ?? [] }));
+const regions = territories.filter((territory) => territory.kind === 'region');
+const cities = territories.filter((territory) => territory.kind === 'city');
 ---
 
 <BaseLayout
-  title="Maiselio | Marketing immobilier"
-  description="Maiselio aide les entreprises immobilières à bâtir une présence numérique claire et performante."
+  title="Maiselio | Des guides pour vos projets résidentiels"
+  description="Trouvez le guide Maiselio adapté à votre projet résidentiel et à votre région au Québec."
   canonicalPath="/"
 >
-  <section class="hero site-container" aria-labelledby="hero-title">
-    <p class="eyebrow">Marketing immobilier</p>
-    <h1 id="hero-title">Une présence numérique qui inspire confiance.</h1>
-    <p>Le shell Maiselio est prêt.</p>
+  <section class="hero" data-home-section="hero" aria-labelledby="hero-title">
+    <div class="site-container hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Votre maison, votre prochain projet</p>
+        <h1 id="hero-title">Par où commence votre projet?</h1>
+        <p class="hero-lead">
+          Choisissez ce que vous voulez améliorer. Maiselio vous mène au guide pratique qui aide à
+          comprendre les travaux et à préparer la suite.
+        </p>
+        <a class="text-link" href="/services/">Voir tous les guides <span aria-hidden="true">→</span></a>
+      </div>
+      <ProjectFinder services={services} territories={territories} />
+    </div>
   </section>
+
+  <TrustStrip />
+
+  <section class="section site-container" data-home-section="popular" aria-labelledby="popular-title">
+    <div class="section-heading split-heading">
+      <div>
+        <p class="eyebrow">Pour passer de l’idée au plan</p>
+        <h2 id="popular-title">Les guides en vedette</h2>
+      </div>
+      <p>Des repères concrets pour mieux observer, comparer et décider avant les travaux.</p>
+    </div>
+    <div class="service-grid">
+      {services.map((service) => <ServiceCard service={service} />)}
+    </div>
+  </section>
+
+  <section class="section category-section" data-home-section="categories" aria-labelledby="categories-title">
+    <div class="site-container category-layout">
+      <div class="section-heading category-intro">
+        <p class="eyebrow">Une maison, plusieurs systèmes</p>
+        <h2 id="categories-title">Explorer par catégorie</h2>
+        <p>Repérez rapidement la partie de la maison concernée, puis ouvrez le guide complet.</p>
+      </div>
+      <div class="category-list">
+        {categories.map((category, index) => (
+          <section class="category-row" aria-labelledby={`category-${index}`}>
+            <h3 id={`category-${index}`}>{category.name}</h3>
+            <div class="category-links">
+              {category.services.map((service) => (
+                <a href={`/services/${service.slug}/`}>
+                  <span>{service.name}</span><span aria-hidden="true">↗</span>
+                </a>
+              ))}
+            </div>
+          </section>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section site-container" data-home-section="regions" aria-labelledby="regions-title">
+    <div class="region-panel">
+      <div class="section-heading region-copy">
+        <p class="eyebrow">Un contexte d’ici</p>
+        <h2 id="regions-title">Situer votre projet au Québec</h2>
+        <p>
+          Gardez votre région en mémoire pendant que vous consultez les guides. Maiselio pourra vous
+          présenter le contexte local lorsqu’il est disponible.
+        </p>
+      </div>
+      <div class="territory-groups">
+        <div>
+          <h3>Régions</h3>
+          <div class="territory-links">
+            {regions.map((territory) => (
+              <a href="/services/" data-territory-link={territory.slug}>{territory.name}</a>
+            ))}
+          </div>
+        </div>
+        <div>
+          <h3>Villes</h3>
+          <div class="territory-links">
+            {cities.map((territory) => (
+              <a href="/services/" data-territory-link={territory.slug}>{territory.name}</a>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section site-container explanation" data-home-section="explanation" aria-labelledby="explanation-title">
+    <p class="eyebrow">Avant d’appeler, mieux comprendre</p>
+    <div class="explanation-grid">
+      <h2 id="explanation-title">Des décisions résidentielles plus faciles à préparer.</h2>
+      <div>
+        <p>
+          Les guides Maiselio rassemblent les questions à poser, les signes à observer et les éléments
+          à comparer pour chaque type de projet.
+        </p>
+        <p>
+          Vous gardez ainsi une vue claire des prochaines étapes, que votre projet soit encore une idée
+          ou qu’il soit prêt à être évalué.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="site-container final-cta" data-home-section="cta" aria-labelledby="cta-title">
+    <div>
+      <p class="eyebrow">Votre point de départ</p>
+      <h2 id="cta-title">Trouvez le guide qui correspond à votre maison.</h2>
+    </div>
+    <a class="primary-link" href="/services/">Explorer les services <span aria-hidden="true">→</span></a>
+  </section>
+
+  <script is:inline type="module">
+    document.querySelectorAll('[data-territory-link]').forEach((link) => {
+      link.addEventListener('click', () => {
+        const territory = link.getAttribute('data-territory-link');
+        if (territory) sessionStorage.setItem('maiselio:territory', territory);
+      });
+    });
+  </script>
 </BaseLayout>
 
 <style>
   .hero {
-    padding-block: clamp(4rem, 12vw, 9rem);
+    position: relative;
+    overflow: hidden;
+    padding-block: clamp(3.5rem, 9vw, 7.25rem);
+    background: #eaf2ff;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    right: -8rem;
+    bottom: -11rem;
+    width: 24rem;
+    height: 24rem;
+    border: 1px solid rgb(20 99 255 / 18%);
+    border-radius: 50%;
+  }
+
+  .hero-grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 0.92fr) minmax(22rem, 1.08fr);
+    align-items: center;
+    gap: clamp(2.5rem, 7vw, 6.75rem);
+  }
+
+  .hero-copy {
+    padding-block: 1rem;
   }
 
   .eyebrow {
-    margin: 0 0 1rem;
-    color: var(--blue);
-    font-size: 0.875rem;
-    font-weight: 750;
+    margin: 0 0 0.9rem;
+    color: #1463ff;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  h1,
+  h2 {
+    font-family: "Aptos Display", Arial, sans-serif;
+    letter-spacing: -0.045em;
+  }
+
+  h1 {
+    max-width: 9.5ch;
+    margin: 0;
+    font-size: clamp(3rem, 7vw, 5.8rem);
+    line-height: 0.94;
+  }
+
+  .hero-lead {
+    max-width: 36rem;
+    margin: 1.5rem 0;
+    color: #314a68;
+    font-size: clamp(1.05rem, 2vw, 1.22rem);
+    line-height: 1.65;
+  }
+
+  .text-link,
+  .primary-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-weight: 800;
+    text-decoration: none;
+  }
+
+  .text-link {
+    color: #10243e;
+    text-decoration: underline;
+    text-decoration-color: #ff6b61;
+    text-decoration-thickness: 0.18rem;
+    text-underline-offset: 0.35rem;
+  }
+
+  .section {
+    padding-block: clamp(4.5rem, 9vw, 7.5rem);
+  }
+
+  .section-heading h2,
+  .explanation h2,
+  .final-cta h2 {
+    margin: 0;
+    font-size: clamp(2.15rem, 4.5vw, 3.8rem);
+    line-height: 1;
+  }
+
+  .section-heading > p:not(.eyebrow),
+  .split-heading > p,
+  .region-copy > p:not(.eyebrow) {
+    color: #52677e;
+    line-height: 1.65;
+  }
+
+  .split-heading {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(16rem, 0.8fr);
+    align-items: end;
+    gap: 2rem;
+    margin-bottom: 2.25rem;
+  }
+
+  .split-heading > p {
+    max-width: 31rem;
+    margin: 0 0 0.2rem;
+  }
+
+  .service-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .category-section {
+    color: #ffffff;
+    background: #10243e;
+  }
+
+  .category-section .eyebrow {
+    color: #8db8ff;
+  }
+
+  .category-layout {
+    display: grid;
+    grid-template-columns: minmax(15rem, 0.7fr) minmax(0, 1.3fr);
+    gap: clamp(3rem, 8vw, 7rem);
+  }
+
+  .category-intro p:not(.eyebrow) {
+    max-width: 27rem;
+    margin: 1.4rem 0 0;
+    color: #b9c9da;
+    line-height: 1.65;
+  }
+
+  .category-list {
+    border-top: 1px solid rgb(255 255 255 / 22%);
+  }
+
+  .category-row {
+    display: grid;
+    grid-template-columns: minmax(9rem, 0.68fr) minmax(0, 1.32fr);
+    gap: 1.5rem;
+    padding-block: 1.25rem;
+    border-bottom: 1px solid rgb(255 255 255 / 22%);
+  }
+
+  .category-row h3,
+  .territory-groups h3 {
+    margin: 0;
+    font-size: 0.78rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
   }
 
-  h1 {
-    max-width: 13ch;
-    margin: 0;
-    font-size: clamp(2.75rem, 8vw, 5.75rem);
-    line-height: 0.98;
-    letter-spacing: -0.06em;
+  .category-links {
+    display: grid;
+    gap: 0.55rem;
   }
 
-  p:not(.eyebrow) {
-    max-width: 38rem;
-    margin: 1.5rem 0 0;
-    font-size: 1.125rem;
-    line-height: 1.6;
+  .category-links a {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    color: #ffffff;
+    font-size: 1.12rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .category-links a:hover {
+    color: #8db8ff;
+  }
+
+  .region-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+    gap: clamp(2.5rem, 7vw, 6rem);
+    padding: clamp(2rem, 5vw, 4rem);
+    background: #ffffff;
+    border: 1px solid #cbd8e8;
+    box-shadow: 0 1.5rem 4rem rgb(16 36 62 / 8%);
+  }
+
+  .region-copy p:not(.eyebrow) {
+    max-width: 31rem;
+    margin: 1.25rem 0 0;
+  }
+
+  .territory-groups {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem;
+  }
+
+  .territory-groups h3 {
+    margin-bottom: 0.85rem;
+    color: #52677e;
+  }
+
+  .territory-links {
+    display: grid;
+    border-top: 1px solid #cbd8e8;
+  }
+
+  .territory-links a {
+    padding-block: 0.8rem;
+    border-bottom: 1px solid #cbd8e8;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .territory-links a:hover {
+    color: #1463ff;
+  }
+
+  .explanation {
+    border-top: 1px solid #cbd8e8;
+  }
+
+  .explanation-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(16rem, 0.72fr);
+    gap: clamp(2rem, 8vw, 7rem);
+  }
+
+  .explanation-grid h2 {
+    max-width: 14ch;
+  }
+
+  .explanation-grid p {
+    margin: 0 0 1rem;
+    color: #52677e;
+    font-size: 1.06rem;
+    line-height: 1.75;
+  }
+
+  .final-cta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    margin-bottom: clamp(1rem, 5vw, 4rem);
+    padding: clamp(2rem, 5vw, 4rem);
+    color: #ffffff;
+    background: #1463ff;
+  }
+
+  .final-cta .eyebrow {
+    color: #ffffff;
+  }
+
+  .final-cta h2 {
+    max-width: 18ch;
+  }
+
+  .primary-link {
+    flex: none;
+    padding: 0.9rem 1.15rem;
+    color: #10243e;
+    background: #ffffff;
+  }
+
+  @media (max-width: 52rem) {
+    .hero-grid,
+    .category-layout,
+    .region-panel,
+    .explanation-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .hero-grid {
+      gap: 2.5rem;
+    }
+
+    .split-heading {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    .region-panel {
+      gap: 2.5rem;
+    }
+  }
+
+  @media (max-width: 38rem) {
+    .service-grid,
+    .territory-groups {
+      grid-template-columns: 1fr;
+    }
+
+    .category-row {
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+    }
+
+    .final-cta {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero::after {
+      display: none;
+    }
   }
 </style>

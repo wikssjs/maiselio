@@ -60,3 +60,9 @@ a {
   width: min(100% - 2rem, 72rem);
   margin-inline: auto;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

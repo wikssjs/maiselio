@@ -1,0 +1,57 @@
+<section class="trust-strip" data-home-section="trust" aria-label="Les engagements Maiselio">
+  <div class="site-container trust-grid">
+    <p><span aria-hidden="true">Québec</span> Des guides pensés pour les réalités d’ici</p>
+    <p><span aria-hidden="true">Sources</span> Des repères appuyés par des sources identifiées</p>
+    <p><span aria-hidden="true">Choix</span> Vous décidez toujours de la prochaine étape</p>
+  </div>
+</section>
+
+<style>
+  .trust-strip {
+    color: #ffffff;
+    background: #10243e;
+  }
+
+  .trust-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  p {
+    display: grid;
+    gap: 0.35rem;
+    min-height: 7.4rem;
+    margin: 0;
+    padding: 1.45rem clamp(1rem, 3vw, 2rem);
+    align-content: center;
+    border-right: 1px solid rgb(255 255 255 / 18%);
+    font-size: 0.92rem;
+    line-height: 1.45;
+  }
+
+  p:first-child {
+    border-left: 1px solid rgb(255 255 255 / 18%);
+  }
+
+  span {
+    color: #8db8ff;
+    font-size: 0.7rem;
+    font-weight: 850;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 42rem) {
+    .trust-grid {
+      grid-template-columns: 1fr;
+    }
+
+    p,
+    p:first-child {
+      min-height: auto;
+      border-right: 0;
+      border-bottom: 1px solid rgb(255 255 255 / 18%);
+      border-left: 0;
+    }
+  }
+</style>
