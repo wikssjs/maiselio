@@ -21,7 +21,7 @@ The response must match this exact shape:
     }
   ]
 }
-Use a YYYY-MM-DD string for publishedAt when the primary source provides a publication date; otherwise use the literal null.
+Pour publishedAt, copie la date exacte de publication ou de mise à jour visible dans la source au format YYYY-MM-DD. Utilise le littéral null seulement si aucune date de publication ou de mise à jour n'est visible; ne fournis jamais une date de référence inventée.
 Include at least four useful, non-duplicative facts.`;
 
 export function buildResearchPrompt(job: ResearchJob): string {
@@ -40,8 +40,10 @@ Règles de preuve :
     job.kind === 'service'
       ? `Rôle : produire un dossier de service réutilisable sur « ${job.slug} ». Recherche la réglementation applicable, les prix et facteurs de coût, les effets du climat, les matériaux pertinents, les programmes d'aides et les conseils pratiques pour les propriétaires.`
       : job.kind === 'region'
-        ? `Rôle : produire un dossier régional réutilisable sur « ${territory!.name} ». Recherche le parc résidentiel, le climat, les permis et règlements, les données démographiques et de logement, puis leurs impacts sur la toiture, la thermopompe, les fondations et l'inspection de bâtiment.`
-        : `Rôle : produire un dossier municipal réutilisable sur « ${territory!.name} ». Recherche le parc résidentiel, le climat, les permis et règlements municipaux, les données démographiques et de logement, puis leurs impacts sur la toiture, la thermopompe, les fondations et l'inspection de bâtiment.`;
+        ? `Rôle : produire un dossier régional réutilisable sur « ${territory!.name} », composé uniquement de données territoriales stables : démographie; parc résidentiel, types et âge des logements; climat officiel; géographie et municipalités; statistiques de construction et de permis seulement lorsqu'un dataset officiel est clair.
+Contenu interdit : prix de service; programmes ou aides; exigences de permis ou règlements techniques; distances, bruit ou emplacement d'appareils; toute règle dépendant d'un arrondissement. Une telle information relève du dossier de service ou doit être omise.`
+        : `Rôle : produire un dossier municipal réutilisable sur « ${territory!.name} », composé uniquement de données territoriales stables : démographie; parc résidentiel, types et âge des logements; climat officiel; géographie et municipalités; statistiques de construction et de permis seulement lorsqu'un dataset officiel est clair.
+Contenu interdit : prix de service; programmes ou aides; exigences de permis ou règlements techniques; distances, bruit ou emplacement d'appareils; toute règle dépendant d'un arrondissement. Une telle information relève du dossier de service ou doit être omise.`;
 
   const territorialRules = territory
     ? `Ancrages géographiques acceptés : ${territory.acceptedGeographies.join('; ')}.

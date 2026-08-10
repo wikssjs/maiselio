@@ -6,7 +6,7 @@ import { PerplexityClient } from '../pipeline/clients/perplexity';
 import { ManifestStore } from '../pipeline/domain/manifest';
 import { dossierSchema, type Dossier, type ResearchJob } from '../pipeline/domain/schema';
 import { writeJsonAtomic } from '../pipeline/domain/files';
-import { buildResearchPrompt } from '../pipeline/prompts/research';
+import { buildResearchPrompt, RESEARCH_SYSTEM_PROMPT } from '../pipeline/prompts/research';
 import { runResearch, runResearchCli, type ResearchRoots } from '../pipeline/scripts/research';
 
 const temporaryDirectories: string[] = [];
@@ -369,12 +369,12 @@ describe('research prompts', () => {
     {
       job: { id: 'region:montreal-region', kind: 'region', slug: 'montreal-region' },
       role: /dossier régional réutilisable/i,
-      required: [/parc résidentiel/i, /climat/i, /permis/i, /règlements/i, /démograph/i, /logement/i],
+      required: [/démograph/i, /parc résidentiel/i, /types.*âge.*logements/is, /climat officiel/i, /géographie/i, /municipalités/i, /statistiques.*construction.*permis/is],
     },
     {
       job: { id: 'city:montreal', kind: 'city', slug: 'montreal' },
       role: /dossier municipal réutilisable/i,
-      required: [/parc résidentiel/i, /climat/i, /permis/i, /règlements/i, /démograph/i, /logement/i],
+      required: [/démograph/i, /parc résidentiel/i, /types.*âge.*logements/is, /climat officiel/i, /géographie/i, /municipalités/i, /statistiques.*construction.*permis/is],
     },
   ];
 
@@ -396,13 +396,38 @@ describe('research prompts', () => {
   });
 
   it.each(cases.filter(({ job }) => job.kind !== 'service'))(
-    'connects $job.kind facts to all four residential services',
+    'limits $job.kind research to stable territorial facts',
     ({ job }) => {
-      expect(buildResearchPrompt(job)).toMatch(
-        /impacts?.*toiture.*thermopompe.*fondations.*inspection de bâtiment/is,
-      );
+      const prompt = buildResearchPrompt(job);
+
+      expect(prompt).toMatch(/données territoriales stables/i);
+      expect(prompt).toMatch(/interdit.*prix de service/is);
+      expect(prompt).toMatch(/interdit.*programmes.*aides/is);
+      expect(prompt).toMatch(/interdit.*exigences de permis.*règlements techniques/is);
+      expect(prompt).toMatch(/interdit.*distances.*bruit.*emplacement.*appareils/is);
+      expect(prompt).toMatch(/interdit.*règle.*arrondissement/is);
+      expect(prompt).toMatch(/dossier de service.*ou.*omise/is);
     },
   );
+
+  it('keeps service-specific regulation and homeowner guidance in service research', () => {
+    const prompt = buildResearchPrompt({ id: 'service:toiture', kind: 'service', slug: 'toiture' });
+
+    expect(prompt).toMatch(/réglementation applicable/i);
+    expect(prompt).toMatch(/prix.*facteurs de coût/is);
+    expect(prompt).toMatch(/programmes d['’]aides/i);
+    expect(prompt).toMatch(/conseils pratiques/i);
+    expect(prompt).not.toMatch(/prix de service.*interdit/is);
+  });
+
+  it('requires exact visible publication dates and atomic facts', () => {
+    const prompt = `${RESEARCH_SYSTEM_PROMPT}\n${buildResearchPrompt(montrealRegionJob)}`;
+
+    expect(prompt).toMatch(/publishedAt.*date exacte.*publication.*mise à jour/is);
+    expect(prompt).toMatch(/null.*aucune date.*visible/is);
+    expect(prompt).toMatch(/jamais.*date de référence.*invent/is);
+    expect(prompt).toMatch(/faits atomiques/i);
+  });
 
   it.each(cases)('requires directly supported atomic facts for $job.kind research', ({ job }) => {
     const prompt = buildResearchPrompt(job);
