@@ -14,8 +14,21 @@ type LocalPageInput = {
   territory: string;
 };
 
+const approvedServices = new Set(services);
+const approvedTerritories = new Set([...territories.regions, ...territories.cities]);
+
 function getConfig(config: unknown): GenerationConfig {
   return generationConfigSchema.parse(config);
+}
+
+function validateLocalPageInventory({ service, territory }: LocalPageInput): void {
+  if (!approvedServices.has(service)) {
+    throw new Error(`Unknown approved service "${service}".`);
+  }
+
+  if (!approvedTerritories.has(territory)) {
+    throw new Error(`Unknown approved territory "${territory}".`);
+  }
 }
 
 export function buildResearchJobs(config: unknown): ResearchJob[] {
@@ -30,6 +43,7 @@ export function buildResearchJobs(config: unknown): ResearchJob[] {
 
 export function buildWritingJobs(config: unknown, localPages: readonly LocalPageInput[]): WritingJob[] {
   const { wordRanges } = getConfig(config);
+  localPages.forEach(validateLocalPageInventory);
 
   return [
     ...services.map((service) => ({

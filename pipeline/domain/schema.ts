@@ -63,10 +63,9 @@ const generatedPageFields = {
   sections: z.array(generatedSectionSchema).min(4),
   faqs: z.array(faqSchema).min(3),
   sources: z.array(pageSourceSchema).min(2),
-  wordCount: z.number().int().nonnegative(),
 };
 
-export const generatedPageSchema = z.discriminatedUnion('kind', [
+const generatedPageInputSchema = z.discriminatedUnion('kind', [
   z
     .object({
       ...generatedPageFields,
@@ -100,6 +99,29 @@ export const generatedPageSchema = z.discriminatedUnion('kind', [
     })
     .strict(),
 ]);
+
+type GeneratedPageWordCountInput = {
+  intro: string;
+  sections: readonly { heading: string; body: string }[];
+  faqs: readonly { question: string; answer: string }[];
+};
+
+export function calculateGeneratedPageWordCount(page: GeneratedPageWordCountInput): number {
+  const prose = [
+    page.intro,
+    ...page.sections.flatMap((section) => [section.heading, section.body]),
+    ...page.faqs.flatMap((faq) => [faq.question, faq.answer]),
+  ]
+    .join(' ')
+    .trim();
+
+  return prose === '' ? 0 : prose.split(/\s+/u).length;
+}
+
+export const generatedPageSchema = generatedPageInputSchema.transform((page) => ({
+  ...page,
+  wordCount: calculateGeneratedPageWordCount(page),
+}));
 
 const wordRangeSchema = z
   .object({
@@ -180,7 +202,8 @@ export const writingJobSchema = z.discriminatedUnion('kind', [
 
 export type Fact = z.infer<typeof factSchema>;
 export type Dossier = z.infer<typeof dossierSchema>;
-export type GeneratedPage = z.infer<typeof generatedPageSchema>;
+export type GeneratedPageInput = z.input<typeof generatedPageSchema>;
+export type GeneratedPage = z.output<typeof generatedPageSchema>;
 export type Manifest = z.infer<typeof manifestSchema>;
 export type GenerationConfig = z.infer<typeof generationConfigSchema>;
 export type ResearchJob = z.infer<typeof researchJobSchema>;

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { buildResearchJobs, buildWritingJobs } from '../pipeline/domain/jobs';
 import config from '../pipeline/config/generation.json';
+import { calculateGeneratedPageWordCount, generatedPageSchema } from '../pipeline/domain/schema';
 import localPages from '../src/content/local-pages.json';
 
 describe('pilot jobs', () => {
@@ -8,6 +9,23 @@ describe('pilot jobs', () => {
     const jobs = buildResearchJobs(config);
     expect(jobs).toHaveLength(15);
     expect(new Set(jobs.map((job) => job.id)).size).toBe(15);
+    expect(jobs.map((job) => job.id)).toEqual([
+      'service:toiture',
+      'service:thermopompe',
+      'service:fondations',
+      'service:inspection-batiment',
+      'region:montreal-region',
+      'region:monteregie',
+      'region:capitale-nationale',
+      'region:laurentides',
+      'region:outaouais',
+      'city:montreal',
+      'city:quebec',
+      'city:laval',
+      'city:gatineau',
+      'city:longueuil',
+      'city:saint-jerome',
+    ]);
   });
 
   it('builds exactly 31 writing jobs', () => {
@@ -17,5 +35,61 @@ describe('pilot jobs', () => {
     expect(jobs.filter((job) => job.kind === 'city')).toHaveLength(6);
     expect(jobs.filter((job) => job.kind === 'local')).toHaveLength(16);
     expect(new Set(jobs.map((job) => job.id)).size).toBe(31);
+    expect(jobs.filter((job) => job.kind === 'local').map((job) => job.id)).toEqual([
+      'local:toiture:montreal',
+      'local:toiture:quebec',
+      'local:toiture:laval',
+      'local:toiture:monteregie',
+      'local:toiture:capitale-nationale',
+      'local:thermopompe:montreal',
+      'local:thermopompe:quebec',
+      'local:thermopompe:monteregie',
+      'local:thermopompe:capitale-nationale',
+      'local:fondations:montreal',
+      'local:fondations:laval',
+      'local:fondations:monteregie',
+      'local:fondations:laurentides',
+      'local:inspection-batiment:montreal',
+      'local:inspection-batiment:quebec',
+      'local:inspection-batiment:gatineau',
+    ]);
+  });
+
+  it('rejects a local page outside the approved service and territory inventory', () => {
+    expect(() =>
+      buildWritingJobs(config, [...localPages, { service: 'service-inconnue', territory: 'montreal' }]),
+    ).toThrow('Unknown approved service "service-inconnue"');
+
+    expect(() =>
+      buildWritingJobs(config, [...localPages, { service: 'toiture', territory: 'territoire-inconnu' }]),
+    ).toThrow('Unknown approved territory "territoire-inconnu"');
+  });
+
+  it('derives word count from generated prose and rejects a model-supplied count', () => {
+    const page = {
+      id: 'service:toiture',
+      kind: 'service' as const,
+      service: 'toiture',
+      territory: null,
+      title: 'Titre de page valide',
+      description: 'Description suffisamment longue pour respecter le contrat.',
+      intro: 'un deux trois quatre cinq six sept huit neuf dix',
+      sections: Array.from({ length: 4 }, (_, index) => ({
+        heading: `Section ${index + 1}`,
+        body: 'quatre cinq six sept huit',
+      })),
+      faqs: Array.from({ length: 3 }, () => ({
+        question: 'Question neuf?',
+        answer: 'dix onze douze treize quatorze',
+      })),
+      sources: [
+        { label: 'Source une', url: 'https://example.com/one', consultedAt: '2026-08-10' },
+        { label: 'Source deux', url: 'https://example.com/two', consultedAt: '2026-08-10' },
+      ],
+    };
+
+    expect(calculateGeneratedPageWordCount(page)).toBe(59);
+    expect(generatedPageSchema.parse(page).wordCount).toBe(59);
+    expect(() => generatedPageSchema.parse({ ...page, wordCount: 1 })).toThrow();
   });
 });
