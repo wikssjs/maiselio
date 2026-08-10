@@ -1,0 +1,138 @@
+---
+import type { Service } from '../domain/schema';
+
+interface Props {
+  service: Service;
+}
+
+const { service } = Astro.props;
+---
+
+<header class="service-hero" data-service-section="hero">
+  <div class="site-container hero-grid">
+    <div>
+      <p class="eyebrow">Guide pratique · {service.category}</p>
+      <h1>{service.name}</h1>
+      <p class="summary">{service.summary}</p>
+    </div>
+    <aside aria-labelledby="guide-overview-title">
+      <p class="aside-label" id="guide-overview-title">Dans ce guide</p>
+      <ol>
+        {service.sections.map((section) => <li>{section.heading}</li>)}
+      </ol>
+    </aside>
+  </div>
+</header>
+
+<style>
+  .service-hero {
+    position: relative;
+    overflow: hidden;
+    padding-block: clamp(3.5rem, 8vw, 6.5rem);
+    background: #eaf2ff;
+    border-bottom: 1px solid #cbd8e8;
+  }
+
+  .service-hero::after {
+    content: '';
+    position: absolute;
+    right: -7rem;
+    bottom: -13rem;
+    width: 25rem;
+    height: 25rem;
+    border: 1px solid rgb(20 99 255 / 18%);
+    border-radius: 50%;
+  }
+
+  .hero-grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1.12fr) minmax(18rem, 0.58fr);
+    align-items: end;
+    gap: clamp(2.5rem, 8vw, 7rem);
+  }
+
+  .eyebrow,
+  .aside-label {
+    margin: 0 0 0.9rem;
+    color: #1463ff;
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+
+  h1 {
+    max-width: 12ch;
+    margin: 0;
+    font-family: "Aptos Display", Arial, sans-serif;
+    font-size: clamp(3.2rem, 8vw, 6.25rem);
+    letter-spacing: -0.05em;
+    line-height: 0.93;
+  }
+
+  .summary {
+    max-width: 42rem;
+    margin: 1.5rem 0 0;
+    color: #314a68;
+    font-size: clamp(1.08rem, 2vw, 1.25rem);
+    line-height: 1.65;
+  }
+
+  aside {
+    padding: 1.5rem;
+    background: #ffffff;
+    border: 1px solid #cbd8e8;
+    box-shadow: 0 1rem 3rem rgb(16 36 62 / 8%);
+  }
+
+  .aside-label {
+    padding-bottom: 0.85rem;
+    border-bottom: 1px solid #cbd8e8;
+  }
+
+  ol {
+    display: grid;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: guide-step;
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: 2rem 1fr;
+    gap: 0.65rem;
+    padding-block: 0.75rem;
+    border-bottom: 1px solid #d9dee8;
+    counter-increment: guide-step;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+
+  li:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  li::before {
+    content: '0' counter(guide-step);
+    color: #1463ff;
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+  }
+
+  @media (max-width: 48rem) {
+    .hero-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .service-hero::after {
+      display: none;
+    }
+  }
+</style>

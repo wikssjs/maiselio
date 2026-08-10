@@ -1,0 +1,113 @@
+---
+import type { Service } from '../domain/schema';
+
+interface Props {
+  sources: Service['sources'];
+}
+
+const { sources } = Astro.props;
+const sourcesWithHosts = sources.map((source) => ({
+  ...source,
+  host: new URL(source.url).hostname.replace(/^www\./, ''),
+}));
+---
+
+{
+  sourcesWithHosts.length > 0 && (
+    <section class="source-section" data-service-section="sources" aria-labelledby="sources-title">
+      <div class="site-container source-layout">
+        <div>
+          <p class="eyebrow">Pour aller à la source</p>
+          <h2 id="sources-title">Références consultables</h2>
+        </div>
+        <ul>
+          {sourcesWithHosts.map((source) => (
+            <li>
+              <a href={source.url} target="_blank" rel="noopener">
+                <span>{source.label}</span>
+                <small>{source.host} <span aria-hidden="true">↗</span></small>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .source-section {
+    padding-block: clamp(3.5rem, 7vw, 5.5rem);
+    color: #ffffff;
+    background: #10243e;
+  }
+
+  .source-layout {
+    display: grid;
+    grid-template-columns: minmax(14rem, 0.7fr) minmax(0, 1.3fr);
+    gap: clamp(2rem, 8vw, 7rem);
+  }
+
+  .eyebrow {
+    margin: 0 0 0.75rem;
+    color: #8db8ff;
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+
+  h2 {
+    max-width: 12ch;
+    margin: 0;
+    font-family: "Aptos Display", Arial, sans-serif;
+    font-size: clamp(2rem, 4vw, 3.3rem);
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid rgb(255 255 255 / 22%);
+    list-style: none;
+  }
+
+  li {
+    border-bottom: 1px solid rgb(255 255 255 / 22%);
+  }
+
+  a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 1rem;
+    color: #ffffff;
+    font-weight: 750;
+    text-decoration: none;
+  }
+
+  a:hover span:first-child {
+    color: #8db8ff;
+  }
+
+  small {
+    flex: none;
+    color: #b9c9da;
+    font-size: 0.78rem;
+    font-weight: 500;
+  }
+
+  @media (max-width: 44rem) {
+    .source-layout {
+      grid-template-columns: 1fr;
+    }
+
+    a {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+  }
+</style>

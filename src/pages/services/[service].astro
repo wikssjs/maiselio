@@ -1,0 +1,269 @@
+---
+import PriceCards from '../../components/PriceCards.astro';
+import QuoteCta from '../../components/QuoteCta.astro';
+import RelatedLocations from '../../components/RelatedLocations.astro';
+import ServiceHero from '../../components/ServiceHero.astro';
+import SourceList from '../../components/SourceList.astro';
+import TrustStrip from '../../components/TrustStrip.astro';
+import { getLocalPages, getServices } from '../../domain/content';
+import type { Service } from '../../domain/schema';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+interface Props {
+  service: Service;
+}
+
+export function getStaticPaths() {
+  return getServices().map((service) => ({
+    params: { service: service.slug },
+    props: { service },
+  }));
+}
+
+const { service } = Astro.props;
+const localPages = getLocalPages().filter((page) => page.service === service.slug);
+const priceEntries: readonly { label: string; value: string; note?: string }[] = [];
+const faq = [
+  {
+    question: `Quand préparer une évaluation pour un projet de ${service.name.toLowerCase()}?`,
+    answer: `Commencez dès que vous avez relevé des signes, des contraintes ou des objectifs précis. Les noter aide à présenter le même contexte aux professionnels consultés.`,
+  },
+  {
+    question: 'Que devrait préciser une soumission?',
+    answer: `Demandez une portée claire des travaux, les matériaux prévus, l’échéancier, la gestion du chantier et les garanties applicables afin de comparer des propositions équivalentes.`,
+  },
+  {
+    question: 'Comment utiliser les références de ce guide?',
+    answer: `Consultez-les pour approfondir les repères présentés, puis validez votre situation particulière avec un professionnel qualifié avant d’autoriser des travaux.`,
+  },
+];
+---
+
+<BaseLayout
+  title={`${service.name} : guide pratique au Québec | Maiselio`}
+  description={service.summary}
+  canonicalPath={`/services/${service.slug}/`}
+>
+  <ServiceHero service={service} />
+  <QuoteCta serviceSlug={service.slug} serviceName={service.name} placement="cta-primary" />
+  <div data-service-section="trust"><TrustStrip /></div>
+
+  <section class="site-container guide" data-service-section="guide" aria-labelledby="guide-title">
+    <div class="guide-intro">
+      <p class="eyebrow">Comprendre avant de décider</p>
+      <h2 id="guide-title">Les points à examiner</h2>
+      <p>Utilisez ces repères pour documenter votre projet et préparer des échanges plus précis.</p>
+    </div>
+    <div class="guide-sections">
+      {service.sections.map((section, index) => (
+        <article>
+          <p class="section-number">0{index + 1}</p>
+          <div>
+            <h3>{section.heading}</h3>
+            <p>{section.body}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  {priceEntries.length > 0 && <PriceCards entries={priceEntries} />}
+
+  <section class="process" data-service-section="process" aria-labelledby="process-title">
+    <div class="site-container">
+      <div class="process-heading">
+        <p class="eyebrow">Une démarche simple</p>
+        <h2 id="process-title">Passer de l’observation au projet</h2>
+      </div>
+      <ol>
+        <li><strong>Documenter</strong><span>Notez ce que vous observez, vos priorités et vos contraintes.</span></li>
+        <li><strong>Comparer</strong><span>Présentez le même contexte et vérifiez la portée de chaque proposition.</span></li>
+        <li><strong>Planifier</strong><span>Confirmez l’échéancier, les responsabilités et les garanties avant les travaux.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <SourceList sources={service.sources} />
+
+  <section class="site-container faq" data-service-section="faq" aria-labelledby="faq-title">
+    <div class="faq-heading">
+      <p class="eyebrow">Questions fréquentes</p>
+      <h2 id="faq-title">Avant de demander une soumission</h2>
+    </div>
+    <div class="faq-list">
+      {faq.map((item) => (
+        <details>
+          <summary>{item.question}</summary>
+          <p>{item.answer}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <RelatedLocations service={service} pages={localPages} />
+  <QuoteCta serviceSlug={service.slug} serviceName={service.name} placement="cta-final" tone="blue" />
+</BaseLayout>
+
+<style>
+  .guide,
+  .faq {
+    display: grid;
+    grid-template-columns: minmax(14rem, 0.7fr) minmax(0, 1.3fr);
+    gap: clamp(2.5rem, 8vw, 7rem);
+    padding-block: clamp(4rem, 8vw, 7rem);
+  }
+
+  .eyebrow,
+  .section-number {
+    margin: 0 0 0.75rem;
+    color: #1463ff;
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+
+  h2,
+  h3 {
+    font-family: "Aptos Display", Arial, sans-serif;
+    letter-spacing: -0.04em;
+  }
+
+  h2 {
+    max-width: 13ch;
+    margin: 0;
+    font-size: clamp(2.1rem, 4vw, 3.5rem);
+    line-height: 1;
+  }
+
+  .guide-intro > p:last-child {
+    max-width: 28rem;
+    margin: 1.25rem 0 0;
+    color: #52677e;
+    line-height: 1.65;
+  }
+
+  .guide-sections {
+    border-top: 1px solid #cbd8e8;
+  }
+
+  .guide-sections article {
+    display: grid;
+    grid-template-columns: 2.5rem 1fr;
+    gap: 1rem;
+    padding-block: 1.5rem;
+    border-bottom: 1px solid #cbd8e8;
+  }
+
+  .guide-sections h3 {
+    margin: 0;
+    font-size: clamp(1.4rem, 3vw, 1.9rem);
+  }
+
+  .guide-sections article div > p {
+    margin: 0.8rem 0 0;
+    color: #52677e;
+    line-height: 1.75;
+  }
+
+  .process {
+    padding-block: clamp(4rem, 8vw, 6.5rem);
+    background: #eaf2ff;
+    border-block: 1px solid #cbd8e8;
+  }
+
+  .process-heading {
+    display: grid;
+    grid-template-columns: minmax(10rem, 0.7fr) minmax(0, 1.3fr);
+    gap: 2rem;
+    align-items: end;
+    margin-bottom: 2.5rem;
+  }
+
+  .process-heading .eyebrow {
+    margin: 0;
+  }
+
+  .process ol {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid #9eb2c8;
+    border-left: 1px solid #9eb2c8;
+    list-style: none;
+    counter-reset: process-step;
+  }
+
+  .process li {
+    display: grid;
+    min-height: 13rem;
+    padding: 1.5rem;
+    border-right: 1px solid #9eb2c8;
+    border-bottom: 1px solid #9eb2c8;
+    counter-increment: process-step;
+  }
+
+  .process li::before {
+    content: '0' counter(process-step);
+    color: #1463ff;
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+  }
+
+  .process strong {
+    align-self: end;
+    font-family: "Aptos Display", Arial, sans-serif;
+    font-size: 1.4rem;
+  }
+
+  .process span {
+    margin-top: 0.55rem;
+    color: #52677e;
+    line-height: 1.55;
+  }
+
+  .faq {
+    border-top: 1px solid #cbd8e8;
+  }
+
+  .faq-list {
+    border-top: 1px solid #cbd8e8;
+  }
+
+  details {
+    border-bottom: 1px solid #cbd8e8;
+  }
+
+  summary {
+    padding-block: 1.2rem;
+    cursor: pointer;
+    font-size: 1.05rem;
+    font-weight: 750;
+    line-height: 1.45;
+  }
+
+  details p {
+    max-width: 42rem;
+    margin: -0.25rem 0 1.25rem;
+    color: #52677e;
+    line-height: 1.7;
+  }
+
+  @media (max-width: 48rem) {
+    .guide,
+    .faq,
+    .process-heading {
+      grid-template-columns: 1fr;
+    }
+
+    .process ol {
+      grid-template-columns: 1fr;
+    }
+
+    .process li {
+      min-height: 10rem;
+    }
+  }
+</style>

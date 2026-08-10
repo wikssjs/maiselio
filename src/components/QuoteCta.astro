@@ -1,0 +1,94 @@
+---
+interface Props {
+  serviceSlug: string;
+  serviceName: string;
+  placement: 'cta-primary' | 'cta-final';
+  tone?: 'light' | 'blue';
+}
+
+const { serviceSlug, serviceName, placement, tone = 'light' } = Astro.props;
+const isFinal = placement === 'cta-final';
+---
+
+<section class:list={['quote-cta', `quote-cta--${tone}`]} data-service-section={placement}>
+  <div class="site-container cta-layout">
+    <div>
+      <p class="eyebrow">{isFinal ? 'Votre prochaine étape' : 'Un projet à faire évaluer?'}</p>
+      <h2>{isFinal ? `Prêt à avancer avec votre projet de ${serviceName.toLowerCase()}?` : 'Comparez votre projet avec des professionnels.'}</h2>
+    </div>
+    <a data-quote-cta href={`/soumission/${serviceSlug}/`} target="_blank" rel="noopener">
+      Demander une soumission <span aria-hidden="true">↗</span>
+    </a>
+  </div>
+</section>
+
+<style>
+  .quote-cta {
+    padding-block: clamp(2rem, 5vw, 3.25rem);
+  }
+
+  .quote-cta--light {
+    background: #ffffff;
+    border-bottom: 1px solid #cbd8e8;
+  }
+
+  .quote-cta--blue {
+    color: #ffffff;
+    background: #1463ff;
+  }
+
+  .cta-layout {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+
+  .eyebrow {
+    margin: 0 0 0.6rem;
+    color: #1463ff;
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+
+  .quote-cta--blue .eyebrow {
+    color: #ffffff;
+  }
+
+  h2 {
+    max-width: 25ch;
+    margin: 0;
+    font-family: "Aptos Display", Arial, sans-serif;
+    font-size: clamp(1.55rem, 3vw, 2.5rem);
+    letter-spacing: -0.035em;
+    line-height: 1.05;
+  }
+
+  a {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.9rem 1.1rem;
+    color: #ffffff;
+    background: #1463ff;
+    border: 1px solid #1463ff;
+    font-weight: 800;
+    text-decoration: none;
+  }
+
+  .quote-cta--blue a {
+    color: #10243e;
+    background: #ffffff;
+    border-color: #ffffff;
+  }
+
+  @media (max-width: 42rem) {
+    .cta-layout {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+  }
+</style>

@@ -1,0 +1,82 @@
+---
+import type { LocalPage, Service } from '../domain/schema';
+
+interface Props {
+  service: Service;
+  pages: readonly LocalPage[];
+}
+
+const { service, pages } = Astro.props;
+---
+
+{
+  pages.length > 0 && (
+    <section class="site-container related" data-service-section="related" aria-labelledby="related-title">
+      <div class="section-heading">
+        <p class="eyebrow">Repères locaux</p>
+        <h2 id="related-title">{service.name} selon votre territoire</h2>
+      </div>
+      <div class="location-links">
+        {pages.map((page) => (
+          <a href={`/services/${service.slug}/${page.territory}/`}>
+            <span>{page.title}</span><span aria-hidden="true">→</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .related {
+    display: grid;
+    grid-template-columns: minmax(14rem, 0.7fr) minmax(0, 1.3fr);
+    gap: clamp(2rem, 8vw, 7rem);
+    padding-block: clamp(3.5rem, 7vw, 5.5rem);
+    border-top: 1px solid #cbd8e8;
+  }
+
+  .eyebrow {
+    margin: 0 0 0.75rem;
+    color: #1463ff;
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+
+  h2 {
+    max-width: 14ch;
+    margin: 0;
+    font-family: "Aptos Display", Arial, sans-serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+
+  .location-links {
+    border-top: 1px solid #cbd8e8;
+  }
+
+  a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 1rem;
+    border-bottom: 1px solid #cbd8e8;
+    font-size: 1.05rem;
+    font-weight: 750;
+    text-decoration: none;
+  }
+
+  a:hover {
+    color: #1463ff;
+  }
+
+  @media (max-width: 44rem) {
+    .related {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

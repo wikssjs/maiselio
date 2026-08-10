@@ -1,0 +1,99 @@
+---
+interface PriceEntry {
+  label: string;
+  value: string;
+  note?: string;
+}
+
+interface Props {
+  entries: readonly PriceEntry[];
+}
+
+const { entries } = Astro.props;
+---
+
+{
+  entries.length > 0 && (
+    <section class="site-container price-section" data-service-section="prices" aria-labelledby="price-title">
+      <div class="section-heading">
+        <p class="eyebrow">Repères documentés</p>
+        <h2 id="price-title">Budgets à considérer</h2>
+      </div>
+      <div class="price-grid">
+        {entries.map((entry) => (
+          <article>
+            <h3>{entry.label}</h3>
+            <p class="price-value">{entry.value}</p>
+            {entry.note && <p class="price-note">{entry.note}</p>}
+          </article>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .price-section {
+    padding-block: clamp(3.5rem, 7vw, 5.5rem);
+    border-top: 1px solid #cbd8e8;
+  }
+
+  .section-heading {
+    margin-bottom: 1.75rem;
+  }
+
+  .eyebrow {
+    margin: 0 0 0.75rem;
+    color: #1463ff;
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+
+  h2 {
+    margin: 0;
+    font-family: "Aptos Display", Arial, sans-serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+
+  .price-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: 1rem;
+  }
+
+  article {
+    padding: 1.5rem;
+    background: #ffffff;
+    border: 1px solid #cbd8e8;
+  }
+
+  h3,
+  p {
+    margin: 0;
+  }
+
+  h3 {
+    color: #52677e;
+    font-size: 0.78rem;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+  }
+
+  .price-value {
+    margin-top: 0.8rem;
+    font-family: "Aptos Display", Arial, sans-serif;
+    font-size: 1.75rem;
+    font-weight: 800;
+  }
+
+  .price-note {
+    margin-top: 0.65rem;
+    color: #52677e;
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+</style>
