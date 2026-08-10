@@ -44,12 +44,17 @@ function dossierOutput(roots: ResearchRoots): string {
   return join(roots.research, 'services', 'toiture.json');
 }
 
-function perplexityResponse(content: string, status = 200): Response {
+function perplexityResponse(
+  content: string,
+  status = 200,
+  searchResults?: Array<{ url: string; date?: string; last_updated?: string }>,
+): Response {
   return new Response(
     JSON.stringify({
       id: 'answer-1',
       model: 'sonar-deep-research',
       choices: [{ index: 0, message: { role: 'assistant', content }, finish_reason: 'stop' }],
+      ...(searchResults ? { search_results: searchResults } : {}),
     }),
     { status, headers: { 'content-type': 'application/json', 'x-secret-header': 'do-not-log' } },
   );
@@ -235,6 +240,73 @@ describe('Perplexity HTTP client', () => {
     const client = new PerplexityClient({ apiKey: 'test-key', fetchImpl });
 
     await expect(client.research(job)).rejects.toThrow(/invalid JSON.*service:toiture/i);
+  });
+
+  it('fills a null publication date from an exact canonical search-result URL', async () => {
+    const dossier = {
+      ...validDossier,
+      facts: validDossier.facts.map((fact, index) =>
+        index === 0 ? { ...fact, sourceUrl: 'https://example.com/report', publishedAt: null } : fact,
+      ),
+    };
+    const fetchImpl = vi
+      .fn()
+      .mockResolvedValue(
+        perplexityResponse(JSON.stringify(dossier), 200, [
+          { url: 'HTTPS://EXAMPLE.COM:443/report#details', date: '2025-04-03T15:20:00Z' },
+        ]),
+      );
+    const client = new PerplexityClient({ apiKey: 'test-key', fetchImpl });
+
+    const result = await client.research(job);
+
+    expect(result.facts[0]?.publishedAt).toBe('2025-04-03');
+  });
+
+  it('prefers parseable last_updated metadata over date', async () => {
+    const dossier = {
+      ...validDossier,
+      facts: validDossier.facts.map((fact, index) => (index === 0 ? { ...fact, publishedAt: null } : fact)),
+    };
+    const fetchImpl = vi.fn().mockResolvedValue(
+      perplexityResponse(JSON.stringify(dossier), 200, [
+        { url: validDossier.facts[0]!.sourceUrl, date: '2024-01-02', last_updated: '2025-06-07T08:09:10Z' },
+      ]),
+    );
+    const client = new PerplexityClient({ apiKey: 'test-key', fetchImpl });
+
+    expect((await client.research(job)).facts[0]?.publishedAt).toBe('2025-06-07');
+  });
+
+  it('never replaces a publication date already supplied by the model', async () => {
+    const fetchImpl = vi.fn().mockResolvedValue(
+      perplexityResponse(JSON.stringify(validDossier), 200, [
+        { url: validDossier.facts[0]!.sourceUrl, last_updated: '2025-06-07' },
+      ]),
+    );
+    const client = new PerplexityClient({ apiKey: 'test-key', fetchImpl });
+
+    expect((await client.research(job)).facts[0]?.publishedAt).toBe('2026-08-01');
+  });
+
+  it.each([
+    { searchResults: [{ url: 'https://example.com/different-page', date: '2025-06-07' }] },
+    {
+      searchResults: [
+        { url: validDossier.facts[0]!.sourceUrl, date: 'not-a-date', last_updated: 'also-not-a-date' },
+      ],
+    },
+  ])('leaves null when search metadata has no exact URL with a parseable date', async ({ searchResults }) => {
+    const dossier = {
+      ...validDossier,
+      facts: validDossier.facts.map((fact, index) => (index === 0 ? { ...fact, publishedAt: null } : fact)),
+    };
+    const fetchImpl = vi
+      .fn()
+      .mockResolvedValue(perplexityResponse(JSON.stringify(dossier), 200, searchResults));
+    const client = new PerplexityClient({ apiKey: 'test-key', fetchImpl });
+
+    expect((await client.research(job)).facts[0]?.publishedAt).toBeNull();
   });
 
   it.each([
@@ -460,6 +532,15 @@ describe('research prompts', () => {
     expect(prompt).toMatch(/absence totale.*justifi/is);
     expect(prompt).toMatch(/mieux.*omettre/is);
   });
+
+  it.each([montrealRegionJob, { id: 'city:montreal', kind: 'city', slug: 'montreal' } as ResearchJob])(
+    'forbids portal-interface meta-facts in $kind research',
+    (territorialJob) => {
+      expect(buildResearchPrompt(territorialJob)).toMatch(
+        /interdit.*méta-faits.*navigation.*interface.*recherche.*portail.*caractéristiques du territoire/is,
+      );
+    },
+  );
 
   it.each(cases)('requires directly supported atomic facts for $job.kind research', ({ job }) => {
     const prompt = buildResearchPrompt(job);

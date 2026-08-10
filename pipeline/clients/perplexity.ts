@@ -49,7 +49,18 @@ const responseSchema = z.looseObject({
       }),
     )
     .min(1),
+  search_results: z
+    .array(
+      z.looseObject({
+        url: z.url(),
+        date: z.string().optional(),
+        last_updated: z.string().optional(),
+      }),
+    )
+    .optional(),
 });
+
+type SearchResult = NonNullable<z.infer<typeof responseSchema>['search_results']>[number];
 
 function formatZodIssues(error: z.ZodError): string {
   return error.issues
@@ -63,6 +74,38 @@ function sourcePolicyReason(dossier: Dossier): string | undefined {
     return FORBIDDEN_SOURCE_HOSTS.some((host) => hostname === host || hostname.endsWith(`.${host}`));
   });
   return hasForbiddenHost ? 'source_policy:forbidden_host' : undefined;
+}
+
+function canonicalSourceUrl(value: string): string {
+  const url = new URL(value);
+  url.hash = '';
+  url.hostname = url.hostname.toLowerCase().replace(/\.+$/, '');
+  return url.href;
+}
+
+function normalizeSearchDate(value: string | undefined): string | undefined {
+  if (!value) return undefined;
+  const match = /^(\d{4}-\d{2}-\d{2})(?:$|T)/.exec(value);
+  if (!match || Number.isNaN(Date.parse(value))) return undefined;
+  const day = match[1]!;
+  return new Date(`${day}T00:00:00Z`).toISOString().slice(0, 10) === day ? day : undefined;
+}
+
+function enrichPublishedDates(dossier: Dossier, searchResults: SearchResult[] | undefined): Dossier {
+  if (!searchResults?.length) return dossier;
+
+  return {
+    ...dossier,
+    facts: dossier.facts.map((fact) => {
+      if (fact.publishedAt !== null) return fact;
+      const factUrl = canonicalSourceUrl(fact.sourceUrl);
+      const matches = searchResults.filter(({ url }) => canonicalSourceUrl(url) === factUrl);
+      const publishedAt =
+        matches.map(({ last_updated }) => normalizeSearchDate(last_updated)).find(Boolean) ??
+        matches.map(({ date }) => normalizeSearchDate(date)).find(Boolean);
+      return publishedAt ? { ...fact, publishedAt } : fact;
+    }),
+  };
 }
 
 export class PerplexityClientError extends Error {
@@ -161,6 +204,8 @@ export class PerplexityClient {
       const issues = error instanceof z.ZodError ? ` (${formatZodIssues(error)})` : '';
       throw new PerplexityClientError(`Perplexity returned an invalid dossier for research "${job.id}"${issues}.`);
     }
+
+    dossier = dossierSchema.parse(enrichPublishedDates(dossier, envelope.search_results));
 
     if (dossier.id !== job.id || dossier.kind !== job.kind || dossier.slug !== job.slug) {
       throw new PerplexityClientError(`Perplexity returned a dossier for the wrong job "${job.id}".`);
