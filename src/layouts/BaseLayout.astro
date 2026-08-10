@@ -2,15 +2,26 @@
 import '../styles/global.css';
 import SiteFooter from '../components/SiteFooter.astro';
 import SiteHeader from '../components/SiteHeader.astro';
+import StructuredData from '../components/StructuredData.astro';
+import type { JsonLdObject } from '../domain/structured-data';
 
 interface Props {
   title: string;
   description: string;
   canonicalPath: string;
   image?: string;
+  noindex?: boolean;
+  structuredData?: JsonLdObject | readonly JsonLdObject[];
 }
 
-const { title, description, canonicalPath, image } = Astro.props;
+const {
+  title,
+  description,
+  canonicalPath,
+  image,
+  noindex = false,
+  structuredData,
+} = Astro.props;
 const canonicalUrl = new URL(canonicalPath, Astro.site);
 const imageUrl = image ? new URL(image, Astro.site) : undefined;
 ---
@@ -21,11 +32,13 @@ const imageUrl = image ? new URL(image, Astro.site) : undefined;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
     <link rel="canonical" href={canonicalUrl} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
     {imageUrl && <meta property="og:image" content={imageUrl} />}
+    {structuredData && <StructuredData data={structuredData} />}
     <title>{title}</title>
   </head>
   <body>

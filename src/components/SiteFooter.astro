@@ -1,7 +1,12 @@
 <footer class="site-footer">
   <div class="site-container footer-inner">
     <p>© {new Date().getFullYear()} Maiselio</p>
-    <a href="mailto:bonjour@maiselio.ca">bonjour@maiselio.ca</a>
+    <nav aria-label="Informations légales">
+      <a href="/a-propos/">À propos</a>
+      <a href="/confidentialite/">Confidentialité</a>
+      <a href="/conditions/">Conditions</a>
+      <a href="mailto:bonjour@maiselio.ca">Nous joindre</a>
+    </nav>
   </div>
 </footer>
 
@@ -25,6 +30,12 @@
 
   p {
     margin: 0;
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
   }
 
   a {

@@ -12,12 +12,20 @@ const categories = Object.entries(
 ).map(([name, groupedServices]) => ({ name, services: groupedServices ?? [] }));
 const regions = territories.filter((territory) => territory.kind === 'region');
 const cities = territories.filter((territory) => territory.kind === 'city');
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'Maiselio',
+  url: 'https://maiselio.ca/',
+  inLanguage: 'fr-CA',
+};
 ---
 
 <BaseLayout
   title="Maiselio | Des guides pour vos projets résidentiels"
   description="Trouvez le guide Maiselio adapté à votre projet résidentiel et à votre région au Québec."
   canonicalPath="/"
+  structuredData={structuredData}
 >
   <section class="hero" data-home-section="hero" aria-labelledby="hero-title">
     <div class="site-container hero-grid">

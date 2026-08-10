@@ -4,9 +4,11 @@ interface Props {
   serviceName: string;
   placement: 'cta-primary' | 'cta-final';
   tone?: 'light' | 'blue';
+  territory?: string;
+  pageType: 'service' | 'local-service';
 }
 
-const { serviceSlug, serviceName, placement, tone = 'light' } = Astro.props;
+const { serviceSlug, serviceName, placement, tone = 'light', territory, pageType } = Astro.props;
 const isFinal = placement === 'cta-final';
 ---
 
@@ -16,11 +18,36 @@ const isFinal = placement === 'cta-final';
       <p class="eyebrow">{isFinal ? 'Votre prochaine étape' : 'Un projet à faire évaluer?'}</p>
       <h2>{isFinal ? `Prêt à avancer avec votre projet de ${serviceName.toLowerCase()}?` : 'Comparez votre projet avec des professionnels.'}</h2>
     </div>
-    <a data-quote-cta href={`/soumission/${serviceSlug}/`} target="_blank" rel="noopener">
+    <a
+      data-quote-cta
+      data-analytics-event="maiselio:analytics"
+      data-service={serviceSlug}
+      data-territory={territory}
+      data-page-type={pageType}
+      href={`/soumission/${serviceSlug}/`}
+      target="_blank"
+      rel="noopener"
+    >
       Demander une soumission <span aria-hidden="true">↗</span>
     </a>
   </div>
 </section>
+
+<script>
+  import { trackCtaClick } from '../domain/analytics';
+
+  document.querySelectorAll('[data-quote-cta]').forEach((cta) => {
+    if (!(cta instanceof HTMLAnchorElement) || cta.dataset.analyticsBound === 'true') return;
+
+    cta.dataset.analyticsBound = 'true';
+    cta.addEventListener('click', () => {
+      const { service, territory, pageType } = cta.dataset;
+      if (!service || !pageType) return;
+
+      trackCtaClick({ service, pageType, ...(territory ? { territory } : {}) });
+    });
+  });
+</script>
 
 <style>
   .quote-cta {

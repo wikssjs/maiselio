@@ -1,0 +1,15 @@
+---
+import {
+  serializeStructuredData,
+  type JsonLdObject,
+} from '../domain/structured-data';
+
+interface Props {
+  data: JsonLdObject | readonly JsonLdObject[];
+}
+
+const { data } = Astro.props;
+const entries = Array.isArray(data) ? data : [data];
+---
+
+{entries.map((entry) => <script is:inline type="application/ld+json" set:html={serializeStructuredData(entry)} />)}

@@ -7,6 +7,7 @@ import SourceList from '../../components/SourceList.astro';
 import TrustStrip from '../../components/TrustStrip.astro';
 import { getLocalPages, getServices } from '../../domain/content';
 import type { Service } from '../../domain/schema';
+import type { JsonLdObject } from '../../domain/structured-data';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
 interface Props {
@@ -37,15 +38,37 @@ const faq = [
     answer: `Consultez-les pour approfondir les repères présentés, puis validez votre situation particulière avec un professionnel qualifié avant d’autoriser des travaux.`,
   },
 ];
+const canonicalUrl = `https://maiselio.ca/services/${service.slug}/`;
+const structuredData: JsonLdObject[] = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Accueil', item: 'https://maiselio.ca/' },
+      { '@type': 'ListItem', position: 2, name: 'Services', item: 'https://maiselio.ca/services/' },
+      { '@type': 'ListItem', position: 3, name: service.name, item: canonicalUrl },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: service.name,
+    serviceType: service.name,
+    description: service.summary,
+    url: canonicalUrl,
+    areaServed: 'Québec, Canada',
+  },
+];
 ---
 
 <BaseLayout
   title={`${service.name} : guide pratique au Québec | Maiselio`}
   description={service.summary}
   canonicalPath={`/services/${service.slug}/`}
+  structuredData={structuredData}
 >
   <ServiceHero service={service} />
-  <QuoteCta serviceSlug={service.slug} serviceName={service.name} placement="cta-primary" />
+  <QuoteCta serviceSlug={service.slug} serviceName={service.name} placement="cta-primary" pageType="service" />
   <div data-service-section="trust"><TrustStrip /></div>
 
   <section class="site-container guide" data-service-section="guide" aria-labelledby="guide-title">
@@ -101,7 +124,7 @@ const faq = [
   </section>
 
   <RelatedLocations service={service} pages={localPages} />
-  <QuoteCta serviceSlug={service.slug} serviceName={service.name} placement="cta-final" tone="blue" />
+  <QuoteCta serviceSlug={service.slug} serviceName={service.name} placement="cta-final" tone="blue" pageType="service" />
 </BaseLayout>
 
 <style>

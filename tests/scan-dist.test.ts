@@ -1,0 +1,97 @@
+import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { afterEach, describe, expect, it } from 'vitest';
+
+interface ScanResult {
+  htmlPages: number;
+  servicePages: number;
+  errors: string[];
+}
+
+type ScanDist = (root: string) => Promise<ScanResult>;
+const temporaryDirectories: string[] = [];
+
+afterEach(async () => {
+  await Promise.all(
+    temporaryDirectories.splice(0).map((directory) => rm(directory, { force: true, recursive: true })),
+  );
+});
+
+async function loadScanDist(): Promise<ScanDist> {
+  const moduleUrl = new URL('../scripts/scan-dist.mjs', import.meta.url).href;
+  const scanner = await import(moduleUrl).catch(() => ({ scanDist: undefined }));
+
+  expect(scanner.scanDist).toBeTypeOf('function');
+  return scanner.scanDist as ScanDist;
+}
+
+async function fixtureDist(files: Record<string, string>): Promise<string> {
+  const root = await mkdtemp(join(tmpdir(), 'maiselio-scan-'));
+  temporaryDirectories.push(root);
+
+  await Promise.all(
+    Object.entries(files).map(async ([path, html]) => {
+      const target = join(root, path);
+      await mkdir(join(target, '..'), { recursive: true });
+      await writeFile(target, html, 'utf8');
+    }),
+  );
+
+  return root;
+}
+
+const canonical = '<link rel="canonical" href="https://maiselio.ca/">';
+
+describe('generated output scanner', () => {
+  it('accepts canonical pages and local service CTAs without making external requests', async () => {
+    const root = await fixtureDist({
+      'index.html': `<!doctype html><head>${canonical}</head><body><p>Guide utile.</p></body>`,
+      'services/toiture/index.html': `<!doctype html><head>${canonical}</head><body><a href="/soumission/toiture/">Soumission</a></body>`,
+    });
+
+    const scanDist = await loadScanDist();
+    await expect(scanDist(root)).resolves.toEqual({ htmlPages: 2, servicePages: 1, errors: [] });
+  });
+
+  it.each([
+    'source_ids:[statscan]',
+    'checklist:[ ]',
+    '[soumissionrenovation-6e3daa7c]',
+    '[]',
+  ])('rejects the visible technical fragment %s', async (fragment) => {
+    const root = await fixtureDist({
+      'index.html': `<!doctype html><head>${canonical}</head><body><p>${fragment}</p></body>`,
+    });
+
+    const scanDist = await loadScanDist();
+    const result = await scanDist(root);
+
+    expect(result.errors).toHaveLength(1);
+    expect(result.errors[0]).toContain('index.html');
+  });
+
+  it('ignores technical-looking text inside scripts and styles', async () => {
+    const root = await fixtureDist({
+      'index.html': `<!doctype html><head>${canonical}<style>.x::after{content:"[]"}</style></head><body><script>const source_ids = [];</script><p>Guide utile.</p></body>`,
+    });
+
+    const scanDist = await loadScanDist();
+    await expect(scanDist(root)).resolves.toMatchObject({ errors: [] });
+  });
+
+  it('rejects missing canonical links and missing local service CTAs', async () => {
+    const root = await fixtureDist({
+      'index.html': '<!doctype html><body><p>Accueil</p></body>',
+      'services/toiture/index.html': `<!doctype html><head>${canonical}</head><body><p>Guide</p></body>`,
+    });
+
+    const scanDist = await loadScanDist();
+    const result = await scanDist(root);
+
+    expect(result.errors).toEqual([
+      expect.stringContaining('index.html: canonical'),
+      expect.stringContaining('services/toiture/index.html: CTA'),
+    ]);
+  });
+});

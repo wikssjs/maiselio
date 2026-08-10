@@ -4,6 +4,7 @@ import TerritoryContext from '../../../components/TerritoryContext.astro';
 import TrustStrip from '../../../components/TrustStrip.astro';
 import { getLocalPages, getServices, getTerritories } from '../../../domain/content';
 import { buildLocalRoutes, type LocalRoute } from '../../../domain/local-routes';
+import type { JsonLdObject } from '../../../domain/structured-data';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 
 interface Props {
@@ -27,12 +28,40 @@ const sourceLinks = content.sourceUrls.map((url) => ({
   label: service.sources.find((source) => source.url === url)?.label
     ?? new URL(url).hostname.replace(/^www\./, ''),
 }));
+const canonicalUrl = `https://maiselio.ca${route.path}`;
+const structuredData: JsonLdObject[] = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Accueil', item: 'https://maiselio.ca/' },
+      { '@type': 'ListItem', position: 2, name: 'Services', item: 'https://maiselio.ca/services/' },
+      {
+        '@type': 'ListItem',
+        position: 3,
+        name: service.name,
+        item: `https://maiselio.ca/services/${service.slug}/`,
+      },
+      { '@type': 'ListItem', position: 4, name: territory.name, item: canonicalUrl },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: `${service.name} — ${territory.name}`,
+    serviceType: service.name,
+    description: content.intro,
+    url: canonicalUrl,
+    areaServed: territory.name,
+  },
+];
 ---
 
 <BaseLayout
   title={`${content.title} | Maiselio`}
   description={content.intro}
   canonicalPath={route.path}
+  structuredData={structuredData}
 >
   <TerritoryContext
     territory={territory}
@@ -43,7 +72,13 @@ const sourceLinks = content.sourceUrls.map((url) => ({
     backLabel={`Voir ${territory.name}`}
   />
 
-  <QuoteCta serviceSlug={service.slug} serviceName={service.name} placement="cta-primary" />
+  <QuoteCta
+    serviceSlug={service.slug}
+    serviceName={service.name}
+    territory={territory.slug}
+    pageType="local-service"
+    placement="cta-primary"
+  />
   <TrustStrip />
 
   <section class="site-container local-guide" aria-labelledby="local-guide-title">
@@ -109,6 +144,8 @@ const sourceLinks = content.sourceUrls.map((url) => ({
     serviceName={service.name}
     placement="cta-final"
     tone="blue"
+    territory={territory.slug}
+    pageType="local-service"
   />
 </BaseLayout>
 

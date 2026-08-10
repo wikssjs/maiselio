@@ -8,7 +8,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro check && astro build",
-    "test": "vitest run",
+    "test": "vitest run --no-file-parallelism",
     "qa": "npm run test && npm run build"
   },
   "dependencies": {
