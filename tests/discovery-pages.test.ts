@@ -1,6 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { runInNewContext } from 'node:vm';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { getServices } from '../src/domain/content';
 
@@ -24,11 +25,68 @@ describe('discovery pages', () => {
     const homepage = builtPage('index');
 
     expect(homepage).toContain('<form');
-    expect(homepage).toContain('id="project-service"');
-    expect(homepage).toContain('id="project-territory"');
+    expect(homepage).toContain('action="/services/"');
+    expect(homepage).toContain('method="get"');
+    expect(homepage).toContain('<label for="project-service"');
+    expect(homepage).toContain('<select id="project-service"');
+    expect(homepage).toContain('<label for="project-territory"');
+    expect(homepage).toContain('<select id="project-territory"');
     expect(homepage).toContain('type="submit"');
     expect(homepage).toContain('sessionStorage');
     expect(homepage).not.toContain('name="territory"');
+
+    for (const service of getServices()) {
+      expect(homepage).toContain(`href="/services/${service.slug}/"`);
+    }
+  });
+
+  it('navigates to the selected service when browser storage rejects the territory', () => {
+    const homepage = builtPage('index');
+    const scripts = [...homepage.matchAll(/<script type="module">([\s\S]*?)<\/script>/g)];
+    const finderScript = scripts.map((match) => match[1]).find((script) => script.includes('[data-project-finder]'));
+    expect(finderScript).toBeDefined();
+
+    let submitHandler: ((event: { preventDefault(): void }) => void) | undefined;
+    let destination = '';
+
+    class FakeSelectElement {
+      value = 'montreal';
+    }
+
+    const territorySelect = new FakeSelectElement();
+    class FakeFormElement {
+      querySelector() {
+        return territorySelect;
+      }
+
+      addEventListener(type: string, handler: (event: { preventDefault(): void }) => void) {
+        if (type === 'submit') submitHandler = handler;
+      }
+    }
+
+    runInNewContext(finderScript!, {
+      document: { querySelectorAll: () => [new FakeFormElement()] },
+      HTMLFormElement: FakeFormElement,
+      HTMLSelectElement: FakeSelectElement,
+      FormData: class {
+        get(key: string) {
+          return key === 'service' ? 'toiture' : null;
+        }
+      },
+      sessionStorage: {
+        getItem: () => null,
+        setItem: () => {
+          throw new Error('Storage unavailable');
+        },
+        removeItem: () => undefined,
+      },
+      window: { location: { assign: (url: string) => { destination = url; } } },
+      encodeURIComponent,
+    });
+
+    expect(submitHandler).toBeDefined();
+    submitHandler!({ preventDefault: () => undefined });
+    expect(destination).toBe('/services/toiture/');
   });
 
   it('keeps the approved homepage sections in discovery order', () => {

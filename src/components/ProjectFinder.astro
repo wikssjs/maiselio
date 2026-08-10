@@ -54,6 +54,18 @@ const { services, territories } = Astro.props;
       territorySelect.value = rememberedTerritory;
     }
 
+    const rememberTerritory = (territory) => {
+      try {
+        if (territory) {
+          sessionStorage.setItem('maiselio:territory', territory);
+        } else {
+          sessionStorage.removeItem('maiselio:territory');
+        }
+      } catch {
+        // Storage is optional; navigation must remain available.
+      }
+    };
+
     form.addEventListener('submit', (event) => {
       event.preventDefault();
       const values = new FormData(form);
@@ -61,12 +73,7 @@ const { services, territories } = Astro.props;
       const territory = territorySelect instanceof HTMLSelectElement ? territorySelect.value : '';
       if (typeof service !== 'string' || !service) return;
 
-      if (territory) {
-        sessionStorage.setItem('maiselio:territory', territory);
-      } else {
-        sessionStorage.removeItem('maiselio:territory');
-      }
-
+      rememberTerritory(territory);
       window.location.assign(`/services/${encodeURIComponent(service)}/`);
     });
   });
