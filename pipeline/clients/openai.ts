@@ -8,7 +8,7 @@ import {
   type WritingJob,
 } from '../domain/schema';
 import { validateGeneratedPage } from '../domain/validate-page';
-import { buildWritingPrompt, GENERATED_PAGE_JSON_SCHEMA, WRITING_SYSTEM_PROMPT } from '../prompts/writing';
+import { buildWritingPrompt, generatedPageJsonSchemaFor, WRITING_SYSTEM_PROMPT } from '../prompts/writing';
 
 const DEFAULT_ENDPOINT = 'https://api.openai.com/v1/responses';
 const DEFAULT_MODEL = 'gpt-5-mini';
@@ -110,7 +110,7 @@ export class OpenAIWriter {
               type: 'json_schema',
               name: 'generated_page',
               strict: true,
-              schema: GENERATED_PAGE_JSON_SCHEMA,
+              schema: generatedPageJsonSchemaFor(job),
             },
           },
         }),

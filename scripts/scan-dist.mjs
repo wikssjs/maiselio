@@ -161,10 +161,8 @@ function sourceHrefs(html) {
 
 function hasCensusProvenance(html) {
   const rendered = removeNonRenderedContent(html);
-  const hasMarker = startTags(rendered, 'p')
-    .map(attributes)
-    .some((tagAttributes) => tagAttributes.has('data-content-provenance'));
-  return hasMarker && visibleText(rendered).includes('Statistics Canada Census 2021');
+  const markedParagraphs = rendered.match(/<p\b[^>]*data-content-provenance[^>]*>[\s\S]*?<\/p\s*>/gi) ?? [];
+  return markedParagraphs.some((paragraph) => visibleText(paragraph).includes('Statistics Canada Census 2021'));
 }
 
 async function htmlFiles(root) {

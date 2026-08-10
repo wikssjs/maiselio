@@ -148,6 +148,24 @@ function unsupportedStructuredOutputFeatures(schema: unknown, path = '$'): strin
   return findings;
 }
 
+function strictObjectRequiredMismatches(schema: unknown, path = '$'): string[] {
+  if (Array.isArray(schema)) {
+    return schema.flatMap((value, index) => strictObjectRequiredMismatches(value, `${path}[${index}]`));
+  }
+  if (typeof schema !== 'object' || schema === null) return [];
+  const record = schema as Record<string, unknown>;
+  const findings: string[] = [];
+  if (record.type === 'object' && typeof record.properties === 'object' && record.properties !== null) {
+    const propertyKeys = Object.keys(record.properties as Record<string, unknown>).sort();
+    const requiredKeys = Array.isArray(record.required) ? [...record.required].map(String).sort() : [];
+    if (JSON.stringify(propertyKeys) !== JSON.stringify(requiredKeys)) findings.push(path);
+  }
+  for (const [key, value] of Object.entries(record)) {
+    findings.push(...strictObjectRequiredMismatches(value, `${path}.${key}`));
+  }
+  return findings;
+}
+
 afterEach(async () => {
   await Promise.all(temporaryDirectories.splice(0).map((directory) => rm(directory, { recursive: true, force: true })));
   vi.restoreAllMocks();
@@ -313,7 +331,9 @@ describe('OpenAI Responses writer', () => {
     expect(body.text.format.type).toBe('json_schema');
     expect(body.text.format.strict).toBe(true);
     expect(body.text.format.schema.properties.sources.items.additionalProperties).toBe(false);
+    expect(body.text.format.schema.properties.dataProvenance).toBeUndefined();
     expect(unsupportedStructuredOutputFeatures(body.text.format.schema)).toEqual([]);
+    expect(strictObjectRequiredMismatches(body.text.format.schema)).toEqual([]);
     const prompt = JSON.stringify(body.input);
     expect(prompt).toContain('Fait public documenté numéro 1');
     expect(prompt).toMatch(/français.*Québec/i);
@@ -360,6 +380,9 @@ describe('OpenAI Responses writer', () => {
 
       const body = JSON.parse(String((fetchImpl.mock.calls[0]?.[1] as RequestInit).body));
       const prompt = JSON.stringify(body.input);
+      expect(body.text.format.schema.required).toContain('dataProvenance');
+      expect(body.text.format.schema.properties.dataProvenance.additionalProperties).toBe(false);
+      expect(strictObjectRequiredMismatches(body.text.format.schema)).toEqual([]);
       expect(prompt).toContain('municipalProfile');
       expect(prompt).toContain('Statistics Canada Census 2021');
       expect(prompt).toMatch(/aucun dossier Perplexity territorial/i);
@@ -466,6 +489,56 @@ describe('writing runner', () => {
     });
 
     expect(summary).toEqual({ completed: 1, skipped: 0, failed: 1 });
+  });
+
+  it('rejects an injected writer source that is absent from the required dossier', async () => {
+    const roots = await createRoots();
+    await writeDossier(roots, makeDossier('service', 'toiture'));
+    const writer = {
+      write: vi.fn(async () => {
+        const page = makePage(serviceJob);
+        page.sources[1] = {
+          label: 'Source inventée',
+          url: 'https://invented.invalid/source',
+          consultedAt: '2026-08-10',
+        };
+        return page;
+      }),
+    };
+
+    const summary = await runWriting({ jobs: [serviceJob], writer, concurrency: 1, force: false, roots });
+
+    expect(summary).toEqual({ completed: 0, skipped: 0, failed: 1 });
+    await expect(readFile(join(roots.generated, 'services', 'toiture.json'), 'utf8')).rejects.toThrow();
+  });
+
+  it('regenerates a completed page when its persisted sources are absent from the current dossier', async () => {
+    const roots = await createRoots();
+    await writeDossier(roots, makeDossier('service', 'toiture'));
+    const firstWriter = { write: vi.fn(async () => makePage(serviceJob)) };
+    await runWriting({ jobs: [serviceJob], writer: firstWriter, concurrency: 1, force: false, roots });
+
+    const changedDossier = makeDossier('service', 'toiture');
+    changedDossier.facts = changedDossier.facts.map((fact, index) => ({
+      ...fact,
+      sourceUrl: `https://example.com/toiture-v2/${index + 1}`,
+    }));
+    await writeDossier(roots, changedDossier);
+    const writer = {
+      write: vi.fn(async () => ({
+        ...makePage(serviceJob, 'mis à jour'),
+        sources: changedDossier.facts.slice(0, 2).map((fact) => ({
+          label: fact.sourceLabel,
+          url: fact.sourceUrl,
+          consultedAt: fact.consultedAt,
+        })),
+      })),
+    };
+
+    const summary = await runWriting({ jobs: [serviceJob], writer, concurrency: 1, force: false, roots });
+
+    expect(summary).toEqual({ completed: 1, skipped: 0, failed: 0 });
+    expect(writer.write).toHaveBeenCalledOnce();
   });
 
   it('skips a completed valid page unless force is enabled', async () => {

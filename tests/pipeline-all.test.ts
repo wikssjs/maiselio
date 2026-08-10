@@ -69,8 +69,16 @@ function pageFor(job: WritingJob): GeneratedPageInput {
       job.kind === 'region' || job.kind === 'city'
         ? []
         : [
-            { label: 'Source publique A', url: 'https://fixture.example/source-a', consultedAt: '2026-08-10' },
-            { label: 'Source publique B', url: 'https://fixture.example/source-b', consultedAt: '2026-08-10' },
+            {
+              label: 'Source publique A',
+              url: `https://fixture.example/service/${job.service}/1`,
+              consultedAt: '2026-08-10',
+            },
+            {
+              label: 'Source publique B',
+              url: `https://fixture.example/service/${job.service}/2`,
+              consultedAt: '2026-08-10',
+            },
           ],
     ...(profile ? { dataProvenance: { label: profile.provenanceLabel, censusYear: profile.censusYear } } : {}),
   } as GeneratedPageInput;
@@ -209,7 +217,7 @@ describe('complete content pipeline', () => {
       options.logger?.error('Research failed for job "service:toiture".');
       options.logger?.error('Missing dossier "service:toiture" for writing job "local:toiture:montreal".');
       return {
-        research: { completed: 14, skipped: 0, failed: 1 },
+        research: { completed: 3, skipped: 0, failed: 1 },
         writing: { completed: 29, skipped: 0, failed: 2 },
       };
     });
@@ -218,7 +226,7 @@ describe('complete content pipeline', () => {
 
     expect(exitCode).toBe(1);
     expect(logger.info.mock.calls.map(([message]) => message)).toEqual([
-      'Research: 14 completed, 0 skipped, 1 failed',
+      'Research: 3 completed, 0 skipped, 1 failed',
       'Writing: 29 completed, 0 skipped, 2 failed',
     ]);
     expect(logger.error.mock.calls.map(([message]) => message)).toEqual([

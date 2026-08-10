@@ -12,22 +12,7 @@ Règles absolues :
 - La provenance des données municipales va uniquement dans dataProvenance, en texte, sans URL inventée.
 - N’ajoute pas de champ wordCount : ce total est calculé par le pipeline.`;
 
-export const GENERATED_PAGE_JSON_SCHEMA = {
-  type: 'object',
-  additionalProperties: false,
-  required: [
-    'id',
-    'kind',
-    'service',
-    'territory',
-    'title',
-    'description',
-    'intro',
-    'sections',
-    'faqs',
-    'sources',
-  ],
-  properties: {
+const generatedPageProperties = {
     id: { type: 'string' },
     kind: { type: 'string', enum: ['service', 'region', 'city', 'local'] },
     service: { anyOf: [{ type: 'string', pattern: '^[a-z0-9-]+$' }, { type: 'null' }] },
@@ -74,17 +59,31 @@ export const GENERATED_PAGE_JSON_SCHEMA = {
         },
       },
     },
-    dataProvenance: {
-      type: 'object',
-      additionalProperties: false,
-      required: ['label', 'censusYear'],
-      properties: {
-        label: { type: 'string' },
-        censusYear: { type: 'integer', enum: [2021] },
-      },
-    },
+} as const;
+
+const dataProvenanceProperty = {
+  type: 'object',
+  additionalProperties: false,
+  required: ['label', 'censusYear'],
+  properties: {
+    label: { type: 'string' },
+    censusYear: { type: 'integer', enum: [2021] },
   },
 } as const;
+
+export function generatedPageJsonSchemaFor(job: WritingJob) {
+  const properties =
+    job.kind === 'service'
+      ? generatedPageProperties
+      : { ...generatedPageProperties, dataProvenance: dataProvenanceProperty };
+
+  return {
+    type: 'object',
+    additionalProperties: false,
+    required: Object.keys(properties),
+    properties,
+  } as const;
+}
 
 export function buildWritingPrompt(
   job: WritingJob,

@@ -122,7 +122,13 @@ async function completedValidPage(
 ): Promise<GeneratedPage | undefined> {
   if (store.get(job.id)?.status !== 'completed') return undefined;
   try {
-    return validateWriterOutput(JSON.parse(await readFile(generatedOutputPath(roots, job), 'utf8')), job, limits);
+    const dossiers = await loadRequiredDossiers(roots, job);
+    return validateWriterOutput(
+      JSON.parse(await readFile(generatedOutputPath(roots, job), 'utf8')),
+      job,
+      limits,
+      dossiers,
+    );
   } catch {
     return undefined;
   }
@@ -138,16 +144,25 @@ function validateWriterOutput(
   candidate: unknown,
   job: WritingJob,
   limits: PageValidationLimits,
+  dossiers: readonly Dossier[],
 ): GeneratedPage {
+  const validationLimits = { ...limits, signatures: undefined };
+  let page: GeneratedPage;
   if (typeof candidate !== 'object' || candidate === null || Array.isArray(candidate) || !('wordCount' in candidate)) {
-    return validateGeneratedPage(candidate, job, limits);
+    page = validateGeneratedPage(candidate, job, validationLimits);
+  } else {
+    const { wordCount, ...input } = candidate as Record<string, unknown>;
+    page = validateGeneratedPage(input, job, validationLimits);
+    if (wordCount !== page.wordCount) {
+      throw new Error(`Generated page has an inconsistent derived word count for job "${job.id}".`);
+    }
   }
 
-  const { wordCount, ...input } = candidate as Record<string, unknown>;
-  const page = validateGeneratedPage(input, job, { ...limits, signatures: undefined });
-  if (wordCount !== page.wordCount) {
-    throw new Error(`Generated page has an inconsistent derived word count for job "${job.id}".`);
+  const allowedSourceUrls = new Set(dossiers.flatMap(({ facts }) => facts.map(({ sourceUrl }) => sourceUrl)));
+  if (page.sources.some(({ url }) => !allowedSourceUrls.has(url))) {
+    throw new Error(`Invalid generated source for writing job "${job.id}".`);
   }
+
   if (limits.signatures) claimGeneratedPageSignature(page, limits.signatures, job.id);
   return page;
 }
@@ -183,7 +198,7 @@ export async function runWriting({
         dossiers,
         ...(municipalProfile ? { municipalProfile } : {}),
       });
-      const page = validateWriterOutput(candidate, job, { ...job.wordRange, signatures });
+      const page = validateWriterOutput(candidate, job, { ...job.wordRange, signatures }, dossiers);
       claimedSignature = generatedPageSignature(page);
       await writeJsonAtomic(generatedOutputPath(roots, job), page);
       await store.set(job.id, { status: 'completed', updatedAt: new Date().toISOString() });
