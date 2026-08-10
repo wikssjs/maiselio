@@ -1,10 +1,10 @@
-import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { dirname } from 'node:path';
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { generatedPageSchema, type GeneratedPageInput } from '../pipeline/domain/schema';
 import { createGeneratedContentRepository } from '../src/domain/generated-content';
+import { buildGeneratedFixturePages } from './helpers/generated-site';
 
 const projectRoot = fileURLToPath(new URL('..', import.meta.url));
 
@@ -152,49 +152,70 @@ describe('generated content repository', () => {
   });
 
   it('renders generated source labels and URLs without pipeline artifacts', () => {
-    const generatedFiles = [
-      [`${projectRoot}/pipeline/generated/services/toiture.json`, generatedPage('service')],
-      [`${projectRoot}/pipeline/generated/regions/montreal-region.json`, generatedPage('region')],
-      [`${projectRoot}/pipeline/generated/cities/montreal.json`, generatedPage('city')],
-      [`${projectRoot}/pipeline/generated/local-pages/toiture--montreal.json`, generatedLocalPage],
-    ] as const;
-
-    for (const [path] of generatedFiles) {
-      if (existsSync(path)) throw new Error(`Refusing to overwrite existing generated content: ${path}`);
-    }
-    for (const [path, page] of generatedFiles) {
-      mkdirSync(dirname(path), { recursive: true });
-      writeFileSync(path, `${JSON.stringify(page, null, 2)}\n`, 'utf8');
-    }
-
-    try {
-      execFileSync(process.execPath, ['node_modules/astro/bin/astro.mjs', 'build'], {
-        cwd: projectRoot,
-        env: { ...process.env, XDG_CONFIG_HOME: `${projectRoot}/.wrangler` },
-        stdio: 'pipe',
-      });
-
-      const renderedPaths = [
+    const renderedPages = buildGeneratedFixturePages({
+      sourceRoot: projectRoot,
+      documents: [
+        { path: 'services/toiture.json', value: generatedPage('service') },
+        { path: 'regions/montreal-region.json', value: generatedPage('region') },
+        { path: 'cities/montreal.json', value: generatedPage('city') },
+        { path: 'local-pages/toiture--montreal.json', value: generatedLocalPage },
+      ],
+      pages: [
         'dist/services/toiture/index.html',
         'dist/regions/montreal-region/index.html',
         'dist/villes/montreal/index.html',
         'dist/services/toiture/montreal/index.html',
-      ];
+      ],
+    });
 
-      for (const renderedPath of renderedPaths) {
-        const rendered = readFileSync(`${projectRoot}/${renderedPath}`, 'utf8');
-        const text = visibleText(rendered);
-        expect(rendered).toContain('href="https://montreal.ca/sujets/renovation-residentielle"');
-        expect(rendered).toContain('href="https://www.rbq.gouv.qc.ca/domaines-dintervention/batiment/"');
-        expect(text).toContain('Ville de Montreal - Renovation residentielle');
-        expect(text).toContain('Regie du batiment du Quebec - Toitures');
-        expect(text).toContain('Observer le toit existant');
-        expect(text).toContain(localPageInput.sections[0].body);
-        expect(text).toContain('Que faut-il photographier avant une evaluation?');
-        expect(text).not.toMatch(/source_ids|checklist\s*:\s*\[\s*\]|\[\s*\]/i);
+    for (const rendered of Object.values(renderedPages)) {
+      const text = visibleText(rendered);
+      expect(rendered).toContain('href="https://montreal.ca/sujets/renovation-residentielle"');
+      expect(rendered).toContain('href="https://www.rbq.gouv.qc.ca/domaines-dintervention/batiment/"');
+      expect(text).toContain('Ville de Montreal - Renovation residentielle');
+      expect(text).toContain('Regie du batiment du Quebec - Toitures');
+      expect(text).toContain('Observer le toit existant');
+      expect(text).toContain(localPageInput.sections[0].body);
+      expect(text).toContain('Que faut-il photographier avant une evaluation?');
+      expect(text).not.toMatch(/source_ids|checklist\s*:\s*\[\s*\]|\[\s*\]/i);
+    }
+  }, 120_000);
+
+  it('leaves simulated production generated content and dist byte-for-byte unchanged', () => {
+    const simulatedProject = mkdtempSync(join(projectRoot, '.generated-production-'));
+    const productionGenerated = join(simulatedProject, 'pipeline/generated/services/toiture.json');
+    const productionDist = join(simulatedProject, 'dist/services/toiture/index.html');
+    const generatedSentinel = '{"production":"must-stay"}\n';
+    const distSentinel = '<!doctype html><title>Production must stay</title>\n';
+
+    try {
+      cpSync(join(projectRoot, 'src'), join(simulatedProject, 'src'), { recursive: true });
+      mkdirSync(join(simulatedProject, 'pipeline/domain'), { recursive: true });
+      cpSync(
+        join(projectRoot, 'pipeline/domain/schema.ts'),
+        join(simulatedProject, 'pipeline/domain/schema.ts'),
+      );
+      for (const file of ['astro.config.mjs', 'package.json', 'tsconfig.json']) {
+        cpSync(join(projectRoot, file), join(simulatedProject, file));
       }
+      mkdirSync(dirname(productionGenerated), { recursive: true });
+      mkdirSync(dirname(productionDist), { recursive: true });
+      writeFileSync(productionGenerated, generatedSentinel, 'utf8');
+      writeFileSync(productionDist, distSentinel, 'utf8');
+
+      const rendered = buildGeneratedFixturePages({
+        sourceRoot: simulatedProject,
+        documents: [{ path: 'services/toiture.json', value: generatedPage('service') }],
+        pages: ['dist/services/toiture/index.html'],
+      });
+
+      expect(visibleText(rendered['dist/services/toiture/index.html'])).toContain(
+        'Planifier une toiture durable a Montreal - service',
+      );
+      expect(readFileSync(productionGenerated, 'utf8')).toBe(generatedSentinel);
+      expect(readFileSync(productionDist, 'utf8')).toBe(distSentinel);
     } finally {
-      for (const [path] of generatedFiles) rmSync(path, { force: true });
+      rmSync(simulatedProject, { recursive: true, force: true });
     }
   }, 120_000);
 });
