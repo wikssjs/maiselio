@@ -703,11 +703,19 @@ describe('research prompts', () => {
     expect(prompt).toContain(
       "Ce dossier représente exclusivement la région administrative de Montréal (06), cohérente avec l'île et l'agglomération de Montréal lorsqu'elles correspondent à la regadm 06. Ne jamais l'interchanger avec la CMM, la RMR, la région métropolitaine, le Grand Montréal, les couronnes Nord/Sud ni inclure une municipalité hors de la région administrative 06.",
     );
+    expect(prompt).toContain(
+      "Pour tout fait climatique, le statement doit nommer une station d'Environnement et Changement climatique Canada (ECCC) située dans la région administrative de Montréal (06) — par exemple Montréal-Pierre Elliott Trudeau/Dorval ou Montréal McTavish lorsque la source l'appuie — et inclure une mesure locale concrète ainsi que sa période de référence. Une méthodologie ou définition nationale sans station, mesure et période locales est interdite comme fait territorial. Cette guidance ne fournit aucune valeur climatique; recopier uniquement la mesure sourcée.",
+    );
     expect(prompt).toMatch(/région administrative de Montréal.*06.*regadm 06/is);
     expect(prompt).toMatch(/ne jamais.*interchanger.*CMM.*RMR.*région métropolitaine.*Grand Montréal/is);
     expect(prompt).toMatch(/couronnes Nord\/Sud.*municipalité hors.*région administrative 06/is);
     expect(prompt).not.toMatch(/cinq secteurs officiels|réduire à trois/i);
     expect(prompt).not.toMatch(/stations des Laurentides/i);
+    expect(prompt).toMatch(/fait climatique.*statement.*station.*ECCC.*région administrative de Montréal.*06/is);
+    expect(prompt).toMatch(/Montréal-Pierre Elliott Trudeau\/Dorval.*Montréal McTavish/is);
+    expect(prompt).toMatch(/mesure locale concrète.*période de référence/is);
+    expect(prompt).toMatch(/méthodologie.*définition nationale.*interdite.*fait territorial/is);
+    expect(prompt).toMatch(/aucune valeur climatique.*mesure sourcée/is);
     expect(otherPrompt).not.toMatch(/regadm 06|CMM.*RMR|Mirabel/i);
   });
 

@@ -24,7 +24,7 @@
         "Mirabel"
       ],
       "requireAllFactsAccepted": true,
-      "researchGuidance": "Ce dossier représente exclusivement la région administrative de Montréal (06), cohérente avec l'île et l'agglomération de Montréal lorsqu'elles correspondent à la regadm 06. Ne jamais l'interchanger avec la CMM, la RMR, la région métropolitaine, le Grand Montréal, les couronnes Nord/Sud ni inclure une municipalité hors de la région administrative 06."
+      "researchGuidance": "Ce dossier représente exclusivement la région administrative de Montréal (06), cohérente avec l'île et l'agglomération de Montréal lorsqu'elles correspondent à la regadm 06. Ne jamais l'interchanger avec la CMM, la RMR, la région métropolitaine, le Grand Montréal, les couronnes Nord/Sud ni inclure une municipalité hors de la région administrative 06. Pour tout fait climatique, le statement doit nommer une station d'Environnement et Changement climatique Canada (ECCC) située dans la région administrative de Montréal (06) — par exemple Montréal-Pierre Elliott Trudeau/Dorval ou Montréal McTavish lorsque la source l'appuie — et inclure une mesure locale concrète ainsi que sa période de référence. Une méthodologie ou définition nationale sans station, mesure et période locales est interdite comme fait territorial. Cette guidance ne fournit aucune valeur climatique; recopier uniquement la mesure sourcée."
     },
     {
       "slug": "monteregie",
