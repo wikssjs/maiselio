@@ -9,6 +9,7 @@
     "dev": "astro dev",
     "build": "astro check && astro build",
     "test": "vitest run --no-file-parallelism",
+    "content:research": "tsx pipeline/scripts/research.ts",
     "qa": "npm run test && npm run build && node scripts/scan-dist.mjs",
     "deploy": "npm run qa && wrangler deploy"
   },
@@ -20,6 +21,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "latest",
+    "tsx": "^4.20.0",
     "typescript": "latest",
     "vitest": "latest",
     "wrangler": "^4.120.0"

@@ -1,0 +1,120 @@
+import { z } from 'zod';
+import { buildResearchPrompt, RESEARCH_SYSTEM_PROMPT } from '../prompts/research';
+import { dossierSchema, type Dossier, type ResearchJob } from '../domain/schema';
+
+const DEFAULT_ENDPOINT = 'https://api.perplexity.ai/chat/completions';
+const DEFAULT_MODEL = 'sonar-pro';
+const DEFAULT_TIMEOUT_MS = 60_000;
+
+const responseSchema = z.looseObject({
+  choices: z
+    .array(
+      z.looseObject({
+        message: z.looseObject({ content: z.string() }),
+      }),
+    )
+    .min(1),
+});
+
+export class PerplexityClientError extends Error {
+  constructor(message: string, readonly status?: number) {
+    super(message);
+    this.name = 'PerplexityClientError';
+  }
+}
+
+export type PerplexityClientOptions = {
+  apiKey: string;
+  model?: string;
+  fetchImpl?: typeof fetch;
+  endpoint?: string;
+  timeoutMs?: number;
+};
+
+export class PerplexityClient {
+  private readonly apiKey: string;
+  private readonly model: string;
+  private readonly fetchImpl: typeof fetch;
+  private readonly endpoint: string;
+  private readonly timeoutMs: number;
+
+  constructor({
+    apiKey,
+    model = DEFAULT_MODEL,
+    fetchImpl = fetch,
+    endpoint = DEFAULT_ENDPOINT,
+    timeoutMs = DEFAULT_TIMEOUT_MS,
+  }: PerplexityClientOptions) {
+    if (apiKey.trim() === '') throw new TypeError('A Perplexity API key is required.');
+    if (model.trim() === '') throw new TypeError('A Perplexity model is required.');
+    if (!Number.isInteger(timeoutMs) || timeoutMs < 1) throw new RangeError('Timeout must be a positive integer.');
+
+    this.apiKey = apiKey;
+    this.model = model;
+    this.fetchImpl = fetchImpl;
+    this.endpoint = endpoint;
+    this.timeoutMs = timeoutMs;
+  }
+
+  async research(job: ResearchJob, signal?: AbortSignal): Promise<Dossier> {
+    const timeoutSignal = AbortSignal.timeout(this.timeoutMs);
+    const requestSignal = signal ? AbortSignal.any([signal, timeoutSignal]) : timeoutSignal;
+    let response: Response;
+    try {
+      response = await this.fetchImpl(this.endpoint, {
+        method: 'POST',
+        headers: {
+          authorization: `Bearer ${this.apiKey}`,
+          'content-type': 'application/json',
+        },
+        body: JSON.stringify({
+          model: this.model,
+          messages: [
+            { role: 'system', content: RESEARCH_SYSTEM_PROMPT },
+            { role: 'user', content: buildResearchPrompt(job) },
+          ],
+        }),
+        signal: requestSignal,
+      });
+    } catch {
+      if (timeoutSignal.aborted) {
+        throw new PerplexityClientError(`Perplexity request timed out for job "${job.id}".`);
+      }
+      throw new PerplexityClientError(`Perplexity request failed for job "${job.id}".`);
+    }
+
+    if (!response.ok) {
+      throw new PerplexityClientError(
+        `Perplexity request failed with HTTP ${response.status} for job "${job.id}".`,
+        response.status,
+      );
+    }
+
+    let envelope: z.infer<typeof responseSchema>;
+    try {
+      envelope = responseSchema.parse(await response.json());
+    } catch {
+      throw new PerplexityClientError(`Perplexity returned an invalid response for job "${job.id}".`);
+    }
+
+    let candidate: unknown;
+    try {
+      candidate = JSON.parse(envelope.choices[0]!.message.content);
+    } catch {
+      throw new PerplexityClientError(`Perplexity returned invalid JSON for job "${job.id}".`);
+    }
+
+    let dossier: Dossier;
+    try {
+      dossier = dossierSchema.parse(candidate);
+    } catch {
+      throw new PerplexityClientError(`Perplexity returned an invalid dossier for job "${job.id}".`);
+    }
+
+    if (dossier.id !== job.id || dossier.kind !== job.kind || dossier.slug !== job.slug) {
+      throw new PerplexityClientError(`Perplexity returned a dossier for the wrong job "${job.id}".`);
+    }
+
+    return dossier;
+  }
+}
