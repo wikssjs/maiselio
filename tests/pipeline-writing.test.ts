@@ -1,0 +1,389 @@
+import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { OpenAIWriter } from '../pipeline/clients/openai';
+import { validateGeneratedPage, type PageValidationLimits } from '../pipeline/domain/validate-page';
+import type { Dossier, GeneratedPageInput, WritingJob } from '../pipeline/domain/schema';
+import {
+  runWriting,
+  runWritingCli,
+  type WritingRoots,
+} from '../pipeline/scripts/write-content';
+
+const temporaryDirectories: string[] = [];
+
+const serviceJob: WritingJob = {
+  id: 'service:toiture',
+  kind: 'service',
+  service: 'toiture',
+  territory: null,
+  wordRange: { min: 40, max: 500 },
+};
+
+const cityJob: WritingJob = {
+  id: 'city:montreal',
+  kind: 'city',
+  service: null,
+  territory: 'montreal',
+  wordRange: { min: 40, max: 500 },
+};
+
+const localJob: WritingJob = {
+  id: 'local:toiture:montreal',
+  kind: 'local',
+  service: 'toiture',
+  territory: 'montreal',
+  wordRange: { min: 40, max: 500 },
+};
+
+const limits: PageValidationLimits = { min: 40, max: 500 };
+
+function makePage(job: WritingJob, suffix = ''): GeneratedPageInput {
+  return {
+    id: job.id,
+    kind: job.kind,
+    service: job.service,
+    territory: job.territory,
+    title: `Guide complet pour votre projet ${job.id} ${suffix}`,
+    description: 'Description claire et suffisamment longue pour présenter le contenu de cette page locale.',
+    intro: `Cette introduction explique les étapes utiles du projet avec une information locale vérifiable ${suffix}.`,
+    sections: Array.from({ length: 4 }, (_, index) => ({
+      heading: `Étape documentée ${index + 1} ${suffix}`,
+      body: 'Cette section décrit une démarche prudente, les vérifications nécessaires et les questions à poser avant de choisir un professionnel qualifié.',
+    })),
+    faqs: Array.from({ length: 3 }, (_, index) => ({
+      question: `Quelle vérification effectuer en priorité ${index + 1}?`,
+      answer: 'Il faut confirmer la portée du mandat, les documents requis et les limites du devis avant le début des travaux.',
+    })),
+    sources: [
+      { label: 'Source publique 1', url: 'https://example.com/toiture/1', consultedAt: '2026-08-10' },
+      { label: 'Source publique 2', url: 'https://example.com/toiture/2', consultedAt: '2026-08-10' },
+    ],
+  } as GeneratedPageInput;
+}
+
+function makeDossier(kind: Dossier['kind'], slug: string): Dossier {
+  return {
+    id: `${kind}:${slug}`,
+    kind,
+    slug,
+    facts: Array.from({ length: 4 }, (_, index) => ({
+      statement: `Fait public documenté numéro ${index + 1} pour le dossier ${slug}.`,
+      sourceLabel: `Source publique ${index + 1}`,
+      sourceUrl: `https://example.com/${slug}/${index + 1}`,
+      publishedAt: null,
+      consultedAt: '2026-08-10',
+      scope: 'Québec',
+    })),
+  };
+}
+
+async function createRoots(): Promise<WritingRoots> {
+  const directory = await mkdtemp(join(tmpdir(), 'maiselio-writing-'));
+  temporaryDirectories.push(directory);
+  return {
+    research: join(directory, 'research'),
+    generated: join(directory, 'generated'),
+    manifest: join(directory, 'logs', 'writing-manifest.json'),
+  };
+}
+
+async function writeDossier(roots: WritingRoots, dossier: Dossier): Promise<void> {
+  const directory = dossier.kind === 'service' ? 'services' : dossier.kind === 'region' ? 'regions' : 'cities';
+  const path = join(roots.research, directory, `${dossier.slug}.json`);
+  await mkdir(join(roots.research, directory), { recursive: true });
+  await writeFile(path, `${JSON.stringify(dossier)}\n`, 'utf8');
+}
+
+function openAIResponse(candidate: unknown, status = 200): Response {
+  return new Response(
+    JSON.stringify({
+      id: 'resp_123',
+      output: [
+        { type: 'reasoning', summary: [] },
+        { type: 'message', content: [{ type: 'output_text', text: JSON.stringify(candidate) }] },
+      ],
+    }),
+    { status, headers: { 'content-type': 'application/json', 'x-secret-header': 'do-not-log' } },
+  );
+}
+
+afterEach(async () => {
+  await Promise.all(temporaryDirectories.splice(0).map((directory) => rm(directory, { recursive: true, force: true })));
+  vi.restoreAllMocks();
+});
+
+describe('generated page validation', () => {
+  it('rejects content for the wrong territory', () => {
+    expect(() => validateGeneratedPage({ ...makePage(cityJob), territory: 'quebec' }, cityJob, limits)).toThrow(
+      /territory/i,
+    );
+  });
+
+  it('rejects visible pipeline artifacts', () => {
+    expect(() => validateGeneratedPage({ ...makePage(serviceJob), intro: 'source_ids:[abc]' }, serviceJob, limits)).toThrow(
+      /artifact/i,
+    );
+  });
+
+  it('rejects thin content', () => {
+    expect(() =>
+      validateGeneratedPage(
+        {
+          ...makePage(serviceJob),
+          intro: 'Introduction beaucoup trop courte.',
+          sections: Array.from({ length: 4 }, (_, index) => ({
+            heading: `Section ${index + 1}`,
+            body: 'Texte valide mais bref pour ce test précis.',
+          })),
+          faqs: Array.from({ length: 3 }, (_, index) => ({
+            question: `Question valide ${index + 1}?`,
+            answer: 'Réponse valide mais volontairement courte pour le test.',
+          })),
+        },
+        serviceJob,
+        { min: 200, max: 500 },
+      ),
+    ).toThrow(/word count/i);
+  });
+
+  it('rejects an empty checklist field and empty arrays rendered as prose', () => {
+    expect(() => validateGeneratedPage({ ...makePage(serviceJob), checklist: [] }, serviceJob, limits)).toThrow(
+      /checklist|empty array/i,
+    );
+    expect(() => validateGeneratedPage({ ...makePage(serviceJob), intro: 'Conseils disponibles : []' }, serviceJob, limits)).toThrow(
+      /artifact|empty array/i,
+    );
+  });
+
+  it('rejects bare source hashes and fewer than two sources', () => {
+    expect(() =>
+      validateGeneratedPage(
+        { ...makePage(serviceJob), intro: 'Référence interne a3f51e92c06c4d9fbba1d2abfa34e124 sans contexte.' },
+        serviceJob,
+        limits,
+      ),
+    ).toThrow(/source hash|artifact/i);
+    expect(() => validateGeneratedPage({ ...makePage(serviceJob), sources: [] }, serviceJob, limits)).toThrow(/source/i);
+  });
+
+  it('requires two distinct sources', () => {
+    const page = makePage(serviceJob);
+    expect(() =>
+      validateGeneratedPage({ ...page, sources: [page.sources[0]!, page.sources[0]!] }, serviceJob, limits),
+    ).toThrow(/distinct sources/i);
+  });
+
+  it('rejects duplicate section headings', () => {
+    const page = makePage(serviceJob);
+    const sections = [...page.sections];
+    sections[1] = { ...sections[1]!, heading: `  ${sections[0]!.heading.toUpperCase()}  ` };
+
+    expect(() => validateGeneratedPage({ ...page, sections }, serviceJob, limits)).toThrow(/duplicate section heading/i);
+  });
+
+  it('rejects duplicate title and intro signatures across a batch', () => {
+    const signatures = new Set<string>();
+    const batchLimits = { ...limits, signatures };
+    validateGeneratedPage(makePage(serviceJob), serviceJob, batchLimits);
+
+    expect(() =>
+      validateGeneratedPage(
+        {
+          ...makePage(localJob),
+          title: makePage(serviceJob).title,
+          intro: makePage(serviceJob).intro,
+        },
+        localJob,
+        batchLimits,
+      ),
+    ).toThrow(/duplicate title.*intro|signature/i);
+  });
+
+  it('derives wordCount and rejects a model-supplied wordCount', () => {
+    const page = validateGeneratedPage(makePage(serviceJob), serviceJob, limits);
+    expect(page.wordCount).toBeGreaterThanOrEqual(limits.min);
+    expect(() => validateGeneratedPage({ ...makePage(serviceJob), wordCount: 1 }, serviceJob, limits)).toThrow(
+      /wordCount|unrecognized/i,
+    );
+  });
+});
+
+describe('OpenAI Responses writer', () => {
+  it('uses structured JSON output and validates the configured model response', async () => {
+    const fetchImpl = vi.fn().mockResolvedValue(openAIResponse(makePage(serviceJob)));
+    const writer = new OpenAIWriter({ apiKey: 'test-key', model: 'gpt-5-mini', fetchImpl });
+
+    const page = await writer.write(serviceJob, [makeDossier('service', 'toiture')]);
+
+    expect(page.wordCount).toBeGreaterThanOrEqual(serviceJob.wordRange.min);
+    const request = fetchImpl.mock.calls[0]?.[1] as RequestInit;
+    const body = JSON.parse(String(request.body));
+    expect(body.model).toBe('gpt-5-mini');
+    expect(body.text.format.type).toBe('json_schema');
+    expect(body.text.format.strict).toBe(true);
+    const prompt = JSON.stringify(body.input);
+    expect(prompt).toContain('Fait public documenté numéro 1');
+    expect(prompt).toMatch(/français.*Québec/i);
+    expect(prompt).toMatch(/ne (?:jamais )?invent/i);
+    expect(prompt).toMatch(/identifiants? internes?|source IDs?/i);
+    expect(prompt).toMatch(/intelligence artificielle|être une IA/i);
+  });
+
+  it('rejects malformed and model-supplied derived output before returning it', async () => {
+    const malformedFetch = vi.fn().mockResolvedValue(openAIResponse({ message: 'pas une page' }));
+    const malformedWriter = new OpenAIWriter({ apiKey: 'test-key', fetchImpl: malformedFetch });
+    await expect(malformedWriter.write(serviceJob, [makeDossier('service', 'toiture')])).rejects.toThrow(
+      /invalid generated page/i,
+    );
+
+    const countedFetch = vi.fn().mockResolvedValue(openAIResponse({ ...makePage(serviceJob), wordCount: 1 }));
+    const countedWriter = new OpenAIWriter({ apiKey: 'test-key', fetchImpl: countedFetch });
+    await expect(countedWriter.write(serviceJob, [makeDossier('service', 'toiture')])).rejects.toThrow(
+      /invalid generated page/i,
+    );
+  });
+
+  it('rejects a returned source that is absent from the supplied dossiers', async () => {
+    const candidate = makePage(serviceJob);
+    candidate.sources[1] = {
+      label: 'Source inventée',
+      url: 'https://invented.example/source',
+      consultedAt: '2026-08-10',
+    };
+    const fetchImpl = vi.fn().mockResolvedValue(openAIResponse(candidate));
+    const writer = new OpenAIWriter({ apiKey: 'test-key', fetchImpl });
+
+    await expect(writer.write(serviceJob, [makeDossier('service', 'toiture')])).rejects.toThrow(/supplied dossiers/i);
+  });
+});
+
+describe('writing runner', () => {
+  it('writes every page kind to the required output layout', async () => {
+    const roots = await createRoots();
+    const regionJob: WritingJob = {
+      id: 'region:monteregie',
+      kind: 'region',
+      service: null,
+      territory: 'monteregie',
+      wordRange: limits,
+    };
+    const jobs = [serviceJob, regionJob, cityJob, localJob];
+    await Promise.all([
+      writeDossier(roots, makeDossier('service', 'toiture')),
+      writeDossier(roots, makeDossier('region', 'monteregie')),
+      writeDossier(roots, makeDossier('city', 'montreal')),
+    ]);
+    const writer = {
+      write: vi.fn(async (job: WritingJob, dossiers: readonly Dossier[]) => {
+        expect(dossiers.map(({ id }) => id)).toEqual(
+          job.kind === 'local' ? ['service:toiture', 'city:montreal'] : [job.id],
+        );
+        return validateGeneratedPage(makePage(job, job.id), job, job.wordRange);
+      }),
+    };
+
+    const summary = await runWriting({ jobs, writer, concurrency: 2, force: false, roots });
+
+    expect(summary).toEqual({ completed: 4, skipped: 0, failed: 0 });
+    await expect(readFile(join(roots.generated, 'services', 'toiture.json'), 'utf8')).resolves.toContain(serviceJob.id);
+    await expect(readFile(join(roots.generated, 'regions', 'monteregie.json'), 'utf8')).resolves.toContain(regionJob.id);
+    await expect(readFile(join(roots.generated, 'cities', 'montreal.json'), 'utf8')).resolves.toContain(cityJob.id);
+    await expect(
+      readFile(join(roots.generated, 'local-pages', 'toiture--montreal.json'), 'utf8'),
+    ).resolves.toContain(localJob.id);
+  });
+
+  it('marks a missing dossier failed without calling OpenAI', async () => {
+    const roots = await createRoots();
+    const writer = { write: vi.fn() };
+
+    const summary = await runWriting({ jobs: [localJob], writer, concurrency: 1, force: false, roots });
+
+    expect(summary).toEqual({ completed: 0, skipped: 0, failed: 1 });
+    expect(writer.write).not.toHaveBeenCalled();
+    const manifest = JSON.parse(await readFile(roots.manifest, 'utf8'));
+    expect(manifest[localJob.id].status).toBe('failed');
+    expect(manifest[localJob.id].error).toMatch(/missing dossier/i);
+  });
+
+  it('does not reserve a batch signature for a rejected writer result', async () => {
+    const roots = await createRoots();
+    await writeDossier(roots, makeDossier('service', 'toiture'));
+    await writeDossier(roots, makeDossier('city', 'montreal'));
+    const sharedTitle = makePage(serviceJob).title;
+    const sharedIntro = makePage(serviceJob).intro;
+    const writer = {
+      write: vi.fn(async (job: WritingJob) => {
+        const input = { ...makePage(job, job.id), title: sharedTitle, intro: sharedIntro };
+        const page = validateGeneratedPage(input, job, job.wordRange);
+        return job.id === serviceJob.id ? { ...page, wordCount: 0 } : page;
+      }),
+    };
+
+    const summary = await runWriting({
+      jobs: [serviceJob, localJob],
+      writer,
+      concurrency: 1,
+      force: false,
+      roots,
+      logger: { error: vi.fn() },
+    });
+
+    expect(summary).toEqual({ completed: 1, skipped: 0, failed: 1 });
+  });
+
+  it('skips a completed valid page unless force is enabled', async () => {
+    const roots = await createRoots();
+    await writeDossier(roots, makeDossier('service', 'toiture'));
+    const firstWriter = {
+      write: vi.fn(async () => validateGeneratedPage(makePage(serviceJob), serviceJob, limits)),
+    };
+    await runWriting({ jobs: [serviceJob], writer: firstWriter, concurrency: 1, force: false, roots });
+    const writer = {
+      write: vi.fn(async () => validateGeneratedPage(makePage(serviceJob, 'forcé'), serviceJob, limits)),
+    };
+
+    const skipped = await runWriting({ jobs: [serviceJob], writer, concurrency: 1, force: false, roots });
+    const forced = await runWriting({ jobs: [serviceJob], writer, concurrency: 1, force: true, roots });
+
+    expect(skipped).toEqual({ completed: 0, skipped: 1, failed: 0 });
+    expect(forced).toEqual({ completed: 1, skipped: 0, failed: 0 });
+    expect(writer.write).toHaveBeenCalledOnce();
+  });
+});
+
+describe('writing CLI', () => {
+  it('supports targeted force and rejects unknown IDs before creating a client', async () => {
+    const roots = await createRoots();
+    const logger = { error: vi.fn(), info: vi.fn() };
+    const clientFactory = vi.fn();
+    const unknownExit = await runWritingCli({
+      argv: ['--id', 'local:inconnu:montreal'],
+      env: { OPENAI_API_KEY: 'test-key' },
+      jobs: [localJob],
+      roots,
+      logger,
+      clientFactory,
+    });
+    expect(unknownExit).toBe(1);
+    expect(clientFactory).not.toHaveBeenCalled();
+
+    await writeDossier(roots, makeDossier('service', 'toiture'));
+    await writeDossier(roots, makeDossier('city', 'montreal'));
+    const write = vi.fn(async () => validateGeneratedPage(makePage(localJob), localJob, limits));
+    const targetedFactory = vi.fn(() => ({ write }));
+    const exitCode = await runWritingCli({
+      argv: ['--id', localJob.id, '--force'],
+      env: { OPENAI_API_KEY: 'test-key' },
+      jobs: [localJob],
+      roots,
+      logger,
+      clientFactory: targetedFactory,
+    });
+
+    expect(exitCode).toBe(0);
+    expect(write).toHaveBeenCalledOnce();
+  });
+});
