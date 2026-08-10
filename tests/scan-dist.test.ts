@@ -41,13 +41,15 @@ async function fixtureDist(files: Record<string, string>): Promise<string> {
   return root;
 }
 
-const canonical = '<link rel="canonical" href="https://maiselio.ca/">';
+function canonical(path = ''): string {
+  return `<link rel="canonical" href="https://maiselio.ca/${path}">`;
+}
 
 describe('generated output scanner', () => {
   it('accepts canonical pages and local service CTAs without making external requests', async () => {
     const root = await fixtureDist({
-      'index.html': `<!doctype html><head>${canonical}</head><body><p>Guide utile.</p></body>`,
-      'services/toiture/index.html': `<!doctype html><head>${canonical}</head><body><a href="/soumission/toiture/">Soumission</a></body>`,
+      'index.html': `<!doctype html><head>${canonical()}</head><body><p>Guide utile.</p></body>`,
+      'services/toiture/index.html': `<!doctype html><head>${canonical('services/toiture/')}</head><body><a href="/soumission/toiture/">Soumission</a></body>`,
     });
 
     const scanDist = await loadScanDist();
@@ -61,7 +63,7 @@ describe('generated output scanner', () => {
     '[]',
   ])('rejects the visible technical fragment %s', async (fragment) => {
     const root = await fixtureDist({
-      'index.html': `<!doctype html><head>${canonical}</head><body><p>${fragment}</p></body>`,
+      'index.html': `<!doctype html><head>${canonical()}</head><body><p>${fragment}</p></body>`,
     });
 
     const scanDist = await loadScanDist();
@@ -73,7 +75,7 @@ describe('generated output scanner', () => {
 
   it('ignores technical-looking text inside scripts and styles', async () => {
     const root = await fixtureDist({
-      'index.html': `<!doctype html><head>${canonical}<style>.x::after{content:"[]"}</style></head><body><script>const source_ids = [];</script><p>Guide utile.</p></body>`,
+      'index.html': `<!doctype html><head>${canonical()}<style>.x::after{content:"[]"}</style></head><body><script>const source_ids = [];</script><p>Guide utile.</p></body>`,
     });
 
     const scanDist = await loadScanDist();
@@ -83,7 +85,7 @@ describe('generated output scanner', () => {
   it('rejects missing canonical links and missing local service CTAs', async () => {
     const root = await fixtureDist({
       'index.html': '<!doctype html><body><p>Accueil</p></body>',
-      'services/toiture/index.html': `<!doctype html><head>${canonical}</head><body><p>Guide</p></body>`,
+      'services/toiture/index.html': `<!doctype html><head>${canonical('services/toiture/')}</head><body><p>Guide</p></body>`,
     });
 
     const scanDist = await loadScanDist();
@@ -92,6 +94,42 @@ describe('generated output scanner', () => {
     expect(result.errors).toEqual([
       expect.stringContaining('index.html: canonical'),
       expect.stringContaining('services/toiture/index.html: CTA'),
+    ]);
+  });
+
+  it.each([
+    [
+      'comments',
+      '<head><!-- <link rel="canonical" href="https://maiselio.ca/services/toiture/"> --></head><body><!-- <a href="/soumission/toiture/">Soumission</a> --></body>',
+    ],
+    [
+      'scripts',
+      '<head><script>const canonical = `<link rel="canonical" href="https://maiselio.ca/services/toiture/">`;</script></head><body><script>const cta = `<a href="/soumission/toiture/">Soumission</a>`;</script></body>',
+    ],
+  ])('does not accept canonical or CTA markup hidden in %s', async (_kind, markup) => {
+    const root = await fixtureDist({
+      'services/toiture/index.html': `<!doctype html>${markup}`,
+    });
+
+    const scanDist = await loadScanDist();
+    const result = await scanDist(root);
+
+    expect(result.errors).toEqual([
+      expect.stringContaining('canonical'),
+      expect.stringContaining('CTA'),
+    ]);
+  });
+
+  it('rejects a real canonical that does not self-reference the generated route', async () => {
+    const root = await fixtureDist({
+      'services/toiture/index.html': `<!doctype html><head>${canonical()}</head><body><a href="/soumission/toiture/">Soumission</a></body>`,
+    });
+
+    const scanDist = await loadScanDist();
+    const result = await scanDist(root);
+
+    expect(result.errors).toEqual([
+      expect.stringContaining('expected https://maiselio.ca/services/toiture/'),
     ]);
   });
 });

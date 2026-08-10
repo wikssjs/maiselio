@@ -9,11 +9,98 @@ const forbiddenVisiblePatterns = [
   { label: 'literal empty array', pattern: /(^|[\s:])\[\s*\](?=$|[\s.,;!?])/ },
 ];
 
-function visibleText(html) {
+const siteUrl = new URL('https://maiselio.ca/');
+
+function removeNonRenderedContent(html) {
   return html
     .replace(/<!--[\s\S]*?-->/g, ' ')
-    .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, ' ')
-    .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<(script|style|template)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, ' ');
+}
+
+function elementContent(html, name) {
+  const match = html.match(new RegExp(`<${name}\\b[^>]*>([\\s\\S]*?)<\\/${name}\\s*>`, 'i'));
+  return match?.[1] ?? '';
+}
+
+function startTags(html, name) {
+  const opening = new RegExp(`<${name}\\b`, 'gi');
+  const tags = [];
+  let match;
+
+  while ((match = opening.exec(html)) !== null) {
+    let quote = '';
+    let end = opening.lastIndex;
+
+    for (; end < html.length; end += 1) {
+      const character = html[end];
+      if (quote) {
+        if (character === quote) quote = '';
+      } else if (character === '"' || character === "'") {
+        quote = character;
+      } else if (character === '>') {
+        tags.push(html.slice(match.index, end + 1));
+        opening.lastIndex = end + 1;
+        break;
+      }
+    }
+
+    if (end === html.length) break;
+  }
+
+  return tags;
+}
+
+function attributes(tag) {
+  const tagNameEnd = tag.search(/[\s/>]/);
+  const source = tag.slice(tagNameEnd, -1);
+  const parsed = new Map();
+  const attributePattern = /([^\s"'<>\/=]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+)))?/g;
+  let match;
+
+  while ((match = attributePattern.exec(source)) !== null) {
+    parsed.set(match[1].toLowerCase(), match[2] ?? match[3] ?? match[4] ?? '');
+  }
+
+  return parsed;
+}
+
+function expectedCanonical(path) {
+  let routePath;
+
+  if (path === 'index.html') {
+    routePath = '/';
+  } else if (path === '404.html') {
+    routePath = '/404/';
+  } else if (path.endsWith('/index.html')) {
+    routePath = `/${path.slice(0, -'index.html'.length)}`;
+  } else {
+    routePath = `/${path}`;
+  }
+
+  return new URL(routePath, siteUrl).href;
+}
+
+function canonicalHrefs(html) {
+  const head = elementContent(removeNonRenderedContent(html), 'head');
+
+  return startTags(head, 'link')
+    .map(attributes)
+    .filter((tagAttributes) =>
+      (tagAttributes.get('rel') ?? '').toLowerCase().split(/\s+/).includes('canonical'),
+    )
+    .map((tagAttributes) => tagAttributes.get('href') ?? '');
+}
+
+function hasQuoteCta(html) {
+  const body = elementContent(removeNonRenderedContent(html), 'body');
+
+  return startTags(body, 'a')
+    .map(attributes)
+    .some((tagAttributes) => (tagAttributes.get('href') ?? '').startsWith('/soumission/'));
+}
+
+function visibleText(html) {
+  return removeNonRenderedContent(html)
     .replace(/<[^>]+>/g, ' ')
     .replace(/&lbrack;/gi, '[')
     .replace(/&rbrack;/gi, ']')
@@ -47,9 +134,11 @@ export async function scanDist(root = resolve('dist')) {
     const path = relative(absoluteRoot, file).split(sep).join('/');
     const html = await readFile(file, 'utf8');
     const text = visibleText(html);
+    const expectedCanonicalHref = expectedCanonical(path);
+    const canonicalLinks = canonicalHrefs(html);
 
-    if (!/<link\b(?=[^>]*\brel=["']canonical["'])[^>]*\bhref=["']https:\/\/maiselio\.ca\/[^"']*["'][^>]*>/i.test(html)) {
-      errors.push(`${path}: canonical link missing or invalid`);
+    if (canonicalLinks.length !== 1 || canonicalLinks[0] !== expectedCanonicalHref) {
+      errors.push(`${path}: canonical link missing or invalid; expected ${expectedCanonicalHref}`);
     }
 
     const forbidden = forbiddenVisiblePatterns.find(({ pattern }) => pattern.test(text));
@@ -59,7 +148,7 @@ export async function scanDist(root = resolve('dist')) {
 
     if (isServicePage(path)) {
       servicePages += 1;
-      if (!/href=["']\/soumission\/[a-z0-9-]+\/["']/i.test(html)) {
+      if (!hasQuoteCta(html)) {
         errors.push(`${path}: CTA /soumission/ missing`);
       }
     }
