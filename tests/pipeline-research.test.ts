@@ -5,6 +5,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { PerplexityClient } from '../pipeline/clients/perplexity';
 import { ManifestStore } from '../pipeline/domain/manifest';
 import { dossierSchema, type Dossier, type ResearchJob } from '../pipeline/domain/schema';
+import { buildResearchPrompt } from '../pipeline/prompts/research';
 import { runResearch, runResearchCli, type ResearchRoots } from '../pipeline/scripts/research';
 
 const temporaryDirectories: string[] = [];
@@ -134,6 +135,7 @@ describe('Perplexity HTTP client', () => {
     expect(prompt).toMatch(/JSON only/i);
     expect(prompt).toMatch(/Québec|Canada|municipal/i);
     expect(prompt).toContain('"publishedAt": null');
+    expect(prompt).not.toMatch(/\bjob\b/i);
   });
 
   it('rejects invalid JSON returned by the API', async () => {
@@ -149,6 +151,35 @@ describe('Perplexity HTTP client', () => {
     const client = new PerplexityClient({ apiKey: 'test-key', fetchImpl });
 
     await expect(client.research(job)).rejects.toThrow();
+  });
+
+  it('reports only sanitized Zod paths and codes for an invalid dossier', async () => {
+    const secret = 'pplx-never-expose-this';
+    const invalidDossier = {
+      ...validDossier,
+      facts: validDossier.facts.slice(0, 3).map((fact, index) =>
+        index === 0 ? { ...fact, sourceUrl: `not-a-url-${secret}` } : fact,
+      ),
+      rawResponse: `Authorization: Bearer ${secret}`,
+    };
+    const fetchImpl = vi.fn().mockResolvedValue(perplexityResponse(JSON.stringify(invalidDossier)));
+    const client = new PerplexityClient({ apiKey: secret, fetchImpl });
+
+    let received: unknown;
+    try {
+      await client.research(job);
+    } catch (error) {
+      received = error;
+    }
+
+    expect(received).toBeInstanceOf(Error);
+    const message = (received as Error).message;
+    expect(message).toContain('facts.0.sourceUrl:invalid_format');
+    expect(message).toContain('facts:too_small');
+    expect(message).toContain('<root>:unrecognized_keys');
+    expect(message).not.toContain(secret);
+    expect(message).not.toContain('Authorization');
+    expect(message).not.toContain('not-a-url');
   });
 
   it('does not expose the API key or response headers in logged HTTP errors', async () => {
@@ -183,6 +214,52 @@ describe('Perplexity HTTP client', () => {
 
     await expect(client.research(job)).rejects.toThrow(`Perplexity request timed out for job "${job.id}".`);
   });
+});
+
+describe('research prompts', () => {
+  const cases: Array<{ job: ResearchJob; role: RegExp; required: RegExp[] }> = [
+    {
+      job: { id: 'service:toiture', kind: 'service', slug: 'toiture' },
+      role: /dossier de service réutilisable/i,
+      required: [/réglementation/i, /prix/i, /facteurs de coût/i, /climat/i, /matériaux/i, /aides/i, /conseils/i],
+    },
+    {
+      job: { id: 'region:montreal-region', kind: 'region', slug: 'montreal-region' },
+      role: /dossier régional réutilisable/i,
+      required: [/parc résidentiel/i, /climat/i, /permis/i, /règlements/i, /démograph/i, /logement/i],
+    },
+    {
+      job: { id: 'city:montreal', kind: 'city', slug: 'montreal' },
+      role: /dossier municipal réutilisable/i,
+      required: [/parc résidentiel/i, /climat/i, /permis/i, /règlements/i, /démograph/i, /logement/i],
+    },
+  ];
+
+  it.each(cases)('frames $job.kind research for Québec residential renovation', ({ job, role, required }) => {
+    const prompt = buildResearchPrompt(job);
+
+    expect(prompt).toMatch(/rénovation résidentielle/i);
+    expect(prompt).toMatch(/services résidentiels|home services/i);
+    expect(prompt).toMatch(/Québec/i);
+    expect(prompt).toMatch(/propriétaires/i);
+    expect(prompt).toMatch(role);
+    expect(prompt).toMatch(/toiture/i);
+    expect(prompt).toMatch(/thermopompe/i);
+    expect(prompt).toMatch(/fondations/i);
+    expect(prompt).toMatch(/inspection de bâtiment/i);
+    expect(prompt).toMatch(/ne traite jamais.*emploi.*carrières.*offres d['’]emploi/is);
+    expect(prompt).not.toMatch(/\bjob\b/i);
+    required.forEach((pattern) => expect(prompt).toMatch(pattern));
+  });
+
+  it.each(cases.filter(({ job }) => job.kind !== 'service'))(
+    'connects $job.kind facts to all four residential services',
+    ({ job }) => {
+      expect(buildResearchPrompt(job)).toMatch(
+        /impacts?.*toiture.*thermopompe.*fondations.*inspection de bâtiment/is,
+      );
+    },
+  );
 });
 
 describe('research CLI', () => {

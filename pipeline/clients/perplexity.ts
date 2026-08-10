@@ -16,6 +16,12 @@ const responseSchema = z.looseObject({
     .min(1),
 });
 
+function formatZodIssues(error: z.ZodError): string {
+  return error.issues
+    .map((issue) => `${issue.path.length === 0 ? '<root>' : issue.path.map(String).join('.')}:${issue.code}`)
+    .join(', ');
+}
+
 export class PerplexityClientError extends Error {
   constructor(message: string, readonly status?: number) {
     super(message);
@@ -107,8 +113,9 @@ export class PerplexityClient {
     let dossier: Dossier;
     try {
       dossier = dossierSchema.parse(candidate);
-    } catch {
-      throw new PerplexityClientError(`Perplexity returned an invalid dossier for job "${job.id}".`);
+    } catch (error) {
+      const issues = error instanceof z.ZodError ? ` (${formatZodIssues(error)})` : '';
+      throw new PerplexityClientError(`Perplexity returned an invalid dossier for research "${job.id}"${issues}.`);
     }
 
     if (dossier.id !== job.id || dossier.kind !== job.kind || dossier.slug !== job.slug) {

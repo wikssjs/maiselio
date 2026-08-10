@@ -6,9 +6,9 @@ Prioritize primary sources from Québec, Canada, and the relevant municipality. 
 Every fact must be supported by exactly one source in the same fact object. Do not infer, estimate, or invent facts.
 The response must match this exact shape:
 {
-  "id": "job ID",
+  "id": "research ID",
   "kind": "service | region | city",
-  "slug": "job slug",
+  "slug": "subject slug",
   "facts": [
     {
       "statement": "a sourced factual statement of at least 20 characters",
@@ -24,5 +24,16 @@ Use a YYYY-MM-DD string for publishedAt when the primary source provides a publi
 Include at least four useful, non-duplicative facts.`;
 
 export function buildResearchPrompt(job: ResearchJob): string {
-  return `Research the ${job.kind} topic "${job.slug}" for job "${job.id}". The returned id, kind, and slug must exactly match those values.`;
+  const common = `Contexte : cette recherche concerne la rénovation résidentielle et les services résidentiels (home services) au Québec. Elle doit fournir des faits concrets utiles aux propriétaires et aux pages sur la toiture, la thermopompe, les fondations et l'inspection de bâtiment.
+Exclusion : ne traite jamais d'emploi, de carrières ni d'offres d'emploi, et ignore les sites de recrutement.`;
+
+  const assignment =
+    job.kind === 'service'
+      ? `Rôle : produire un dossier de service réutilisable sur « ${job.slug} ». Recherche la réglementation applicable, les prix et facteurs de coût, les effets du climat, les matériaux pertinents, les programmes d'aides et les conseils pratiques pour les propriétaires.`
+      : job.kind === 'region'
+        ? `Rôle : produire un dossier régional réutilisable sur « ${job.slug} ». Recherche le parc résidentiel, le climat, les permis et règlements, les données démographiques et de logement, puis leurs impacts sur la toiture, la thermopompe, les fondations et l'inspection de bâtiment.`
+        : `Rôle : produire un dossier municipal réutilisable sur « ${job.slug} ». Recherche le parc résidentiel, le climat, les permis et règlements municipaux, les données démographiques et de logement, puis leurs impacts sur la toiture, la thermopompe, les fondations et l'inspection de bâtiment.`;
+
+  const metadata = JSON.stringify({ id: job.id, kind: job.kind, slug: job.slug });
+  return `${common}\n${assignment}\nMetadata à recopier exactement dans le JSON : ${metadata}`;
 }
