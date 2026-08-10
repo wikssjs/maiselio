@@ -1,0 +1,50 @@
+{
+  "title": "Guide pratique pour preparer un projet residentiel",
+  "description": "Un guide local et documente pour preparer un projet residentiel et comparer des soumissions.",
+  "intro": "Ce guide de validation hors ligne decrit une demarche prudente fondee sur des sources publiques.",
+  "paddingWord": "repere",
+  "sections": [
+    {
+      "heading": "Definir le besoin",
+      "body": "Decrivez le batiment, les signes observes, les objectifs du projet et les contraintes connues avant de demander une evaluation professionnelle."
+    },
+    {
+      "heading": "Verifier les exigences",
+      "body": "Confirmez les permis, les autorisations, la licence et les documents applicables a l'adresse et a la portee exacte des travaux."
+    },
+    {
+      "heading": "Comparer les propositions",
+      "body": "Demandez a chaque professionnel de distinguer la preparation, les materiaux, la main-d'oeuvre, les exclusions, le nettoyage et les garanties."
+    },
+    {
+      "heading": "Conserver les preuves",
+      "body": "Gardez les photos, les devis, les confirmations et les references consultees afin de pouvoir revoir les hypotheses avant la decision finale."
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Pourquoi fournir le meme contexte aux professionnels?",
+      "answer": "Un contexte identique facilite la comparaison des solutions, des prix, des exclusions et des responsabilites de chaque partie."
+    },
+    {
+      "question": "Quand faut-il verifier un permis?",
+      "answer": "La verification doit etre faite avant de confirmer le calendrier, car les exigences dependent souvent de l'adresse et des travaux prevus."
+    },
+    {
+      "question": "Comment utiliser les sources du guide?",
+      "answer": "Consultez les liens publics puis faites confirmer leur application a votre situation par l'autorite ou le professionnel competent."
+    }
+  ],
+  "sources": [
+    {
+      "label": "Gouvernement du Quebec - Habitation",
+      "url": "https://www.quebec.ca/habitation-territoire",
+      "consultedAt": "2026-08-10"
+    },
+    {
+      "label": "Regie du batiment du Quebec",
+      "url": "https://www.rbq.gouv.qc.ca/",
+      "consultedAt": "2026-08-10"
+    }
+  ]
+}

@@ -11,6 +11,8 @@
     "test": "vitest run --no-file-parallelism",
     "content:research": "tsx pipeline/scripts/research.ts",
     "content:write": "tsx pipeline/scripts/write-content.ts",
+    "content:all": "tsx pipeline/scripts/generate-all.ts",
+    "content:dry-run": "tsx pipeline/scripts/generate-all.ts --dry-run",
     "qa": "npm run test && npm run build && node scripts/scan-dist.mjs",
     "deploy": "npm run qa && wrangler deploy"
   },

@@ -1,0 +1,33 @@
+{
+  "consultedAt": "2026-08-10",
+  "facts": [
+    {
+      "statement": "La portee du projet doit etre confirmee pour le batiment et le territoire concernes.",
+      "sourceLabel": "Gouvernement du Quebec - Habitation",
+      "sourceUrl": "https://www.quebec.ca/habitation-territoire",
+      "publishedAt": null,
+      "scope": "Quebec"
+    },
+    {
+      "statement": "La licence de l'entrepreneur doit correspondre aux travaux reellement confies.",
+      "sourceLabel": "Regie du batiment du Quebec",
+      "sourceUrl": "https://www.rbq.gouv.qc.ca/",
+      "publishedAt": null,
+      "scope": "Quebec"
+    },
+    {
+      "statement": "Les exigences municipales doivent etre verifiees pour l'adresse du projet avant les travaux.",
+      "sourceLabel": "Quebec.ca - Monde municipal",
+      "sourceUrl": "https://www.quebec.ca/gouvernement/gestion-municipale",
+      "publishedAt": null,
+      "scope": "Quebec"
+    },
+    {
+      "statement": "Une soumission comparable doit decrire la preparation, les inclusions et les exclusions.",
+      "sourceLabel": "Office de la protection du consommateur",
+      "sourceUrl": "https://www.opc.gouv.qc.ca/consommateur/bien-service/habitation-renovation/",
+      "publishedAt": null,
+      "scope": "Quebec"
+    }
+  ]
+}

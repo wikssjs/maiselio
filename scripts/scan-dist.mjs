@@ -10,6 +10,7 @@ const forbiddenVisiblePatterns = [
 ];
 
 const siteUrl = new URL('https://maiselio.ca/');
+const generationConfigPath = fileURLToPath(new URL('../pipeline/config/generation.json', import.meta.url));
 
 function removeNonRenderedContent(html) {
   return html
@@ -108,6 +109,34 @@ function visibleText(html) {
     .trim();
 }
 
+function visibleWordCount(html) {
+  const text = visibleText(html);
+  return text === '' ? 0 : text.split(/\s+/u).length;
+}
+
+function sourceHrefs(html) {
+  const rendered = removeNonRenderedContent(html);
+  const sections = rendered.match(/<section\b[^>]*>[\s\S]*?<\/section\s*>/gi) ?? [];
+  const hrefs = [];
+
+  for (const section of sections) {
+    const openingTag = startTags(section, 'section')[0];
+    if (!openingTag || attributes(openingTag).get('data-service-section') !== 'sources') continue;
+
+    for (const tag of startTags(section, 'a')) {
+      const href = attributes(tag).get('href') ?? '';
+      try {
+        const url = new URL(href);
+        if (url.protocol === 'https:') hrefs.push(url.href);
+      } catch {
+        // Relative and malformed links are not source references.
+      }
+    }
+  }
+
+  return [...new Set(hrefs)];
+}
+
 async function htmlFiles(root) {
   const entries = await readdir(root, { withFileTypes: true });
   const files = await Promise.all(
@@ -124,9 +153,49 @@ function isServicePage(path) {
   return /^services\/[^/]+(?:\/[^/]+)?\/index\.html$/i.test(path);
 }
 
-export async function scanDist(root = resolve('dist')) {
+async function jsonFiles(root) {
+  const entries = await readdir(root, { withFileTypes: true });
+  const files = await Promise.all(
+    entries.map((entry) => {
+      const path = resolve(root, entry.name);
+      return entry.isDirectory() ? jsonFiles(path) : [path];
+    }),
+  );
+  return files.flat().filter((path) => extname(path).toLowerCase() === '.json').sort();
+}
+
+async function generatedInventory(root) {
+  let files;
+  try {
+    files = await jsonFiles(root);
+  } catch (error) {
+    if (error && typeof error === 'object' && 'code' in error && error.code === 'ENOENT') return new Map();
+    throw error;
+  }
+
+  const inventory = new Map();
+  for (const file of files) {
+    const path = relative(resolve(root), file).split(sep).join('/');
+    let match;
+
+    if ((match = path.match(/^services\/([^/]+)\.json$/i))) {
+      inventory.set(`services/${match[1]}/index.html`, 'service');
+    } else if ((match = path.match(/^regions\/([^/]+)\.json$/i))) {
+      inventory.set(`regions/${match[1]}/index.html`, 'region');
+    } else if ((match = path.match(/^cities\/([^/]+)\.json$/i))) {
+      inventory.set(`villes/${match[1]}/index.html`, 'city');
+    } else if ((match = path.match(/^local-pages\/([^/]+)--([^/]+)\.json$/i))) {
+      inventory.set(`services/${match[1]}/${match[2]}/index.html`, 'local');
+    }
+  }
+  return inventory;
+}
+
+export async function scanDist(root = resolve('dist'), { generatedRoot = resolve('pipeline/generated') } = {}) {
   const absoluteRoot = resolve(root);
   const files = await htmlFiles(absoluteRoot);
+  const generatedPages = await generatedInventory(resolve(generatedRoot));
+  const generationConfig = JSON.parse(await readFile(generationConfigPath, 'utf8'));
   const errors = [];
   let servicePages = 0;
 
@@ -150,6 +219,18 @@ export async function scanDist(root = resolve('dist')) {
       servicePages += 1;
       if (!hasQuoteCta(html)) {
         errors.push(`${path}: CTA /soumission/ missing`);
+      }
+    }
+
+    const generatedKind = generatedPages.get(path);
+    if (generatedKind) {
+      const minimum = generationConfig.wordRanges[generatedKind].min;
+      const words = visibleWordCount(html);
+      if (words < minimum) {
+        errors.push(`${path}: visible word count ${words} is below generated ${generatedKind} minimum ${minimum}`);
+      }
+      if (sourceHrefs(html).length < 2) {
+        errors.push(`${path}: at least two distinct HTTPS source links are required for generated content`);
       }
     }
   }

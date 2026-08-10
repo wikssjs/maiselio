@@ -9,7 +9,7 @@ interface ScanResult {
   errors: string[];
 }
 
-type ScanDist = (root: string) => Promise<ScanResult>;
+type ScanDist = (root: string, options?: { generatedRoot?: string }) => Promise<ScanResult>;
 const temporaryDirectories: string[] = [];
 
 afterEach(async () => {
@@ -23,7 +23,9 @@ async function loadScanDist(): Promise<ScanDist> {
   const scanner = await import(moduleUrl).catch(() => ({ scanDist: undefined }));
 
   expect(scanner.scanDist).toBeTypeOf('function');
-  return scanner.scanDist as ScanDist;
+  const scanDist = scanner.scanDist as ScanDist;
+  return (root, options = {}) =>
+    scanDist(root, { generatedRoot: options.generatedRoot ?? join(root, '.generated-fixtures') });
 }
 
 async function fixtureDist(files: Record<string, string>): Promise<string> {
@@ -131,5 +133,24 @@ describe('generated output scanner', () => {
     expect(result.errors).toEqual([
       expect.stringContaining('expected https://maiselio.ca/services/toiture/'),
     ]);
+  });
+
+  it('enforces word and source minimums only for pages backed by generated JSON', async () => {
+    const root = await fixtureDist({
+      'services/toiture/index.html': `<!doctype html><head>${canonical('services/toiture/')}</head><body><a href="/soumission/toiture/">Soumission</a><section data-service-section="sources"><a href="https://source.example/one">Source</a></section><p>${Array.from({ length: 100 }, () => 'mot').join(' ')}</p></body>`,
+      'services/fondations/index.html': `<!doctype html><head>${canonical('services/fondations/')}</head><body><a href="/soumission/fondations/">Soumission</a><p>Guide MVP bref.</p></body>`,
+    });
+    const generatedRoot = join(root, '.generated-fixtures');
+    await mkdir(join(generatedRoot, 'services'), { recursive: true });
+    await writeFile(join(generatedRoot, 'services', 'toiture.json'), '{}', 'utf8');
+
+    const scanDist = await loadScanDist();
+    const result = await scanDist(root, { generatedRoot });
+
+    expect(result.errors).toEqual([
+      expect.stringContaining('services/toiture/index.html: visible word count'),
+      expect.stringContaining('services/toiture/index.html: at least two distinct HTTPS source links'),
+    ]);
+    expect(result.errors.join('\n')).not.toContain('services/fondations/index.html: visible word count');
   });
 });
