@@ -34,11 +34,9 @@ function validateLocalPageInventory({ service, territory }: LocalPageInput): voi
 export function buildResearchJobs(config: unknown): ResearchJob[] {
   getConfig(config);
 
-  return [
-    ...services.map((slug) => ({ id: `service:${slug}`, kind: 'service' as const, slug })),
-    ...territories.regions.map(({ slug }) => ({ id: `region:${slug}`, kind: 'region' as const, slug })),
-    ...territories.cities.map(({ slug }) => ({ id: `city:${slug}`, kind: 'city' as const, slug })),
-  ].map((job) => researchJobSchema.parse(job));
+  return services
+    .map((slug) => ({ id: `service:${slug}`, kind: 'service' as const, slug }))
+    .map((job) => researchJobSchema.parse(job));
 }
 
 export function buildWritingJobs(config: unknown, localPages: readonly LocalPageInput[]): WritingJob[] {

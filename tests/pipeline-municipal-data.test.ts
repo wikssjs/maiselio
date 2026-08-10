@@ -6,15 +6,13 @@ import { afterEach, describe, expect, it } from 'vitest';
 import {
   buildPilotMunicipalProfiles,
   buildRegionalMunicipalProfile,
-  getMunicipalProfile,
   loadCanonicalMunicipalCsv,
   type MunicipalityRow,
 } from '../pipeline/domain/municipal-data';
-import { buildResearchPrompt } from '../pipeline/prompts/research';
 import { buildWritingPrompt } from '../pipeline/prompts/writing';
 import { municipalProfileForWritingJob } from '../pipeline/scripts/write-content';
 import { runMunicipalDataCli, runMunicipalDataImport } from '../pipeline/scripts/import-municipal-data';
-import type { ResearchJob, WritingJob } from '../pipeline/domain/schema';
+import type { WritingJob } from '../pipeline/domain/schema';
 
 const temporaryDirectories: string[] = [];
 const canonicalEmpireRoot = 'C:\\Users\\bellj\\OneDrive\\Desktop\\Programmatic seo\\Empire-PSEO';
@@ -272,7 +270,7 @@ describe('municipal profiles in paid prompts', () => {
 
   it.each(jobs)('passes the matching 2021 profile object to $kind writing prompts', (job) => {
     const profile = municipalProfileForWritingJob(job);
-    const prompt = buildWritingPrompt(job, [], profile);
+    const prompt = buildWritingPrompt(job, { dossiers: [], ...(profile ? { municipalProfile: profile } : {}) });
 
     expect(profile?.slug).toBe(job.territory);
     expect(profile?.censusYear).toBe(2021);
@@ -291,26 +289,13 @@ describe('municipal profiles in paid prompts', () => {
       wordRange: { min: 40, max: 500 },
     };
     const profile = municipalProfileForWritingJob(job);
-    const prompt = buildWritingPrompt(job, [], profile);
+    const prompt = buildWritingPrompt(job, { dossiers: [] });
 
     expect(profile).toBeUndefined();
     expect(prompt).not.toContain('municipalProfile');
     expect(prompt).not.toContain('Statistics Canada Census 2021');
   });
 
-  it.each([
-    { id: 'region:montreal-region', kind: 'region', slug: 'montreal-region' },
-    { id: 'city:montreal', kind: 'city', slug: 'montreal' },
-  ] satisfies ResearchJob[])('excludes CSV-supplied fields from $kind Perplexity research', (job) => {
-    const prompt = buildResearchPrompt(job);
-
-    expect(prompt).toMatch(/CSV.*2021/is);
-    expect(prompt).toMatch(/exclu.*population/is);
-    expect(prompt).toMatch(/exclu.*revenu/is);
-    expect(prompt).toMatch(/exclu.*propri[ée]t[ée]/is);
-    expect(prompt).toMatch(/exclu.*valeur.*logement/is);
-    expect(prompt).toMatch(/exclu.*âge.*type.*logement/is);
-  });
 });
 
 describe('municipal importer', () => {

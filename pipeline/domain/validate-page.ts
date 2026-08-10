@@ -26,6 +26,10 @@ function visibleProse(candidate: Record<string, unknown>): string {
   const sections = Array.isArray(candidate.sections) ? candidate.sections : [];
   const faqs = Array.isArray(candidate.faqs) ? candidate.faqs : [];
   const sources = Array.isArray(candidate.sources) ? candidate.sources : [];
+  const dataProvenance =
+    typeof candidate.dataProvenance === 'object' && candidate.dataProvenance !== null
+      ? [(candidate.dataProvenance as Record<string, unknown>).label]
+      : [];
 
   return [
     candidate.title,
@@ -43,6 +47,7 @@ function visibleProse(candidate: Record<string, unknown>): string {
       if (typeof source !== 'object' || source === null) return [];
       return [(source as Record<string, unknown>).label];
     }),
+    ...dataProvenance,
   ]
     .filter((value): value is string => typeof value === 'string')
     .join('\n');
@@ -74,8 +79,17 @@ export function validateGeneratedPage(
   if (Array.isArray(record.checklist) && record.checklist.length === 0) {
     throw new Error('Generated page contains an empty checklist array.');
   }
-  if (!Array.isArray(record.sources) || record.sources.length < 2) {
-    throw new Error('Generated page must contain at least two sources.');
+  if (!Array.isArray(record.sources)) {
+    throw new Error('Generated page sources must be an array.');
+  }
+  if ((job.kind === 'service' || job.kind === 'local') && record.sources.length < 2) {
+    throw new Error(`Generated ${job.kind} page must contain at least two sources.`);
+  }
+  if (
+    job.kind !== 'service' &&
+    (typeof record.dataProvenance !== 'object' || record.dataProvenance === null || Array.isArray(record.dataProvenance))
+  ) {
+    throw new Error(`Generated ${job.kind} page must contain data provenance.`);
   }
 
   const prose = visibleProse(record);
@@ -93,7 +107,7 @@ export function validateGeneratedPage(
   const page = parsed.data;
   assertIdentity(page, job);
 
-  if (new Set(page.sources.map(({ url }) => url)).size < 2) {
+  if ((job.kind === 'service' || job.kind === 'local') && new Set(page.sources.map(({ url }) => url)).size < 2) {
     throw new Error(`Generated page "${job.id}" must contain at least two distinct sources.`);
   }
 

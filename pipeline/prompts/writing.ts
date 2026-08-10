@@ -1,4 +1,4 @@
-import type { Dossier, MunicipalProfile, WritingJob } from '../domain/schema';
+import type { WritingContext, WritingJob } from '../domain/schema';
 
 export const WRITING_SYSTEM_PROMPT = `Tu rédiges des pages de services en français du Québec.
 
@@ -8,7 +8,8 @@ Règles absolues :
 - Produis exactement le document JSON demandé, sans texte avant ou après.
 - N’expose aucun identifiant interne, source ID, hash ou artefact du pipeline dans le contenu visible.
 - Ne mentionne jamais être une IA ou une intelligence artificielle.
-- Cite au moins deux sources réellement présentes dans les dossiers fournis.
+- Le tableau sources contient uniquement des URL exactes des dossiers fournis; s'il n'y a aucun dossier, il reste vide.
+- La provenance des données municipales va uniquement dans dataProvenance, en texte, sans URL inventée.
 - N’ajoute pas de champ wordCount : ce total est calculé par le pipeline.`;
 
 export const GENERATED_PAGE_JSON_SCHEMA = {
@@ -62,7 +63,6 @@ export const GENERATED_PAGE_JSON_SCHEMA = {
     },
     sources: {
       type: 'array',
-      minItems: 2,
       items: {
         type: 'object',
         additionalProperties: false,
@@ -74,29 +74,38 @@ export const GENERATED_PAGE_JSON_SCHEMA = {
         },
       },
     },
+    dataProvenance: {
+      type: 'object',
+      additionalProperties: false,
+      required: ['label', 'censusYear'],
+      properties: {
+        label: { type: 'string' },
+        censusYear: { type: 'integer', enum: [2021] },
+      },
+    },
   },
 } as const;
 
 export function buildWritingPrompt(
   job: WritingJob,
-  dossiers: readonly Dossier[],
-  municipalProfile?: MunicipalProfile,
+  context: WritingContext,
 ): string {
   const authorizedInput = {
     job,
-    ...(municipalProfile ? { municipalProfile } : {}),
-    dossiers,
+    ...(context.municipalProfile ? { municipalProfile: context.municipalProfile } : {}),
+    dossiers: context.dossiers,
   };
 
-  const municipalInstructions = municipalProfile
-    ? `
-
-Le champ municipalProfile est un objet de données du Recensement de 2021. Garde son provenanceLabel comme libellé de provenance sans inventer d'URL. Les dossiers factuels et la provenance CSV demeurent des sources distinctes.`
-    : '';
+  const pageKindInstructions =
+    job.kind === 'service'
+      ? `Cette page utilise exactement le dossier Perplexity du service. Cite au moins deux URL distinctes présentes dans ce dossier. N'ajoute pas dataProvenance.`
+      : job.kind === 'region' || job.kind === 'city'
+        ? `Aucun dossier Perplexity territorial n'a recherché ce territoire. Utilise uniquement municipalProfile pour les faits territoriaux, garde sources comme tableau vide et recopie sa provenance dans dataProvenance avec exactement label = municipalProfile.provenanceLabel et censusYear = municipalProfile.censusYear. N'invente aucune URL de recensement.`
+        : `Cette page locale combine exactement le dossier Perplexity du service et municipalProfile. Cite au moins deux URL distinctes présentes dans le dossier de service. Recopie aussi la provenance CSV dans dataProvenance avec exactement label = municipalProfile.provenanceLabel et censusYear = municipalProfile.censusYear, sans inventer d'URL de recensement.`;
 
   return `Rédige la page correspondant exactement à ce travail :
 ${JSON.stringify(authorizedInput, null, 2)}
 
 Respecte une longueur de ${job.wordRange.min} à ${job.wordRange.max} mots pour l’introduction, les sections et les FAQ. Les champs id, kind, service et territory doivent reprendre exactement le travail ci-dessus.
-${municipalInstructions}`;
+${pageKindInstructions}`;
 }

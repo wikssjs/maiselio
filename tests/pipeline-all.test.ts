@@ -8,11 +8,11 @@ import { buildResearchJobs, buildWritingJobs } from '../pipeline/domain/jobs';
 import type {
   Dossier,
   GeneratedPageInput,
-  MunicipalProfile,
   ResearchJob,
+  WritingContext,
   WritingJob,
 } from '../pipeline/domain/schema';
-import { getResearchTerritory } from '../pipeline/domain/territories';
+import { getMunicipalProfile } from '../pipeline/domain/municipal-data';
 import { runAll, runAllCli, type RunAllRoots } from '../pipeline/scripts/generate-all';
 
 const temporaryDirectories: string[] = [];
@@ -34,7 +34,6 @@ async function createRoots(): Promise<RunAllRoots> {
 }
 
 function dossierFor(job: ResearchJob): Dossier {
-  const scope = getResearchTerritory(job)?.acceptedGeographies[0] ?? 'Quebec';
   return {
     ...job,
     facts: Array.from({ length: 4 }, (_, index) => ({
@@ -43,12 +42,13 @@ function dossierFor(job: ResearchJob): Dossier {
       sourceUrl: `https://fixture.example/${job.kind}/${job.slug}/${index + 1}`,
       publishedAt: null,
       consultedAt: '2026-08-10',
-      scope,
+      scope: 'Quebec',
     })),
   };
 }
 
 function pageFor(job: WritingJob): GeneratedPageInput {
+  const profile = job.kind === 'service' ? undefined : getMunicipalProfile(job.territory);
   return {
     id: job.id,
     kind: job.kind,
@@ -65,10 +65,14 @@ function pageFor(job: WritingJob): GeneratedPageInput {
       question: `Quelle verification effectuer en priorite ${index + 1}?`,
       answer: 'Il faut confirmer la portee du mandat, les documents requis et les limites du devis avant les travaux.',
     })),
-    sources: [
-      { label: 'Source publique A', url: 'https://fixture.example/source-a', consultedAt: '2026-08-10' },
-      { label: 'Source publique B', url: 'https://fixture.example/source-b', consultedAt: '2026-08-10' },
-    ],
+    sources:
+      job.kind === 'region' || job.kind === 'city'
+        ? []
+        : [
+            { label: 'Source publique A', url: 'https://fixture.example/source-a', consultedAt: '2026-08-10' },
+            { label: 'Source publique B', url: 'https://fixture.example/source-b', consultedAt: '2026-08-10' },
+          ],
+    ...(profile ? { dataProvenance: { label: profile.provenanceLabel, censusYear: profile.censusYear } } : {}),
   } as GeneratedPageInput;
 }
 
@@ -79,9 +83,8 @@ describe('complete content pipeline', () => {
     const write = vi.fn(
       async (
         job: WritingJob,
-        _dossiers: readonly Dossier[],
+        _context: WritingContext,
         _signal?: AbortSignal,
-        _municipalProfile?: MunicipalProfile,
       ) => pageFor(job),
     );
 
@@ -91,22 +94,33 @@ describe('complete content pipeline', () => {
       concurrency: { perplexity: 2, openai: 3 },
     });
 
-    expect(first.research).toEqual({ completed: 15, skipped: 0, failed: 0 });
+    expect(first.research).toEqual({ completed: 4, skipped: 0, failed: 0 });
     expect(first.writing).toEqual({ completed: 31, skipped: 0, failed: 0 });
-    expect(research).toHaveBeenCalledTimes(15);
+    expect(research).toHaveBeenCalledTimes(4);
     expect(write).toHaveBeenCalledTimes(31);
-    expect(write.mock.calls.find(([job]) => job.id === 'service:toiture')?.[3]).toBeUndefined();
-    expect(write.mock.calls.find(([job]) => job.id === 'city:montreal')?.[3]).toMatchObject({
+    expect(write.mock.calls.find(([job]) => job.id === 'service:toiture')?.[1]).toMatchObject({
+      dossiers: [{ id: 'service:toiture' }],
+    });
+    expect(write.mock.calls.find(([job]) => job.id === 'city:montreal')?.[1]).toMatchObject({
+      dossiers: [],
+      municipalProfile: {
       slug: 'montreal',
       censusYear: 2021,
+      },
     });
-    expect(write.mock.calls.find(([job]) => job.id === 'region:montreal-region')?.[3]).toMatchObject({
+    expect(write.mock.calls.find(([job]) => job.id === 'region:montreal-region')?.[1]).toMatchObject({
+      dossiers: [],
+      municipalProfile: {
       slug: 'montreal-region',
       censusYear: 2021,
+      },
     });
-    expect(write.mock.calls.find(([job]) => job.id === 'local:toiture:montreal')?.[3]).toMatchObject({
+    expect(write.mock.calls.find(([job]) => job.id === 'local:toiture:montreal')?.[1]).toMatchObject({
+      dossiers: [{ id: 'service:toiture' }],
+      municipalProfile: {
       slug: 'montreal',
       censusYear: 2021,
+      },
     });
 
     const failingIfCalledClients = {
@@ -119,7 +133,7 @@ describe('complete content pipeline', () => {
       concurrency: { perplexity: 2, openai: 3 },
     });
 
-    expect(second.research).toEqual({ completed: 0, skipped: 15, failed: 0 });
+    expect(second.research).toEqual({ completed: 0, skipped: 4, failed: 0 });
     expect(second.writing).toEqual({ completed: 0, skipped: 31, failed: 0 });
     expect(failingIfCalledClients.perplexity.research).not.toHaveBeenCalled();
     expect(failingIfCalledClients.openai.write).not.toHaveBeenCalled();
@@ -128,7 +142,7 @@ describe('complete content pipeline', () => {
   it('never calls the writer for pages whose required dossier failed', async () => {
     const roots = await createRoots();
     const researchJobs = buildResearchJobs(generationConfig).filter(({ id }) =>
-      ['service:toiture', 'city:montreal'].includes(id),
+      id === 'service:toiture',
     );
     const writingJobs = buildWritingJobs(generationConfig, localPages).filter(({ id }) =>
       ['service:toiture', 'city:montreal', 'local:toiture:montreal'].includes(id),
@@ -157,7 +171,7 @@ describe('complete content pipeline', () => {
       logger: { error: vi.fn() },
     });
 
-    expect(result.research).toEqual({ completed: 1, skipped: 0, failed: 1 });
+    expect(result.research).toEqual({ completed: 0, skipped: 0, failed: 1 });
     expect(result.writing).toEqual({ completed: 1, skipped: 0, failed: 2 });
     expect(write).toHaveBeenCalledOnce();
     expect(write.mock.calls[0]?.[0].id).toBe('city:montreal');
@@ -179,7 +193,7 @@ describe('complete content pipeline', () => {
 
     expect(exitCode).toBe(0);
     expect(logger.info.mock.calls.map(([message]) => message)).toEqual([
-      'Research: 15 completed, 0 skipped, 0 failed',
+      'Research: 4 completed, 0 skipped, 0 failed',
       'Writing: 31 completed, 0 skipped, 0 failed',
     ]);
     expect(logger.error).not.toHaveBeenCalled();

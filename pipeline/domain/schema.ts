@@ -83,6 +83,13 @@ export const pageSourceSchema = z
   })
   .strict();
 
+export const dataProvenanceSchema = z
+  .object({
+    label: z.string().min(2),
+    censusYear: z.literal(2021),
+  })
+  .strict();
+
 const generatedPageFields = {
   id: z.string().min(2),
   title: z.string().min(10),
@@ -90,7 +97,7 @@ const generatedPageFields = {
   intro: z.string().min(20),
   sections: z.array(generatedSectionSchema).min(4),
   faqs: z.array(faqSchema).min(3),
-  sources: z.array(pageSourceSchema).min(2),
+  sources: z.array(pageSourceSchema),
 };
 
 const generatedPageInputSchema = z.discriminatedUnion('kind', [
@@ -100,6 +107,7 @@ const generatedPageInputSchema = z.discriminatedUnion('kind', [
       kind: z.literal('service'),
       service: slugSchema,
       territory: z.null(),
+      dataProvenance: z.never().optional(),
     })
     .strict(),
   z
@@ -108,6 +116,7 @@ const generatedPageInputSchema = z.discriminatedUnion('kind', [
       kind: z.literal('region'),
       service: z.null(),
       territory: slugSchema,
+      dataProvenance: dataProvenanceSchema,
     })
     .strict(),
   z
@@ -116,6 +125,7 @@ const generatedPageInputSchema = z.discriminatedUnion('kind', [
       kind: z.literal('city'),
       service: z.null(),
       territory: slugSchema,
+      dataProvenance: dataProvenanceSchema,
     })
     .strict(),
   z
@@ -124,6 +134,7 @@ const generatedPageInputSchema = z.discriminatedUnion('kind', [
       kind: z.literal('local'),
       service: slugSchema,
       territory: slugSchema,
+      dataProvenance: dataProvenanceSchema,
     })
     .strict(),
 ]);
@@ -232,9 +243,14 @@ export const writingJobSchema = z.discriminatedUnion('kind', [
 export type Fact = z.infer<typeof factSchema>;
 export type Dossier = z.infer<typeof dossierSchema>;
 export type MunicipalProfile = z.infer<typeof municipalProfileSchema>;
+export type DataProvenance = z.infer<typeof dataProvenanceSchema>;
 export type GeneratedPageInput = z.input<typeof generatedPageSchema>;
 export type GeneratedPage = z.output<typeof generatedPageSchema>;
 export type Manifest = z.infer<typeof manifestSchema>;
 export type GenerationConfig = z.infer<typeof generationConfigSchema>;
 export type ResearchJob = z.infer<typeof researchJobSchema>;
 export type WritingJob = z.infer<typeof writingJobSchema>;
+export type WritingContext = {
+  dossiers: readonly Dossier[];
+  municipalProfile?: MunicipalProfile;
+};

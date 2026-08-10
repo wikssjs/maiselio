@@ -181,4 +181,42 @@ describe('generated output scanner', () => {
       expect.stringContaining('services/toiture/index.html: at least two distinct HTTPS source links'),
     ]);
   });
+
+  it('requires plain CSV provenance on generated city and region pages without requiring linked sources', async () => {
+    const prose = Array.from({ length: 1500 }, () => 'mot').join(' ');
+    const root = await fixtureDist({
+      'regions/monteregie/index.html': `<!doctype html><head>${canonical('regions/monteregie/')}</head><body><p data-content-provenance>Statistics Canada Census 2021</p><p>${prose}</p></body>`,
+      'villes/montreal/index.html': `<!doctype html><head>${canonical('villes/montreal/')}</head><body><p>${prose}</p></body>`,
+    });
+    const generatedRoot = join(root, '.generated-fixtures');
+    await mkdir(join(generatedRoot, 'regions'), { recursive: true });
+    await mkdir(join(generatedRoot, 'cities'), { recursive: true });
+    await writeFile(join(generatedRoot, 'regions', 'monteregie.json'), '{}', 'utf8');
+    await writeFile(join(generatedRoot, 'cities', 'montreal.json'), '{}', 'utf8');
+
+    const scanDist = await loadScanDist();
+    const result = await scanDist(root, { generatedRoot });
+
+    expect(result.errors).toEqual([
+      expect.stringContaining('villes/montreal/index.html: Statistics Canada Census 2021 provenance'),
+    ]);
+    expect(result.errors.join('\n')).not.toContain('regions/monteregie/index.html: at least two');
+  });
+
+  it('keeps the linked-source minimum on generated service and local pages', async () => {
+    const prose = Array.from({ length: 1800 }, () => 'mot').join(' ');
+    const root = await fixtureDist({
+      'services/toiture/montreal/index.html': `<!doctype html><head>${canonical('services/toiture/montreal/')}</head><body><a href="/soumission/toiture/">Soumission</a><p data-content-provenance>Statistics Canada Census 2021</p><section data-service-section="sources"><a href="https://www.quebec.ca/habitation-territoire">Une source</a></section><p>${prose}</p></body>`,
+    });
+    const generatedRoot = join(root, '.generated-fixtures');
+    await mkdir(join(generatedRoot, 'local-pages'), { recursive: true });
+    await writeFile(join(generatedRoot, 'local-pages', 'toiture--montreal.json'), '{}', 'utf8');
+
+    const scanDist = await loadScanDist();
+    const result = await scanDist(root, { generatedRoot });
+
+    expect(result.errors).toEqual([
+      expect.stringContaining('services/toiture/montreal/index.html: at least two distinct HTTPS source links'),
+    ]);
+  });
 });

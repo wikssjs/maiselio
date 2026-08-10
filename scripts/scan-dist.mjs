@@ -159,6 +159,14 @@ function sourceHrefs(html) {
   return [...new Set(hrefs)];
 }
 
+function hasCensusProvenance(html) {
+  const rendered = removeNonRenderedContent(html);
+  const hasMarker = startTags(rendered, 'p')
+    .map(attributes)
+    .some((tagAttributes) => tagAttributes.has('data-content-provenance'));
+  return hasMarker && visibleText(rendered).includes('Statistics Canada Census 2021');
+}
+
 async function htmlFiles(root) {
   const entries = await readdir(root, { withFileTypes: true });
   const files = await Promise.all(
@@ -251,8 +259,11 @@ export async function scanDist(root = resolve('dist'), { generatedRoot = resolve
       if (words < minimum) {
         errors.push(`${path}: visible word count ${words} is below generated ${generatedKind} minimum ${minimum}`);
       }
-      if (sourceHrefs(html).length < 2) {
+      if ((generatedKind === 'service' || generatedKind === 'local') && sourceHrefs(html).length < 2) {
         errors.push(`${path}: at least two distinct HTTPS source links are required for generated content`);
+      }
+      if ((generatedKind === 'region' || generatedKind === 'city') && !hasCensusProvenance(html)) {
+        errors.push(`${path}: Statistics Canada Census 2021 provenance is required for generated content`);
       }
     }
   }

@@ -20,20 +20,19 @@ La génération d'images et l'expansion du catalogue ne font pas partie de ce pi
 
 Le pipeline suit deux étapes séparées :
 
-1. Perplexity recherche et structure les faits récents avec leurs sources.
-2. GPT rédige les contenus publiables uniquement à partir des dossiers factuels, des données municipales existantes et des consignes éditoriales.
+1. Perplexity recherche et structure les faits récents des quatre services avec leurs sources exactes.
+2. Les onze profils municipaux et régionaux sont dérivés de façon déterministe du CSV canonique du Recensement 2021.
+3. GPT rédige les contenus publiables à partir du dossier service et/ou du profil territorial requis par le type de page.
 
 Astro ne fait aucun appel API pendant son build. Il lit seulement les fichiers JSON finaux générés par le pipeline.
 
 ## Recherches Perplexity
 
-Le pilote produit environ 15 dossiers factuels réutilisables :
+Le pilote produit exactement 4 dossiers factuels réutilisables :
 
 - 4 dossiers de services;
-- 5 dossiers régionaux;
-- 6 dossiers municipaux.
 
-Une recherche complémentaire service × territoire n'est lancée que lorsqu'une combinaison exige un fait absent des dossiers existants. Cette stratégie évite de repayer la même recherche pour chaque page.
+Il ne lance aucun travail Perplexity `region:*`, `city:*` ou service × territoire. Les 5 régions et 6 villes utilisent leurs profils CSV 2021 versionnés. Cette décision remplace et annule les anciennes mentions de 15 dossiers territoriaux dans le design initial.
 
 Chaque fait sauvegardé comprend :
 
@@ -50,13 +49,14 @@ La recherche utilise au maximum 8 workers Perplexity.
 
 ## Rédaction GPT
 
-GPT produit 31 contenus distincts. Une page locale reçoit :
+GPT produit 31 contenus distincts selon une matrice déterministe :
 
-- le dossier factuel du service;
-- le dossier factuel du territoire;
-- les données municipales déjà disponibles;
-- le schéma JSON correspondant à son type de page;
-- les règles de ton et de prudence de Maiselio.
+- page service : un dossier service, aucun profil municipal;
+- page région : aucun dossier Perplexity, le profil régional CSV;
+- page ville : aucun dossier Perplexity, le profil municipal CSV;
+- page locale : le dossier du service et le profil CSV du territoire.
+
+Chaque travail reçoit aussi le schéma JSON correspondant à son type de page et les règles de ton et de prudence de Maiselio. Une page région ou ville peut donc avoir zéro lien source; elle doit porter l'objet de provenance CSV. Une page service ou locale doit conserver au moins deux URL distinctes présentes dans son dossier service.
 
 GPT ne doit pas compléter une donnée manquante par supposition. Il reste général, reformule prudemment ou omet l'affirmation.
 
@@ -94,7 +94,7 @@ Le volume total prévu est d'environ 35 000 à 48 000 mots uniques.
 
 ## Citations
 
-Les pages affichent une section discrète « Sources et références » en bas. Les sources peuvent aussi être nommées naturellement dans le texte lorsqu'elles renforcent une affirmation réglementaire ou institutionnelle.
+Les pages affichent une section discrète « Sources et références » en bas. Les URL exactes issues d'un dossier Perplexity restent des liens. La provenance CSV `Statistics Canada Census 2021` est rendue comme texte simple, avec `censusYear: 2021`, sans fabriquer de lien vers une page générique de Statistique Canada.
 
 Les identifiants internes, hashes, champs `source_ids`, listes vides et autres métadonnées techniques ne doivent jamais être rendus dans la page.
 
@@ -115,8 +115,6 @@ pipeline/
     generate-all.ts
   research/
     services/
-    regions/
-    cities/
   generated/
     services/
     regions/
@@ -135,7 +133,7 @@ Le manifeste utilise seulement trois états : `pending`, `completed` et `failed`
 - Une relance ignore les sorties `completed` valides.
 - Une erreur API ou JSON marque l'élément `failed` et laisse le reste du lot continuer.
 - Une page insatisfaisante peut être régénérée en supprimant son JSON final puis en relançant la commande ciblée.
-- Le dossier de recherche demeure réutilisable lors d'une nouvelle rédaction.
+- Le dossier service et le profil CSV demeurent réutilisables lors d'une nouvelle rédaction.
 
 Il n'y a pas de boucle automatique de critique ou de réécriture.
 
@@ -155,8 +153,8 @@ La validation ne teste pas les formulaires partenaires, les destinations externe
 ## Séquence d'exécution
 
 1. Configurer les quatre services et les onze territoires pilotes.
-2. Générer les quinze dossiers factuels avec Perplexity.
-3. Examiner rapidement un dossier de chaque type.
+2. Générer les quatre dossiers de services avec Perplexity.
+3. Examiner rapidement les dossiers service et les onze profils CSV versionnés.
 4. Générer un contenu GPT de chaque type de page.
 5. Vérifier ces quatre pages dans Astro.
 6. Générer les 27 contenus restants.

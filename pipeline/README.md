@@ -1,6 +1,6 @@
 # Pipeline de contenu Maiselio
 
-Le pipeline execute la recherche Perplexity, puis la redaction OpenAI. Les dossiers sont ecrits dans `pipeline/research/`, les pages approuvees dans `pipeline/generated/` et les manifests de reprise dans `pipeline/logs/`.
+Le pipeline execute quatre recherches Perplexity de service, puis 31 redactions OpenAI. Les dossiers sont ecrits dans `pipeline/research/services/`, les pages approuvees dans `pipeline/generated/` et les manifests de reprise dans `pipeline/logs/`. Les anciennes entrees territoriales d'un manifest ne creent aucun travail : seul l'inventaire actif des quatre services est parcouru.
 
 ## Donnees municipales canoniques
 
@@ -17,6 +17,8 @@ Les profils municipaux conservent les valeurs 2021 de leur ligne. Pour les regio
 Les parts de maisons individuelles, de logements anterieurs a 1981 et la valeur mediane des logements sont ponderees par les menages inferes. Le revenu median des menages et la navette externe sont ponderes par la population. Les cellules numeriques absentes restent `null` et sont exclues du numerateur et du poids associe; elles ne deviennent jamais zero. Les comptes sont arrondis a l'entier, les densites et pourcentages a une decimale, et les monnaies au dollar.
 
 Les valeurs regionales de revenu et de logement sont des **indicateurs ponderes**, pas des medianes regionales officielles. Le profil transmet `Statistics Canada Census 2021` comme libelle de provenance distinct des sources URL des dossiers. Aucune URL Statistique Canada n'est inventee tant qu'une URL canonique exacte n'est pas configuree.
+
+La matrice d'entree est fixe : service = dossier service; region/ville = profil CSV sans dossier; page locale = dossier service + profil CSV. Les pages region/ville rendent la provenance en texte simple et peuvent avoir zero lien. Les pages service/locales exigent au moins deux URL distinctes du dossier service.
 
 ## Configuration
 
@@ -43,7 +45,7 @@ $env:OPENAI_MODEL = "gpt-5-mini"
 npm.cmd run content:dry-run
 ```
 
-Cette commande utilise uniquement les fixtures versionnees de `pipeline/fixtures/`. Elle ne lit aucune cle API, ne fait aucune requete reseau et supprime ses sorties temporaires. Le resultat attendu est 15 dossiers et 31 pages termines.
+Cette commande utilise uniquement les fixtures versionnees de `pipeline/fixtures/`. Elle ne lit aucune cle API, ne fait aucune requete reseau et supprime ses sorties temporaires. Le resultat attendu est 4 dossiers et 31 pages termines.
 
 ## Pilote sur un seul element
 
@@ -77,7 +79,7 @@ npm.cmd run content:write -- --id service:toiture
 npm.cmd run content:all
 ```
 
-`content:all` lance les 15 recherches avant les 31 redactions et reprend automatiquement les resultats valides. **Cette commande peut depenser des credits API Perplexity et OpenAI.** Les totaux et les identifiants des travaux echoues sont les seules sorties du programme.
+`content:all` lance les 4 recherches de service avant les 31 redactions et reprend automatiquement les resultats valides. **Cette commande peut depenser des credits API Perplexity et OpenAI.** Les totaux et les identifiants des travaux echoues sont les seules sorties du programme.
 
 La construction du site reste locale et non payante :
 

@@ -5,18 +5,12 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { PerplexityClient } from '../pipeline/clients/perplexity';
 import { ManifestStore } from '../pipeline/domain/manifest';
 import { dossierSchema, type Dossier, type ResearchJob } from '../pipeline/domain/schema';
-import { writeJsonAtomic } from '../pipeline/domain/files';
 import { buildResearchPrompt, RESEARCH_SYSTEM_PROMPT } from '../pipeline/prompts/research';
 import { runResearch, runResearchCli, type ResearchRoots } from '../pipeline/scripts/research';
 
 const temporaryDirectories: string[] = [];
 
 const job: ResearchJob = { id: 'service:toiture', kind: 'service', slug: 'toiture' };
-const montrealRegionJob: ResearchJob = {
-  id: 'region:montreal-region',
-  kind: 'region',
-  slug: 'montreal-region',
-};
 const validDossier: Dossier = {
   id: job.id,
   kind: job.kind,
@@ -72,20 +66,6 @@ function perplexityResponse(
   );
 }
 
-function dossierWithScopes(researchJob: ResearchJob, scopes: readonly string[]): Dossier {
-  return {
-    id: researchJob.id,
-    kind: researchJob.kind,
-    slug: researchJob.slug,
-    facts: scopes.map((scope, index) => ({
-      ...validDossier.facts[index % validDossier.facts.length]!,
-      statement: `Fait territorial documenté numéro ${index + 1} pour le dossier de recherche.`,
-      sourceUrl: `https://example.com/territory/source-${index + 1}`,
-      scope,
-    })),
-  };
-}
-
 afterEach(async () => {
   await Promise.all(temporaryDirectories.splice(0).map((directory) => rm(directory, { recursive: true, force: true })));
   vi.restoreAllMocks();
@@ -128,38 +108,6 @@ describe('research runner', () => {
     expect(client.research).toHaveBeenCalledOnce();
   });
 
-  it('regenerates a completed schema-valid dossier whose territorial scopes are stale', async () => {
-    const roots = await createRoots();
-    const output = join(roots.research, 'regions', 'montreal-region.json');
-    const staleDossier = dossierWithScopes(montrealRegionJob, [
-      'Province de Québec',
-      'Québec rural',
-      'Programme RénoRégion',
-      'Canada',
-    ]);
-    await writeJsonAtomic(output, staleDossier);
-    const store = await ManifestStore.open(roots.manifest);
-    await store.set(montrealRegionJob.id, { status: 'completed', updatedAt: new Date().toISOString() });
-    const refreshedDossier = dossierWithScopes(montrealRegionJob, [
-      'Région administrative de Montréal',
-      'Agglomération de Montréal',
-      'Île de Montréal',
-      'Montréal (06)',
-    ]);
-    const client = { research: vi.fn().mockResolvedValue(refreshedDossier) };
-
-    const summary = await runResearch({
-      jobs: [montrealRegionJob],
-      client,
-      concurrency: 1,
-      force: false,
-      roots,
-    });
-
-    expect(summary).toEqual({ completed: 1, skipped: 0, failed: 0 });
-    expect(client.research).toHaveBeenCalledOnce();
-  });
-
   it('rejects and does not persist a dossier with fewer than four facts', async () => {
     const roots = await createRoots();
     const invalidDossier = { ...validDossier, facts: validDossier.facts.slice(0, 3) };
@@ -174,7 +122,7 @@ describe('research runner', () => {
 
   it('marks a failed request and continues the batch', async () => {
     const roots = await createRoots();
-    const secondJob: ResearchJob = { id: 'city:montreal', kind: 'city', slug: 'montreal' };
+    const secondJob: ResearchJob = { id: 'service:thermopompe', kind: 'service', slug: 'thermopompe' };
     const client = {
       research: vi.fn(async (currentJob: ResearchJob) => {
         if (currentJob.id === job.id) throw new Error('request unavailable');
@@ -504,71 +452,6 @@ describe('Perplexity HTTP client', () => {
     await expect(client.research(job)).rejects.toThrow(`Perplexity request timed out for job "${job.id}".`);
   });
 
-  it('rejects a regional dossier whose facts are entirely provincial or rural', async () => {
-    const dossier = dossierWithScopes(montrealRegionJob, [
-      'Province de Québec',
-      'Québec rural',
-      'Programme RénoRégion',
-      'Canada',
-    ]);
-    const fetchImpl = vi.fn().mockResolvedValue(perplexityResponse(JSON.stringify(dossier)));
-    const client = new PerplexityClient({ apiKey: 'test-key', fetchImpl });
-
-    await expect(client.research(montrealRegionJob)).rejects.toThrow(
-      /territorial_scope:(?:excluded_geography|insufficient_accepted_geography)/i,
-    );
-  });
-
-  it('rejects a Montreal administrative-region dossier with any non-06 scope', async () => {
-    const dossier = dossierWithScopes(montrealRegionJob, [
-      'agglomeration de montreal',
-      'ILE DE MONTRÉAL',
-      'Province de Québec',
-      'Canada',
-    ]);
-    const fetchImpl = vi.fn().mockResolvedValue(perplexityResponse(JSON.stringify(dossier)));
-    const client = new PerplexityClient({ apiKey: 'test-key', fetchImpl });
-
-    await expect(client.research(montrealRegionJob)).rejects.toThrow(
-      /territorial_scope:insufficient_accepted_geography:2\/4/i,
-    );
-  });
-
-  it('accepts a Montreal administrative-region dossier when every scope anchors region 06', async () => {
-    const dossier = dossierWithScopes(montrealRegionJob, [
-      'Région administrative de Montréal',
-      'MONTRÉAL (06)',
-      'Île de Montréal',
-      'Agglomération de Montréal',
-    ]);
-    const fetchImpl = vi.fn().mockResolvedValue(perplexityResponse(JSON.stringify(dossier)));
-    const client = new PerplexityClient({ apiKey: 'test-key', fetchImpl });
-
-    await expect(client.research(montrealRegionJob)).resolves.toEqual(dossier);
-  });
-
-  it('rejects one excluded geography even when all other scopes are accepted', async () => {
-    const dossier = dossierWithScopes(montrealRegionJob, [
-      'Région administrative de Montréal',
-      'Agglomération de Montréal',
-      'Île de Montréal',
-      'Communauté métropolitaine de Montréal',
-    ]);
-    const rawExcludedScope = dossier.facts[3]!.scope;
-    const fetchImpl = vi.fn().mockResolvedValue(perplexityResponse(JSON.stringify(dossier)));
-    const client = new PerplexityClient({ apiKey: 'test-key', fetchImpl });
-
-    let received: unknown;
-    try {
-      await client.research(montrealRegionJob);
-    } catch (error) {
-      received = error;
-    }
-
-    expect(received).toBeInstanceOf(Error);
-    expect((received as Error).message).toContain('territorial_scope:excluded_geography');
-    expect((received as Error).message).not.toContain(rawExcludedScope);
-  });
 });
 
 describe('research prompts', () => {
@@ -577,16 +460,6 @@ describe('research prompts', () => {
       job: { id: 'service:toiture', kind: 'service', slug: 'toiture' },
       role: /dossier de service réutilisable/i,
       required: [/réglementation/i, /prix/i, /facteurs de coût/i, /climat/i, /matériaux/i, /aides/i, /conseils/i],
-    },
-    {
-      job: { id: 'region:montreal-region', kind: 'region', slug: 'montreal-region' },
-      role: /dossier régional réutilisable/i,
-      required: [/climat officiel/i, /géographie/i, /municipalités/i, /statistiques.*construction.*permis/is],
-    },
-    {
-      job: { id: 'city:montreal', kind: 'city', slug: 'montreal' },
-      role: /dossier municipal réutilisable/i,
-      required: [/climat officiel/i, /géographie/i, /municipalités/i, /statistiques.*construction.*permis/is],
     },
   ];
 
@@ -607,21 +480,6 @@ describe('research prompts', () => {
     required.forEach((pattern) => expect(prompt).toMatch(pattern));
   });
 
-  it.each(cases.filter(({ job }) => job.kind !== 'service'))(
-    'limits $job.kind research to stable territorial facts',
-    ({ job }) => {
-      const prompt = buildResearchPrompt(job);
-
-      expect(prompt).toMatch(/données territoriales stables/i);
-      expect(prompt).toMatch(/interdit.*prix de service/is);
-      expect(prompt).toMatch(/interdit.*programmes.*aides/is);
-      expect(prompt).toMatch(/interdit.*exigences de permis.*règlements techniques/is);
-      expect(prompt).toMatch(/interdit.*distances.*bruit.*emplacement.*appareils/is);
-      expect(prompt).toMatch(/interdit.*règle.*arrondissement/is);
-      expect(prompt).toMatch(/dossier de service.*ou.*omise/is);
-    },
-  );
-
   it('keeps service-specific regulation and homeowner guidance in service research', () => {
     const prompt = buildResearchPrompt({ id: 'service:toiture', kind: 'service', slug: 'toiture' });
 
@@ -633,7 +491,7 @@ describe('research prompts', () => {
   });
 
   it('requires exact visible publication dates and atomic facts', () => {
-    const userPrompt = buildResearchPrompt(montrealRegionJob);
+    const userPrompt = buildResearchPrompt(job);
     const prompt = `${RESEARCH_SYSTEM_PROMPT}\n${userPrompt}`;
 
     expect(prompt).toMatch(/publishedAt.*date exacte.*publication.*mise à jour/is);
@@ -644,24 +502,11 @@ describe('research prompts', () => {
   });
 
   it('forbids encyclopedia and secondary-summary sourcing', () => {
-    const prompt = `${RESEARCH_SYSTEM_PROMPT}\n${buildResearchPrompt(montrealRegionJob)}`;
+    const prompt = `${RESEARCH_SYSTEM_PROMPT}\n${buildResearchPrompt(job)}`;
 
     expect(prompt).toMatch(/interdit.*Wikipedia.*Wikidata.*encyclopédies.*agrégateurs.*résumés secondaires/is);
-    expect(prompt).toMatch(/sources primaires officielles/is);
-    expect(prompt).toMatch(/statcan\.gc\.ca/i);
-    expect(prompt).toMatch(/gouvernements.*municipalités.*organismes régionaux officiels.*organismes officiels/is);
-    expect(prompt).toMatch(/absence totale.*justifi/is);
-    expect(prompt).toMatch(/mieux.*omettre/is);
+    expect(prompt).toMatch(/prioritize primary sources/i);
   });
-
-  it.each([montrealRegionJob, { id: 'city:montreal', kind: 'city', slug: 'montreal' } as ResearchJob])(
-    'forbids portal-interface meta-facts in $kind research',
-    (territorialJob) => {
-      expect(buildResearchPrompt(territorialJob)).toMatch(
-        /interdit.*méta-faits.*navigation.*interface.*recherche.*portail.*caractéristiques du territoire/is,
-      );
-    },
-  );
 
   it.each(cases)('requires directly supported atomic facts for $job.kind research', ({ job }) => {
     const prompt = buildResearchPrompt(job);
@@ -677,61 +522,6 @@ describe('research prompts', () => {
     expect(prompt).toMatch(/ne mêle.*donnée sourcée.*recommandation.*inférence/is);
   });
 
-  it('anchors Montreal regional research to configured accepted and excluded geographies', () => {
-    const prompt = buildResearchPrompt(montrealRegionJob);
-
-    expect(prompt).toContain('Région de Montréal');
-    expect(prompt).toContain('Région administrative de Montréal');
-    expect(prompt).toContain('Montréal (06)');
-    expect(prompt).toContain('Agglomération de Montréal');
-    expect(prompt).toContain('Île de Montréal');
-    expect(prompt).toContain('Région métropolitaine de Montréal');
-    expect(prompt).toContain('RMR de Montréal');
-    expect(prompt).toContain('Communauté métropolitaine de Montréal');
-    expect(prompt).toContain('Grand Montréal');
-    expect(prompt).toContain('Couronne Nord');
-    expect(prompt).toContain('Couronne Sud');
-    expect(prompt).toContain('Laval');
-    expect(prompt).toContain('Longueuil');
-    expect(prompt).toMatch(/chaque fact.*scope.*géograph.*acceptée/i);
-  });
-
-  it('distinguishes Montreal administrative region 06 from metropolitan geographies', () => {
-    const prompt = buildResearchPrompt(montrealRegionJob);
-    const otherPrompt = buildResearchPrompt({ id: 'region:monteregie', kind: 'region', slug: 'monteregie' });
-
-    expect(prompt).toContain(
-      "Ce dossier représente exclusivement la région administrative de Montréal (06), cohérente avec l'île et l'agglomération de Montréal lorsqu'elles correspondent à la regadm 06. Ne jamais l'interchanger avec la CMM, la RMR, la région métropolitaine, le Grand Montréal, les couronnes Nord/Sud ni inclure une municipalité hors de la région administrative 06.",
-    );
-    expect(prompt).toContain(
-      "Pour tout fait climatique, le statement doit nommer une station d'Environnement et Changement climatique Canada (ECCC) située dans la région administrative de Montréal (06) — par exemple Montréal-Pierre Elliott Trudeau/Dorval ou Montréal McTavish lorsque la source l'appuie — et inclure une mesure locale concrète ainsi que sa période de référence. Une méthodologie ou définition nationale sans station, mesure et période locales est interdite comme fait territorial. Cette guidance ne fournit aucune valeur climatique; recopier uniquement la mesure sourcée.",
-    );
-    expect(prompt).toMatch(/région administrative de Montréal.*06.*regadm 06/is);
-    expect(prompt).toMatch(/ne jamais.*interchanger.*CMM.*RMR.*région métropolitaine.*Grand Montréal/is);
-    expect(prompt).toMatch(/couronnes Nord\/Sud.*municipalité hors.*région administrative 06/is);
-    expect(prompt).not.toMatch(/cinq secteurs officiels|réduire à trois/i);
-    expect(prompt).not.toMatch(/stations des Laurentides/i);
-    expect(prompt).toMatch(/fait climatique.*statement.*station.*ECCC.*région administrative de Montréal.*06/is);
-    expect(prompt).toMatch(/Montréal-Pierre Elliott Trudeau\/Dorval.*Montréal McTavish/is);
-    expect(prompt).toMatch(/mesure locale concrète.*période de référence/is);
-    expect(prompt).toMatch(/méthodologie.*définition nationale.*interdite.*fait territorial/is);
-    expect(prompt).toMatch(/aucune valeur climatique.*mesure sourcée/is);
-    expect(otherPrompt).not.toMatch(/regadm 06|CMM.*RMR|Mirabel/i);
-  });
-
-  it('renders only the Montreal city climate-station guidance verbatim', () => {
-    const prompt = buildResearchPrompt({ id: 'city:montreal', kind: 'city', slug: 'montreal' });
-    const otherPrompt = buildResearchPrompt({ id: 'city:laval', kind: 'city', slug: 'laval' });
-
-    expect(prompt).toContain(
-      "Pour le climat, utiliser uniquement des stations représentatives de la Ville, de l'île ou de l'agglomération de Montréal; exclure explicitement Mirabel et toute station des Laurentides; nommer le scope exact de la station et de sa localité.",
-    );
-    expect(prompt).toMatch(/climat.*stations.*Ville.*île.*agglomération de Montréal/is);
-    expect(prompt).toMatch(/exclure explicitement Mirabel.*station.*Laurentides/is);
-    expect(prompt).toMatch(/scope exact.*station.*localité/is);
-    expect(prompt).not.toMatch(/regadm 06|CMM.*RMR/i);
-    expect(otherPrompt).not.toMatch(/Mirabel|stations des Laurentides|regadm 06/i);
-  });
 });
 
 describe('research source URLs', () => {

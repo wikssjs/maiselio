@@ -123,7 +123,7 @@ const serviceLinks = services.map((service) => {
     </div>
   </section>
 
-  {generatedContent && <SourceList sources={generatedContent.sources} />}
+  {generatedContent && <SourceList sources={generatedContent.sources} dataProvenance={generatedContent.dataProvenance} />}
 
   {
     generatedContent && (

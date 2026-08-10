@@ -30,6 +30,11 @@ never reads a stale or concurrently rebuilt `dist/` directory.
 
 ## Factual research pipeline
 
+Perplexity researches exactly the four service dossiers; the five region and six
+city contexts come from deterministic Census 2021 CSV profiles. Service and local
+pages require dossier-backed links, while city and region pages render plain CSV
+provenance without fabricating a Statistics Canada URL.
+
 Perplexity factual dossiers use `sonar-deep-research` by default. This model costs
 more than standard Sonar models and a research request can take several minutes,
 so the default timeout is ten minutes. Operators may override the model with

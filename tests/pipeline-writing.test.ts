@@ -4,8 +4,8 @@ import { join } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { OpenAIWriter } from '../pipeline/clients/openai';
 import { validateGeneratedPage, type PageValidationLimits } from '../pipeline/domain/validate-page';
-import type { Dossier, GeneratedPageInput, WritingJob } from '../pipeline/domain/schema';
-import { getResearchTerritory } from '../pipeline/domain/territories';
+import { getMunicipalProfile } from '../pipeline/domain/municipal-data';
+import type { Dossier, GeneratedPageInput, WritingContext, WritingJob } from '../pipeline/domain/schema';
 import {
   runWriting,
   runWritingCli,
@@ -41,6 +41,7 @@ const localJob: WritingJob = {
 const limits: PageValidationLimits = { min: 40, max: 500 };
 
 function makePage(job: WritingJob, suffix = ''): GeneratedPageInput {
+  const municipalProfile = job.kind === 'service' ? undefined : getMunicipalProfile(job.territory);
   return {
     id: job.id,
     kind: job.kind,
@@ -57,15 +58,20 @@ function makePage(job: WritingJob, suffix = ''): GeneratedPageInput {
       question: `Quelle vérification effectuer en priorité ${index + 1}?`,
       answer: 'Il faut confirmer la portée du mandat, les documents requis et les limites du devis avant le début des travaux.',
     })),
-    sources: [
-      { label: 'Source publique 1', url: 'https://example.com/toiture/1', consultedAt: '2026-08-10' },
-      { label: 'Source publique 2', url: 'https://example.com/toiture/2', consultedAt: '2026-08-10' },
-    ],
+    sources:
+      job.kind === 'region' || job.kind === 'city'
+        ? []
+        : [
+            { label: 'Source publique 1', url: 'https://example.com/toiture/1', consultedAt: '2026-08-10' },
+            { label: 'Source publique 2', url: 'https://example.com/toiture/2', consultedAt: '2026-08-10' },
+          ],
+    ...(municipalProfile
+      ? { dataProvenance: { label: municipalProfile.provenanceLabel, censusYear: municipalProfile.censusYear } }
+      : {}),
   } as GeneratedPageInput;
 }
 
 function makeDossier(kind: Dossier['kind'], slug: string): Dossier {
-  const scope = getResearchTerritory({ id: `${kind}:${slug}`, kind, slug })?.acceptedGeographies[0] ?? 'Québec';
   return {
     id: `${kind}:${slug}`,
     kind,
@@ -76,7 +82,7 @@ function makeDossier(kind: Dossier['kind'], slug: string): Dossier {
       sourceUrl: `https://example.com/${slug}/${index + 1}`,
       publishedAt: null,
       consultedAt: '2026-08-10',
-      scope,
+      scope: 'Québec',
     })),
   };
 }
@@ -219,6 +225,45 @@ describe('generated page validation', () => {
     ).toThrow(/distinct sources/i);
   });
 
+  it.each([cityJob, { ...cityJob, id: 'region:monteregie', kind: 'region', territory: 'monteregie' } as WritingJob])(
+    'accepts $kind content with CSV provenance and zero linked sources',
+    (job) => {
+      expect(validateGeneratedPage(makePage(job), job, limits)).toMatchObject({ sources: [], dataProvenance: {
+        label: 'Statistics Canada Census 2021', censusYear: 2021,
+      } });
+    },
+  );
+
+  it.each([cityJob, { ...cityJob, id: 'region:monteregie', kind: 'region', territory: 'monteregie' } as WritingJob])(
+    'rejects $kind content without CSV provenance',
+    (job) => {
+      const { dataProvenance: _omitted, ...candidate } = makePage(job) as GeneratedPageInput & { dataProvenance?: unknown };
+      expect(() => validateGeneratedPage(candidate, job, limits)).toThrow(/provenance/i);
+    },
+  );
+
+  it('does not require CSV provenance on service pages', () => {
+    expect(validateGeneratedPage(makePage(serviceJob), serviceJob, limits).dataProvenance).toBeUndefined();
+  });
+
+  it('rejects extra fields in the strict CSV provenance object', () => {
+    const page = makePage(cityJob);
+    expect(() =>
+      validateGeneratedPage(
+        { ...page, dataProvenance: { ...page.dataProvenance!, url: 'https://www.statcan.gc.ca/' } },
+        cityJob,
+        limits,
+      ),
+    ).toThrow(/unrecognized|provenance/i);
+  });
+
+  it.each([serviceJob, localJob])('rejects $kind content with fewer than two dossier-backed links', (job) => {
+    const page = makePage(job);
+    expect(() => validateGeneratedPage({ ...page, sources: page.sources.slice(0, 1) }, job, limits)).toThrow(
+      /at least two sources/i,
+    );
+  });
+
   it('rejects duplicate section headings', () => {
     const page = makePage(serviceJob);
     const sections = [...page.sections];
@@ -259,7 +304,7 @@ describe('OpenAI Responses writer', () => {
     const fetchImpl = vi.fn().mockResolvedValue(openAIResponse(makePage(serviceJob)));
     const writer = new OpenAIWriter({ apiKey: 'test-key', model: 'gpt-5-mini', fetchImpl });
 
-    const page = await writer.write(serviceJob, [makeDossier('service', 'toiture')]);
+    const page = await writer.write(serviceJob, { dossiers: [makeDossier('service', 'toiture')] });
 
     expect(page.wordCount).toBeGreaterThanOrEqual(serviceJob.wordRange.min);
     const request = fetchImpl.mock.calls[0]?.[1] as RequestInit;
@@ -280,13 +325,13 @@ describe('OpenAI Responses writer', () => {
   it('rejects malformed and model-supplied derived output before returning it', async () => {
     const malformedFetch = vi.fn().mockResolvedValue(openAIResponse({ message: 'pas une page' }));
     const malformedWriter = new OpenAIWriter({ apiKey: 'test-key', fetchImpl: malformedFetch });
-    await expect(malformedWriter.write(serviceJob, [makeDossier('service', 'toiture')])).rejects.toThrow(
+    await expect(malformedWriter.write(serviceJob, { dossiers: [makeDossier('service', 'toiture')] })).rejects.toThrow(
       /invalid generated page/i,
     );
 
     const countedFetch = vi.fn().mockResolvedValue(openAIResponse({ ...makePage(serviceJob), wordCount: 1 }));
     const countedWriter = new OpenAIWriter({ apiKey: 'test-key', fetchImpl: countedFetch });
-    await expect(countedWriter.write(serviceJob, [makeDossier('service', 'toiture')])).rejects.toThrow(
+    await expect(countedWriter.write(serviceJob, { dossiers: [makeDossier('service', 'toiture')] })).rejects.toThrow(
       /invalid generated page/i,
     );
   });
@@ -301,7 +346,38 @@ describe('OpenAI Responses writer', () => {
     const fetchImpl = vi.fn().mockResolvedValue(openAIResponse(candidate));
     const writer = new OpenAIWriter({ apiKey: 'test-key', fetchImpl });
 
-    await expect(writer.write(serviceJob, [makeDossier('service', 'toiture')])).rejects.toThrow(/supplied dossiers/i);
+    await expect(writer.write(serviceJob, { dossiers: [makeDossier('service', 'toiture')] })).rejects.toThrow(/supplied dossiers/i);
+  });
+
+  it.each([cityJob, { ...cityJob, id: 'region:monteregie', kind: 'region', territory: 'monteregie' } as WritingJob])(
+    'sends $kind profile provenance without claiming Perplexity researched the territory',
+    async (job) => {
+      const profile = getMunicipalProfile(job.territory!)!;
+      const fetchImpl = vi.fn().mockResolvedValue(openAIResponse(makePage(job)));
+      const writer = new OpenAIWriter({ apiKey: 'test-key', fetchImpl });
+
+      await writer.write(job, { dossiers: [], municipalProfile: profile });
+
+      const body = JSON.parse(String((fetchImpl.mock.calls[0]?.[1] as RequestInit).body));
+      const prompt = JSON.stringify(body.input);
+      expect(prompt).toContain('municipalProfile');
+      expect(prompt).toContain('Statistics Canada Census 2021');
+      expect(prompt).toMatch(/aucun dossier Perplexity territorial/i);
+      expect(prompt).toMatch(/sources.*tableau vide/i);
+    },
+  );
+
+  it('sends a local page exactly one service dossier and its matching municipal profile', async () => {
+    const profile = getMunicipalProfile('montreal')!;
+    const fetchImpl = vi.fn().mockResolvedValue(openAIResponse(makePage(localJob)));
+    const writer = new OpenAIWriter({ apiKey: 'test-key', fetchImpl });
+
+    await writer.write(localJob, { dossiers: [makeDossier('service', 'toiture')], municipalProfile: profile });
+
+    const prompt = JSON.stringify(JSON.parse(String((fetchImpl.mock.calls[0]?.[1] as RequestInit).body)).input);
+    expect(prompt).toContain('service:toiture');
+    expect(prompt).toContain('municipalProfile');
+    expect(prompt).toContain('Statistics Canada Census 2021');
   });
 });
 
@@ -316,16 +392,13 @@ describe('writing runner', () => {
       wordRange: limits,
     };
     const jobs = [serviceJob, regionJob, cityJob, localJob];
-    await Promise.all([
-      writeDossier(roots, makeDossier('service', 'toiture')),
-      writeDossier(roots, makeDossier('region', 'monteregie')),
-      writeDossier(roots, makeDossier('city', 'montreal')),
-    ]);
+    await writeDossier(roots, makeDossier('service', 'toiture'));
     const writer = {
-      write: vi.fn(async (job: WritingJob, dossiers: readonly Dossier[]) => {
-        expect(dossiers.map(({ id }) => id)).toEqual(
-          job.kind === 'local' ? ['service:toiture', 'city:montreal'] : [job.id],
+      write: vi.fn(async (job: WritingJob, context: WritingContext) => {
+        expect(context.dossiers.map(({ id }) => id)).toEqual(
+          job.kind === 'region' || job.kind === 'city' ? [] : ['service:toiture'],
         );
+        expect(context.municipalProfile?.slug).toBe(job.kind === 'service' ? undefined : job.territory);
         return validateGeneratedPage(makePage(job, job.id), job, job.wordRange);
       }),
     };
@@ -354,25 +427,25 @@ describe('writing runner', () => {
     expect(manifest[localJob.id].error).toMatch(/missing dossier/i);
   });
 
-  it('rejects a persisted city dossier with invalid territorial scopes before calling OpenAI', async () => {
+  it('calls city writing with zero dossiers and the canonical profile even when no territorial research exists', async () => {
     const roots = await createRoots();
-    const staleDossier = makeDossier('city', 'montreal');
-    staleDossier.facts = staleDossier.facts.map((fact) => ({ ...fact, scope: 'Province de Québec' }));
-    await writeDossier(roots, staleDossier);
-    const writer = { write: vi.fn() };
+    const writer = {
+      write: vi.fn(async (job: WritingJob, context: WritingContext) => {
+        expect(context.dossiers).toEqual([]);
+        expect(context.municipalProfile).toMatchObject({ slug: 'montreal', censusYear: 2021 });
+        return validateGeneratedPage(makePage(job), job, limits);
+      }),
+    };
 
     const summary = await runWriting({ jobs: [cityJob], writer, concurrency: 1, force: false, roots });
 
-    expect(summary).toEqual({ completed: 0, skipped: 0, failed: 1 });
-    expect(writer.write).not.toHaveBeenCalled();
-    const manifest = JSON.parse(await readFile(roots.manifest, 'utf8'));
-    expect(manifest[cityJob.id].error).toMatch(/invalid dossier/i);
+    expect(summary).toEqual({ completed: 1, skipped: 0, failed: 0 });
+    expect(writer.write).toHaveBeenCalledOnce();
   });
 
   it('does not reserve a batch signature for a rejected writer result', async () => {
     const roots = await createRoots();
     await writeDossier(roots, makeDossier('service', 'toiture'));
-    await writeDossier(roots, makeDossier('city', 'montreal'));
     const sharedTitle = makePage(serviceJob).title;
     const sharedIntro = makePage(serviceJob).intro;
     const writer = {
@@ -432,7 +505,6 @@ describe('writing CLI', () => {
     expect(clientFactory).not.toHaveBeenCalled();
 
     await writeDossier(roots, makeDossier('service', 'toiture'));
-    await writeDossier(roots, makeDossier('city', 'montreal'));
     const write = vi.fn(async () => validateGeneratedPage(makePage(localJob), localJob, limits));
     const targetedFactory = vi.fn(() => ({ write }));
     const exitCode = await runWritingCli({

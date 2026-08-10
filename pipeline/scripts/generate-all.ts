@@ -10,7 +10,6 @@ import { OpenAIWriter } from '../clients/openai';
 import { PerplexityClient } from '../clients/perplexity';
 import { buildResearchJobs, buildWritingJobs } from '../domain/jobs';
 import { manifestSchema, type ResearchJob, type WritingJob } from '../domain/schema';
-import { getResearchTerritory } from '../domain/territories';
 import {
   defaultResearchRoots,
   resolvePerplexityTimeoutMs,
@@ -97,12 +96,12 @@ export async function runAll({
   const writing = await runWriting({
     jobs: jobs.writing,
     writer: {
-      async write(job, dossiers, signal, municipalProfile) {
-        const failedDossier = dossiers.find(({ id }) => failedDossiers.has(id));
+      async write(job, context, signal) {
+        const failedDossier = context.dossiers.find(({ id }) => failedDossiers.has(id));
         if (failedDossier) {
           throw new Error(`Invalid dossier "${failedDossier.id}" for writing job "${job.id}".`);
         }
-        return clients.openai.write(job, dossiers, signal, municipalProfile);
+        return clients.openai.write(job, context, signal);
       },
     },
     concurrency: concurrency.openai,
@@ -118,7 +117,6 @@ function fixtureClients(): RunAllClients {
   return {
     perplexity: {
       async research(job) {
-        const scope = getResearchTerritory(job)?.acceptedGeographies[0];
         return {
           id: job.id,
           kind: job.kind,
@@ -127,13 +125,12 @@ function fixtureClients(): RunAllClients {
             ...fact,
             statement: `${fact.statement} Dossier ${job.id}.`,
             consultedAt: researchFixture.consultedAt,
-            ...(scope ? { scope } : {}),
           })),
         };
       },
     },
     openai: {
-      async write(job) {
+      async write(job, context) {
         return {
           id: job.id,
           kind: job.kind,
@@ -150,7 +147,15 @@ function fixtureClients(): RunAllClients {
             body: section.body,
           })),
           faqs: generatedFixture.faqs,
-          sources: generatedFixture.sources,
+          sources: job.kind === 'region' || job.kind === 'city' ? [] : generatedFixture.sources,
+          ...(context.municipalProfile
+            ? {
+                dataProvenance: {
+                  label: context.municipalProfile.provenanceLabel,
+                  censusYear: context.municipalProfile.censusYear,
+                },
+              }
+            : {}),
         };
       },
     },

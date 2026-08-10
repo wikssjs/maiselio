@@ -2,7 +2,6 @@ import { readFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import generationConfig from '../config/generation.json';
-import territories from '../config/territories.json';
 import localPages from '../../src/content/local-pages.json';
 import { OpenAIWriter, OpenAIWriterError, type OpenAIWriterOptions } from '../clients/openai';
 import { writeJsonAtomic } from '../domain/files';
@@ -10,8 +9,14 @@ import { buildWritingJobs } from '../domain/jobs';
 import { ManifestStore } from '../domain/manifest';
 import { getMunicipalProfile } from '../domain/municipal-data';
 import { runPool } from '../domain/pool';
-import { dossierSchema, type Dossier, type GeneratedPage, type MunicipalProfile, type WritingJob } from '../domain/schema';
-import { territorialScopeReason } from '../domain/territories';
+import {
+  dossierSchema,
+  type Dossier,
+  type GeneratedPage,
+  type MunicipalProfile,
+  type WritingContext,
+  type WritingJob,
+} from '../domain/schema';
 import {
   claimGeneratedPageSignature,
   generatedPageSignature,
@@ -32,12 +37,7 @@ export type RunSummary = {
 };
 
 export type WritingClient = {
-  write(
-    job: WritingJob,
-    dossiers: readonly Dossier[],
-    signal?: AbortSignal,
-    municipalProfile?: MunicipalProfile,
-  ): Promise<unknown>;
+  write(job: WritingJob, context: WritingContext, signal?: AbortSignal): Promise<unknown>;
 };
 
 type ErrorLogger = {
@@ -60,11 +60,11 @@ export const defaultWritingRoots: WritingRoots = {
   manifest: join(projectRoot, 'pipeline', 'logs', 'writing-manifest.json'),
 };
 
-const regionSlugs = new Set<string>(territories.regions.map(({ slug }) => slug));
-const citySlugs = new Set<string>(territories.cities.map(({ slug }) => slug));
-
 export function municipalProfileForWritingJob(job: WritingJob): MunicipalProfile | undefined {
-  return job.kind === 'service' ? undefined : getMunicipalProfile(job.territory);
+  if (job.kind === 'service') return undefined;
+  const profile = getMunicipalProfile(job.territory);
+  if (!profile) throw new Error(`Missing municipal profile "${job.territory}" for writing job "${job.id}".`);
+  return profile;
 }
 
 function generatedOutputPath(roots: WritingRoots, job: WritingJob): string {
@@ -83,19 +83,8 @@ function dossierReference(roots: WritingRoots, kind: Dossier['kind'], slug: stri
 
 function requiredDossierReferences(roots: WritingRoots, job: WritingJob): DossierReference[] {
   if (job.kind === 'service') return [dossierReference(roots, 'service', job.service)];
-  if (job.kind === 'region') return [dossierReference(roots, 'region', job.territory)];
-  if (job.kind === 'city') return [dossierReference(roots, 'city', job.territory)];
-
-  const territoryKind = citySlugs.has(job.territory)
-    ? 'city'
-    : regionSlugs.has(job.territory)
-      ? 'region'
-      : undefined;
-  if (!territoryKind) throw new Error(`Missing dossier mapping for territory "${job.territory}".`);
-  return [
-    dossierReference(roots, 'service', job.service),
-    dossierReference(roots, territoryKind, job.territory),
-  ];
+  if (job.kind === 'region' || job.kind === 'city') return [];
+  return [dossierReference(roots, 'service', job.service)];
 }
 
 async function loadRequiredDossiers(roots: WritingRoots, job: WritingJob): Promise<Dossier[]> {
@@ -115,12 +104,7 @@ async function loadRequiredDossiers(roots: WritingRoots, job: WritingJob): Promi
       !parsed.success ||
       parsed.data.id !== reference.id ||
       parsed.data.kind !== reference.kind ||
-      parsed.data.slug !== reference.slug ||
-      territorialScopeReason(parsed.data, {
-        id: reference.id,
-        kind: reference.kind,
-        slug: reference.slug,
-      }) !== undefined
+      parsed.data.slug !== reference.slug
     ) {
       throw new Error(`Invalid dossier "${reference.id}" for writing job "${job.id}".`);
     }
@@ -146,7 +130,7 @@ async function completedValidPage(
 
 function safeErrorMessage(job: WritingJob, error: unknown): string {
   if (error instanceof OpenAIWriterError) return error.message;
-  if (error instanceof Error && /^(Missing|Invalid) dossier\b/.test(error.message)) return error.message;
+  if (error instanceof Error && /^(Missing|Invalid) (?:dossier|municipal profile)\b/.test(error.message)) return error.message;
   return `Writing failed for job "${job.id}".`;
 }
 
@@ -194,7 +178,11 @@ export async function runWriting({
     try {
       await store.set(job.id, { status: 'pending', updatedAt: new Date().toISOString() });
       const dossiers = await loadRequiredDossiers(roots, job);
-      const candidate = await writer.write(job, dossiers, undefined, municipalProfileForWritingJob(job));
+      const municipalProfile = municipalProfileForWritingJob(job);
+      const candidate = await writer.write(job, {
+        dossiers,
+        ...(municipalProfile ? { municipalProfile } : {}),
+      });
       const page = validateWriterOutput(candidate, job, { ...job.wordRange, signatures });
       claimedSignature = generatedPageSignature(page);
       await writeJsonAtomic(generatedOutputPath(roots, job), page);

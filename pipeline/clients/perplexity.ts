@@ -1,7 +1,6 @@
 import { z } from 'zod';
 import { buildResearchPrompt, RESEARCH_SYSTEM_PROMPT } from '../prompts/research';
 import { dossierSchema, type Dossier, type ResearchJob } from '../domain/schema';
-import { territorialScopeReason } from '../domain/territories';
 
 const DEFAULT_ENDPOINT = 'https://api.perplexity.ai/chat/completions';
 const DEFAULT_MODEL = 'sonar-deep-research';
@@ -228,13 +227,6 @@ export class PerplexityClient {
     if (groundingReason) {
       throw new PerplexityClientError(
         `Perplexity returned an ungrounded source for research "${job.id}" (${groundingReason}).`,
-      );
-    }
-
-    const scopeReason = territorialScopeReason(dossier, job);
-    if (scopeReason) {
-      throw new PerplexityClientError(
-        `Perplexity returned an invalid territorial scope for research "${job.id}" (${scopeReason}).`,
       );
     }
 

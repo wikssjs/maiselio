@@ -5,11 +5,17 @@ type SourceListItem = {
   consultedAt?: string;
 };
 
+type DataProvenance = {
+  label: string;
+  censusYear: number;
+};
+
 interface Props {
   sources: readonly SourceListItem[];
+  dataProvenance?: DataProvenance;
 }
 
-const { sources } = Astro.props;
+const { sources, dataProvenance } = Astro.props;
 const sourcesWithHosts = sources.map((source) => ({
   ...source,
   host: new URL(source.url).hostname.replace(/^www\./, ''),
@@ -25,26 +31,31 @@ const sourcesWithHosts = sources.map((source) => ({
 ---
 
 {
-  sourcesWithHosts.length > 0 && (
+  (sourcesWithHosts.length > 0 || dataProvenance) && (
     <section class="source-section" data-service-section="sources" aria-labelledby="sources-title">
       <div class="site-container source-layout">
         <div>
-          <p class="eyebrow">Pour aller à la source</p>
-          <h2 id="sources-title">Références consultables</h2>
+          <p class="eyebrow">{sourcesWithHosts.length > 0 ? 'Pour aller à la source' : 'Provenance des données'}</p>
+          <h2 id="sources-title">{sourcesWithHosts.length > 0 ? 'Références consultables' : 'Données territoriales'}</h2>
         </div>
-        <ul>
-          {sourcesWithHosts.map((source) => (
-            <li>
-              <a href={source.url} target="_blank" rel="noopener noreferrer">
-                <span>{source.label}</span>
-                <small>
-                  {source.consultedLabel && <>Consultée le {source.consultedLabel} · </>}
-                  {source.host} <span aria-hidden="true">↗</span>
-                </small>
-              </a>
-            </li>
-          ))}
-        </ul>
+        <div class="source-content">
+          {dataProvenance && <p class="data-provenance" data-content-provenance>{dataProvenance.label}</p>}
+          {sourcesWithHosts.length > 0 && (
+            <ul>
+              {sourcesWithHosts.map((source) => (
+                <li>
+                  <a href={source.url} target="_blank" rel="noopener noreferrer">
+                    <span>{source.label}</span>
+                    <small>
+                      {source.consultedLabel && <>Consultée le {source.consultedLabel} · </>}
+                      {source.host} <span aria-hidden="true">↗</span>
+                    </small>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
       </div>
     </section>
   )
@@ -86,6 +97,17 @@ const sourcesWithHosts = sources.map((source) => ({
     padding: 0;
     border-top: 1px solid rgb(255 255 255 / 22%);
     list-style: none;
+  }
+
+  .source-content {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .data-provenance {
+    margin: 0;
+    color: #b9c9da;
+    font-size: 0.85rem;
   }
 
   li {

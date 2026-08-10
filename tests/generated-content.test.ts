@@ -61,6 +61,7 @@ const localPageInput = {
       consultedAt: '2026-08-10',
     },
   ],
+  dataProvenance: { label: 'Statistics Canada Census 2021', censusYear: 2021 },
 } satisfies GeneratedPageInput;
 
 const generatedLocalPage = generatedPageSchema.parse(localPageInput);
@@ -76,6 +77,8 @@ function generatedPage(kind: 'service' | 'region' | 'city') {
     ...localPageInput,
     ...identity,
     title: `${localPageInput.title} - ${kind}`,
+    sources: kind === 'service' ? localPageInput.sources : [],
+    ...(kind === 'service' ? { dataProvenance: undefined } : {}),
   });
 }
 
@@ -168,17 +171,26 @@ describe('generated content repository', () => {
       ],
     });
 
-    for (const rendered of Object.values(renderedPages)) {
+    for (const [path, rendered] of Object.entries(renderedPages)) {
       const text = visibleText(rendered);
-      expect(rendered).toContain('href="https://montreal.ca/sujets/renovation-residentielle"');
-      expect(rendered).toContain('href="https://www.rbq.gouv.qc.ca/domaines-dintervention/batiment/"');
-      expect(text).toContain('Ville de Montreal - Renovation residentielle');
-      expect(text).toContain('Regie du batiment du Quebec - Toitures');
+      if (path.includes('/regions/') || path.includes('/villes/')) {
+        expect(text).toContain('Statistics Canada Census 2021');
+        expect(rendered).not.toMatch(/href="[^"]*Statistics Canada Census 2021/i);
+        expect(rendered).not.toContain('href="https://montreal.ca/sujets/renovation-residentielle"');
+      } else {
+        expect(rendered).toContain('href="https://montreal.ca/sujets/renovation-residentielle"');
+        expect(rendered).toContain('href="https://www.rbq.gouv.qc.ca/domaines-dintervention/batiment/"');
+        expect(text).toContain('Ville de Montreal - Renovation residentielle');
+        expect(text).toContain('Regie du batiment du Quebec - Toitures');
+      }
       expect(text).toContain('Observer le toit existant');
       expect(text).toContain(localPageInput.sections[0].body);
       expect(text).toContain('Que faut-il photographier avant une evaluation?');
       expect(text).not.toMatch(/source_ids|checklist\s*:\s*\[\s*\]|\[\s*\]/i);
     }
+    expect(visibleText(renderedPages['dist/services/toiture/montreal/index.html'])).toContain(
+      'Statistics Canada Census 2021',
+    );
   }, 120_000);
 
   it('leaves simulated production generated content and dist byte-for-byte unchanged', () => {

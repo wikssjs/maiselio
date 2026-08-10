@@ -3,9 +3,8 @@ import {
   dossierSchema,
   municipalProfileSchema,
   writingJobSchema,
-  type Dossier,
   type GeneratedPage,
-  type MunicipalProfile,
+  type WritingContext,
   type WritingJob,
 } from '../domain/schema';
 import { validateGeneratedPage } from '../domain/validate-page';
@@ -84,15 +83,11 @@ export class OpenAIWriter {
 
   async write(
     jobInput: WritingJob,
-    dossierInputs: readonly Dossier[],
+    contextInput: WritingContext,
     signal?: AbortSignal,
-    municipalProfileInput?: MunicipalProfile,
   ): Promise<GeneratedPage> {
     const job = writingJobSchema.parse(jobInput);
-    const dossiers = dossierInputs.map((dossier) => dossierSchema.parse(dossier));
-    const municipalProfile = municipalProfileInput
-      ? municipalProfileSchema.parse(municipalProfileInput)
-      : undefined;
+    const context = parseWritingContext(job, contextInput);
     const timeoutSignal = AbortSignal.timeout(this.timeoutMs);
     const requestSignal = signal ? AbortSignal.any([signal, timeoutSignal]) : timeoutSignal;
 
@@ -108,7 +103,7 @@ export class OpenAIWriter {
           model: this.model,
           input: [
             { role: 'system', content: WRITING_SYSTEM_PROMPT },
-            { role: 'user', content: buildWritingPrompt(job, dossiers, municipalProfile) },
+            { role: 'user', content: buildWritingPrompt(job, context) },
           ],
           text: {
             format: {
@@ -147,9 +142,18 @@ export class OpenAIWriter {
 
     try {
       const page = validateGeneratedPage(candidate, job, job.wordRange);
-      const suppliedSourceUrls = new Set(dossiers.flatMap(({ facts }) => facts.map(({ sourceUrl }) => sourceUrl)));
+      const suppliedSourceUrls = new Set(
+        context.dossiers.flatMap(({ facts }) => facts.map(({ sourceUrl }) => sourceUrl)),
+      );
       if (page.sources.some(({ url }) => !suppliedSourceUrls.has(url))) {
         throw new OpenAIWriterError(`OpenAI returned a source absent from the supplied dossiers for job "${job.id}".`);
+      }
+      if (
+        context.municipalProfile &&
+        (page.dataProvenance?.label !== context.municipalProfile.provenanceLabel ||
+          page.dataProvenance.censusYear !== context.municipalProfile.censusYear)
+      ) {
+        throw new OpenAIWriterError(`OpenAI returned invalid data provenance for job "${job.id}".`);
       }
       return page;
     } catch (error) {
@@ -157,4 +161,42 @@ export class OpenAIWriter {
       throw new OpenAIWriterError(`OpenAI returned an invalid generated page for job "${job.id}".`);
     }
   }
+}
+
+function parseWritingContext(job: WritingJob, input: WritingContext): WritingContext {
+  if (typeof input !== 'object' || input === null || !Array.isArray(input.dossiers)) {
+    throw new TypeError(`Writing context is invalid for job "${job.id}".`);
+  }
+  const dossiers = input.dossiers.map((dossier) => dossierSchema.parse(dossier));
+  const municipalProfile = input.municipalProfile
+    ? municipalProfileSchema.parse(input.municipalProfile)
+    : undefined;
+
+  if (job.kind === 'service') {
+    if (
+      dossiers.length !== 1 ||
+      dossiers[0]?.kind !== 'service' ||
+      dossiers[0].slug !== job.service ||
+      municipalProfile !== undefined
+    ) {
+      throw new TypeError(`Writing context does not match service job "${job.id}".`);
+    }
+  } else if (job.kind === 'region' || job.kind === 'city') {
+    if (
+      dossiers.length !== 0 ||
+      municipalProfile?.slug !== job.territory ||
+      municipalProfile.kind !== job.kind
+    ) {
+      throw new TypeError(`Writing context does not match ${job.kind} job "${job.id}".`);
+    }
+  } else if (
+    dossiers.length !== 1 ||
+    dossiers[0]?.kind !== 'service' ||
+    dossiers[0].slug !== job.service ||
+    municipalProfile?.slug !== job.territory
+  ) {
+    throw new TypeError(`Writing context does not match local job "${job.id}".`);
+  }
+
+  return { dossiers, ...(municipalProfile ? { municipalProfile } : {}) };
 }

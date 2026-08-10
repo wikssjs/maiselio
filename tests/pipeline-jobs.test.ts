@@ -4,7 +4,7 @@ import config from '../pipeline/config/generation.json';
 import { calculateGeneratedPageWordCount, generatedPageSchema } from '../pipeline/domain/schema';
 import localPages from '../src/content/local-pages.json';
 import territories from '../pipeline/config/territories.json';
-import { getResearchTerritory, territoriesConfigSchema } from '../pipeline/domain/territories';
+import { territoriesConfigSchema } from '../pipeline/domain/territories';
 import { getMunicipalProfile } from '../pipeline/domain/municipal-data';
 
 describe('pilot jobs', () => {
@@ -14,45 +14,19 @@ describe('pilot jobs', () => {
     expect(config.perplexityConcurrency).toBe(8);
   });
 
-  it('defines accepted and excluded geographic anchors for Montreal research', () => {
+  it('keeps only display identity in territory config because CSV profiles replace territorial research', () => {
     const montrealRegion = territories.regions.find((territory) => territory.slug === 'montreal-region');
 
     expect(montrealRegion).toMatchObject({ name: 'Région de Montréal' });
-    expect(montrealRegion?.acceptedGeographies).toEqual(
-      expect.arrayContaining([
-        'Région administrative de Montréal',
-        'Montréal (06)',
-        'Agglomération de Montréal',
-        'Île de Montréal',
-      ]),
-    );
-    expect(montrealRegion?.excludedGeographies).toEqual(
-      expect.arrayContaining([
-        'Communauté métropolitaine de Montréal',
-        'CMM',
-        'RMR de Montréal',
-        'Région métropolitaine de Montréal',
-        'Grand Montréal',
-        'Couronne Nord',
-        'Couronne Sud',
-        'Laval',
-        'Longueuil',
-      ]),
-    );
-    expect(montrealRegion?.requireAllFactsAccepted).toBe(true);
+    expect(Object.keys(montrealRegion!)).toEqual(['slug', 'name']);
     expect([...territories.regions, ...territories.cities]).toHaveLength(11);
     expect([...territories.regions, ...territories.cities].every((territory) => territory.name.length > 0)).toBe(true);
-    expect(
-      [...territories.regions, ...territories.cities].every(
-        (territory) => territory.acceptedGeographies.length > 0,
-      ),
-    ).toBe(true);
   });
 
-  it('strictly validates territory configs while allowing omitted research guidance', () => {
+  it('strictly validates territory display configs and rejects obsolete research guidance', () => {
     const minimal = {
-      regions: [{ slug: 'test-region', name: 'Test', acceptedGeographies: ['Test'] }],
-      cities: [{ slug: 'test-city', name: 'Test City', acceptedGeographies: ['Test City'] }],
+      regions: [{ slug: 'test-region', name: 'Test' }],
+      cities: [{ slug: 'test-city', name: 'Test City' }],
     };
 
     expect(territoriesConfigSchema.parse(minimal)).toMatchObject(minimal);
@@ -64,51 +38,29 @@ describe('pilot jobs', () => {
     ).toThrow();
   });
 
-  it('does not resolve territory guidance across region and city kinds', () => {
-    expect(() =>
-      getResearchTerritory({ id: 'city:montreal-region', kind: 'city', slug: 'montreal-region' }),
-    ).toThrow('Unknown research territory "montreal-region".');
-    expect(() =>
-      getResearchTerritory({ id: 'region:montreal', kind: 'region', slug: 'montreal' }),
-    ).toThrow('Unknown research territory "montreal".');
-  });
-
-  it('shares the Montreal administrative-region semantic ID with its aggregate profile', () => {
-    const researchJob = buildResearchJobs(config).find(({ id }) => id === 'region:montreal-region');
+  it('shares territory slugs with the committed aggregate profiles without research jobs', () => {
     const profile = getMunicipalProfile('montreal-region');
 
-    expect(researchJob).toMatchObject({ kind: 'region', slug: profile?.slug });
-    expect(researchJob?.id).toBe(`region:${profile?.slug}`);
     expect(profile).toMatchObject({
       slug: 'montreal-region',
       kind: 'region',
       population: 2_004_265,
       areaKm2: 498.3,
     });
-    expect(getResearchTerritory(researchJob!)).toMatchObject({ name: 'Région de Montréal' });
+    expect(territories.regions.find(({ slug }) => slug === profile?.slug)).toMatchObject({ name: 'Région de Montréal' });
   });
 
-  it('builds 15 reusable research jobs', () => {
+  it('builds exactly four reusable service research jobs', () => {
     const jobs = buildResearchJobs(config);
-    expect(jobs).toHaveLength(15);
-    expect(new Set(jobs.map((job) => job.id)).size).toBe(15);
+    expect(jobs).toHaveLength(4);
+    expect(new Set(jobs.map((job) => job.id)).size).toBe(4);
     expect(jobs.map((job) => job.id)).toEqual([
       'service:toiture',
       'service:thermopompe',
       'service:fondations',
       'service:inspection-batiment',
-      'region:montreal-region',
-      'region:monteregie',
-      'region:capitale-nationale',
-      'region:laurentides',
-      'region:outaouais',
-      'city:montreal',
-      'city:quebec',
-      'city:laval',
-      'city:gatineau',
-      'city:longueuil',
-      'city:saint-jerome',
     ]);
+    expect(jobs.every(({ kind }) => kind === 'service')).toBe(true);
   });
 
   it('builds exactly 31 writing jobs', () => {

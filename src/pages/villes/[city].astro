@@ -108,7 +108,7 @@ const localCount = serviceLinks.filter((link) => link.isLocal).length;
     </div>
   </aside>
 
-  {generatedContent && <SourceList sources={generatedContent.sources} />}
+  {generatedContent && <SourceList sources={generatedContent.sources} dataProvenance={generatedContent.dataProvenance} />}
 
   {
     generatedContent && (

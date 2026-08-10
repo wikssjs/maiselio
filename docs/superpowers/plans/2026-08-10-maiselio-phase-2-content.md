@@ -4,14 +4,14 @@
 
 **Goal:** Build a resumable Perplexity → GPT pipeline that produces sourced, structured content for the 31 existing Maiselio pages without making API calls during the Astro build.
 
-**Architecture:** Perplexity creates 15 reusable factual dossiers, then GPT combines those dossiers with the existing service and territory records to create 31 validated page documents. JSON files are written atomically, tracked by a three-state manifest, and loaded by Astro through a small content repository that preserves the current MVP content as a fallback.
+**Architecture (Task 6B amendment):** Perplexity creates exactly 4 reusable service dossiers. The 5 regions and 6 cities use deterministic Census 2021 CSV profiles. GPT receives service dossier only for service pages, profile only for region/city pages, and service dossier + matching profile for local pages, producing 31 validated documents. This amendment supersedes every earlier 15-dossier or territorial-Perplexity instruction in this plan. JSON files are written atomically, tracked by a three-state manifest, and loaded by Astro through a small content repository that preserves the current MVP content as a fallback.
 
 **Tech Stack:** Node.js 22, TypeScript, native `fetch`, Zod, Vitest, Astro, JSON files, Perplexity API, OpenAI Responses API.
 
 ## Global Constraints
 
 - Pilot scope is exactly 4 services, 5 regions, 6 cities and 16 service × territory pages.
-- Produce approximately 15 reusable Perplexity dossiers and 31 distinct GPT documents.
+- Produce exactly 4 reusable Perplexity service dossiers and 31 distinct GPT documents from 11 versioned CSV profiles.
 - Perplexity concurrency defaults to 8; GPT concurrency defaults to 300; both are configurable.
 - No API request may occur during `astro check`, `astro build` or page rendering.
 - API keys come only from `PERPLEXITY_API_KEY` and `OPENAI_API_KEY`; they are never written to Git, JSON output or logs.
@@ -65,10 +65,10 @@ import config from '../pipeline/config/generation.json';
 import localPages from '../src/content/local-pages.json';
 
 describe('pilot jobs', () => {
-  it('builds 15 reusable research jobs', () => {
+  it('builds 4 reusable service research jobs', () => {
     const jobs = buildResearchJobs(config);
-    expect(jobs).toHaveLength(15);
-    expect(new Set(jobs.map((job) => job.id)).size).toBe(15);
+    expect(jobs).toHaveLength(4);
+    expect(new Set(jobs.map((job) => job.id)).size).toBe(4);
   });
 
   it('builds exactly 31 writing jobs', () => {
@@ -136,7 +136,7 @@ Do not ignore `pipeline/generated/**/*.json`; approved generated content must be
 
 Run: `npm.cmd test -- tests/pipeline-jobs.test.ts tests/content-schema.test.ts`
 
-Expected: PASS with 15 research and 31 writing jobs.
+Expected: PASS with 4 service research and 31 writing jobs.
 
 ```bash
 git add .gitignore pipeline tests/pipeline-jobs.test.ts
@@ -259,7 +259,7 @@ Support:
 ```text
 npm run content:research
 npm run content:research -- --id service:toiture
-npm run content:research -- --id city:montreal --force
+npm run content:research -- --id service:toiture --force
 ```
 
 An unknown ID exits non-zero before any API request. A missing `PERPLEXITY_API_KEY` exits with one direct setup message.
@@ -287,10 +287,10 @@ git commit -m "feat(maiselio): add sourced Perplexity research"
 - Create: `tests/pipeline-writing.test.ts`
 
 **Interfaces:**
-- Produces: `OpenAIWriter.write(job, dossiers, signal?): Promise<GeneratedPage>`.
+- Produces: `OpenAIWriter.write(job, { dossiers, municipalProfile }, signal?): Promise<GeneratedPage>`.
 - Produces: `validateGeneratedPage(page, job, limits): GeneratedPage`.
 - Produces: `runWriting({ jobs, writer, concurrency, force }): Promise<RunSummary>`.
-- Consumes: exact dossier files from Task 3 and writing jobs from Task 1.
+- Consumes: the exact service dossier when required, the matching CSV profile when required, and writing jobs from Task 1.
 
 - [ ] **Step 1: Write failing validation tests**
 
@@ -436,11 +436,11 @@ git commit -m "feat(maiselio): render generated sourced content"
 ```ts
 it('runs research before writing and resumes completed work', async () => {
   const first = await runAll({ clients: fakeClients, roots, concurrency: { perplexity: 2, openai: 3 } });
-  expect(first.research.completed).toBe(15);
+  expect(first.research.completed).toBe(4);
   expect(first.writing.completed).toBe(31);
 
   const second = await runAll({ clients: failingIfCalledClients, roots, concurrency: { perplexity: 2, openai: 3 } });
-  expect(second.research.skipped).toBe(15);
+  expect(second.research.skipped).toBe(4);
   expect(second.writing.skipped).toBe(31);
 });
 ```
@@ -458,13 +458,13 @@ Expected: FAIL on missing orchestrator.
 `content:all` runs research then writing. `content:dry-run` uses committed fixtures and never reads API keys. Print only totals and failed job IDs:
 
 ```text
-Research: 15 completed, 0 skipped, 0 failed
+Research: 4 completed, 0 skipped, 0 failed
 Writing: 31 completed, 0 skipped, 0 failed
 ```
 
 - [ ] **Step 4: Extend final scan for generated pages**
 
-For pages backed by generated content, scan for minimum visible words by type, at least two real source links, and forbidden artifacts. Keep existing canonical and CTA checks unchanged.
+For generated service/local content, scan for minimum visible words and at least two real source links. For generated city/region content, scan for minimum visible words and plain `Statistics Canada Census 2021` provenance. Keep existing canonical, CTA and forbidden-artifact checks unchanged.
 
 - [ ] **Step 5: Document exact operator commands**
 
@@ -478,7 +478,7 @@ Run: `npm.cmd test`
 
 Run: `npm.cmd run qa`
 
-Expected: dry run reports 15/31 completed; all tests pass; Astro has 0 diagnostics; the distribution scan reports 0 errors.
+Expected: dry run reports 4/31 completed; all tests pass; Astro has 0 diagnostics; the distribution scan reports 0 errors.
 
 - [ ] **Step 7: Commit**
 
@@ -493,8 +493,6 @@ git commit -m "feat(maiselio): complete phase 2 content pipeline"
 
 **Files:**
 - Generate: `pipeline/research/services/toiture.json`
-- Generate: `pipeline/research/regions/montreal-region.json`
-- Generate: `pipeline/research/cities/montreal.json`
 - Generate: `pipeline/generated/services/toiture.json`
 - Generate: `pipeline/generated/regions/montreal-region.json`
 - Generate: `pipeline/generated/cities/montreal.json`
@@ -511,13 +509,13 @@ Run a command that reports only whether `PERPLEXITY_API_KEY` and `OPENAI_API_KEY
 
 - [ ] **Step 2: Generate the factual sample**
 
-Run `content:research` for `service:toiture`, `region:montreal-region` and `city:montreal`. The local sample reuses the toiture and Montréal dossiers.
+Run `content:research` for `service:toiture`. The region and city samples use their committed CSV profiles; the local sample combines the toiture dossier with the Montréal profile.
 
 Expected: every dossier validates and exposes traceable URLs.
 
 - [ ] **Step 3: Human factual checkpoint**
 
-Inspect one service, one region and one city dossier for source relevance, territorial accuracy and unsupported claims. Stop before GPT if any dossier is unacceptable.
+Inspect the service dossier for source relevance and unsupported claims, then inspect the Montréal city and region CSV profiles. Stop before GPT if an input is unacceptable.
 
 - [ ] **Step 4: Generate one page of each type**
 
@@ -545,19 +543,19 @@ Do not run the remaining 27 paid GPT jobs until the user approves these four pag
 ### Task 8: Generate and verify the remaining pilot content
 
 **Files:**
-- Generate: remaining `pipeline/research/**/*.json` transient dossiers
+- Generate: remaining `pipeline/research/services/*.json` transient dossiers
 - Generate: remaining `pipeline/generated/**/*.json` documents
 - Modify: no application code unless a concrete integration defect is discovered.
 
 **Interfaces:**
 - Consumes: approved four-page gate and resumable pipeline.
-- Produces: all 15 dossiers and all 31 generated page documents.
+- Produces: all 4 service dossiers and all 31 generated page documents.
 
 - [ ] **Step 1: Complete research**
 
 Run: `npm.cmd run content:research`
 
-Expected summary: 15 total completed/skipped, 0 failed.
+Expected summary: 4 total completed/skipped, 0 failed.
 
 - [ ] **Step 2: Complete writing**
 

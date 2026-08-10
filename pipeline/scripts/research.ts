@@ -8,7 +8,6 @@ import { buildResearchJobs } from '../domain/jobs';
 import { ManifestStore } from '../domain/manifest';
 import { runPool } from '../domain/pool';
 import { dossierSchema, type Dossier, type ResearchJob } from '../domain/schema';
-import { territorialScopeReason } from '../domain/territories';
 
 export type ResearchRoots = {
   research: string;
@@ -55,8 +54,7 @@ function isDossierForJob(candidate: unknown, job: ResearchJob): candidate is Dos
     result.success &&
     result.data.id === job.id &&
     result.data.kind === job.kind &&
-    result.data.slug === job.slug &&
-    territorialScopeReason(result.data, job) === undefined
+    result.data.slug === job.slug
   );
 }
 
@@ -101,13 +99,6 @@ export async function runResearch({
       const candidate = await client.research(job);
       const dossier = dossierSchema.parse(candidate);
       if (!isDossierForJob(dossier, job)) throw new Error('Dossier does not match its research job.');
-      const scopeReason = territorialScopeReason(dossier, job);
-      if (scopeReason) {
-        throw new PerplexityClientError(
-          `Perplexity returned an invalid territorial scope for research "${job.id}" (${scopeReason}).`,
-        );
-      }
-
       await writeJsonAtomic(outputPath(roots, job), dossier);
       await store.set(job.id, { status: 'completed', updatedAt: new Date().toISOString() });
     } catch (error) {

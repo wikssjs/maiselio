@@ -131,7 +131,7 @@ const structuredData: JsonLdObject[] = [
 
   {
     generatedContent ? (
-      <SourceList sources={generatedContent.sources} />
+      <SourceList sources={generatedContent.sources} dataProvenance={generatedContent.dataProvenance} />
     ) : (
       <section class="sources" aria-labelledby="local-sources-title">
         <div class="site-container source-layout">

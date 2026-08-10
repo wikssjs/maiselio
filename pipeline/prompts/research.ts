@@ -1,5 +1,4 @@
 import type { ResearchJob } from '../domain/schema';
-import { getResearchTerritory } from '../domain/territories';
 
 export const RESEARCH_SYSTEM_PROMPT = `You are a factual research assistant for a Québec home-services website.
 Return JSON only: no Markdown fences, commentary, citations outside the JSON, or unsupported claims.
@@ -37,36 +36,8 @@ Règles de preuve :
 - Pour publishedAt, copie la date exacte visible de publication ou de mise à jour; sinon utilise null. N'invente jamais une date de référence.
 - Produis des faits atomiques : ne mêle jamais une donnée sourcée à une recommandation ou une inférence.`;
 
-  const territory = getResearchTerritory(job);
-  const assignment =
-    job.kind === 'service'
-      ? `Rôle : produire un dossier de service réutilisable sur « ${job.slug} ». Recherche la réglementation applicable, les prix et facteurs de coût, les effets du climat, les matériaux pertinents, les programmes d'aides et les conseils pratiques pour les propriétaires.`
-      : job.kind === 'region'
-        ? `Rôle : produire un dossier régional réutilisable sur « ${territory!.name} », composé uniquement de données territoriales stables complémentaires : climat officiel; géographie et municipalités; statistiques de construction et de permis seulement lorsqu'un dataset officiel est clair.
-Sources : utilise uniquement des sources primaires officielles — statcan.gc.ca, gouvernements, municipalités, organismes régionaux officiels et autres organismes officiels. Une exception exige l'absence totale d'une source officielle, explicitement justifiée; pour ce pilote, il vaut mieux omettre le fait.
-Exclusion CSV 2021 : le fichier municipal canonique fournit déjà la population, le revenu médian, la propriété des ménages, la valeur médiane des logements ainsi que l'âge et le type des logements. Exclus explicitement ces champs de la recherche Perplexity; ne les duplique pas.
-Contenu interdit : méta-faits sur la navigation, l'interface ou la recherche d'un portail; inclus seulement des caractéristiques du territoire.
-Contenu interdit : prix de service; programmes ou aides; exigences de permis ou règlements techniques; distances, bruit ou emplacement d'appareils; toute règle dépendant d'un arrondissement. Une telle information relève du dossier de service ou doit être omise.`
-        : `Rôle : produire un dossier municipal réutilisable sur « ${territory!.name} », composé uniquement de données territoriales stables complémentaires : climat officiel; géographie et municipalités; statistiques de construction et de permis seulement lorsqu'un dataset officiel est clair.
-Sources : utilise uniquement des sources primaires officielles — statcan.gc.ca, gouvernements, municipalités, organismes régionaux officiels et autres organismes officiels. Une exception exige l'absence totale d'une source officielle, explicitement justifiée; pour ce pilote, il vaut mieux omettre le fait.
-Exclusion CSV 2021 : le fichier municipal canonique fournit déjà la population, le revenu médian, la propriété des ménages, la valeur médiane des logements ainsi que l'âge et le type des logements. Exclus explicitement ces champs de la recherche Perplexity; ne les duplique pas.
-Contenu interdit : méta-faits sur la navigation, l'interface ou la recherche d'un portail; inclus seulement des caractéristiques du territoire.
-Contenu interdit : prix de service; programmes ou aides; exigences de permis ou règlements techniques; distances, bruit ou emplacement d'appareils; toute règle dépendant d'un arrondissement. Une telle information relève du dossier de service ou doit être omise.`;
-
-  const territorialRules = territory
-    ? `Ancrages géographiques acceptés : ${territory.acceptedGeographies.join('; ')}.
-${
-  territory.requireAllFactsAccepted
-    ? 'Chaque fact doit avoir un scope qui contient explicitement une géographie acceptée.'
-    : 'La majorité des facts doit avoir un scope qui contient explicitement une géographie acceptée.'
-}
-${
-  territory.excludedGeographies.length > 0
-    ? `Géographies exclues de tout scope : ${territory.excludedGeographies.join('; ')}.`
-    : 'Aucune géographie exclue supplémentaire.'
-}${territory.researchGuidance ? `\n${territory.researchGuidance}` : ''}`
-    : '';
+  const assignment = `Rôle : produire un dossier de service réutilisable sur « ${job.slug} ». Recherche la réglementation applicable, les prix et facteurs de coût, les effets du climat, les matériaux pertinents, les programmes d'aides et les conseils pratiques pour les propriétaires.`;
 
   const metadata = JSON.stringify({ id: job.id, kind: job.kind, slug: job.slug });
-  return `${common}\n${assignment}${territorialRules ? `\n${territorialRules}` : ''}\nMetadata à recopier exactement dans le JSON : ${metadata}`;
+  return `${common}\n${assignment}\nMetadata à recopier exactement dans le JSON : ${metadata}`;
 }
