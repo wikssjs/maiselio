@@ -10,6 +10,13 @@ import {
   territorySchema,
 } from './schema';
 
+export {
+  getGeneratedCity,
+  getGeneratedLocalPage,
+  getGeneratedRegion,
+  getGeneratedService,
+} from './generated-content';
+
 export function validateLocalPageReferences(
   pages: readonly LocalPage[],
   services: readonly Service[],

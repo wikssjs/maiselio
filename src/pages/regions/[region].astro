@@ -1,6 +1,7 @@
 ---
+import SourceList from '../../components/SourceList.astro';
 import TerritoryContext from '../../components/TerritoryContext.astro';
-import { getLocalPages, getServices, getTerritories } from '../../domain/content';
+import { getGeneratedRegion, getLocalPages, getServices, getTerritories } from '../../domain/content';
 import {
   buildLocalRoutes,
   getServiceHrefForTerritory,
@@ -37,6 +38,7 @@ export function getStaticPaths() {
 }
 
 const { region, services, routes, cities } = Astro.props;
+const generatedContent = getGeneratedRegion(region.slug);
 const serviceLinks = services.map((service) => {
   const href = getServiceHrefForTerritory(service.slug, region.slug, routes);
   return { service, href, isLocal: href !== `/services/${service.slug}/` };
@@ -44,18 +46,38 @@ const serviceLinks = services.map((service) => {
 ---
 
 <BaseLayout
-  title={`Services résidentiels — ${region.name} | Maiselio`}
-  description={`Consultez les guides résidentiels Maiselio pour la région de ${region.name}, avec des fiches locales uniquement lorsqu’elles sont publiées.`}
+  title={generatedContent ? `${generatedContent.title} | Maiselio` : `Services résidentiels — ${region.name} | Maiselio`}
+  description={generatedContent?.description ?? `Consultez les guides résidentiels Maiselio pour la région de ${region.name}, avec des fiches locales uniquement lorsqu’elles sont publiées.`}
   canonicalPath={`/regions/${region.slug}/`}
 >
   <TerritoryContext
     territory={region}
     eyebrow="Guides par région"
-    title={`Vos projets dans la région de ${region.name}`}
-    intro="Parcourez les services résidentiels disponibles. Lorsqu’un guide propre à la région est publié, le lien vous y mène directement; sinon, vous conservez le guide québécois complet."
+    title={generatedContent?.title ?? `Vos projets dans la région de ${region.name}`}
+    intro={generatedContent?.intro ?? "Parcourez les services résidentiels disponibles. Lorsqu’un guide propre à la région est publié, le lien vous y mène directement; sinon, vous conservez le guide québécois complet."}
     backHref="/regions/"
     backLabel="Toutes les régions"
   />
+
+  {
+    generatedContent && (
+      <section class="site-container generated-guide" aria-labelledby="regional-guide-title">
+        <div class="section-heading">
+          <p class="eyebrow">Comprendre le contexte local</p>
+          <h2 id="regional-guide-title">Les points à examiner</h2>
+          <p>Des repères structurés pour documenter le projet avant de comparer les interventions.</p>
+        </div>
+        <div class="generated-sections">
+          {generatedContent.sections.map((section) => (
+            <article>
+              <h3>{section.heading}</h3>
+              <p>{section.body}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+    )
+  }
 
   <section class="site-container regional-services" aria-labelledby="regional-services-title">
     <div class="section-heading">
@@ -100,17 +122,45 @@ const serviceLinks = services.map((service) => {
       }
     </div>
   </section>
+
+  {generatedContent && <SourceList sources={generatedContent.sources} />}
+
+  {
+    generatedContent && (
+      <section class="site-container generated-faq" aria-labelledby="regional-faq-title">
+        <div>
+          <p class="eyebrow">Questions fréquentes</p>
+          <h2 id="regional-faq-title">Repères avant d’avancer</h2>
+        </div>
+        <div class="faq-list">
+          {generatedContent.faqs.map((item) => (
+            <details>
+              <summary>{item.question}</summary>
+              <p>{item.answer}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+    )
+  }
 </BaseLayout>
 
 <style>
   .regional-services,
-  .cities-layout {
+  .cities-layout,
+  .generated-guide,
+  .generated-faq {
     display: grid;
     grid-template-columns: minmax(14rem, 0.7fr) minmax(0, 1.3fr);
     gap: clamp(2.5rem, 8vw, 7rem);
   }
 
   .regional-services {
+    padding-block: clamp(4rem, 8vw, 7rem);
+  }
+
+  .generated-guide,
+  .generated-faq {
     padding-block: clamp(4rem, 8vw, 7rem);
   }
 
@@ -123,12 +173,16 @@ const serviceLinks = services.map((service) => {
     text-transform: uppercase;
   }
 
+  h2,
+  h3 {
+    font-family: "Aptos Display", Arial, sans-serif;
+    letter-spacing: -0.04em;
+  }
+
   h2 {
     max-width: 12ch;
     margin: 0;
-    font-family: "Aptos Display", Arial, sans-serif;
     font-size: clamp(2.1rem, 4vw, 3.5rem);
-    letter-spacing: -0.04em;
     line-height: 1;
   }
 
@@ -140,7 +194,9 @@ const serviceLinks = services.map((service) => {
   }
 
   .service-list,
-  .city-links {
+  .city-links,
+  .generated-sections,
+  .faq-list {
     border-top: 1px solid #cbd8e8;
   }
 
@@ -185,6 +241,31 @@ const serviceLinks = services.map((service) => {
     border-block: 1px solid #cbd8e8;
   }
 
+  .generated-sections article,
+  .faq-list details {
+    padding-block: 1.25rem;
+    border-bottom: 1px solid #cbd8e8;
+  }
+
+  .generated-sections h3 {
+    margin: 0;
+    font-size: clamp(1.35rem, 3vw, 1.85rem);
+  }
+
+  .generated-sections p,
+  .faq-list p {
+    margin: 0.75rem 0 0;
+    color: #52677e;
+    line-height: 1.7;
+  }
+
+  .faq-list summary {
+    cursor: pointer;
+    font-size: 1.05rem;
+    font-weight: 750;
+    line-height: 1.45;
+  }
+
   .empty-city-state {
     padding: 1.5rem;
     background: #ffffff;
@@ -205,7 +286,9 @@ const serviceLinks = services.map((service) => {
 
   @media (max-width: 46rem) {
     .regional-services,
-    .cities-layout {
+    .cities-layout,
+    .generated-guide,
+    .generated-faq {
       grid-template-columns: 1fr;
     }
   }

@@ -1,14 +1,26 @@
 ---
-import type { Service } from '../domain/schema';
+type SourceListItem = {
+  label: string;
+  url: string;
+  consultedAt?: string;
+};
 
 interface Props {
-  sources: Service['sources'];
+  sources: readonly SourceListItem[];
 }
 
 const { sources } = Astro.props;
 const sourcesWithHosts = sources.map((source) => ({
   ...source,
   host: new URL(source.url).hostname.replace(/^www\./, ''),
+  consultedLabel: source.consultedAt
+    ? new Intl.DateTimeFormat('fr-CA', {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric',
+        timeZone: 'UTC',
+      }).format(new Date(`${source.consultedAt}T00:00:00Z`))
+    : undefined,
 }));
 ---
 
@@ -23,9 +35,12 @@ const sourcesWithHosts = sources.map((source) => ({
         <ul>
           {sourcesWithHosts.map((source) => (
             <li>
-              <a href={source.url} target="_blank" rel="noopener">
+              <a href={source.url} target="_blank" rel="noopener noreferrer">
                 <span>{source.label}</span>
-                <small>{source.host} <span aria-hidden="true">↗</span></small>
+                <small>
+                  {source.consultedLabel && <>Consultée le {source.consultedLabel} · </>}
+                  {source.host} <span aria-hidden="true">↗</span>
+                </small>
               </a>
             </li>
           ))}

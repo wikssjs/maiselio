@@ -1,6 +1,10 @@
 import { z } from 'zod';
+import { generatedPageSchema, type GeneratedPage } from '../../pipeline/domain/schema';
 
 const slugSchema = z.string().regex(/^[a-z0-9-]+$/);
+const httpsUrlSchema = z.url().refine((value) => new URL(value).protocol === 'https:', {
+  message: 'Source URL must use HTTPS.',
+});
 
 export const sectionSchema = z
   .object({
@@ -12,7 +16,7 @@ export const sectionSchema = z
 export const sourceSchema = z
   .object({
     label: z.string().min(2),
-    url: z.url(),
+    url: httpsUrlSchema,
   })
   .strict();
 
@@ -53,6 +57,48 @@ export const localPageSchema = z
   })
   .strict();
 
+const persistedGeneratedPageFieldsSchema = z.looseObject({
+  wordCount: z.number().int().nonnegative(),
+});
+
+export const persistedGeneratedPageSchema = persistedGeneratedPageFieldsSchema.transform(
+  (candidate, context): GeneratedPage => {
+    const { wordCount, ...input } = candidate;
+    const parsed = generatedPageSchema.safeParse(input);
+
+    if (!parsed.success) {
+      context.addIssue({
+        code: 'custom',
+        message: `Invalid generated page: ${parsed.error.issues.map(({ message }) => message).join('; ')}`,
+      });
+      return z.NEVER;
+    }
+
+    for (const [index, source] of parsed.data.sources.entries()) {
+      if (!httpsUrlSchema.safeParse(source.url).success) {
+        context.addIssue({
+          code: 'custom',
+          path: ['sources', index, 'url'],
+          message: 'Generated source URL must use HTTPS.',
+        });
+        return z.NEVER;
+      }
+    }
+
+    if (parsed.data.wordCount !== wordCount) {
+      context.addIssue({
+        code: 'custom',
+        path: ['wordCount'],
+        message: 'Generated page word count does not match its visible content.',
+      });
+      return z.NEVER;
+    }
+
+    return parsed.data;
+  },
+);
+
 export type Service = z.infer<typeof serviceSchema>;
 export type Territory = z.infer<typeof territorySchema>;
 export type LocalPage = z.infer<typeof localPageSchema>;
+export type PersistedGeneratedPage = z.infer<typeof persistedGeneratedPageSchema>;

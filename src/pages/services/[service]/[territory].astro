@@ -1,8 +1,9 @@
 ---
 import QuoteCta from '../../../components/QuoteCta.astro';
+import SourceList from '../../../components/SourceList.astro';
 import TerritoryContext from '../../../components/TerritoryContext.astro';
 import TrustStrip from '../../../components/TrustStrip.astro';
-import { getLocalPages, getServices, getTerritories } from '../../../domain/content';
+import { getGeneratedLocalPage, getLocalPages, getServices, getTerritories } from '../../../domain/content';
 import { buildLocalRoutes, type LocalRoute } from '../../../domain/local-routes';
 import type { JsonLdObject } from '../../../domain/structured-data';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
@@ -20,6 +21,8 @@ export function getStaticPaths() {
 
 const { route } = Astro.props;
 const { service, territory, content } = route;
+const generatedContent = getGeneratedLocalPage(service.slug, territory.slug);
+const pageContent = generatedContent ?? content;
 const territoryHref = territory.kind === 'region'
   ? `/regions/${territory.slug}/`
   : `/villes/${territory.slug}/`;
@@ -55,7 +58,7 @@ const structuredData: JsonLdObject[] = [
     '@type': 'Service',
     name: `${service.name} — ${territory.name}`,
     serviceType: service.name,
-    description: content.intro,
+    description: generatedContent?.description ?? content.intro,
     url: canonicalUrl,
     areaServed: territory.name,
   },
@@ -63,16 +66,16 @@ const structuredData: JsonLdObject[] = [
 ---
 
 <BaseLayout
-  title={`${content.title} | Maiselio`}
-  description={content.intro}
+  title={`${pageContent.title} | Maiselio`}
+  description={generatedContent?.description ?? content.intro}
   canonicalPath={route.path}
   structuredData={structuredData}
 >
   <TerritoryContext
     territory={territory}
     eyebrow={`Guide local · ${service.name}`}
-    title={content.title}
-    intro={content.intro}
+    title={pageContent.title}
+    intro={pageContent.intro}
     backHref={territoryHref}
     backLabel={`Voir ${territory.name}`}
   />
@@ -89,11 +92,11 @@ const structuredData: JsonLdObject[] = [
   <section class="site-container local-guide" aria-labelledby="local-guide-title">
     <div class="guide-heading">
       <p class="eyebrow">Préparer votre projet</p>
-      <h2 id="local-guide-title">Trois repères pour avancer</h2>
+      <h2 id="local-guide-title">{generatedContent ? 'Repères pour avancer' : 'Trois repères pour avancer'}</h2>
       <p>Des points concrets à documenter avant de comparer les interventions proposées.</p>
     </div>
     <div class="guide-sections">
-      {content.sections.map((section) => (
+      {pageContent.sections.map((section) => (
         <article>
           <span aria-hidden="true"></span>
           <div>
@@ -126,27 +129,52 @@ const structuredData: JsonLdObject[] = [
     </div>
   </section>
 
-  <section class="sources" aria-labelledby="local-sources-title">
-    <div class="site-container source-layout">
-      <div>
-        <p class="eyebrow">Références</p>
-        <h2 id="local-sources-title">Pour vérifier et approfondir</h2>
-      </div>
-      <ul>
-        {sourceLinks.map((source) => (
-          <li>
-            <a href={source.url} target="_blank" rel="noopener">
-              <span>
-                <strong>{source.label}</strong>
-                <small>Consultée le {source.consultedLabel} · {source.host}</small>
-              </span>
-              <span aria-hidden="true">↗</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </div>
-  </section>
+  {
+    generatedContent ? (
+      <SourceList sources={generatedContent.sources} />
+    ) : (
+      <section class="sources" aria-labelledby="local-sources-title">
+        <div class="site-container source-layout">
+          <div>
+            <p class="eyebrow">Références</p>
+            <h2 id="local-sources-title">Pour vérifier et approfondir</h2>
+          </div>
+          <ul>
+            {sourceLinks.map((source) => (
+              <li>
+                <a href={source.url} target="_blank" rel="noopener">
+                  <span>
+                    <strong>{source.label}</strong>
+                    <small>Consultée le {source.consultedLabel} · {source.host}</small>
+                  </span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    generatedContent && (
+      <section class="site-container faq" aria-labelledby="local-faq-title">
+        <div>
+          <p class="eyebrow">Questions fréquentes</p>
+          <h2 id="local-faq-title">Avant de demander une soumission</h2>
+        </div>
+        <div class="faq-list">
+          {generatedContent.faqs.map((item) => (
+            <details>
+              <summary>{item.question}</summary>
+              <p>{item.answer}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+    )
+  }
 
   <QuoteCta
     serviceSlug={service.slug}
@@ -161,7 +189,8 @@ const structuredData: JsonLdObject[] = [
 <style>
   .local-guide,
   .context-layout,
-  .source-layout {
+  .source-layout,
+  .faq {
     display: grid;
     grid-template-columns: minmax(14rem, 0.7fr) minmax(0, 1.3fr);
     gap: clamp(2.5rem, 8vw, 7rem);
@@ -314,10 +343,38 @@ const structuredData: JsonLdObject[] = [
     font-weight: 500;
   }
 
+  .faq {
+    padding-block: clamp(4rem, 8vw, 7rem);
+  }
+
+  .faq-list {
+    border-top: 1px solid #cbd8e8;
+  }
+
+  .faq details {
+    border-bottom: 1px solid #cbd8e8;
+  }
+
+  .faq summary {
+    padding-block: 1.2rem;
+    cursor: pointer;
+    font-size: 1.05rem;
+    font-weight: 750;
+    line-height: 1.45;
+  }
+
+  .faq details p {
+    max-width: 42rem;
+    margin: -0.25rem 0 1.25rem;
+    color: #52677e;
+    line-height: 1.7;
+  }
+
   @media (max-width: 46rem) {
     .local-guide,
     .context-layout,
-    .source-layout {
+    .source-layout,
+    .faq {
       grid-template-columns: 1fr;
     }
   }

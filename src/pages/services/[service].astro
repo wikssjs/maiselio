@@ -5,7 +5,7 @@ import RelatedLocations from '../../components/RelatedLocations.astro';
 import ServiceHero from '../../components/ServiceHero.astro';
 import SourceList from '../../components/SourceList.astro';
 import TrustStrip from '../../components/TrustStrip.astro';
-import { getLocalPages, getServices } from '../../domain/content';
+import { getGeneratedService, getLocalPages, getServices } from '../../domain/content';
 import type { Service } from '../../domain/schema';
 import type { JsonLdObject } from '../../domain/structured-data';
 import BaseLayout from '../../layouts/BaseLayout.astro';
@@ -22,9 +22,19 @@ export function getStaticPaths() {
 }
 
 const { service } = Astro.props;
+const generatedContent = getGeneratedService(service.slug);
+const displayedService = generatedContent
+  ? {
+      ...service,
+      name: generatedContent.title,
+      summary: generatedContent.intro,
+      sections: generatedContent.sections,
+      sources: generatedContent.sources,
+    }
+  : service;
 const localPages = getLocalPages().filter((page) => page.service === service.slug);
 const priceEntries: readonly { label: string; value: string; note?: string }[] = [];
-const faq = [
+const fallbackFaq = [
   {
     question: `Quand préparer une évaluation pour un projet de ${service.name.toLowerCase()}?`,
     answer: `Commencez dès que vous avez relevé des signes, des contraintes ou des objectifs précis. Les noter aide à présenter le même contexte aux professionnels consultés.`,
@@ -38,6 +48,8 @@ const faq = [
     answer: `Consultez-les pour approfondir les repères présentés, puis validez votre situation particulière avec un professionnel qualifié avant d’autoriser des travaux.`,
   },
 ];
+const faq = generatedContent?.faqs ?? fallbackFaq;
+const sources = generatedContent?.sources ?? service.sources;
 const canonicalUrl = `https://maiselio.ca/services/${service.slug}/`;
 const structuredData: JsonLdObject[] = [
   {
@@ -54,7 +66,7 @@ const structuredData: JsonLdObject[] = [
     '@type': 'Service',
     name: service.name,
     serviceType: service.name,
-    description: service.summary,
+    description: generatedContent?.description ?? service.summary,
     url: canonicalUrl,
     areaServed: 'Québec, Canada',
   },
@@ -62,12 +74,12 @@ const structuredData: JsonLdObject[] = [
 ---
 
 <BaseLayout
-  title={`${service.name} : guide pratique au Québec | Maiselio`}
-  description={service.summary}
+  title={generatedContent ? `${generatedContent.title} | Maiselio` : `${service.name} : guide pratique au Québec | Maiselio`}
+  description={generatedContent?.description ?? service.summary}
   canonicalPath={`/services/${service.slug}/`}
   structuredData={structuredData}
 >
-  <ServiceHero service={service} />
+  <ServiceHero service={displayedService} />
   <QuoteCta serviceSlug={service.slug} serviceName={service.name} placement="cta-primary" pageType="service" />
   <div data-service-section="trust"><TrustStrip /></div>
 
@@ -78,7 +90,7 @@ const structuredData: JsonLdObject[] = [
       <p>Utilisez ces repères pour documenter votre projet et préparer des échanges plus précis.</p>
     </div>
     <div class="guide-sections">
-      {service.sections.map((section, index) => (
+      {displayedService.sections.map((section, index) => (
         <article>
           <p class="section-number">0{index + 1}</p>
           <div>
@@ -106,7 +118,7 @@ const structuredData: JsonLdObject[] = [
     </div>
   </section>
 
-  <SourceList sources={service.sources} />
+  <SourceList sources={sources} />
 
   <section class="site-container faq" data-service-section="faq" aria-labelledby="faq-title">
     <div class="faq-heading">

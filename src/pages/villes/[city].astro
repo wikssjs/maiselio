@@ -1,6 +1,7 @@
 ---
+import SourceList from '../../components/SourceList.astro';
 import TerritoryContext from '../../components/TerritoryContext.astro';
-import { getLocalPages, getServices, getTerritories } from '../../domain/content';
+import { getGeneratedCity, getLocalPages, getServices, getTerritories } from '../../domain/content';
 import {
   buildLocalRoutes,
   getServiceHrefForTerritory,
@@ -29,6 +30,7 @@ export function getStaticPaths() {
 }
 
 const { city, services, routes } = Astro.props;
+const generatedContent = getGeneratedCity(city.slug);
 const serviceLinks = services.map((service) => {
   const provincialHref = `/services/${service.slug}/`;
   const href = getServiceHrefForTerritory(service.slug, city.slug, routes);
@@ -38,18 +40,38 @@ const localCount = serviceLinks.filter((link) => link.isLocal).length;
 ---
 
 <BaseLayout
-  title={`Services résidentiels à ${city.name} | Maiselio`}
-  description={`Trouvez les guides Maiselio pour vos projets résidentiels à ${city.name}, avec un repli clair vers le guide québécois lorsqu’aucune fiche locale n’est publiée.`}
+  title={generatedContent ? `${generatedContent.title} | Maiselio` : `Services résidentiels à ${city.name} | Maiselio`}
+  description={generatedContent?.description ?? `Trouvez les guides Maiselio pour vos projets résidentiels à ${city.name}, avec un repli clair vers le guide québécois lorsqu’aucune fiche locale n’est publiée.`}
   canonicalPath={`/villes/${city.slug}/`}
 >
   <TerritoryContext
     territory={city}
     eyebrow="Guides par ville"
-    title={`Préparer vos projets à ${city.name}`}
-    intro="Choisissez le service qui correspond à votre projet. Maiselio ouvre la fiche locale lorsqu’elle existe et le guide québécois dans tous les autres cas."
+    title={generatedContent?.title ?? `Préparer vos projets à ${city.name}`}
+    intro={generatedContent?.intro ?? "Choisissez le service qui correspond à votre projet. Maiselio ouvre la fiche locale lorsqu’elle existe et le guide québécois dans tous les autres cas."}
     backHref="/regions/"
     backLabel="Régions et villes"
   />
+
+  {
+    generatedContent && (
+      <section class="site-container generated-guide" aria-labelledby="city-guide-title">
+        <div class="section-heading">
+          <p class="eyebrow">Comprendre le contexte local</p>
+          <h2 id="city-guide-title">Les points à examiner</h2>
+          <p>Des repères structurés pour documenter le projet avant de comparer les interventions.</p>
+        </div>
+        <div class="generated-sections">
+          {generatedContent.sections.map((section) => (
+            <article>
+              <h3>{section.heading}</h3>
+              <p>{section.body}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+    )
+  }
 
   <section class="site-container city-services" aria-labelledby="city-services-title">
     <div class="section-heading">
@@ -85,10 +107,33 @@ const localCount = serviceLinks.filter((link) => link.isLocal).length;
       <a href="/services/">Voir tous les guides <span aria-hidden="true">→</span></a>
     </div>
   </aside>
+
+  {generatedContent && <SourceList sources={generatedContent.sources} />}
+
+  {
+    generatedContent && (
+      <section class="site-container generated-faq" aria-labelledby="city-faq-title">
+        <div>
+          <p class="eyebrow">Questions fréquentes</p>
+          <h2 id="city-faq-title">Repères avant d’avancer</h2>
+        </div>
+        <div class="faq-list">
+          {generatedContent.faqs.map((item) => (
+            <details>
+              <summary>{item.question}</summary>
+              <p>{item.answer}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+    )
+  }
 </BaseLayout>
 
 <style>
-  .city-services {
+  .city-services,
+  .generated-guide,
+  .generated-faq {
     display: grid;
     grid-template-columns: minmax(14rem, 0.7fr) minmax(0, 1.3fr);
     gap: clamp(2.5rem, 8vw, 7rem);
@@ -104,12 +149,16 @@ const localCount = serviceLinks.filter((link) => link.isLocal).length;
     text-transform: uppercase;
   }
 
+  h2,
+  h3 {
+    font-family: "Aptos Display", Arial, sans-serif;
+    letter-spacing: -0.04em;
+  }
+
   h2 {
     max-width: 12ch;
     margin: 0;
-    font-family: "Aptos Display", Arial, sans-serif;
     font-size: clamp(2.1rem, 4vw, 3.5rem);
-    letter-spacing: -0.04em;
     line-height: 1;
   }
 
@@ -120,7 +169,9 @@ const localCount = serviceLinks.filter((link) => link.isLocal).length;
     line-height: 1.65;
   }
 
-  .service-list {
+  .service-list,
+  .generated-sections,
+  .faq-list {
     border-top: 1px solid #cbd8e8;
   }
 
@@ -175,6 +226,31 @@ const localCount = serviceLinks.filter((link) => link.isLocal).length;
     background: #10243e;
   }
 
+  .generated-sections article,
+  .faq-list details {
+    padding-block: 1.25rem;
+    border-bottom: 1px solid #cbd8e8;
+  }
+
+  .generated-sections h3 {
+    margin: 0;
+    font-size: clamp(1.35rem, 3vw, 1.85rem);
+  }
+
+  .generated-sections p,
+  .faq-list p {
+    margin: 0.75rem 0 0;
+    color: #52677e;
+    line-height: 1.7;
+  }
+
+  .faq-list summary {
+    cursor: pointer;
+    font-size: 1.05rem;
+    font-weight: 750;
+    line-height: 1.45;
+  }
+
   .fallback-note .eyebrow {
     margin: 0;
     color: #8db8ff;
@@ -201,7 +277,9 @@ const localCount = serviceLinks.filter((link) => link.isLocal).length;
 
   @media (max-width: 50rem) {
     .city-services,
-    .note-layout {
+    .note-layout,
+    .generated-guide,
+    .generated-faq {
       grid-template-columns: 1fr;
     }
   }
