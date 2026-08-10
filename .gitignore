@@ -3,6 +3,7 @@ dist/
 .astro/
 .wrangler/
 .worktrees/
+.superpowers/
 .env
 .env.*
 !.env.example
