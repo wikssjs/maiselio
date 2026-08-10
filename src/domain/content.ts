@@ -10,9 +10,46 @@ import {
   territorySchema,
 } from './schema';
 
-const services = serviceSchema.array().parse(servicesData);
-const territories = territorySchema.array().parse(territoriesData);
-const localPages = localPageSchema.array().parse(localPagesData);
+export function validateLocalPageReferences(
+  pages: readonly LocalPage[],
+  services: readonly Service[],
+  territories: readonly Territory[],
+): void {
+  const serviceSlugs = new Set(services.map((service) => service.slug));
+  const territorySlugs = new Set(territories.map((territory) => territory.slug));
+
+  for (const page of pages) {
+    if (!serviceSlugs.has(page.service)) {
+      throw new Error(`Unknown service "${page.service}" referenced by local page "${page.title}".`);
+    }
+
+    if (!territorySlugs.has(page.territory)) {
+      throw new Error(`Unknown territory "${page.territory}" referenced by local page "${page.title}".`);
+    }
+  }
+}
+
+export function deepFreeze<T>(value: T): T {
+  if (value !== null && typeof value === 'object' && !Object.isFrozen(value)) {
+    for (const child of Object.values(value)) {
+      deepFreeze(child);
+    }
+
+    Object.freeze(value);
+  }
+
+  return value;
+}
+
+const parsedServices = serviceSchema.array().parse(servicesData);
+const parsedTerritories = territorySchema.array().parse(territoriesData);
+const parsedLocalPages = localPageSchema.array().parse(localPagesData);
+
+validateLocalPageReferences(parsedLocalPages, parsedServices, parsedTerritories);
+
+const services = deepFreeze(parsedServices);
+const territories = deepFreeze(parsedTerritories);
+const localPages = deepFreeze(parsedLocalPages);
 
 export function getServices(): readonly Service[] {
   return services;
