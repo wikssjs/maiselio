@@ -220,6 +220,23 @@ describe('generated output scanner', () => {
     ]);
   });
 
+  it('does not mistake a provenance-like class name for the exact marker attribute', async () => {
+    const prose = Array.from({ length: 1500 }, () => 'mot').join(' ');
+    const root = await fixtureDist({
+      'villes/montreal/index.html': `<!doctype html><head>${canonical('villes/montreal/')}</head><body><p class="data-content-provenance">Statistics Canada Census 2021</p><p>${prose}</p></body>`,
+    });
+    const generatedRoot = join(root, '.generated-fixtures');
+    await mkdir(join(generatedRoot, 'cities'), { recursive: true });
+    await writeFile(join(generatedRoot, 'cities', 'montreal.json'), '{}', 'utf8');
+
+    const scanDist = await loadScanDist();
+    const result = await scanDist(root, { generatedRoot });
+
+    expect(result.errors).toEqual([
+      expect.stringContaining('villes/montreal/index.html: Statistics Canada Census 2021 provenance'),
+    ]);
+  });
+
   it('keeps the linked-source minimum on generated service and local pages', async () => {
     const prose = Array.from({ length: 1800 }, () => 'mot').join(' ');
     const root = await fixtureDist({

@@ -161,8 +161,15 @@ function sourceHrefs(html) {
 
 function hasCensusProvenance(html) {
   const rendered = removeNonRenderedContent(html);
-  const markedParagraphs = rendered.match(/<p\b[^>]*data-content-provenance[^>]*>[\s\S]*?<\/p\s*>/gi) ?? [];
-  return markedParagraphs.some((paragraph) => visibleText(paragraph).includes('Statistics Canada Census 2021'));
+  const paragraphs = rendered.match(/<p\b[^>]*>[\s\S]*?<\/p\s*>/gi) ?? [];
+  return paragraphs.some((paragraph) => {
+    const openingTag = startTags(paragraph, 'p')[0];
+    return (
+      openingTag !== undefined &&
+      attributes(openingTag).has('data-content-provenance') &&
+      visibleText(paragraph).includes('Statistics Canada Census 2021')
+    );
+  });
 }
 
 async function htmlFiles(root) {
