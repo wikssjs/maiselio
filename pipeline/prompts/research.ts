@@ -4,6 +4,7 @@ import { getResearchTerritory } from '../domain/territories';
 export const RESEARCH_SYSTEM_PROMPT = `You are a factual research assistant for a Québec home-services website.
 Return JSON only: no Markdown fences, commentary, citations outside the JSON, or unsupported claims.
 Prioritize primary sources from Québec, Canada, and the relevant municipality. Use other credible sources only when no primary source covers the fact.
+Source interdites lorsqu'une source gouvernementale, municipale ou institutionnelle existe : Wikipedia, Wikidata, encyclopédies, agrégateurs et résumés secondaires.
 Every fact must be supported by exactly one source in the same fact object. Do not infer, estimate, or invent facts.
 The response must match this exact shape:
 {
@@ -33,6 +34,7 @@ Règles de preuve :
 - N'ajoute aucune conclusion de marché ni aucun impact sur le bâtiment qui ne soit explicitement formulé par la source.
 - Respecte la portée géographique exacte : un fait ou programme municipal ne devient jamais provincial ou régional.
 - Si la source exacte est introuvable, omets le fait.
+- Pour publishedAt, copie la date exacte visible de publication ou de mise à jour; sinon utilise null. N'invente jamais une date de référence.
 - Produis des faits atomiques : ne mêle jamais une donnée sourcée à une recommandation ou une inférence.`;
 
   const territory = getResearchTerritory(job);
@@ -41,8 +43,10 @@ Règles de preuve :
       ? `Rôle : produire un dossier de service réutilisable sur « ${job.slug} ». Recherche la réglementation applicable, les prix et facteurs de coût, les effets du climat, les matériaux pertinents, les programmes d'aides et les conseils pratiques pour les propriétaires.`
       : job.kind === 'region'
         ? `Rôle : produire un dossier régional réutilisable sur « ${territory!.name} », composé uniquement de données territoriales stables : démographie; parc résidentiel, types et âge des logements; climat officiel; géographie et municipalités; statistiques de construction et de permis seulement lorsqu'un dataset officiel est clair.
+Sources : utilise uniquement des sources primaires officielles — statcan.gc.ca, gouvernements, municipalités, CMM et organismes officiels. Une exception exige l'absence totale d'une source officielle, explicitement justifiée; pour ce pilote, il vaut mieux omettre le fait.
 Contenu interdit : prix de service; programmes ou aides; exigences de permis ou règlements techniques; distances, bruit ou emplacement d'appareils; toute règle dépendant d'un arrondissement. Une telle information relève du dossier de service ou doit être omise.`
         : `Rôle : produire un dossier municipal réutilisable sur « ${territory!.name} », composé uniquement de données territoriales stables : démographie; parc résidentiel, types et âge des logements; climat officiel; géographie et municipalités; statistiques de construction et de permis seulement lorsqu'un dataset officiel est clair.
+Sources : utilise uniquement des sources primaires officielles — statcan.gc.ca, gouvernements, municipalités, CMM et organismes officiels. Une exception exige l'absence totale d'une source officielle, explicitement justifiée; pour ce pilote, il vaut mieux omettre le fait.
 Contenu interdit : prix de service; programmes ou aides; exigences de permis ou règlements techniques; distances, bruit ou emplacement d'appareils; toute règle dépendant d'un arrondissement. Une telle information relève du dossier de service ou doit être omise.`;
 
   const territorialRules = territory

@@ -237,6 +237,25 @@ describe('Perplexity HTTP client', () => {
     await expect(client.research(job)).rejects.toThrow(/invalid JSON.*service:toiture/i);
   });
 
+  it.each([
+    'https://wikipedia.org/wiki/Montreal',
+    'https://fr.wikipedia.org/wiki/Montreal',
+    'https://fr.wikipedia.org./wiki/Montreal',
+    'https://www.wikidata.org/wiki/Q340',
+  ])(
+    'rejects forbidden encyclopedia source host %s',
+    async (sourceUrl) => {
+      const dossier = {
+        ...validDossier,
+        facts: validDossier.facts.map((fact, index) => (index === 0 ? { ...fact, sourceUrl } : fact)),
+      };
+      const fetchImpl = vi.fn().mockResolvedValue(perplexityResponse(JSON.stringify(dossier)));
+      const client = new PerplexityClient({ apiKey: 'test-key', fetchImpl });
+
+      await expect(client.research(job)).rejects.toThrow(/source_policy:forbidden_host/i);
+    },
+  );
+
   it('rejects API JSON containing fewer than four facts', async () => {
     const content = JSON.stringify({ ...validDossier, facts: validDossier.facts.slice(0, 3) });
     const fetchImpl = vi.fn().mockResolvedValue(perplexityResponse(content));
@@ -421,12 +440,25 @@ describe('research prompts', () => {
   });
 
   it('requires exact visible publication dates and atomic facts', () => {
-    const prompt = `${RESEARCH_SYSTEM_PROMPT}\n${buildResearchPrompt(montrealRegionJob)}`;
+    const userPrompt = buildResearchPrompt(montrealRegionJob);
+    const prompt = `${RESEARCH_SYSTEM_PROMPT}\n${userPrompt}`;
 
     expect(prompt).toMatch(/publishedAt.*date exacte.*publication.*mise à jour/is);
     expect(prompt).toMatch(/null.*aucune date.*visible/is);
     expect(prompt).toMatch(/jamais.*date de référence.*invent/is);
+    expect(userPrompt).toMatch(/date exacte.*visible.*sinon.*null/is);
     expect(prompt).toMatch(/faits atomiques/i);
+  });
+
+  it('forbids encyclopedia and secondary-summary sourcing', () => {
+    const prompt = `${RESEARCH_SYSTEM_PROMPT}\n${buildResearchPrompt(montrealRegionJob)}`;
+
+    expect(prompt).toMatch(/interdit.*Wikipedia.*Wikidata.*encyclopédies.*agrégateurs.*résumés secondaires/is);
+    expect(prompt).toMatch(/sources primaires officielles/is);
+    expect(prompt).toMatch(/statcan\.gc\.ca/i);
+    expect(prompt).toMatch(/gouvernements.*municipalités.*CMM.*organismes officiels/is);
+    expect(prompt).toMatch(/absence totale.*justifi/is);
+    expect(prompt).toMatch(/mieux.*omettre/is);
   });
 
   it.each(cases)('requires directly supported atomic facts for $job.kind research', ({ job }) => {

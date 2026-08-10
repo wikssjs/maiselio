@@ -6,6 +6,7 @@ import { territorialScopeReason } from '../domain/territories';
 const DEFAULT_ENDPOINT = 'https://api.perplexity.ai/chat/completions';
 const DEFAULT_MODEL = 'sonar-deep-research';
 const DEFAULT_TIMEOUT_MS = 600_000;
+const FORBIDDEN_SOURCE_HOSTS = ['wikipedia.org', 'wikidata.org'] as const;
 
 const DOSSIER_RESPONSE_FORMAT = {
   type: 'json_schema',
@@ -54,6 +55,14 @@ function formatZodIssues(error: z.ZodError): string {
   return error.issues
     .map((issue) => `${issue.path.length === 0 ? '<root>' : issue.path.map(String).join('.')}:${issue.code}`)
     .join(', ');
+}
+
+function sourcePolicyReason(dossier: Dossier): string | undefined {
+  const hasForbiddenHost = dossier.facts.some(({ sourceUrl }) => {
+    const hostname = new URL(sourceUrl).hostname.toLowerCase().replace(/\.+$/, '');
+    return FORBIDDEN_SOURCE_HOSTS.some((host) => hostname === host || hostname.endsWith(`.${host}`));
+  });
+  return hasForbiddenHost ? 'source_policy:forbidden_host' : undefined;
 }
 
 export class PerplexityClientError extends Error {
@@ -155,6 +164,11 @@ export class PerplexityClient {
 
     if (dossier.id !== job.id || dossier.kind !== job.kind || dossier.slug !== job.slug) {
       throw new PerplexityClientError(`Perplexity returned a dossier for the wrong job "${job.id}".`);
+    }
+
+    const sourceReason = sourcePolicyReason(dossier);
+    if (sourceReason) {
+      throw new PerplexityClientError(`Perplexity returned a forbidden source for research "${job.id}" (${sourceReason}).`);
     }
 
     const scopeReason = territorialScopeReason(dossier, job);
