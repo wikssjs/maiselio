@@ -100,3 +100,68 @@ Le present rapport est versionne dans un commit documentaire separe afin de pouv
 - Sous le sandbox Windows de cette session, `node:os.userInfo()` retourne `uv_os_get_passwd ... ENOMEM` et empeche le binaire `tsx` de demarrer. `content:municipal-data` precharge donc un shim Windows borne qui fournit `process.geteuid()` a `tsx` depuis `USERNAME`; il ne touche ni aux donnees ni aux autres commandes.
 - Les cinq valeurs regionales de revenu et de logement restent des indicateurs ponderes 2021, pas des medianes officielles ni des valeurs actuelles.
 - Le CSV canonique externe est requis pour regenerer les profils; seule la sortie normalisee de 11 objets est versionnee.
+
+## Fix round 1/5 — decision Option 1 et preuve d'integration canonique
+
+### Decision humaine sur les identites dupliquees
+
+Option 1 gouverne : plusieurs lignes partageant `region-key|slug` sont conservees lorsqu'au moins une valeur municipale differe. Seule une ligne byte/value-identique a une ligne deja vue sous la meme identite est retiree. Cette regle couvre les fragments canton/village du CSV canonique sans compter deux fois une copie exacte.
+
+La regression utilise les deux lignes Hemmingford canoniques de Monteregie :
+
+- fragment de 1 995 habitants et 157.2 km2;
+- fragment de 829 habitants et 1.1 km2;
+- copie exacte du second fragment, volontairement ajoutee au fixture.
+
+Le profil attendu et obtenu compte les deux fragments distincts une seule fois chacun : population `2824`, superficie `158.3`, densite `17.8`, proprietaires `950`, taux proprietaire `79.2`, maisons individuelles `82.0`, logements avant 1981 `63.5`, revenu indicateur `36613`, valeur indicateur `293684`, navette externe `76.0`.
+
+Le brief Task 6A est amende pour rendre cette decision explicite; le finding de plan sur ce point est resolu par decision humaine, sans inversion de la logique de production.
+
+### Integration reelle et chemin CLI
+
+Le nouveau test de production-integration lit directement :
+
+```text
+C:\Users\bellj\OneDrive\Desktop\Programmatic seo\Empire-PSEO\MUN_2021_enrichi.csv
+```
+
+Il prouve :
+
+- exactement `1259` lignes chargees;
+- Montreal : population `1762949`, densite `4833.5`, proprietaires `297340`, taux proprietaire `36.4`;
+- execution du meme `runMunicipalDataCli()` utilise par le point d'entree direct;
+- source reelle dans Empire-PSEO et sortie injectee sous `temp/pipeline/data/real-canonical-profiles.json`, sans toucher au JSON committed;
+- sortie de `11` profils;
+- SHA-256 source avant/apres identique : `6cd6762e71ec359cf7835c720a50d9858852979d64e59daa69665c741d8d8b50`.
+
+L'injection est une dependance TypeScript de `runMunicipalDataCli`, pas un argument CLI public permettant de redefinir la racine de confiance. Le chemin de production sans options conserve la resolution et le confinement existants.
+
+Le nettoyage d'echec de l'ecriture atomique n'est pas duplique ici : `tests/pipeline-runtime.test.ts` (Task 2) couvre deja l'erreur de renommage, la preservation de l'erreur et la suppression du fichier `.tmp`. Le test importeur Task 6A conserve sa verification du chemin de succes sans `.tmp`.
+
+### RED / GREEN
+
+RED :
+
+```text
+npm.cmd test -- tests/pipeline-municipal-data.test.ts
+14 tests passes, 1 echec
+TypeError: runMunicipalDataCli is not a function
+```
+
+GREEN :
+
+```text
+npm.cmd test -- tests/pipeline-municipal-data.test.ts
+15 tests passes
+
+npm.cmd test -- tests/pipeline-municipal-data.test.ts tests/pipeline-writing.test.ts tests/pipeline-research.test.ts
+3 fichiers passes; 84 tests passes
+
+npx.cmd tsc --noEmit
+exit 0
+
+npm.cmd test
+16 fichiers passes; 178 tests passes
+```
+
+Aucun appel reseau ni aucune API payante n'a ete utilise. Le minor sur l'import statique du JSON de sortie reste explicitement differe a la revue finale, conformement au ruling de ce round.

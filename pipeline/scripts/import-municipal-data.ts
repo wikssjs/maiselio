@@ -16,6 +16,16 @@ export type RunMunicipalDataImportOptions = {
   outputPath?: string;
 };
 
+type MunicipalDataCliLogger = {
+  info(message: string): void;
+  error(message: string): void;
+};
+
+export type RunMunicipalDataCliOptions = {
+  importOptions?: RunMunicipalDataImportOptions;
+  logger?: MunicipalDataCliLogger;
+};
+
 function findEmpireRoot(start: string): string {
   let candidate = resolve(start);
   while (dirname(candidate) !== candidate) {
@@ -56,12 +66,21 @@ export async function runMunicipalDataImport(options: RunMunicipalDataImportOpti
   return outputPath;
 }
 
+export async function runMunicipalDataCli({
+  importOptions = {},
+  logger = console,
+}: RunMunicipalDataCliOptions = {}): Promise<number> {
+  try {
+    const outputPath = await runMunicipalDataImport(importOptions);
+    logger.info(`Municipal profiles written to ${outputPath}`);
+    return 0;
+  } catch (error) {
+    logger.error(error instanceof Error ? error.message : String(error));
+    return 1;
+  }
+}
+
 const isDirectExecution = process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;
 if (isDirectExecution) {
-  runMunicipalDataImport()
-    .then((outputPath) => console.log(`Municipal profiles written to ${outputPath}`))
-    .catch((error: unknown) => {
-      console.error(error instanceof Error ? error.message : error);
-      process.exitCode = 1;
-    });
+  process.exitCode = await runMunicipalDataCli();
 }

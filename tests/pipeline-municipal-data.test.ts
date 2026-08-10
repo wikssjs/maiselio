@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { mkdtemp, readFile, readdir, rm, stat, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -12,10 +13,12 @@ import {
 import { buildResearchPrompt } from '../pipeline/prompts/research';
 import { buildWritingPrompt } from '../pipeline/prompts/writing';
 import { municipalProfileForWritingJob } from '../pipeline/scripts/write-content';
-import { runMunicipalDataImport } from '../pipeline/scripts/import-municipal-data';
+import { runMunicipalDataCli, runMunicipalDataImport } from '../pipeline/scripts/import-municipal-data';
 import type { ResearchJob, WritingJob } from '../pipeline/domain/schema';
 
 const temporaryDirectories: string[] = [];
+const canonicalEmpireRoot = 'C:\\Users\\bellj\\OneDrive\\Desktop\\Programmatic seo\\Empire-PSEO';
+const canonicalMunicipalCsv = join(canonicalEmpireRoot, 'MUN_2021_enrichi.csv');
 
 const canonicalPilotCsv = `\uFEFFmunnom,regadm,mrc,slug,pop2021,densite_pop,superficie_km2,nb_proprietaires,pct_proprietaires,pct_maisons_unifam,pct_logements_vieux,revenu_median,valeur_mediane_logement,pct_navette_externe
 Montréal,Montréal (06),,montreal,1762949,4833.5,364.7,297340,36.4,7.1,66.4,36800.0,500000.0,19.5
@@ -106,6 +109,64 @@ describe('canonical municipal CSV', () => {
 });
 
 describe('municipal profile normalization', () => {
+  it('preserves distinct Hemmingford fragments but removes a value-identical duplicate row', () => {
+    const township = regionalRow({
+      name: 'Hemmingford',
+      regionKey: 'Montérégie (16)',
+      mrc: 'MRC Les Jardins-de-Napierville (680)',
+      slug: 'hemmingford',
+      population: 1_995,
+      densityPerKm2: 12.7,
+      areaKm2: 157.2,
+      ownerHouseholds: 720,
+      ownerHouseholdPercent: 87.7,
+      singleDetachedPercent: 90.7,
+      pre1981HousingPercent: 66.1,
+      medianHouseholdIncome: 37_200,
+      medianDwellingValue: 300_000,
+      externalCommutePercent: 76.4,
+    });
+    const village = regionalRow({
+      name: 'Hemmingford',
+      regionKey: 'Montérégie (16)',
+      mrc: 'MRC Les Jardins-de-Napierville (680)',
+      slug: 'hemmingford',
+      population: 829,
+      densityPerKm2: 775.6,
+      areaKm2: 1.1,
+      ownerHouseholds: 230,
+      ownerHouseholdPercent: 60.7,
+      singleDetachedPercent: 63.3,
+      pre1981HousingPercent: 57.9,
+      medianHouseholdIncome: 35_200,
+      medianDwellingValue: 280_000,
+      externalCommutePercent: 75,
+    });
+
+    expect(
+      buildRegionalMunicipalProfile(
+        [township, village, { ...village }],
+        { slug: 'monteregie', name: 'Montérégie', regionKey: 'Montérégie (16)' },
+      ),
+    ).toEqual({
+      slug: 'monteregie',
+      name: 'Montérégie',
+      kind: 'region',
+      censusYear: 2021,
+      population: 2_824,
+      densityPerKm2: 17.8,
+      areaKm2: 158.3,
+      ownerHouseholds: 950,
+      ownerHouseholdPercent: 79.2,
+      singleDetachedPercent: 82,
+      pre1981HousingPercent: 63.5,
+      medianHouseholdIncome: 36_613,
+      medianDwellingValue: 293_684,
+      externalCommutePercent: 76,
+      provenanceLabel: 'Statistics Canada Census 2021',
+    });
+  });
+
   it('applies every regional formula, ignores null indicators and deduplicates region-key plus slug', () => {
     const first = regionalRow({
       name: 'Première',
@@ -253,6 +314,37 @@ describe('municipal profiles in paid prompts', () => {
 });
 
 describe('municipal importer', () => {
+  it('reads all 1,259 real canonical rows and runs the CLI path without changing the source SHA-256', async () => {
+    const projectRoot = await createTemporaryDirectory('maiselio-real-municipal-cli-');
+    const outputPath = join(projectRoot, 'pipeline', 'data', 'real-canonical-profiles.json');
+    const sourceBefore = await readFile(canonicalMunicipalCsv);
+    const sha256Before = createHash('sha256').update(sourceBefore).digest('hex');
+    const rows = await loadCanonicalMunicipalCsv(canonicalMunicipalCsv);
+
+    expect(rows).toHaveLength(1_259);
+    expect(rows.find(({ slug }) => slug === 'montreal')).toMatchObject({
+      population: 1_762_949,
+      densityPerKm2: 4_833.5,
+      ownerHouseholds: 297_340,
+      ownerHouseholdPercent: 36.4,
+    });
+
+    const exitCode = await runMunicipalDataCli({
+      importOptions: {
+        roots: { empireRoot: canonicalEmpireRoot, projectRoot },
+        sourcePath: canonicalMunicipalCsv,
+        outputPath,
+      },
+      logger: { info() {}, error() {} },
+    });
+
+    expect(exitCode).toBe(0);
+    expect(JSON.parse(await readFile(outputPath, 'utf8'))).toHaveLength(11);
+    const sha256After = createHash('sha256').update(await readFile(canonicalMunicipalCsv)).digest('hex');
+    expect(sha256After).toBe(sha256Before);
+    expect(sha256After).toBe('6cd6762e71ec359cf7835c720a50d9858852979d64e59daa69665c741d8d8b50');
+  });
+
   it('writes the 11-profile JSON atomically without modifying its canonical CSV source', async () => {
     const empireRoot = await createTemporaryDirectory('maiselio-empire-root-');
     const projectRoot = await createTemporaryDirectory('maiselio-project-root-');
