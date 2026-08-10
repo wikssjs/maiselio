@@ -49,12 +49,24 @@ function perplexityResponse(
   status = 200,
   searchResults?: Array<{ url: string; date?: string; last_updated?: string }>,
 ): Response {
+  let groundedSearchResults = searchResults;
+  if (groundedSearchResults === undefined) {
+    try {
+      const candidate = JSON.parse(content) as { facts?: Array<{ sourceUrl?: unknown }> };
+      groundedSearchResults = (candidate.facts ?? [])
+        .map(({ sourceUrl }) => sourceUrl)
+        .filter((sourceUrl): sourceUrl is string => typeof sourceUrl === 'string' && URL.canParse(sourceUrl))
+        .map((url) => ({ url }));
+    } catch {
+      groundedSearchResults = [];
+    }
+  }
   return new Response(
     JSON.stringify({
       id: 'answer-1',
       model: 'sonar-deep-research',
       choices: [{ index: 0, message: { role: 'assistant', content }, finish_reason: 'stop' }],
-      ...(searchResults ? { search_results: searchResults } : {}),
+      search_results: groundedSearchResults,
     }),
     { status, headers: { 'content-type': 'application/json', 'x-secret-header': 'do-not-log' } },
   );
@@ -249,13 +261,13 @@ describe('Perplexity HTTP client', () => {
         index === 0 ? { ...fact, sourceUrl: 'https://example.com/report', publishedAt: null } : fact,
       ),
     };
+    const searchResults: Array<{ url: string; date?: string; last_updated?: string }> = dossier.facts.map(
+      ({ sourceUrl: url }) => ({ url }),
+    );
+    searchResults[0] = { url: 'https://example.com/report/#details', date: '2025-04-03T15:20:00Z' };
     const fetchImpl = vi
       .fn()
-      .mockResolvedValue(
-        perplexityResponse(JSON.stringify(dossier), 200, [
-          { url: 'HTTPS://EXAMPLE.COM:443/report#details', date: '2025-04-03T15:20:00Z' },
-        ]),
-      );
+      .mockResolvedValue(perplexityResponse(JSON.stringify(dossier), 200, searchResults));
     const client = new PerplexityClient({ apiKey: 'test-key', fetchImpl });
 
     const result = await client.research(job);
@@ -268,10 +280,16 @@ describe('Perplexity HTTP client', () => {
       ...validDossier,
       facts: validDossier.facts.map((fact, index) => (index === 0 ? { ...fact, publishedAt: null } : fact)),
     };
+    const searchResults: Array<{ url: string; date?: string; last_updated?: string }> = dossier.facts.map(
+      ({ sourceUrl: url }) => ({ url }),
+    );
+    searchResults[0] = {
+      url: validDossier.facts[0]!.sourceUrl,
+      date: '2024-01-02',
+      last_updated: '2025-06-07T08:09:10Z',
+    };
     const fetchImpl = vi.fn().mockResolvedValue(
-      perplexityResponse(JSON.stringify(dossier), 200, [
-        { url: validDossier.facts[0]!.sourceUrl, date: '2024-01-02', last_updated: '2025-06-07T08:09:10Z' },
-      ]),
+      perplexityResponse(JSON.stringify(dossier), 200, searchResults),
     );
     const client = new PerplexityClient({ apiKey: 'test-key', fetchImpl });
 
@@ -279,27 +297,115 @@ describe('Perplexity HTTP client', () => {
   });
 
   it('never replaces a publication date already supplied by the model', async () => {
+    const searchResults: Array<{ url: string; date?: string; last_updated?: string }> = validDossier.facts.map(
+      ({ sourceUrl: url }) => ({ url }),
+    );
+    searchResults[0] = { url: validDossier.facts[0]!.sourceUrl, last_updated: '2025-06-07' };
     const fetchImpl = vi.fn().mockResolvedValue(
-      perplexityResponse(JSON.stringify(validDossier), 200, [
-        { url: validDossier.facts[0]!.sourceUrl, last_updated: '2025-06-07' },
-      ]),
+      perplexityResponse(JSON.stringify(validDossier), 200, searchResults),
     );
     const client = new PerplexityClient({ apiKey: 'test-key', fetchImpl });
 
     expect((await client.research(job)).facts[0]?.publishedAt).toBe('2026-08-01');
   });
 
+  it('rejects an invented same-domain deep URL absent from search results', async () => {
+    const inventedUrl = 'https://statistique.quebec.ca/depenses-construction-residentielle-2025';
+    const dossier = {
+      ...validDossier,
+      facts: validDossier.facts.map((fact, index) =>
+        index === 0 ? { ...fact, sourceUrl: inventedUrl } : fact,
+      ),
+    };
+    const searchResults = validDossier.facts.map(({ sourceUrl: url }) => ({ url }));
+    searchResults[0] = { url: 'https://statistique.quebec.ca/depenses-construction-residentielle' };
+    const fetchImpl = vi
+      .fn()
+      .mockResolvedValue(perplexityResponse(JSON.stringify(dossier), 200, searchResults));
+    const client = new PerplexityClient({ apiKey: 'test-key', fetchImpl });
+
+    await expect(client.research(job)).rejects.toThrow(/source_grounding:unmatched_url/i);
+  });
+
   it.each([
-    { searchResults: [{ url: 'https://example.com/different-page', date: '2025-06-07' }] },
-    {
-      searchResults: [
-        { url: validDossier.facts[0]!.sourceUrl, date: 'not-a-date', last_updated: 'also-not-a-date' },
-      ],
-    },
-  ])('leaves null when search metadata has no exact URL with a parseable date', async ({ searchResults }) => {
+    ['exact', 'https://example.com/source-1', 'https://example.com/source-1'],
+    ['trailing slash', 'https://example.com/source-1', 'https://example.com/source-1/'],
+    ['fragment', 'https://example.com/source-1', 'https://example.com/source-1#section'],
+    ['trailing path slash before query', 'https://example.com/source-1?v=1', 'https://example.com/source-1/?v=1'],
+  ])('accepts %s search-result URL grounding', async (_case, sourceUrl, resultUrl) => {
+    const dossier = {
+      ...validDossier,
+      facts: validDossier.facts.map((fact, index) => (index === 0 ? { ...fact, sourceUrl } : fact)),
+    };
+    const searchResults: Array<{ url: string; date?: string; last_updated?: string }> = dossier.facts.map(
+      ({ sourceUrl: url }) => ({ url }),
+    );
+    searchResults[0] = { url: resultUrl };
+    const fetchImpl = vi
+      .fn()
+      .mockResolvedValue(perplexityResponse(JSON.stringify(dossier), 200, searchResults));
+    const client = new PerplexityClient({ apiKey: 'test-key', fetchImpl });
+
+    await expect(client.research(job)).resolves.toEqual(dossier);
+  });
+
+  it('rejects a query mismatch without exposing the URL, API key, or response body', async () => {
+    const secret = 'pplx-grounding-secret';
+    const sourceUrl = `https://example.com/report?version=${secret}`;
+    const dossier = {
+      ...validDossier,
+      facts: validDossier.facts.map((fact, index) => (index === 0 ? { ...fact, sourceUrl } : fact)),
+    };
+    const searchResults = dossier.facts.map(({ sourceUrl: url }) => ({ url }));
+    searchResults[0] = { url: 'https://example.com/report?version=public' };
+    const fetchImpl = vi
+      .fn()
+      .mockResolvedValue(perplexityResponse(JSON.stringify(dossier), 200, searchResults));
+    const client = new PerplexityClient({ apiKey: secret, fetchImpl });
+
+    let received: unknown;
+    try {
+      await client.research(job);
+    } catch (error) {
+      received = error;
+    }
+
+    expect(received).toBeInstanceOf(Error);
+    const message = (received as Error).message;
+    expect(message).toContain('source_grounding:unmatched_url');
+    expect(message).not.toContain(secret);
+    expect(message).not.toContain(sourceUrl);
+    expect(message).not.toContain('version=public');
+  });
+
+  it('does not remove a slash that belongs to a query value', async () => {
+    const sourceUrl = 'https://example.com/report?next=';
+    const dossier = {
+      ...validDossier,
+      facts: validDossier.facts.map((fact, index) => (index === 0 ? { ...fact, sourceUrl } : fact)),
+    };
+    const searchResults = dossier.facts.map(({ sourceUrl: url }) => ({ url }));
+    searchResults[0] = { url: 'https://example.com/report?next=/' };
+    const fetchImpl = vi
+      .fn()
+      .mockResolvedValue(perplexityResponse(JSON.stringify(dossier), 200, searchResults));
+    const client = new PerplexityClient({ apiKey: 'test-key', fetchImpl });
+
+    await expect(client.research(job)).rejects.toThrow(/source_grounding:unmatched_url/i);
+  });
+
+  it('leaves null when grounded search metadata has no parseable date', async () => {
     const dossier = {
       ...validDossier,
       facts: validDossier.facts.map((fact, index) => (index === 0 ? { ...fact, publishedAt: null } : fact)),
+    };
+    const searchResults: Array<{ url: string; date?: string; last_updated?: string }> = dossier.facts.map(
+      ({ sourceUrl: url }) => ({ url }),
+    );
+    searchResults[0] = {
+      url: validDossier.facts[0]!.sourceUrl,
+      date: 'not-a-date',
+      last_updated: 'also-not-a-date',
     };
     const fetchImpl = vi
       .fn()

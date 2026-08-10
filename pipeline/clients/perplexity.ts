@@ -77,10 +77,11 @@ function sourcePolicyReason(dossier: Dossier): string | undefined {
 }
 
 function canonicalSourceUrl(value: string): string {
-  const url = new URL(value);
-  url.hash = '';
-  url.hostname = url.hostname.toLowerCase().replace(/\.+$/, '');
-  return url.href;
+  const withoutFragment = value.split('#', 1)[0]!;
+  const queryStart = withoutFragment.indexOf('?');
+  const pathPart = queryStart === -1 ? withoutFragment : withoutFragment.slice(0, queryStart);
+  const queryPart = queryStart === -1 ? '' : withoutFragment.slice(queryStart);
+  return `${pathPart.replace(/\/$/, '')}${queryPart}`;
 }
 
 function normalizeSearchDate(value: string | undefined): string | undefined {
@@ -106,6 +107,13 @@ function enrichPublishedDates(dossier: Dossier, searchResults: SearchResult[] | 
       return publishedAt ? { ...fact, publishedAt } : fact;
     }),
   };
+}
+
+function sourceGroundingReason(dossier: Dossier, searchResults: SearchResult[] | undefined): string | undefined {
+  const groundedUrls = new Set((searchResults ?? []).map(({ url }) => canonicalSourceUrl(url)));
+  return dossier.facts.every(({ sourceUrl }) => groundedUrls.has(canonicalSourceUrl(sourceUrl)))
+    ? undefined
+    : 'source_grounding:unmatched_url';
 }
 
 export class PerplexityClientError extends Error {
@@ -214,6 +222,13 @@ export class PerplexityClient {
     const sourceReason = sourcePolicyReason(dossier);
     if (sourceReason) {
       throw new PerplexityClientError(`Perplexity returned a forbidden source for research "${job.id}" (${sourceReason}).`);
+    }
+
+    const groundingReason = sourceGroundingReason(dossier, envelope.search_results);
+    if (groundingReason) {
+      throw new PerplexityClientError(
+        `Perplexity returned an ungrounded source for research "${job.id}" (${groundingReason}).`,
+      );
     }
 
     const scopeReason = territorialScopeReason(dossier, job);
