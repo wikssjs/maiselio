@@ -25,6 +25,7 @@ export function claimGeneratedPageSignature(page: GeneratedPage, signatures: Set
 function visibleProse(candidate: Record<string, unknown>): string {
   const sections = Array.isArray(candidate.sections) ? candidate.sections : [];
   const faqs = Array.isArray(candidate.faqs) ? candidate.faqs : [];
+  const sources = Array.isArray(candidate.sources) ? candidate.sources : [];
 
   return [
     candidate.title,
@@ -37,6 +38,10 @@ function visibleProse(candidate: Record<string, unknown>): string {
     ...faqs.flatMap((faq) => {
       if (typeof faq !== 'object' || faq === null) return [];
       return [(faq as Record<string, unknown>).question, (faq as Record<string, unknown>).answer];
+    }),
+    ...sources.flatMap((source) => {
+      if (typeof source !== 'object' || source === null) return [];
+      return [(source as Record<string, unknown>).label];
     }),
   ]
     .filter((value): value is string => typeof value === 'string')

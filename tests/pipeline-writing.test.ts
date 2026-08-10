@@ -109,6 +109,37 @@ function openAIResponse(candidate: unknown, status = 200): Response {
   );
 }
 
+function unsupportedStructuredOutputFeatures(schema: unknown, path = '$'): string[] {
+  if (Array.isArray(schema)) {
+    return schema.flatMap((value, index) => unsupportedStructuredOutputFeatures(value, `${path}[${index}]`));
+  }
+  if (typeof schema !== 'object' || schema === null) return [];
+
+  const unsupportedKeywords = new Set([
+    'minLength',
+    'maxLength',
+    'allOf',
+    'not',
+    'dependentRequired',
+    'dependentSchemas',
+    'if',
+    'then',
+    'else',
+  ]);
+  const supportedFormats = new Set(['date-time', 'time', 'date', 'duration', 'email', 'hostname', 'ipv4', 'ipv6', 'uuid']);
+  const findings: string[] = [];
+
+  for (const [key, value] of Object.entries(schema)) {
+    const currentPath = `${path}.${key}`;
+    if (unsupportedKeywords.has(key)) findings.push(currentPath);
+    if (key === 'format' && (typeof value !== 'string' || !supportedFormats.has(value))) {
+      findings.push(`${currentPath}:${String(value)}`);
+    }
+    findings.push(...unsupportedStructuredOutputFeatures(value, currentPath));
+  }
+  return findings;
+}
+
 afterEach(async () => {
   await Promise.all(temporaryDirectories.splice(0).map((directory) => rm(directory, { recursive: true, force: true })));
   vi.restoreAllMocks();
@@ -125,6 +156,17 @@ describe('generated page validation', () => {
     expect(() => validateGeneratedPage({ ...makePage(serviceJob), intro: 'source_ids:[abc]' }, serviceJob, limits)).toThrow(
       /artifact/i,
     );
+  });
+
+  it.each([
+    ['source_ids:[abc]', /artifact/i],
+    ['a3f51e92c06c4d9fbba1d2abfa34e124', /source hash|artifact/i],
+    ['[]', /artifact|empty array/i],
+  ])('rejects a visible pipeline artifact in a source label: %s', (label, expectedError) => {
+    const page = makePage(serviceJob);
+    const sources = [{ ...page.sources[0]!, label }, page.sources[1]!];
+
+    expect(() => validateGeneratedPage({ ...page, sources }, serviceJob, limits)).toThrow(expectedError);
   });
 
   it('rejects thin content', () => {
@@ -223,6 +265,8 @@ describe('OpenAI Responses writer', () => {
     expect(body.model).toBe('gpt-5-mini');
     expect(body.text.format.type).toBe('json_schema');
     expect(body.text.format.strict).toBe(true);
+    expect(body.text.format.schema.properties.sources.items.additionalProperties).toBe(false);
+    expect(unsupportedStructuredOutputFeatures(body.text.format.schema)).toEqual([]);
     const prompt = JSON.stringify(body.input);
     expect(prompt).toContain('Fait public documenté numéro 1');
     expect(prompt).toMatch(/français.*Québec/i);
