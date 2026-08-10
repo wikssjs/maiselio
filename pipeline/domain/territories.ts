@@ -1,25 +1,33 @@
 import territories from '../config/territories.json';
+import { z } from 'zod';
 import type { Dossier, ResearchJob } from './schema';
 
-export type TerritoryDefinition = {
-  slug: string;
-  name: string;
-  acceptedGeographies: readonly string[];
-  excludedGeographies: readonly string[];
-};
+const territoryDefinitionSchema = z
+  .object({
+    slug: z.string().regex(/^[a-z0-9-]+$/),
+    name: z.string().min(1),
+    acceptedGeographies: z.array(z.string().min(1)).min(1),
+    excludedGeographies: z.array(z.string().min(1)).default([]),
+    researchGuidance: z.string().min(1).optional(),
+  })
+  .strict();
 
-const definitions: TerritoryDefinition[] = [...territories.regions, ...territories.cities].map((territory) => ({
-  slug: territory.slug,
-  name: territory.name,
-  acceptedGeographies: territory.acceptedGeographies,
-  excludedGeographies: territory.excludedGeographies ?? [],
-}));
+export const territoriesConfigSchema = z
+  .object({
+    regions: z.array(territoryDefinitionSchema),
+    cities: z.array(territoryDefinitionSchema),
+  })
+  .strict();
 
-const definitionsBySlug = new Map(definitions.map((definition) => [definition.slug, definition]));
+export type TerritoryDefinition = z.infer<typeof territoryDefinitionSchema>;
+
+const parsedTerritories = territoriesConfigSchema.parse(territories);
+const regionDefinitionsBySlug = new Map(parsedTerritories.regions.map((definition) => [definition.slug, definition]));
+const cityDefinitionsBySlug = new Map(parsedTerritories.cities.map((definition) => [definition.slug, definition]));
 
 export function getResearchTerritory(job: ResearchJob): TerritoryDefinition | undefined {
   if (job.kind === 'service') return undefined;
-  const territory = definitionsBySlug.get(job.slug);
+  const territory = (job.kind === 'region' ? regionDefinitionsBySlug : cityDefinitionsBySlug).get(job.slug);
   if (!territory) throw new Error(`Unknown research territory "${job.slug}".`);
   return territory;
 }

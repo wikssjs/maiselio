@@ -570,6 +570,32 @@ describe('research prompts', () => {
     expect(prompt).toContain('RénoRégion');
     expect(prompt).toMatch(/majorité.*facts.*scope.*géograph/i);
   });
+
+  it('renders only the Montreal region five-sector guidance verbatim', () => {
+    const prompt = buildResearchPrompt(montrealRegionJob);
+    const otherPrompt = buildResearchPrompt({ id: 'region:monteregie', kind: 'region', slug: 'monteregie' });
+
+    expect(prompt).toContain(
+      'La CMM compte cinq secteurs officiels — agglomération de Montréal, agglomération de Longueuil, Laval, couronne Nord, couronne Sud — ne jamais réduire à trois; utiliser la CMM comme source primaire.',
+    );
+    expect(prompt).toMatch(/cinq secteurs officiels.*ne jamais réduire à trois.*CMM.*source primaire/is);
+    expect(prompt).not.toMatch(/Mirabel|stations des Laurentides/i);
+    expect(otherPrompt).not.toMatch(/cinq secteurs officiels|ne jamais réduire à trois|Mirabel/i);
+  });
+
+  it('renders only the Montreal city climate-station guidance verbatim', () => {
+    const prompt = buildResearchPrompt({ id: 'city:montreal', kind: 'city', slug: 'montreal' });
+    const otherPrompt = buildResearchPrompt({ id: 'city:laval', kind: 'city', slug: 'laval' });
+
+    expect(prompt).toContain(
+      "Pour le climat, utiliser uniquement des stations représentatives de la Ville, de l'île ou de l'agglomération de Montréal; exclure explicitement Mirabel et toute station des Laurentides; nommer le scope exact de la station et de sa localité.",
+    );
+    expect(prompt).toMatch(/climat.*stations.*Ville.*île.*agglomération de Montréal/is);
+    expect(prompt).toMatch(/exclure explicitement Mirabel.*station.*Laurentides/is);
+    expect(prompt).toMatch(/scope exact.*station.*localité/is);
+    expect(prompt).not.toMatch(/cinq secteurs officiels|réduire à trois/i);
+    expect(otherPrompt).not.toMatch(/Mirabel|stations des Laurentides|cinq secteurs officiels/i);
+  });
 });
 
 describe('research source URLs', () => {

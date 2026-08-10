@@ -10,7 +10,8 @@
         "RMR de Montréal",
         "Communauté métropolitaine de Montréal"
       ],
-      "excludedGeographies": ["Ville de Québec", "Capitale-Nationale", "Québec rural", "RénoRégion"]
+      "excludedGeographies": ["Ville de Québec", "Capitale-Nationale", "Québec rural", "RénoRégion"],
+      "researchGuidance": "La CMM compte cinq secteurs officiels — agglomération de Montréal, agglomération de Longueuil, Laval, couronne Nord, couronne Sud — ne jamais réduire à trois; utiliser la CMM comme source primaire."
     },
     {
       "slug": "monteregie",
@@ -43,7 +44,8 @@
         "Région métropolitaine de Montréal",
         "RMR de Montréal",
         "Communauté métropolitaine de Montréal"
-      ]
+      ],
+      "researchGuidance": "Pour le climat, utiliser uniquement des stations représentatives de la Ville, de l'île ou de l'agglomération de Montréal; exclure explicitement Mirabel et toute station des Laurentides; nommer le scope exact de la station et de sa localité."
     },
     {
       "slug": "quebec",

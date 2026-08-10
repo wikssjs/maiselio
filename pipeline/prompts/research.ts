@@ -60,7 +60,7 @@ ${
   territory.excludedGeographies.length > 0
     ? `Géographies exclues de tout scope : ${territory.excludedGeographies.join('; ')}.`
     : 'Aucune géographie exclue supplémentaire.'
-}`
+}${territory.researchGuidance ? `\n${territory.researchGuidance}` : ''}`
     : '';
 
   const metadata = JSON.stringify({ id: job.id, kind: job.kind, slug: job.slug });

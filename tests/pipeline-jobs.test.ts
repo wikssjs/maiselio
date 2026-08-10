@@ -4,6 +4,7 @@ import config from '../pipeline/config/generation.json';
 import { calculateGeneratedPageWordCount, generatedPageSchema } from '../pipeline/domain/schema';
 import localPages from '../src/content/local-pages.json';
 import territories from '../pipeline/config/territories.json';
+import { getResearchTerritory, territoriesConfigSchema } from '../pipeline/domain/territories';
 
 describe('pilot jobs', () => {
   it('configures deep research with the approved concurrency and ten-minute timeout', () => {
@@ -35,6 +36,30 @@ describe('pilot jobs', () => {
         (territory) => territory.acceptedGeographies.length > 0,
       ),
     ).toBe(true);
+  });
+
+  it('strictly validates territory configs while allowing omitted research guidance', () => {
+    const minimal = {
+      regions: [{ slug: 'test-region', name: 'Test', acceptedGeographies: ['Test'] }],
+      cities: [{ slug: 'test-city', name: 'Test City', acceptedGeographies: ['Test City'] }],
+    };
+
+    expect(territoriesConfigSchema.parse(minimal)).toMatchObject(minimal);
+    expect(() =>
+      territoriesConfigSchema.parse({
+        ...minimal,
+        cities: [{ ...minimal.cities[0], unexpectedGuidance: 'not allowed' }],
+      }),
+    ).toThrow();
+  });
+
+  it('does not resolve territory guidance across region and city kinds', () => {
+    expect(() =>
+      getResearchTerritory({ id: 'city:montreal-region', kind: 'city', slug: 'montreal-region' }),
+    ).toThrow('Unknown research territory "montreal-region".');
+    expect(() =>
+      getResearchTerritory({ id: 'region:montreal', kind: 'region', slug: 'montreal' }),
+    ).toThrow('Unknown research territory "montreal".');
   });
 
   it('builds 15 reusable research jobs', () => {
