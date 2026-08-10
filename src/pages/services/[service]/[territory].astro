@@ -23,10 +23,15 @@ const { service, territory, content } = route;
 const territoryHref = territory.kind === 'region'
   ? `/regions/${territory.slug}/`
   : `/villes/${territory.slug}/`;
-const sourceLinks = content.sourceUrls.map((url) => ({
-  url,
-  label: service.sources.find((source) => source.url === url)?.label
-    ?? new URL(url).hostname.replace(/^www\./, ''),
+const sourceLinks = content.sourceUrls.map((source) => ({
+  ...source,
+  host: new URL(source.url).hostname.replace(/^www\./, ''),
+  consultedLabel: new Intl.DateTimeFormat('fr-CA', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  }).format(new Date(`${source.consultedAt}T00:00:00Z`)),
 }));
 const canonicalUrl = `https://maiselio.ca${route.path}`;
 const structuredData: JsonLdObject[] = [
@@ -131,7 +136,11 @@ const structuredData: JsonLdObject[] = [
         {sourceLinks.map((source) => (
           <li>
             <a href={source.url} target="_blank" rel="noopener">
-              <span>{source.label}</span><span aria-hidden="true">↗</span>
+              <span>
+                <strong>{source.label}</strong>
+                <small>Consultée le {source.consultedLabel} · {source.host}</small>
+              </span>
+              <span aria-hidden="true">↗</span>
             </a>
           </li>
         ))}
@@ -292,6 +301,17 @@ const structuredData: JsonLdObject[] = [
     padding-block: 1rem;
     font-weight: 750;
     text-decoration: none;
+  }
+
+  .sources a > span:first-child {
+    display: grid;
+    gap: 0.3rem;
+  }
+
+  .sources small {
+    color: #b9c9da;
+    font-size: 0.78rem;
+    font-weight: 500;
   }
 
   @media (max-width: 46rem) {

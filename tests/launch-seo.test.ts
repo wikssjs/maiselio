@@ -70,6 +70,16 @@ describe('launch SEO output', () => {
     expect(serialized).not.toMatch(/AggregateRating|LocalBusiness|Offer/);
   });
 
+  it('renders readable local source labels and consultation dates', () => {
+    const localPage = builtFile('services/toiture/montreal/index.html');
+    const text = visibleText(localPage);
+
+    expect(text).toContain('Ville de Montréal — Rénover un toit en pente');
+    expect(text).toContain('Consultée le 10 août 2026');
+    expect(text).not.toContain('sourceUrls');
+    expect(text).not.toContain('consultedAt');
+  });
+
   it('keeps the redirect endpoint out of both crawler discovery files', () => {
     const robots = builtFile('robots.txt');
     const sitemap = builtFile('sitemap-0.xml') + builtFile('sitemap-index.xml');

@@ -4,14 +4,14 @@
     "name": "Toiture",
     "category": "Habitation",
     "summary": "Conseils pratiques pour planifier, entretenir et faire évaluer votre toiture au Québec.",
-    "partnerUrl": "https://partenaires.maiselio.ca/toiture",
+    "partnerUrl": "https://soumissionrenovation.ca/fr/formulaire/service/toiture-nonmetallique-exbardeaux?landing&steps",
     "sections": [
       { "heading": "Évaluer l'état du toit", "body": "Une inspection visuelle régulière aide à repérer les bardeaux relevés, les solins endommagés et les signes d'infiltration avant que les réparations ne deviennent plus importantes." },
       { "heading": "Préparer les travaux", "body": "Comparez des soumissions détaillées qui précisent les matériaux, les travaux de ventilation, l'échéancier et la gestion des débris afin de choisir une intervention adaptée à votre maison." },
       { "heading": "Entretenir durablement", "body": "Le nettoyage des gouttières, la surveillance des joints et le retrait prudent des accumulations de neige peuvent contribuer à prolonger la durée de vie utile de la couverture." }
     ],
     "sources": [
-      { "label": "SCHL - Toitures", "url": "https://www.cmhc-schl.gc.ca/" }
+      { "label": "RBQ — Licence requise pour les travaux de rénovation", "url": "https://www.rbq.gouv.qc.ca/foire-aux-questions-faq/constructeur-proprietaire/licence/" }
     ]
   },
   {
@@ -19,14 +19,14 @@
     "name": "Thermopompe",
     "category": "Confort et énergie",
     "summary": "Repères pour choisir une thermopompe efficace et planifier son installation résidentielle.",
-    "partnerUrl": "https://partenaires.maiselio.ca/thermopompe",
+    "partnerUrl": "https://soumissionrenovation.ca/fr/formulaire/service/climatisation?landing&steps",
     "sections": [
       { "heading": "Comprendre les besoins", "body": "La superficie, l'isolation, l'orientation de la maison et les habitudes des occupants permettent de mieux estimer la capacité de chauffage et de climatisation recherchée." },
       { "heading": "Comparer les appareils", "body": "Examinez les performances saisonnières, le niveau sonore, les garanties et la compatibilité avec votre système existant plutôt que de comparer uniquement le prix d'achat." },
       { "heading": "Planifier l'installation", "body": "Un emplacement extérieur bien dégagé, une installation conforme et un entretien annuel favorisent le rendement de l'appareil et limitent les interruptions pendant les périodes très froides." }
     ],
     "sources": [
-      { "label": "Ressources naturelles Canada", "url": "https://natural-resources.canada.ca/" }
+      { "label": "Hydro-Québec — Programme LogisVert résidentiel", "url": "https://www.hydroquebec.com/residentiel/mieux-consommer/aides-financieres/logisvert/residentiel.html" }
     ]
   },
   {
@@ -34,14 +34,14 @@
     "name": "Fondations",
     "category": "Structure et drainage",
     "summary": "Information locale pour reconnaître les problèmes de fondations et organiser les travaux requis.",
-    "partnerUrl": "https://partenaires.maiselio.ca/fondations",
+    "partnerUrl": "https://soumissionrenovation.ca/fr/formulaire/service/fondation-complete?slug=accueil#p-0",
     "sections": [
       { "heading": "Observer les signaux", "body": "Des fissures qui évoluent, une porte qui frotte ou des traces d'humidité au sous-sol peuvent justifier une évaluation professionnelle de la structure et du drainage." },
       { "heading": "Définir la cause", "body": "La gestion de l'eau autour du bâtiment, le nivellement du terrain et l'état des drains influencent souvent la solution proposée; un diagnostic clair évite les interventions inutiles." },
       { "heading": "Choisir une intervention", "body": "Une soumission complète devrait présenter les travaux de préparation, les correctifs recommandés, les matériaux prévus et les conditions de garantie avant le début du chantier." }
     ],
     "sources": [
-      { "label": "SCHL - Entretien de la maison", "url": "https://www.cmhc-schl.gc.ca/" }
+      { "label": "Québec.ca — Isolation et étanchéité des fondations", "url": "https://www.quebec.ca/habitation-territoire/chauffage-consommation-energie/conseils-consommation-energie-maison/isolation-etancheite-ventilation/isolation" }
     ]
   },
   {
@@ -49,14 +49,15 @@
     "name": "Inspection de bâtiment",
     "category": "Achat et entretien",
     "summary": "Guide pour préparer une inspection de bâtiment et interpréter les observations d'un rapport.",
-    "partnerUrl": "https://partenaires.maiselio.ca/inspection-batiment",
+    "partnerUrl": "https://soumissionrenovation.ca/fr/formulaire/service/inspecteur-en-batiment?slug=accueil#p-0",
     "sections": [
       { "heading": "Préparer la visite", "body": "Rassemblez les factures de travaux, les documents sur les rénovations et vos questions prioritaires afin que l'inspection couvre les éléments qui comptent pour votre projet." },
       { "heading": "Lire le rapport", "body": "Le rapport distingue généralement les constats observés, les entretiens recommandés et les situations à faire vérifier; il fournit une base utile pour planifier les prochaines étapes." },
       { "heading": "Agir avec méthode", "body": "Pour les enjeux importants, demandez l'avis d'un professionnel qualifié et conservez les documents d'évaluation afin de prioriser les interventions selon le risque et votre budget." }
     ],
     "sources": [
-      { "label": "Association des consommateurs", "url": "https://www.option-consommateurs.org/" }
+      { "label": "RBQ — Faire inspecter une propriété", "url": "https://www.rbq.gouv.qc.ca/vous-etes/citoyen/achat-ou-construction-dune-propriete/faire-inspecter-une-propriete/" },
+      { "label": "OACIQ — L’inspection préachat", "url": "https://www.oaciq.com/fr/grand-public/acheter/guide-acheteur/acheteur-pendant-une-propriete-vous-interesse/acheteur-linspection/" }
     ]
   }
 ]

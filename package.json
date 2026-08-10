@@ -9,7 +9,8 @@
     "dev": "astro dev",
     "build": "astro check && astro build",
     "test": "vitest run --no-file-parallelism",
-    "qa": "npm run test && npm run build"
+    "qa": "npm run test && npm run build && node scripts/scan-dist.mjs",
+    "deploy": "npm run qa && wrangler deploy"
   },
   "dependencies": {
     "@astrojs/cloudflare": "latest",
@@ -20,6 +21,7 @@
   "devDependencies": {
     "@astrojs/check": "latest",
     "typescript": "latest",
-    "vitest": "latest"
+    "vitest": "latest",
+    "wrangler": "^4.120.0"
   }
 }

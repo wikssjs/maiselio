@@ -25,7 +25,16 @@ describe('content contracts', () => {
       'fondations',
       'inspection-batiment',
     ]);
-    expect(getService('toiture')?.partnerUrl).toBe('https://partenaires.maiselio.ca/toiture');
+    expect(Object.fromEntries(getServices().map(({ slug, partnerUrl }) => [slug, partnerUrl]))).toEqual({
+      toiture:
+        'https://soumissionrenovation.ca/fr/formulaire/service/toiture-nonmetallique-exbardeaux?landing&steps',
+      thermopompe:
+        'https://soumissionrenovation.ca/fr/formulaire/service/climatisation?landing&steps',
+      fondations:
+        'https://soumissionrenovation.ca/fr/formulaire/service/fondation-complete?slug=accueil#p-0',
+      'inspection-batiment':
+        'https://soumissionrenovation.ca/fr/formulaire/service/inspecteur-en-batiment?slug=accueil#p-0',
+    });
     expect(getService('inconnu')).toBeUndefined();
   });
 
@@ -40,6 +49,24 @@ describe('content contracts', () => {
   it('validates local pages before exposing them', () => {
     expect(getLocalPages()).toHaveLength(16);
     expect(getLocalPages()[0]).toMatchObject({ service: 'toiture', territory: 'montreal' });
+  });
+
+  it('requires readable and dated sources on every local page', () => {
+    expect(() =>
+      localPageSchema.parse({
+        ...getLocalPages()[0],
+        sourceUrls: ['https://example.test/source'],
+      }),
+    ).toThrow();
+
+    for (const page of getLocalPages()) {
+      expect(page.sourceUrls.length).toBeGreaterThanOrEqual(2);
+      for (const source of page.sourceUrls) {
+        expect(source).toMatchObject({ consultedAt: '2026-08-10' });
+        expect(source.label.length).toBeGreaterThanOrEqual(2);
+        expect(new URL(source.url).hostname).not.toBe('example.test');
+      }
+    }
   });
 
   it('rejects unknown keys in a service contract', () => {

@@ -16,16 +16,27 @@ describe('buildPartnerUrl', () => {
       'https://example.test/form?slug=toiture&utm_source=infolettre&utm_campaign=jb',
     );
   });
+
+  it('preserves hash fragments while adding the campaign', () => {
+    const service = {
+      ...getServices()[0],
+      partnerUrl: 'https://example.test/form?slug=accueil#p-0',
+    };
+
+    expect(buildPartnerUrl(service).toString()).toBe(
+      'https://example.test/form?slug=accueil&utm_campaign=jb#p-0',
+    );
+  });
 });
 
 describe('GET /soumission/[service]', () => {
-  it('redirects a known service to its partner URL', async () => {
-    const response = await GET({ params: { service: 'toiture' } } as never);
+  it('redirects every known service to its configured partner URL', async () => {
+    for (const service of getServices()) {
+      const response = await GET({ params: { service: service.slug } } as never);
 
-    expect(response.status).toBe(302);
-    expect(response.headers.get('Location')).toBe(
-      'https://partenaires.maiselio.ca/toiture?utm_campaign=jb',
-    );
+      expect(response.status).toBe(302);
+      expect(response.headers.get('Location')).toBe(buildPartnerUrl(service).toString());
+    }
   });
 
   it('returns 404 for an unknown service', async () => {

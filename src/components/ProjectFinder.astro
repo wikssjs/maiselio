@@ -49,7 +49,14 @@ const { services, territories } = Astro.props;
     if (!(form instanceof HTMLFormElement)) return;
 
     const territorySelect = form.querySelector('#project-territory');
-    const rememberedTerritory = sessionStorage.getItem('maiselio:territory');
+    const readRememberedTerritory = () => {
+      try {
+        return sessionStorage.getItem('maiselio:territory');
+      } catch {
+        return null;
+      }
+    };
+    const rememberedTerritory = readRememberedTerritory();
     if (territorySelect instanceof HTMLSelectElement && rememberedTerritory) {
       territorySelect.value = rememberedTerritory;
     }

@@ -2,337 +2,593 @@
   {
     "service": "toiture",
     "territory": "montreal",
-    "title": "Toiture à Montréal : préparer une intervention durable",
-    "intro": "Pour planifier des travaux de toiture à Montréal, commencez par documenter l’état de la couverture, les traces d’eau et les réparations antérieures afin de demander des propositions comparables.",
+    "title": "Toiture à Montréal : permis, plex et accès au chantier",
+    "intro": "À Montréal, une réfection de toiture se prépare selon l’arrondissement, le matériau, la portée structurale et le statut patrimonial du bâtiment. Sur un plex, une copropriété ou un lot serré, il faut aussi régler l’autorisation du syndicat s’il y a lieu, l’accès des couvreurs, la livraison des matériaux et la sortie des débris avant de comparer les devis.",
     "sections": [
       {
-        "heading": "Faire le relevé du toit montréalais",
-        "body": "Photographiez les bardeaux, les solins, les joints et les points d’évacuation visibles sans monter sur le toit. Ce relevé daté aide le couvreur à comprendre la demande et à préparer sa visite avec les bonnes questions."
+        "heading": "Vérifier la règle du bon arrondissement",
+        "body": "La Ville précise que les exigences d’un toit en pente varient selon l’arrondissement, le type de bâtiment et la nature des travaux. Un remplacement semblable, un changement de matériau, une modification de structure ou un immeuble patrimonial ne suivent pas nécessairement le même parcours. Faites confirmer le permis et les documents requis pour l’adresse exacte avant de fixer le calendrier."
       },
       {
-        "heading": "Distinguer réfection et réparation à Montréal",
-        "body": "Demandez à chaque entrepreneur d’expliquer la portée proposée, les matériaux retirés ou conservés, la ventilation et la gestion des débris. Ces précisions permettent de comparer autre chose qu’un montant global."
+        "heading": "Définir qui décide pour le plex ou la copropriété",
+        "body": "Le profil résidentiel montréalais comprend beaucoup de duplex et d’immeubles d’appartements. Pour une copropriété, distinguez la couverture commune des éléments privatifs et obtenez la résolution ou les autorisations nécessaires avant la soumission finale. Le devis devrait identifier les surfaces, solins, drains, évents et équipements inclus afin d’éviter une portée différente d’un entrepreneur à l’autre."
       },
       {
-        "heading": "Organiser le chantier sur votre propriété",
-        "body": "Clarifiez l’accès au bâtiment, la protection des abords, les heures de travail et le nettoyage final avant de signer. Un déroulement écrit réduit les ambiguïtés pour les occupants comme pour l’équipe de toiture."
+        "heading": "Réserver l’accès, le levage et l’évacuation",
+        "body": "Sur un terrain urbain étroit, demandez où seront placés l’échelle, les matériaux et le conteneur, comment les entrées et balcons seront protégés et si un espace public risque d’être occupé. Inscrivez au devis le levage, la protection des voisins, les heures de chantier et l’évacuation des débris : ces contraintes logistiques font partie du projet, pas d’un supplément imprévisible."
       }
     ],
-    "sourceUrls": ["https://www.cmhc-schl.gc.ca/"]
+    "sourceUrls": [
+      {
+        "label": "Ville de Montréal — Rénover un toit en pente",
+        "url": "https://montreal.ca/demarches/renover-un-toit-en-pente",
+        "consultedAt": "2026-08-10"
+      },
+      {
+        "label": "Statistique Canada — Profil du recensement de Montréal (2021)",
+        "url": "https://www12.statcan.gc.ca/census-recensement/2021/dp-pd/prof/details/page.cfm?DGUIDlist=2021A00052466023&GENDERlist=1&HEADERlist=0&Lang=F&STATISTIClist=1&SearchText=montreal",
+        "consultedAt": "2026-08-10"
+      },
+      {
+        "label": "RBQ — Licence pour les travaux de rénovation",
+        "url": "https://www.rbq.gouv.qc.ca/foire-aux-questions-faq/constructeur-proprietaire/licence/",
+        "consultedAt": "2026-08-10"
+      }
+    ]
   },
   {
     "service": "toiture",
     "territory": "quebec",
-    "title": "Toiture à Québec : structurer votre projet de réfection",
-    "intro": "Un projet de toiture à Québec gagne à être défini avant les soumissions : type de couverture, problèmes observés, accès disponible et résultat attendu doivent être décrits clairement.",
+    "title": "Toiture à Québec : neige, ruissellement et règles d’adresse",
+    "intro": "À Québec, la portée d’une réfection dépend de l’adresse, du secteur patrimonial, du changement d’apparence et d’une éventuelle modification de structure. La préparation doit aussi intégrer l’évacuation de l’eau du toit et la sécurité liée à la neige ou à la glace lorsque la toiture borde le domaine public.",
     "sections": [
       {
-        "heading": "Retracer l’historique de la couverture",
-        "body": "Rassemblez les factures, garanties, photos et dates approximatives des interventions précédentes. L’historique permet de situer une infiltration ou une usure dans son contexte avant de retenir un correctif."
+        "heading": "Interroger l’Assistant-permis avec l’adresse",
+        "body": "La Ville demande de vérifier les normes propres à la propriété, notamment lorsqu’elle se trouve dans un quartier patrimonial, un secteur visé par un PIIA ou près d’un cours d’eau. Avant les devis, précisez si le projet conserve le revêtement et la structure ou modifie l’apparence du toit. Cette distinction permet de prévoir les plans, délais et autorisations dans le calendrier réel."
       },
       {
-        "heading": "Comparer les systèmes proposés à Québec",
-        "body": "Vérifiez que chaque offre précise la membrane ou le revêtement, la sous-couche, les solins, la ventilation et les travaux connexes. Une description complète rend les écarts entre propositions plus faciles à expliquer."
+        "heading": "Traiter ensemble couverture et eaux de pluie",
+        "body": "La Ville de Québec indique que l’eau d’une gouttière doit être évacuée en surface près du bâtiment ou vers un ouvrage permis, avec des règles particulières dans certains bassins versants. Demandez au couvreur de décrire les pentes, gouttières, drains ou trop-pleins touchés et de séparer la couverture des correctifs de drainage qui exigeraient un autre intervenant."
       },
       {
-        "heading": "Préparer la réception des travaux",
-        "body": "Convenez des documents remis à la fin du chantier, notamment les garanties, les consignes d’entretien et les photos utiles. Faites aussi préciser comment seront traitées les corrections constatées après l’inspection finale."
+        "heading": "Prévoir la neige près de la rue",
+        "body": "À Québec, laisser subsister de la neige ou de la glace sur une partie de toiture orientée vers le domaine public et située à moins de trois mètres peut constituer une nuisance. Si cette situation correspond au bâtiment, faites examiner les zones de chute, les accès et la protection des passants. Le devis doit toutefois rester centré sur une solution de toiture évaluée par un professionnel."
       }
     ],
-    "sourceUrls": ["https://www.cmhc-schl.gc.ca/"]
+    "sourceUrls": [
+      {
+        "label": "Ville de Québec — Assistant-permis résidentiel",
+        "url": "https://www.ville.quebec.qc.ca/services/assistant-permis/index.aspx",
+        "consultedAt": "2026-08-10"
+      },
+      {
+        "label": "Ville de Québec — Évacuation des eaux de pluie",
+        "url": "https://www.ville.quebec.qc.ca/citoyens/reglements_permis/eau/evacuation_eaux_pluie.aspx",
+        "consultedAt": "2026-08-10"
+      },
+      {
+        "label": "Ville de Québec — Nuisances et neige sur les toitures",
+        "url": "https://www.ville.quebec.qc.ca/citoyens/reglements_permis/nuisance.aspx",
+        "consultedAt": "2026-08-10"
+      }
+    ]
   },
   {
     "service": "toiture",
     "territory": "laval",
-    "title": "Toiture à Laval : comparer des travaux bien définis",
-    "intro": "Avant de choisir un couvreur à Laval, transformez vos observations en demande précise et faites détailler chaque étape du projet, de la protection du bâtiment au nettoyage final.",
+    "title": "Toiture à Laval : matériau, drainage et autorisation",
+    "intro": "À Laval, le besoin de permis change notamment selon que le revêtement est remplacé par le même matériau ou par un nouveau. Une bonne portée relie donc le choix de couverture, l’état du support, l’isolation et le trajet de l’eau de pluie sans envoyer les gouttières vers le drain de fondation.",
     "sections": [
       {
-        "heading": "Décrire les symptômes observés à Laval",
-        "body": "Notez l’emplacement des taches, odeurs ou matériaux déplacés et les circonstances dans lesquelles ils apparaissent. Ces détails orientent l’examen sans présumer de la cause ni de la réparation nécessaire."
+        "heading": "Nommer le matériau avant la demande de permis",
+        "body": "La grille municipale distingue le remplacement d’un revêtement de toiture avec le même matériau et l’ajout d’isolation du remplacement par un nouveau matériau, qui exige un permis. Un PIIA peut aussi modifier le parcours. Faites inscrire au devis le matériau existant, le produit proposé, la couleur et toute modification de structure afin que la vérification municipale porte sur le bon projet."
       },
       {
-        "heading": "Examiner ventilation et évacuation",
-        "body": "Demandez que la ventilation de l’entretoit et l’écoulement de l’eau soient considérés dans l’évaluation. Une proposition cohérente doit expliquer les interactions entre la couverture et ces composantes."
+        "heading": "Éloigner l’eau du mur de fondation",
+        "body": "Laval exige que l’eau des gouttières d’un toit en pente soit dirigée vers une surface perméable à au moins un mètre du bâtiment, plutôt que vers le drain de fondation. Lors d’une réfection, vérifiez le raccordement des descentes et la pente de rejet. Le couvreur doit signaler les correctifs connexes, sans improviser des travaux de drainage hors de sa portée."
       },
       {
-        "heading": "Valider les exclusions de la soumission",
-        "body": "Lisez les exclusions, les travaux conditionnels et la méthode prévue si un support endommagé est découvert. Des règles écrites pour les imprévus facilitent les décisions pendant le chantier."
+        "heading": "Comparer le système complet, pas seulement les bardeaux",
+        "body": "Demandez une ligne distincte pour le retrait, l’état du pontage, les membranes, les solins, la ventilation, l’isolation ajoutée et les déchets. Vérifiez ensuite la licence de l’entreprise pour les travaux réellement confiés. Cette ventilation du prix permet de comparer deux propositions même si l’une conserve le matériau et l’autre change le système de couverture."
       }
     ],
-    "sourceUrls": ["https://www.cmhc-schl.gc.ca/"]
+    "sourceUrls": [
+      {
+        "label": "Ville de Laval — Rénovation résidentielle extérieure",
+        "url": "https://www.laval.ca/reglements-permis/trouver-mon-permis/renovation-residentielle-exterieure/",
+        "consultedAt": "2026-08-10"
+      },
+      {
+        "label": "Ville de Laval — Débranchement des gouttières",
+        "url": "https://www.laval.ca/reglements-permis/index-reglements/gouttiere/",
+        "consultedAt": "2026-08-10"
+      },
+      {
+        "label": "RBQ — Licence pour les travaux de rénovation",
+        "url": "https://www.rbq.gouv.qc.ca/foire-aux-questions-faq/constructeur-proprietaire/licence/",
+        "consultedAt": "2026-08-10"
+      }
+    ]
   },
   {
     "service": "toiture",
     "territory": "monteregie",
-    "title": "Toiture en Montérégie : planifier l’évaluation et les travaux",
-    "intro": "Pour un projet de toiture en Montérégie, une demande bien préparée relie les signes observés, le système de couverture existant et les travaux proposés sans conclure trop tôt.",
+    "title": "Toiture en Montérégie : adapter le chantier à la municipalité",
+    "intro": "La Montérégie réunit treize MRC ou territoires équivalents et combine de grands pôles urbains avec des secteurs ruraux. Il n’existe donc pas une seule règle régionale de toiture : le permis, l’accès, la livraison et la gestion des débris doivent être vérifiés dans la municipalité où se trouve le bâtiment.",
     "sections": [
       {
-        "heading": "Observer aussi l’intérieur du bâtiment",
-        "body": "Inspectez visuellement les plafonds et l’entretoit lorsqu’ils sont accessibles en toute sécurité, puis notez les traces ou odeurs inhabituelles. Ces indices complètent l’examen extérieur réalisé par un professionnel."
+        "heading": "Partir de la municipalité, pas de la région",
+        "body": "Les permis de construction et certificats sont délivrés dans le cadre de la réglementation locale. Pour la soumission, indiquez l’adresse, le type de bâtiment, le matériau actuel et tout changement de structure ou d’apparence. L’entrepreneur pourra alors chiffrer les documents et délais applicables plutôt que d’utiliser une hypothèse uniforme pour toute la Montérégie."
       },
       {
-        "heading": "Faire préciser la préparation du support",
-        "body": "La soumission devrait décrire le retrait prévu, l’examen du support et le traitement des zones qui exigeraient une correction. Demandez comment toute découverte supplémentaire sera documentée et autorisée."
+        "heading": "Chiffrer l’accès urbain ou rural",
+        "body": "À Longueuil ou dans un noyau dense, l’espace de levage et de conteneur peut être limité; sur un terrain rural, la distance de livraison, la portance de l’entrée et l’évacuation des matériaux peuvent dominer. Décrivez l’accès réel avec des photos et demandez une ligne logistique au devis. Ce sont des conditions du chantier, sans présumer du matériau nécessaire."
       },
       {
-        "heading": "Établir un entretien après réfection",
-        "body": "À la remise des travaux, obtenez les recommandations d’inspection et d’entretien propres au système installé. Conservez-les avec la preuve d’achat pour suivre la couverture au fil du temps."
+        "heading": "Valider la licence et les exclusions",
+        "body": "La RBQ exige une licence en règle pour l’entrepreneur qui offre des travaux de rénovation pour autrui. Vérifiez la licence et faites détailler pontage, étanchéité, couverture, solins, ventilation et nettoyage. Une offre qui exclut une correction du support ou les frais d’accès ne doit pas être comparée comme si sa portée était identique."
       }
     ],
-    "sourceUrls": ["https://www.cmhc-schl.gc.ca/"]
+    "sourceUrls": [
+      {
+        "label": "Québec.ca — Portrait socioéconomique de la Montérégie",
+        "url": "https://www.quebec.ca/gouvernement/ministeres-organismes/economie/publications/portraits-socioeconomiques/monteregie",
+        "consultedAt": "2026-08-10"
+      },
+      {
+        "label": "Québec.ca — Types de permis et certificats d’urbanisme",
+        "url": "https://www.quebec.ca/habitation-territoire/amenagement-developpement-territoires/amenagement-territoire/guide-prise-decision-urbanisme/reglementation/reglement-permis-certificats-urbanisme/types-permis-certificats",
+        "consultedAt": "2026-08-10"
+      },
+      {
+        "label": "RBQ — Licence pour les travaux de rénovation",
+        "url": "https://www.rbq.gouv.qc.ca/foire-aux-questions-faq/constructeur-proprietaire/licence/",
+        "consultedAt": "2026-08-10"
+      }
+    ]
   },
   {
     "service": "toiture",
     "territory": "capitale-nationale",
-    "title": "Toiture dans la Capitale-Nationale : cadrer le chantier",
-    "intro": "Dans la Capitale-Nationale, le bon point de départ pour une toiture consiste à définir la portée, vérifier les composantes connexes et convenir d’un processus clair pour les imprévus.",
+    "title": "Toiture dans la Capitale-Nationale : ville, municipalité et portée",
+    "intro": "La Capitale-Nationale s’étend de la ville de Québec à des municipalités comme Saint-Raymond, La Malbaie et Pont-Rouge. Une page régionale utile doit donc distinguer la règle de l’adresse, les contraintes de livraison et, pour un bâtiment situé à Québec, les exigences particulières liées au patrimoine, au ruissellement et à la neige près du domaine public.",
     "sections": [
       {
-        "heading": "Séparer les besoins immédiats et préventifs",
-        "body": "Classez les problèmes qui demandent une attention rapide et les améliorations souhaitées à plus long terme. Cette distinction aide les entrepreneurs à présenter des options dont la portée reste compréhensible."
+        "heading": "Identifier l’autorité et le secteur",
+        "body": "Commencez par la municipalité et le statut du secteur, puis vérifiez si le changement de revêtement, d’apparence ou de structure exige un permis. Dans la ville de Québec, l’Assistant-permis tient compte de l’adresse et de situations comme les quartiers patrimoniaux ou certains bassins versants. Ailleurs dans la région, confirmez la règle auprès de la municipalité concernée."
       },
       {
-        "heading": "Questionner les détails de rive et de pénétration",
-        "body": "Demandez comment seront traités les bordures, évents, cheminées et autres traversées de la toiture. Les réponses devraient nommer les matériaux et la méthode, plutôt que promettre un résultat général."
+        "heading": "Décrire une logistique propre au bâtiment",
+        "body": "Un toit accessible depuis une entrée urbaine, un bâtiment éloigné et une propriété sur un terrain en pente n’imposent pas la même livraison ni le même équipement. Ajoutez aux demandes de prix des photos de l’entrée, des pentes, des fils, des arbres et des bâtiments voisins. Faites chiffrer séparément le levage, l’échafaudage et l’évacuation des débris."
       },
       {
-        "heading": "Confirmer responsabilités et garanties",
-        "body": "Vérifiez qui coordonne les travaux connexes, protège les lieux et répond aux déficiences. Les garanties devraient identifier leur émetteur, leur portée et la démarche à suivre pour demander un correctif."
+        "heading": "Relier neige et eau à la conception",
+        "body": "Si la propriété se trouve dans la ville de Québec, les règles municipales abordent l’évacuation de l’eau du toit et la neige ou la glace près du domaine public. Demandez au couvreur d’expliquer les pentes, sorties d’eau et zones de chute prises en compte. Ces observations doivent guider la portée, sans transformer une règle municipale de Québec en règle unique pour toute la région."
       }
     ],
-    "sourceUrls": ["https://www.cmhc-schl.gc.ca/"]
+    "sourceUrls": [
+      {
+        "label": "Québec.ca — Portrait de la Capitale-Nationale",
+        "url": "https://www.quebec.ca/gouvernement/portrait-quebec/geographie-territoire/regions-administratives/capitale-nationale",
+        "consultedAt": "2026-08-10"
+      },
+      {
+        "label": "Ville de Québec — Travaux sur une propriété",
+        "url": "https://www.ville.quebec.qc.ca/citoyens/reglements_permis/travaux-propriete.aspx",
+        "consultedAt": "2026-08-10"
+      },
+      {
+        "label": "Ville de Québec — Nuisances et neige sur les toitures",
+        "url": "https://www.ville.quebec.qc.ca/citoyens/reglements_permis/nuisance.aspx",
+        "consultedAt": "2026-08-10"
+      }
+    ]
   },
   {
     "service": "thermopompe",
     "territory": "montreal",
-    "title": "Thermopompe à Montréal : choisir selon votre logement",
-    "intro": "Le choix d’une thermopompe à Montréal commence par les caractéristiques réelles du logement, les pièces à desservir et le système de chauffage déjà en place, avant la comparaison des appareils.",
+    "title": "Thermopompe à Montréal : permis, voisinage et multilogement",
+    "intro": "À Montréal, l’unité extérieure ne se place pas seulement selon la longueur des conduites : l’arrondissement, la cour, la distance aux limites, le bruit perçu et l’apparence du bâtiment comptent. Dans un condo ou un plex, l’autorisation relative aux parties communes et l’intégration au chauffage existant doivent être réglées avant l’achat.",
     "sections": [
       {
-        "heading": "Décrire les zones de confort à Montréal",
-        "body": "Repérez les pièces trop chaudes ou trop froides, les usages de chaque espace et les contraintes d’installation visibles. Ce portrait aide l’installateur à discuter du nombre d’unités et de leur emplacement."
+        "heading": "Faire valider l’implantation par l’arrondissement",
+        "body": "La Ville indique qu’un permis peut être requis pour une thermopompe sur un toit, un mur ou dans une cour et que les critères varient selon l’arrondissement. Présentez l’adresse, un plan ou une photo avec les limites du lot, fenêtres et balcons. N’achetez pas l’appareil avant d’avoir validé la cour permise, les dégagements et les documents demandés."
       },
       {
-        "heading": "Lire les performances utiles de l’appareil",
-        "body": "Comparez les fiches techniques en portant attention au rendement selon la température, au niveau sonore et aux commandes offertes. Demandez d’expliquer comment ces données répondent aux besoins du logement."
+        "heading": "Traiter le bruit avant de choisir le support",
+        "body": "Sur un lot rapproché, comparez le niveau sonore publié, l’orientation du ventilateur et les distances aux chambres voisines. Demandez comment le support limitera les vibrations et permettra le déneigement et l’entretien. Une promesse de silence ne remplace ni la fiche technique ni la validation des règles locales applicables à l’adresse."
       },
       {
-        "heading": "Prévoir condensats et entretien",
-        "body": "Faites préciser le chemin d’évacuation des condensats, l’accès aux filtres et les dégagements nécessaires autour des unités. Un entretien praticable soutient l’utilisation régulière du système."
+        "heading": "Coordonner condo, plex et aide financière",
+        "body": "LogisVert couvre sous conditions des maisons, condos et multilogements admissibles. Pour une copropriété, déterminez si le mur, le toit, le balcon, le passage des conduites ou l’alimentation touchent une partie commune et obtenez l’accord requis. Faites inscrire les numéros de modèles intérieur et extérieur, la mise en service et les documents nécessaires à une demande d’aide."
       }
     ],
-    "sourceUrls": ["https://natural-resources.canada.ca/"]
+    "sourceUrls": [
+      {
+        "label": "Ville de Montréal — Permis pour une thermopompe",
+        "url": "https://montreal.ca/demarches/obtenir-un-permis-pour-installer-une-thermopompe-ou-un-appareil-de-climatisation",
+        "consultedAt": "2026-08-10"
+      },
+      {
+        "label": "Hydro-Québec — Programme LogisVert résidentiel",
+        "url": "https://www.hydroquebec.com/residentiel/mieux-consommer/aides-financieres/logisvert/residentiel.html",
+        "consultedAt": "2026-08-10"
+      },
+      {
+        "label": "Hydro-Québec — Recherche de thermopompes efficaces",
+        "url": "https://www.hydroquebec.com/residentiel/mieux-consommer/aides-financieres/logisvert/recherche-themopompes-efficaces.html",
+        "consultedAt": "2026-08-10"
+      }
+    ]
   },
   {
     "service": "thermopompe",
     "territory": "quebec",
-    "title": "Thermopompe à Québec : préparer une installation cohérente",
-    "intro": "À Québec, une soumission de thermopompe devrait relier le dimensionnement, l’emplacement des unités et l’intégration au chauffage existant dans une proposition facile à vérifier.",
+    "title": "Thermopompe à Québec : implantation, bruit et temps froid",
+    "intro": "À Québec, une thermopompe doit être choisie avec son emplacement réel : les normes abordent les lignes de lot, la visibilité de l’appareil, le bruit et les secteurs soumis à la Commission d’urbanisme et de conservation. Le modèle doit aussi être évalué avec le chauffage d’appoint et ses données de performance par temps froid.",
     "sections": [
       {
-        "heading": "Rassembler les données du bâtiment",
-        "body": "Préparez la superficie approximative, les rénovations d’isolation connues et les caractéristiques des fenêtres. Ces informations donnent du contexte, mais ne remplacent pas l’évaluation faite sur place."
+        "heading": "Dessiner l’emplacement avant la soumission",
+        "body": "La fiche municipale précise qu’un certificat n’est généralement pas requis, mais qu’il peut l’être dans un secteur patrimonial, un PIIA ou un territoire relevant de la CUCQ. Les normes de 2026 encadrent notamment l’installation au sol, au mur et sur un toit plat. Faites annoter une photo avec lignes de lot, façade, balcon et hauteur de l’appareil."
       },
       {
-        "heading": "Comprendre le choix de capacité à Québec",
-        "body": "Demandez sur quelles observations ou quels calculs repose la capacité recommandée et comment l’appareil fonctionnera avec le chauffage d’appoint. La réponse doit aller au-delà de la seule superficie."
+        "heading": "Vérifier bruit, écran et entretien",
+        "body": "Le devis devrait indiquer le niveau sonore du groupe extérieur, le support antivibratile, l’écran visuel s’il est requis et les dégagements de service. Demandez aussi comment l’eau de dégivrage sera gérée et comment l’unité restera accessible après une chute de neige. Ces détails évitent qu’un emplacement conforme soit impraticable à entretenir."
       },
       {
-        "heading": "Encadrer la mise en service",
-        "body": "La proposition devrait inclure les vérifications au démarrage, l’explication des commandes et les documents remis au propriétaire. Notez aussi le contact à utiliser si un ajustement devient nécessaire."
+        "heading": "Comparer le rendement avec l’appoint",
+        "body": "Hydro-Québec distingue les appareils certifiés ENERGY STAR et ceux pour climat froid dans LogisVert. Demandez la capacité publiée à basse température, le point où le chauffage d’appoint intervient et la stratégie de commande proposée. Vérifiez les numéros de modèles dans l’outil officiel avant l’achat, car l’admissibilité dépend du système complet et de la date d’installation."
       }
     ],
-    "sourceUrls": ["https://natural-resources.canada.ca/"]
+    "sourceUrls": [
+      {
+        "label": "Ville de Québec — Thermopompe et appareil de climatisation",
+        "url": "https://www.ville.quebec.qc.ca/nous_joindre/311/banque-info/info.aspx?NoFiche=AC-000690",
+        "consultedAt": "2026-08-10"
+      },
+      {
+        "label": "Ville de Québec — Normes d’installation d’une thermopompe (2026)",
+        "url": "https://www.ville.quebec.qc.ca/docs/reglementation/16_climatiseur_thermopompe.pdf",
+        "consultedAt": "2026-08-10"
+      },
+      {
+        "label": "Hydro-Québec — Programme LogisVert résidentiel",
+        "url": "https://www.hydroquebec.com/residentiel/mieux-consommer/aides-financieres/logisvert/residentiel.html",
+        "consultedAt": "2026-08-10"
+      }
+    ]
   },
   {
     "service": "thermopompe",
     "territory": "monteregie",
-    "title": "Thermopompe en Montérégie : évaluer le système complet",
-    "intro": "Pour comparer des thermopompes en Montérégie, considérez le bâtiment, la distribution de l’air, l’alimentation électrique et les conditions d’entretien comme un seul projet.",
+    "title": "Thermopompe en Montérégie : une implantation par municipalité",
+    "intro": "Avec treize MRC ou territoires équivalents, des villes denses et des secteurs ruraux, la Montérégie ne possède pas une règle unique d’implantation des thermopompes. Il faut croiser le règlement municipal, le type de maison ou de multilogement, la proximité des voisins, l’alimentation électrique et l’accès futur à l’unité extérieure.",
     "sections": [
       {
-        "heading": "Cartographier les espaces à desservir",
-        "body": "Indiquez les étages, les portes habituellement fermées et les zones où le confort varie. L’installateur peut alors expliquer la circulation d’air attendue et les limites de la configuration proposée."
+        "heading": "Consulter la municipalité avant l’achat",
+        "body": "Les municipalités peuvent encadrer l’emplacement, le bruit, les cours autorisées, les marges et les certificats. Transmettez l’adresse, un croquis des limites et l’emplacement proposé au service d’urbanisme concerné. Cette vérification locale est plus fiable qu’une distance supposée valable de Longueuil à une municipalité rurale."
       },
       {
-        "heading": "Vérifier les travaux complémentaires",
-        "body": "Faites inscrire les modifications électriques, supports, conduits ou percements compris dans le prix. Si un autre métier doit intervenir, clarifiez qui le mandate et coordonne son passage."
+        "heading": "Adapter le système au bâtiment",
+        "body": "Une maison à étages, un bungalow et un appartement de plex n’ont pas la même circulation d’air ni les mêmes passages de conduites. Demandez un calcul ou une justification de capacité, la couverture pièce par pièce et les limites attendues portes fermées. Dans un multilogement, clarifiez les parties communes et la responsabilité de chaque appareil."
       },
       {
-        "heading": "Comparer garanties et service après-vente",
-        "body": "Distinguez la garantie du fabricant de celle portant sur l’installation et demandez la procédure de service. Une réponse écrite aide à comprendre les responsabilités après la mise en marche."
+        "heading": "Conserver la preuve d’admissibilité",
+        "body": "LogisVert exige un système complet admissible et des documents précis. Avant de signer, vérifiez les combinaisons de modèles intérieur et extérieur dans l’outil d’Hydro-Québec, puis faites inscrire les travaux électriques, supports, percements, mise en service et garanties. Prévoyez aussi un accès qui reste praticable pour l’entretien et le dégagement hivernal."
       }
     ],
-    "sourceUrls": ["https://natural-resources.canada.ca/"]
+    "sourceUrls": [
+      {
+        "label": "Québec.ca — Portrait socioéconomique de la Montérégie",
+        "url": "https://www.quebec.ca/gouvernement/ministeres-organismes/economie/publications/portraits-socioeconomiques/monteregie",
+        "consultedAt": "2026-08-10"
+      },
+      {
+        "label": "Québec.ca — Types de permis et certificats d’urbanisme",
+        "url": "https://www.quebec.ca/habitation-territoire/amenagement-developpement-territoires/amenagement-territoire/guide-prise-decision-urbanisme/reglementation/reglement-permis-certificats-urbanisme/types-permis-certificats",
+        "consultedAt": "2026-08-10"
+      },
+      {
+        "label": "Hydro-Québec — Recherche de thermopompes efficaces",
+        "url": "https://www.hydroquebec.com/residentiel/mieux-consommer/aides-financieres/logisvert/recherche-themopompes-efficaces.html",
+        "consultedAt": "2026-08-10"
+      }
+    ]
   },
   {
     "service": "thermopompe",
     "territory": "capitale-nationale",
-    "title": "Thermopompe dans la Capitale-Nationale : comparer avec méthode",
-    "intro": "Dans la Capitale-Nationale, comparez une thermopompe à partir de sa capacité proposée, de son comportement par temps froid et de la qualité prévue pour l’installation.",
+    "title": "Thermopompe dans la Capitale-Nationale : contexte urbain ou régional",
+    "intro": "La Capitale-Nationale regroupe la ville de Québec et plusieurs municipalités aux cadres différents. Une thermopompe doit donc être planifiée selon l’adresse, la forme du bâtiment, les voisins et le chauffage existant; les règles détaillées de Québec ne doivent pas être appliquées automatiquement à Saint-Raymond, La Malbaie ou Pont-Rouge.",
     "sections": [
       {
-        "heading": "Définir le rôle du chauffage d’appoint",
-        "body": "Demandez à quel moment le système existant devrait compléter la thermopompe et comment les commandes coordonneront les deux sources. Cette explication rend la stratégie de chauffage plus concrète."
+        "heading": "Séparer la règle de Québec de celle des autres villes",
+        "body": "Dans la ville de Québec, l’implantation peut dépendre des lignes de lot, de la façade, d’un écran et du statut patrimonial. Pour une propriété ailleurs dans la région, contactez la municipalité compétente avec le même croquis. Le devis devrait rester conditionnel à cette validation plutôt que promettre un emplacement avant la réponse locale."
       },
       {
-        "heading": "Choisir un emplacement fonctionnel",
-        "body": "Évaluez avec l’installateur le bruit, les dégagements, l’accès pour l’entretien et le trajet des conduites. L’emplacement doit être justifié par le fonctionnement et l’usage des lieux."
+        "heading": "Prévoir l’accès hivernal à l’unité",
+        "body": "Choisissez un support et un emplacement qui permettent le dégagement, l’écoulement de l’eau de dégivrage et l’entretien sans bloquer un passage. Demandez au fournisseur de montrer les dégagements du fabricant et le trajet des conduites sur le bâtiment réel. L’objectif est de concilier performance, voisinage et service, quelle que soit la municipalité."
       },
       {
-        "heading": "Obtenir un devis vérifiable",
-        "body": "Le devis devrait identifier les modèles, accessoires, travaux inclus, modalités de mise en service et garanties. Ces éléments évitent de comparer des ensembles dont la composition diffère."
+        "heading": "Documenter thermopompe et chauffage d’appoint",
+        "body": "Le dossier de soumission doit relier la capacité à basse température, le système de chauffage déjà présent et la logique de bascule ou d’appoint. Vérifiez la combinaison de modèles dans la liste LogisVert en vigueur et conservez facture, numéros de série et preuve d’installation. L’aide financière n’est pas une raison de surdimensionner l’appareil."
       }
     ],
-    "sourceUrls": ["https://natural-resources.canada.ca/"]
+    "sourceUrls": [
+      {
+        "label": "Québec.ca — Portrait de la Capitale-Nationale",
+        "url": "https://www.quebec.ca/gouvernement/portrait-quebec/geographie-territoire/regions-administratives/capitale-nationale",
+        "consultedAt": "2026-08-10"
+      },
+      {
+        "label": "Ville de Québec — Thermopompe et appareil de climatisation",
+        "url": "https://www.ville.quebec.qc.ca/nous_joindre/311/banque-info/info.aspx?NoFiche=AC-000690",
+        "consultedAt": "2026-08-10"
+      },
+      {
+        "label": "Hydro-Québec — Programme LogisVert résidentiel",
+        "url": "https://www.hydroquebec.com/residentiel/mieux-consommer/aides-financieres/logisvert/residentiel.html",
+        "consultedAt": "2026-08-10"
+      }
+    ]
   },
   {
     "service": "fondations",
     "territory": "montreal",
-    "title": "Fondations à Montréal : documenter avant de corriger",
-    "intro": "Devant un problème possible de fondations à Montréal, documentez son évolution et faites distinguer les causes envisagées avant de retenir une méthode de réparation ou de drainage.",
+    "title": "Fondations à Montréal : excavation, plex et domaine public",
+    "intro": "À Montréal, étanchéifier une fondation ou remplacer un drain peut déclencher un permis d’excavation selon la profondeur et la proximité du domaine public. Sur les lots étroits, les duplex, plex et bâtiments attenants, le diagnostic, l’étançonnement, l’accès et la protection des réseaux souterrains doivent être définis avant de retenir une méthode.",
     "sections": [
       {
-        "heading": "Créer un dossier d’observations montréalais",
-        "body": "Prenez des photos cadrées de la même façon, datez les changements et notez les conditions lors desquelles l’humidité apparaît. Un dossier cohérent est plus utile qu’une série d’impressions isolées."
+        "heading": "Distinguer symptôme, eau et structure",
+        "body": "Photographiez les fissures et traces d’humidité, notez leur évolution et les conditions d’apparition, puis demandez une conclusion séparant structure, étanchéité, drainage et condensation. Québec.ca rappelle que des infiltrations extérieures peuvent exiger des correctifs par l’extérieur. Une injection seule et une excavation complète ne répondent pas au même diagnostic."
       },
       {
-        "heading": "Relier structure et gestion de l’eau",
-        "body": "Demandez que l’évaluation considère les fissures, les pentes, les descentes pluviales et les signes intérieurs. Ces éléments peuvent se répondre et méritent une explication avant les travaux."
+        "heading": "Vérifier le permis et l’étançonnement",
+        "body": "La Ville cite le remplacement ou l’étanchéification d’une fondation et la pose d’un drain français parmi les travaux d’excavation visés. Près du domaine public, la profondeur et la distance déterminent le permis; des plans de fondation et une méthode d’étançonnement signée par un ingénieur peuvent être demandés. Intégrez ces livrables au devis."
       },
       {
-        "heading": "Exiger une méthode de réparation détaillée",
-        "body": "La proposition devrait situer les zones traitées, nommer les matériaux, décrire l’excavation ou l’accès requis et prévoir la remise en état. Faites aussi écrire la façon de gérer toute découverte."
+        "heading": "Coordonner voisins, accès et réseaux",
+        "body": "Le parc montréalais compte de nombreux duplex et petits immeubles. Sur un mur près d’une limite ou un bâtiment attenant, faites préciser la séquence d’excavation, l’accès aux cours, la protection des ouvrages voisins et la remise en état. Avant de creuser, une demande de localisation aide à identifier les réseaux des membres d’Info-Excavation; les autres propriétaires de réseaux doivent aussi être vérifiés."
       }
     ],
-    "sourceUrls": ["https://www.cmhc-schl.gc.ca/"]
+    "sourceUrls": [
+      {
+        "label": "Ville de Montréal — Obtenir un permis d’excavation",
+        "url": "https://montreal.ca/demarches/obtenir-un-permis-dexcavation",
+        "consultedAt": "2026-08-10"
+      },
+      {
+        "label": "Statistique Canada — Profil du recensement de Montréal (2021)",
+        "url": "https://www12.statcan.gc.ca/census-recensement/2021/dp-pd/prof/details/page.cfm?DGUIDlist=2021A00052466023&GENDERlist=1&HEADERlist=0&Lang=F&STATISTIClist=1&SearchText=montreal",
+        "consultedAt": "2026-08-10"
+      },
+      {
+        "label": "Info-Excavation — Demande de localisation",
+        "url": "https://www.info-ex.com/demande/demande-de-localisation/",
+        "consultedAt": "2026-08-10"
+      }
+    ]
   },
   {
     "service": "fondations",
     "territory": "laval",
-    "title": "Fondations à Laval : passer des signes au diagnostic",
-    "intro": "À Laval, des fissures ou de l’humidité au sous-sol demandent d’abord une lecture structurée des signes, de leur évolution et de la gestion de l’eau autour du bâtiment.",
+    "title": "Fondations à Laval : drainage, permis et eau du toit",
+    "intro": "À Laval, une nouvelle fondation exige un permis, les travaux de branchement ou de drainage peuvent relever d’un permis distinct et les gouttières ne doivent pas alimenter le drain de fondation. Le projet doit donc relier le diagnostic du mur, l’excavation, le rejet de l’eau et la remise en état du terrain.",
     "sections": [
       {
-        "heading": "Mesurer les changements sans conclure",
-        "body": "Consignez la longueur et l’apparence des fissures avec une référence visuelle et une date. Évitez toutefois d’attribuer vous-même une cause : ces notes servent à orienter l’évaluation professionnelle."
+        "heading": "Choisir la demande municipale correspondant aux travaux",
+        "body": "La page de rénovation extérieure de Laval indique qu’une nouvelle fondation nécessite un permis. La Ville prévoit aussi un permis de branchement pour les travaux touchant aqueduc, égouts, drainage et ruissellement sur la propriété privée. Avant le prix final, faites confirmer si la portée concerne réparation, reconstruction, drain, branchement ou plusieurs de ces volets."
       },
       {
-        "heading": "Examiner le parcours de l’eau à Laval",
-        "body": "Observez où se dirigent les descentes pluviales et si de l’eau demeure près des murs après une pluie. Transmettez ces observations afin que le diagnostic tienne compte du drainage apparent."
-      },
-      {
-        "heading": "Comparer la portée des correctifs",
-        "body": "Deux propositions peuvent viser des causes ou des zones différentes. Faites préciser le problème traité, la préparation, les matériaux, les limites de l’intervention et le suivi recommandé."
-      }
-    ],
-    "sourceUrls": ["https://www.cmhc-schl.gc.ca/"]
-  },
-  {
-    "service": "fondations",
-    "territory": "monteregie",
-    "title": "Fondations en Montérégie : encadrer l’évaluation du bâtiment",
-    "intro": "Pour des fondations en Montérégie, une évaluation utile doit mettre en relation les signes intérieurs, l’état visible des murs et le drainage sans réduire le problème à une seule fissure.",
-    "sections": [
-      {
-        "heading": "Préparer l’accès aux zones concernées",
-        "body": "Dégagez les murs accessibles et rassemblez les photos des zones cachées par une finition lorsqu’elles existent. Signalez aussi les endroits impossibles à examiner afin que les limites soient connues."
-      },
-      {
-        "heading": "Demander les raisons du diagnostic",
-        "body": "Un professionnel devrait pouvoir expliquer quelles observations soutiennent son hypothèse et quelles vérifications restent nécessaires. Cette logique aide à distinguer le constat, la cause possible et le correctif."
+        "heading": "Séparer eau de toiture et drain de fondation",
+        "body": "Laval exige que les gouttières d’un toit en pente rejettent l’eau vers une surface perméable à au moins un mètre du bâtiment et montre comme non conforme le branchement au drain de fondation. Une correction durable doit donc examiner les pentes, descentes, drainage et fissures ensemble, sans attribuer automatiquement toute humidité à un drain défectueux."
       },
       {
         "heading": "Planifier excavation et remise en état",
-        "body": "Si des travaux extérieurs sont proposés, faites détailler l’accès, la protection des lieux, le remblai et la remise en état des surfaces. Ces étapes influencent fortement l’organisation du projet."
+        "body": "Demandez au devis la longueur excavée, la profondeur prévue, la protection des entrées et végétaux, le stockage des sols, les matériaux d’étanchéité, le raccordement du drain et la remise en état. Faites localiser les réseaux souterrains avant de creuser. Si de l’eau d’excavation doit être rejetée temporairement à l’égout, validez aussi l’autorisation municipale applicable."
       }
     ],
-    "sourceUrls": ["https://www.cmhc-schl.gc.ca/"]
+    "sourceUrls": [
+      {
+        "label": "Ville de Laval — Rénovation résidentielle extérieure",
+        "url": "https://www.laval.ca/reglements-permis/trouver-mon-permis/renovation-residentielle-exterieure/",
+        "consultedAt": "2026-08-10"
+      },
+      {
+        "label": "Ville de Laval — Permis de branchement",
+        "url": "https://www.laval.ca/reglements-permis/trouver-mon-permis/branchement/",
+        "consultedAt": "2026-08-10"
+      },
+      {
+        "label": "Ville de Laval — Débranchement des gouttières",
+        "url": "https://www.laval.ca/reglements-permis/index-reglements/gouttiere/",
+        "consultedAt": "2026-08-10"
+      }
+    ]
+  },
+  {
+    "service": "fondations",
+    "territory": "monteregie",
+    "title": "Fondations en Montérégie : diagnostiquer avant d’excaver",
+    "intro": "La Montérégie combine secteurs urbains, banlieues et propriétés rurales répartis entre de nombreuses municipalités. La réparation d’une fondation doit être cadrée par le symptôme observé, la gestion de l’eau, le type de bâtiment, les règles municipales et l’accès aux réseaux; une solution régionale unique serait trompeuse.",
+    "sections": [
+      {
+        "heading": "Faire expliquer la cause proposée",
+        "body": "Une trace au sous-sol peut venir d’une infiltration extérieure, d’une fissure, du drainage ou de condensation. Québec.ca recommande de vérifier les fissures et l’étanchéité avant une isolation intérieure et indique que certains correctifs exigent une intervention extérieure. Demandez quels constats soutiennent chaque option et quelles observations nécessitent un spécialiste de la structure."
+      },
+      {
+        "heading": "Vérifier la règle dans la municipalité concernée",
+        "body": "La Montérégie compte treize MRC ou territoires équivalents; permis, raccordements, zones particulières et documents peuvent donc varier. Transmettez à l’urbanisme l’adresse et une portée claire : excavation, étanchéité, drain, reprise en sous-œuvre ou branchement. Faites inscrire au contrat qui obtient les autorisations et fournit les plans requis."
+      },
+      {
+        "heading": "Adapter la logistique au terrain",
+        "body": "Un chantier près d’un voisin à Longueuil et une excavation sur une propriété rurale n’ont pas les mêmes contraintes d’accès, de sol entreposé ou de remise en état. Photographiez les entrées, clôtures, talus et services visibles. Une demande de localisation demeure nécessaire avant de creuser, tout en vérifiant les propriétaires de réseaux qui ne sont pas membres d’Info-Excavation."
+      }
+    ],
+    "sourceUrls": [
+      {
+        "label": "Québec.ca — Portrait socioéconomique de la Montérégie",
+        "url": "https://www.quebec.ca/gouvernement/ministeres-organismes/economie/publications/portraits-socioeconomiques/monteregie",
+        "consultedAt": "2026-08-10"
+      },
+      {
+        "label": "Québec.ca — Isolation et étanchéité des fondations",
+        "url": "https://www.quebec.ca/habitation-territoire/chauffage-consommation-energie/conseils-consommation-energie-maison/isolation-etancheite-ventilation/isolation",
+        "consultedAt": "2026-08-10"
+      },
+      {
+        "label": "Info-Excavation — Demande de localisation",
+        "url": "https://www.info-ex.com/demande/demande-de-localisation/",
+        "consultedAt": "2026-08-10"
+      }
+    ]
   },
   {
     "service": "fondations",
     "territory": "laurentides",
-    "title": "Fondations dans les Laurentides : préparer un plan de correction",
-    "intro": "Dans les Laurentides, préparez un projet de fondations en réunissant les indices observés, l’historique des travaux et les questions sur le drainage avant de comparer les correctifs.",
+    "title": "Fondations dans les Laurentides : terrain, eau et accès",
+    "intro": "Les Laurentides couvrent huit MRC et un vaste territoire qui va des secteurs urbanisés du sud à des propriétés rurales parmi montagnes, lacs et forêts. Pour une fondation, cette diversité rend essentiels le relevé du terrain, la proximité d’un milieu hydrique, l’accès d’excavation et la vérification du permis dans la municipalité précise.",
     "sections": [
       {
-        "heading": "Reconstituer les interventions passées",
-        "body": "Cherchez les factures, plans, garanties et photos liés aux fondations, au drain ou à l’aménagement du terrain. Ces documents peuvent expliquer des traces visibles et éviter de répéter un travail."
+        "heading": "Documenter pente, eau et type de fondation",
+        "body": "Fournissez des photos de toutes les façades, des pentes, descentes, fossés, sous-sol ou vide sanitaire et des traces d’humidité. Sur un terrain en pente ou près de l’eau, demandez quelles observations exigent un relevé, une expertise ou une autorisation supplémentaire. La présence régionale de lacs et de relief ne permet pas de déduire le sol d’une propriété donnée."
       },
       {
-        "heading": "Faire délimiter la zone touchée",
-        "body": "Demandez si le problème paraît localisé ou s’il appelle des vérifications ailleurs sur le bâtiment. La réponse devrait s’appuyer sur les observations réalisées et nommer les limites de l’examen."
+        "heading": "Choisir un correctif appuyé par le diagnostic",
+        "body": "Québec.ca distingue notamment l’humidité intérieure et les infiltrations venant de l’extérieur et rappelle qu’une fondation isolée de l’intérieur doit être étanche et bien drainée. Faites séparer injection, étanchéité extérieure, drain, pompe et travail structural. Chaque option devrait nommer le problème visé, les limites et le professionnel responsable."
       },
       {
-        "heading": "Prévoir le contrôle après travaux",
-        "body": "Faites préciser les vérifications finales, les documents remis et les signes à surveiller après l’intervention. Un suivi défini permet de savoir quand recontacter l’entrepreneur ou un spécialiste."
+        "heading": "Préparer l’excavation dans une région étendue",
+        "body": "Selon l’adresse, la distance de mobilisation, la largeur de l’entrée, la pente, les arbres et la remise en état peuvent peser davantage que dans un lot urbain. Demandez un poste logistique distinct et une séquence de chantier. Vérifiez le permis auprès de la municipalité ou de la MRC compétente et faites localiser les infrastructures avant toute excavation."
       }
     ],
-    "sourceUrls": ["https://www.cmhc-schl.gc.ca/"]
+    "sourceUrls": [
+      {
+        "label": "Québec.ca — Portrait socioéconomique des Laurentides",
+        "url": "https://www.quebec.ca/gouvernement/ministeres-organismes/economie/publications/portraits-socioeconomiques/laurentides",
+        "consultedAt": "2026-08-10"
+      },
+      {
+        "label": "Québec.ca — Isolation et étanchéité des fondations",
+        "url": "https://www.quebec.ca/habitation-territoire/chauffage-consommation-energie/conseils-consommation-energie-maison/isolation-etancheite-ventilation/isolation",
+        "consultedAt": "2026-08-10"
+      },
+      {
+        "label": "Info-Excavation — Demande de localisation",
+        "url": "https://www.info-ex.com/demande/demande-de-localisation/",
+        "consultedAt": "2026-08-10"
+      }
+    ]
   },
   {
     "service": "inspection-batiment",
     "territory": "montreal",
-    "title": "Inspection de bâtiment à Montréal : préparer une visite utile",
-    "intro": "Une inspection de bâtiment à Montréal devient plus utile lorsque les documents disponibles, les questions prioritaires et les limites de la visite sont clarifiés avant le rendez-vous.",
+    "title": "Inspection de bâtiment à Montréal : plex, condo et parties communes",
+    "intro": "Le profil résidentiel montréalais est dominé par les appartements de petits immeubles et comprend de nombreux duplex. Une inspection locale utile doit donc préciser si le mandat vise une maison, un plex, une partie privative ou aussi les parties communes, puis organiser l’accès à la toiture, au sous-sol, aux logements et aux locaux techniques.",
     "sections": [
       {
-        "heading": "Réunir le dossier de la propriété",
-        "body": "Rassemblez les déclarations disponibles, factures de travaux, garanties et rapports antérieurs. Transmettez les documents pertinents assez tôt pour que l’inspecteur puisse les intégrer à sa préparation."
+        "heading": "Adapter la convention au type d’immeuble",
+        "body": "Le Recensement de 2021 montre que les appartements de moins de cinq étages et les logements dans des duplex occupent une place importante à Montréal. Faites nommer chaque logement et espace accessible, la toiture, la cave, les balcons et les systèmes communs inclus. Pour un immeuble à revenus, l’OACIQ recommande l’inspection de tous les logements lorsque possible."
       },
       {
-        "heading": "Participer activement à la visite",
-        "body": "Lorsque les conditions le permettent, suivez l’inspecteur et demandez de situer les observations importantes. Notez les termes à faire expliquer plutôt que d’interrompre chaque étape de l’examen."
+        "heading": "Croiser visite et dossier du bâtiment",
+        "body": "Rassemblez déclarations du vendeur, factures, permis, rapports antérieurs, baux pertinents et documents de copropriété avant la visite. En copropriété divise, l’OACIQ recommande de considérer la partie privative et les parties communes, ainsi que le carnet d’entretien, le fonds de prévoyance et les documents disponibles. Ces pièces orientent les questions sans remplacer l’examen visuel."
       },
       {
-        "heading": "Transformer le rapport en priorités",
-        "body": "Classez les constats selon les délais suggérés et les expertises complémentaires recommandées. Le rapport éclaire la décision, mais certaines observations exigent l’avis d’un spécialiste."
+        "heading": "Vérifier le cadre de l’inspecteur",
+        "body": "La RBQ encadre désormais les inspections de bâtiments d’habitation visées par la norme applicable et décrit une période de transition. Demandez le certificat ou la situation transitoire de l’inspecteur, son assurance, sa convention de service et un exemple de rapport. Confirmez aussi les exclusions et le délai de remise avant de comparer le prix."
       }
     ],
-    "sourceUrls": ["https://www.oaciq.com/"]
+    "sourceUrls": [
+      {
+        "label": "Statistique Canada — Profil du recensement de Montréal (2021)",
+        "url": "https://www12.statcan.gc.ca/census-recensement/2021/dp-pd/prof/details/page.cfm?DGUIDlist=2021A00052466023&GENDERlist=1&HEADERlist=0&Lang=F&STATISTIClist=1&SearchText=montreal",
+        "consultedAt": "2026-08-10"
+      },
+      {
+        "label": "OACIQ — L’inspection préachat",
+        "url": "https://www.oaciq.com/fr/grand-public/acheter/guide-acheteur/acheteur-pendant-une-propriete-vous-interesse/acheteur-linspection/",
+        "consultedAt": "2026-08-10"
+      },
+      {
+        "label": "RBQ — Faire inspecter une propriété",
+        "url": "https://www.rbq.gouv.qc.ca/vous-etes/citoyen/achat-ou-construction-dune-propriete/faire-inspecter-une-propriete/",
+        "consultedAt": "2026-08-10"
+      }
+    ]
   },
   {
     "service": "inspection-batiment",
     "territory": "quebec",
-    "title": "Inspection de bâtiment à Québec : comprendre le rapport",
-    "intro": "À Québec, préparez l’inspection d’un bâtiment en définissant vos préoccupations, puis utilisez le rapport pour distinguer l’entretien courant des vérifications plus spécialisées.",
+    "title": "Inspection de bâtiment à Québec : âge, copropriété et accès",
+    "intro": "À Québec, le parc résidentiel combine maisons, duplex, copropriétés et beaucoup d’appartements de petits immeubles; le Recensement de 2021 documente aussi une part importante de logements construits avant 1980. Le mandat doit donc être ajusté à l’âge, aux transformations et aux espaces réellement accessibles, sans conclure qu’un bâtiment ancien est défectueux.",
     "sections": [
       {
-        "heading": "Nommer vos questions avant l’inspection",
-        "body": "Écrivez les questions sur les composantes, les rénovations et les signes qui vous préoccupent. Une liste courte et précise aide à couvrir vos priorités sans modifier la portée convenue de l’inspection."
+        "heading": "Donner à l’inspecteur l’historique disponible",
+        "body": "Préparez les déclarations du vendeur, factures de rénovation, permis, plans, rapports antérieurs et dates approximatives des travaux. Pour un bâtiment ancien ou transformé, ces documents aident à cibler enveloppe, plomberie, électricité visible et humidité. Ils ne garantissent pas la conformité et ne remplacent pas les expertises recommandées après la visite."
       },
       {
-        "heading": "Reconnaître les limites de l’examen",
-        "body": "Lisez les exclusions et les zones inaccessibles mentionnées dans le mandat et le rapport. Demandez quelles démarches seraient appropriées lorsqu’une composante n’a pas pu être observée."
+        "heading": "Délimiter condo, plex ou maison",
+        "body": "Le profil de Québec comprend des maisons, duplex, copropriétés et appartements de faible hauteur. Dans un condo, précisez l’accès aux parties communes et les documents du syndicat; dans un plex, nommez les logements, caves et locaux inclus. Une soumission moins chère peut simplement exclure une toiture, un logement ou un espace technique."
       },
       {
-        "heading": "Demander les suivis appropriés à Québec",
-        "body": "Pour un constat important, identifiez le type de professionnel recommandé et les informations à lui transmettre. Évitez de convertir une observation visuelle en estimation de travaux sans évaluation adaptée."
+        "heading": "Réserver du temps pour le rapport et les suites",
+        "body": "L’OACIQ recommande une inspection complète et un délai réaliste dans la promesse d’achat. Demandez quand le rapport écrit sera remis et combien de temps l’inspecteur restera disponible pour les questions. La convention devrait distinguer constat visuel, recommandation d’entretien et renvoi vers un ingénieur, électricien ou autre spécialiste."
       }
     ],
-    "sourceUrls": ["https://www.oaciq.com/"]
+    "sourceUrls": [
+      {
+        "label": "Statistique Canada — Profil du recensement de Québec (2021)",
+        "url": "https://www12.statcan.gc.ca/census-recensement/2021/dp-pd/prof/details/page.cfm?DGUIDlist=2021A00052423027&Lang=F",
+        "consultedAt": "2026-08-10"
+      },
+      {
+        "label": "OACIQ — L’inspection préachat",
+        "url": "https://www.oaciq.com/fr/grand-public/acheter/guide-acheteur/acheteur-pendant-une-propriete-vous-interesse/acheteur-linspection/",
+        "consultedAt": "2026-08-10"
+      },
+      {
+        "label": "RBQ — Faire inspecter une propriété",
+        "url": "https://www.rbq.gouv.qc.ca/vous-etes/citoyen/achat-ou-construction-dune-propriete/faire-inspecter-une-propriete/",
+        "consultedAt": "2026-08-10"
+      }
+    ]
   },
   {
     "service": "inspection-batiment",
     "territory": "gatineau",
-    "title": "Inspection de bâtiment à Gatineau : organiser les prochaines étapes",
-    "intro": "À Gatineau, une inspection de bâtiment bien préparée relie les observations de la visite aux documents de la propriété et à un plan de vérifications après la remise du rapport.",
+    "title": "Inspection de bâtiment à Gatineau : maison ou petit immeuble",
+    "intro": "À Gatineau, le Recensement de 2021 répartit notamment les logements entre maisons individuelles, maisons jumelées et appartements de moins de cinq étages. La portée d’une inspection doit donc suivre le bâtiment réel : terrain et enveloppe d’une maison, parties communes d’une copropriété ou accès à tous les logements d’un immeuble à revenus.",
     "sections": [
       {
-        "heading": "Signaler les rénovations connues à Gatineau",
-        "body": "Indiquez les travaux dont vous connaissez la date et fournissez les documents disponibles sans supposer leur conformité. L’inspecteur pourra tenir compte de ce contexte dans les limites de son mandat."
+        "heading": "Faire correspondre le mandat au profil du bâtiment",
+        "body": "En 2021, les maisons individuelles représentaient 36,5 % des logements occupés de Gatineau et les appartements de moins de cinq étages 31,1 %. Ces données décrivent la ville, pas la propriété visitée. Elles justifient toutefois de demander un devis distinct selon qu’il faut examiner terrain, garage, toiture, logements multiples, espaces communs ou locaux mécaniques."
       },
       {
-        "heading": "Distinguer constat et recommandation",
-        "body": "Dans le rapport, séparez ce qui a été observé, le risque décrit et l’action suggérée. Cette lecture évite de traiter toutes les mentions comme équivalentes ou immédiatement urgentes."
+        "heading": "Obtenir les accès avant le rendez-vous",
+        "body": "Confirmez l’accès au grenier, au panneau électrique, au vide sanitaire ou sous-sol, au garage et aux logements concernés. Pour un condo, obtenez les autorisations et documents du syndicat; pour un immeuble à revenus, coordonnez les occupants. Une porte fermée ou un espace encombré devient une limite que le rapport devra signaler."
       },
       {
-        "heading": "Conserver une trace des vérifications",
-        "body": "Archivez le rapport, les réponses obtenues et les évaluations spécialisées demandées par la suite. Ce dossier aide à suivre les correctifs et à préparer les entretiens futurs du bâtiment."
+        "heading": "Comparer qualification, méthode et rapport",
+        "body": "La RBQ et l’OACIQ insistent sur la qualification, la convention de service, l’assurance et le rapport écrit. Demandez la situation de certification de l’inspecteur, un exemple de rapport et la procédure lorsqu’un constat appelle une expertise spécialisée. Comparez le temps sur place et les exclusions avant le prix, surtout lorsque plusieurs logements sont visés."
       }
     ],
-    "sourceUrls": ["https://www.oaciq.com/"]
+    "sourceUrls": [
+      {
+        "label": "Statistique Canada — Profil du recensement de Gatineau (2021)",
+        "url": "https://www12.statcan.gc.ca/census-recensement/2021/dp-pd/prof/details/Page.cfm?DGUIDlist=2021A00052481017&GENDERlist=1%2C2%2C3&HEADERlist=0&Lang=F&STATISTIClist=1%2C4&SearchText=gatineau",
+        "consultedAt": "2026-08-10"
+      },
+      {
+        "label": "OACIQ — L’inspection préachat",
+        "url": "https://www.oaciq.com/fr/grand-public/acheter/guide-acheteur/acheteur-pendant-une-propriete-vous-interesse/acheteur-linspection/",
+        "consultedAt": "2026-08-10"
+      },
+      {
+        "label": "RBQ — Faire inspecter une propriété",
+        "url": "https://www.rbq.gouv.qc.ca/vous-etes/citoyen/achat-ou-construction-dune-propriete/faire-inspecter-une-propriete/",
+        "consultedAt": "2026-08-10"
+      }
+    ]
   }
 ]

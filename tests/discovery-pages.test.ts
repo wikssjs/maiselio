@@ -104,6 +104,55 @@ describe('discovery pages', () => {
     expect(destination).toBe('/services/toiture/');
   });
 
+  it('keeps the finder available when the initial storage read is rejected', () => {
+    const homepage = builtPage('index');
+    const scripts = [...homepage.matchAll(/<script type="module">([\s\S]*?)<\/script>/g)];
+    const finderScript = scripts.map((match) => match[1]).find((script) => script.includes('[data-project-finder]'));
+    expect(finderScript).toBeDefined();
+
+    let submitHandler: ((event: { preventDefault(): void }) => void) | undefined;
+    let destination = '';
+
+    class FakeSelectElement {
+      value = 'montreal';
+    }
+
+    const territorySelect = new FakeSelectElement();
+    class FakeFormElement {
+      querySelector() {
+        return territorySelect;
+      }
+
+      addEventListener(type: string, handler: (event: { preventDefault(): void }) => void) {
+        if (type === 'submit') submitHandler = handler;
+      }
+    }
+
+    runInNewContext(finderScript!, {
+      document: { querySelectorAll: () => [new FakeFormElement()] },
+      HTMLFormElement: FakeFormElement,
+      HTMLSelectElement: FakeSelectElement,
+      FormData: class {
+        get(key: string) {
+          return key === 'service' ? 'toiture' : null;
+        }
+      },
+      sessionStorage: {
+        getItem: () => {
+          throw new Error('Storage read unavailable');
+        },
+        setItem: () => undefined,
+        removeItem: () => undefined,
+      },
+      window: { location: { assign: (url: string) => { destination = url; } } },
+      encodeURIComponent,
+    });
+
+    expect(submitHandler).toBeDefined();
+    submitHandler!({ preventDefault: () => undefined });
+    expect(destination).toBe('/services/toiture/');
+  });
+
   it('keeps the approved homepage sections in discovery order', () => {
     const homepage = builtPage('index');
     const sections = [

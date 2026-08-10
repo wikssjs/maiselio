@@ -16,6 +16,12 @@ export const sourceSchema = z
   })
   .strict();
 
+export const localSourceSchema = sourceSchema
+  .extend({
+    consultedAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  })
+  .strict();
+
 export const serviceSchema = z
   .object({
     slug: slugSchema,
@@ -43,7 +49,7 @@ export const localPageSchema = z
     title: z.string().min(10),
     intro: z.string().min(80),
     sections: z.array(sectionSchema).min(3),
-    sourceUrls: z.array(z.url()).min(1),
+    sourceUrls: z.array(localSourceSchema).min(2),
   })
   .strict();
 
