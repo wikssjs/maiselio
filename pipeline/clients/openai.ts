@@ -1,5 +1,13 @@
 import { z } from 'zod';
-import { dossierSchema, writingJobSchema, type Dossier, type GeneratedPage, type WritingJob } from '../domain/schema';
+import {
+  dossierSchema,
+  municipalProfileSchema,
+  writingJobSchema,
+  type Dossier,
+  type GeneratedPage,
+  type MunicipalProfile,
+  type WritingJob,
+} from '../domain/schema';
 import { validateGeneratedPage } from '../domain/validate-page';
 import { buildWritingPrompt, GENERATED_PAGE_JSON_SCHEMA, WRITING_SYSTEM_PROMPT } from '../prompts/writing';
 
@@ -74,9 +82,17 @@ export class OpenAIWriter {
     this.timeoutMs = timeoutMs;
   }
 
-  async write(jobInput: WritingJob, dossierInputs: readonly Dossier[], signal?: AbortSignal): Promise<GeneratedPage> {
+  async write(
+    jobInput: WritingJob,
+    dossierInputs: readonly Dossier[],
+    signal?: AbortSignal,
+    municipalProfileInput?: MunicipalProfile,
+  ): Promise<GeneratedPage> {
     const job = writingJobSchema.parse(jobInput);
     const dossiers = dossierInputs.map((dossier) => dossierSchema.parse(dossier));
+    const municipalProfile = municipalProfileInput
+      ? municipalProfileSchema.parse(municipalProfileInput)
+      : undefined;
     const timeoutSignal = AbortSignal.timeout(this.timeoutMs);
     const requestSignal = signal ? AbortSignal.any([signal, timeoutSignal]) : timeoutSignal;
 
@@ -92,7 +108,7 @@ export class OpenAIWriter {
           model: this.model,
           input: [
             { role: 'system', content: WRITING_SYSTEM_PROMPT },
-            { role: 'user', content: buildWritingPrompt(job, dossiers) },
+            { role: 'user', content: buildWritingPrompt(job, dossiers, municipalProfile) },
           ],
           text: {
             format: {

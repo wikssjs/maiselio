@@ -9,6 +9,7 @@
     "dev": "astro dev",
     "build": "astro check && astro build",
     "test": "vitest run --no-file-parallelism",
+    "content:municipal-data": "node --require ./scripts/tsx-windows-user-shim.cjs --import tsx pipeline/scripts/import-municipal-data.ts",
     "content:research": "tsx pipeline/scripts/research.ts",
     "content:write": "tsx pipeline/scripts/write-content.ts",
     "content:all": "tsx pipeline/scripts/generate-all.ts",

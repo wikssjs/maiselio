@@ -8,8 +8,9 @@ import { OpenAIWriter, OpenAIWriterError, type OpenAIWriterOptions } from '../cl
 import { writeJsonAtomic } from '../domain/files';
 import { buildWritingJobs } from '../domain/jobs';
 import { ManifestStore } from '../domain/manifest';
+import { getMunicipalProfile } from '../domain/municipal-data';
 import { runPool } from '../domain/pool';
-import { dossierSchema, type Dossier, type GeneratedPage, type WritingJob } from '../domain/schema';
+import { dossierSchema, type Dossier, type GeneratedPage, type MunicipalProfile, type WritingJob } from '../domain/schema';
 import { territorialScopeReason } from '../domain/territories';
 import {
   claimGeneratedPageSignature,
@@ -31,7 +32,12 @@ export type RunSummary = {
 };
 
 export type WritingClient = {
-  write(job: WritingJob, dossiers: readonly Dossier[], signal?: AbortSignal): Promise<unknown>;
+  write(
+    job: WritingJob,
+    dossiers: readonly Dossier[],
+    signal?: AbortSignal,
+    municipalProfile?: MunicipalProfile,
+  ): Promise<unknown>;
 };
 
 type ErrorLogger = {
@@ -56,6 +62,10 @@ export const defaultWritingRoots: WritingRoots = {
 
 const regionSlugs = new Set<string>(territories.regions.map(({ slug }) => slug));
 const citySlugs = new Set<string>(territories.cities.map(({ slug }) => slug));
+
+export function municipalProfileForWritingJob(job: WritingJob): MunicipalProfile | undefined {
+  return job.kind === 'service' ? undefined : getMunicipalProfile(job.territory);
+}
 
 function generatedOutputPath(roots: WritingRoots, job: WritingJob): string {
   if (job.kind === 'service') return join(roots.generated, 'services', `${job.service}.json`);
@@ -184,7 +194,7 @@ export async function runWriting({
     try {
       await store.set(job.id, { status: 'pending', updatedAt: new Date().toISOString() });
       const dossiers = await loadRequiredDossiers(roots, job);
-      const candidate = await writer.write(job, dossiers);
+      const candidate = await writer.write(job, dossiers, undefined, municipalProfileForWritingJob(job));
       const page = validateWriterOutput(candidate, job, { ...job.wordRange, signatures });
       claimedSignature = generatedPageSignature(page);
       await writeJsonAtomic(generatedOutputPath(roots, job), page);

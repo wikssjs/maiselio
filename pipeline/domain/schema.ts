@@ -29,6 +29,28 @@ export const dossierSchema = z
   })
   .strict();
 
+const nullableNonNegativeNumber = z.number().nonnegative().nullable();
+
+export const municipalProfileSchema = z
+  .object({
+    slug: slugSchema,
+    name: z.string().min(1),
+    kind: z.enum(['city', 'region']),
+    censusYear: z.literal(2021),
+    population: z.number().int().nonnegative().nullable(),
+    densityPerKm2: nullableNonNegativeNumber,
+    areaKm2: nullableNonNegativeNumber,
+    ownerHouseholds: z.number().int().nonnegative().nullable(),
+    ownerHouseholdPercent: nullableNonNegativeNumber,
+    singleDetachedPercent: nullableNonNegativeNumber,
+    pre1981HousingPercent: nullableNonNegativeNumber,
+    medianHouseholdIncome: z.number().int().nonnegative().nullable(),
+    medianDwellingValue: z.number().int().nonnegative().nullable(),
+    externalCommutePercent: nullableNonNegativeNumber,
+    provenanceLabel: z.string().min(2),
+  })
+  .strict();
+
 export const manifestEntrySchema = z
   .object({
     status: z.enum(['pending', 'completed', 'failed']),
@@ -209,6 +231,7 @@ export const writingJobSchema = z.discriminatedUnion('kind', [
 
 export type Fact = z.infer<typeof factSchema>;
 export type Dossier = z.infer<typeof dossierSchema>;
+export type MunicipalProfile = z.infer<typeof municipalProfileSchema>;
 export type GeneratedPageInput = z.input<typeof generatedPageSchema>;
 export type GeneratedPage = z.output<typeof generatedPageSchema>;
 export type Manifest = z.infer<typeof manifestSchema>;

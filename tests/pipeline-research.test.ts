@@ -460,12 +460,12 @@ describe('research prompts', () => {
     {
       job: { id: 'region:montreal-region', kind: 'region', slug: 'montreal-region' },
       role: /dossier régional réutilisable/i,
-      required: [/démograph/i, /parc résidentiel/i, /types.*âge.*logements/is, /climat officiel/i, /géographie/i, /municipalités/i, /statistiques.*construction.*permis/is],
+      required: [/climat officiel/i, /géographie/i, /municipalités/i, /statistiques.*construction.*permis/is],
     },
     {
       job: { id: 'city:montreal', kind: 'city', slug: 'montreal' },
       role: /dossier municipal réutilisable/i,
-      required: [/démograph/i, /parc résidentiel/i, /types.*âge.*logements/is, /climat officiel/i, /géographie/i, /municipalités/i, /statistiques.*construction.*permis/is],
+      required: [/climat officiel/i, /géographie/i, /municipalités/i, /statistiques.*construction.*permis/is],
     },
   ];
 

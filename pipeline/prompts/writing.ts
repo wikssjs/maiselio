@@ -1,4 +1,4 @@
-import type { Dossier, WritingJob } from '../domain/schema';
+import type { Dossier, MunicipalProfile, WritingJob } from '../domain/schema';
 
 export const WRITING_SYSTEM_PROMPT = `Tu rédiges des pages de services en français du Québec.
 
@@ -77,12 +77,26 @@ export const GENERATED_PAGE_JSON_SCHEMA = {
   },
 } as const;
 
-export function buildWritingPrompt(job: WritingJob, dossiers: readonly Dossier[]): string {
+export function buildWritingPrompt(
+  job: WritingJob,
+  dossiers: readonly Dossier[],
+  municipalProfile?: MunicipalProfile,
+): string {
+  const authorizedInput = {
+    job,
+    ...(municipalProfile ? { municipalProfile } : {}),
+    dossiers,
+  };
+
+  const municipalInstructions = municipalProfile
+    ? `
+
+Le champ municipalProfile est un objet de données du Recensement de 2021. Garde son provenanceLabel comme libellé de provenance sans inventer d'URL. Les dossiers factuels et la provenance CSV demeurent des sources distinctes.`
+    : '';
+
   return `Rédige la page correspondant exactement à ce travail :
-${JSON.stringify(job, null, 2)}
+${JSON.stringify(authorizedInput, null, 2)}
 
 Respecte une longueur de ${job.wordRange.min} à ${job.wordRange.max} mots pour l’introduction, les sections et les FAQ. Les champs id, kind, service et territory doivent reprendre exactement le travail ci-dessus.
-
-Dossiers factuels autorisés :
-${JSON.stringify(dossiers, null, 2)}`;
+${municipalInstructions}`;
 }

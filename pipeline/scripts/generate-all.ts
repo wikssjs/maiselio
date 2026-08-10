@@ -97,12 +97,12 @@ export async function runAll({
   const writing = await runWriting({
     jobs: jobs.writing,
     writer: {
-      async write(job, dossiers, signal) {
+      async write(job, dossiers, signal, municipalProfile) {
         const failedDossier = dossiers.find(({ id }) => failedDossiers.has(id));
         if (failedDossier) {
           throw new Error(`Invalid dossier "${failedDossier.id}" for writing job "${job.id}".`);
         }
-        return clients.openai.write(job, dossiers, signal);
+        return clients.openai.write(job, dossiers, signal, municipalProfile);
       },
     },
     concurrency: concurrency.openai,

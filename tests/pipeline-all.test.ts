@@ -5,7 +5,13 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import generationConfig from '../pipeline/config/generation.json';
 import localPages from '../src/content/local-pages.json';
 import { buildResearchJobs, buildWritingJobs } from '../pipeline/domain/jobs';
-import type { Dossier, GeneratedPageInput, ResearchJob, WritingJob } from '../pipeline/domain/schema';
+import type {
+  Dossier,
+  GeneratedPageInput,
+  MunicipalProfile,
+  ResearchJob,
+  WritingJob,
+} from '../pipeline/domain/schema';
 import { getResearchTerritory } from '../pipeline/domain/territories';
 import { runAll, runAllCli, type RunAllRoots } from '../pipeline/scripts/generate-all';
 
@@ -70,7 +76,14 @@ describe('complete content pipeline', () => {
   it('runs research before writing and resumes completed work', async () => {
     const roots = await createRoots();
     const research = vi.fn(async (job: ResearchJob) => dossierFor(job));
-    const write = vi.fn(async (job: WritingJob) => pageFor(job));
+    const write = vi.fn(
+      async (
+        job: WritingJob,
+        _dossiers: readonly Dossier[],
+        _signal?: AbortSignal,
+        _municipalProfile?: MunicipalProfile,
+      ) => pageFor(job),
+    );
 
     const first = await runAll({
       clients: { perplexity: { research }, openai: { write } },
@@ -82,6 +95,19 @@ describe('complete content pipeline', () => {
     expect(first.writing).toEqual({ completed: 31, skipped: 0, failed: 0 });
     expect(research).toHaveBeenCalledTimes(15);
     expect(write).toHaveBeenCalledTimes(31);
+    expect(write.mock.calls.find(([job]) => job.id === 'service:toiture')?.[3]).toBeUndefined();
+    expect(write.mock.calls.find(([job]) => job.id === 'city:montreal')?.[3]).toMatchObject({
+      slug: 'montreal',
+      censusYear: 2021,
+    });
+    expect(write.mock.calls.find(([job]) => job.id === 'region:montreal-region')?.[3]).toMatchObject({
+      slug: 'montreal-region',
+      censusYear: 2021,
+    });
+    expect(write.mock.calls.find(([job]) => job.id === 'local:toiture:montreal')?.[3]).toMatchObject({
+      slug: 'montreal',
+      censusYear: 2021,
+    });
 
     const failingIfCalledClients = {
       perplexity: { research: vi.fn(() => Promise.reject(new Error('research should have resumed'))) },

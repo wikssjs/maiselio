@@ -2,6 +2,22 @@
 
 Le pipeline execute la recherche Perplexity, puis la redaction OpenAI. Les dossiers sont ecrits dans `pipeline/research/`, les pages approuvees dans `pipeline/generated/` et les manifests de reprise dans `pipeline/logs/`.
 
+## Donnees municipales canoniques
+
+Avant toute reprise payante, regenerez les 11 profils pilotes depuis `MUN_2021_enrichi.csv`, conserve a la racine Empire-PSEO :
+
+```powershell
+npm.cmd run content:municipal-data
+```
+
+La commande lit le CSV UTF-8-SIG sans le modifier et remplace atomiquement `pipeline/data/municipal-profiles.json`. Elle refuse un fichier source situe hors de la racine Empire-PSEO. Seuls les 11 profils normalises sont versionnes; le CSV complet de 1 259 lignes ne doit jamais etre copie dans Maiselio.
+
+Les profils municipaux conservent les valeurs 2021 de leur ligne. Pour les regions, les lignes sont d'abord regroupees par `regadm|slug` : une copie strictement identique n'est comptee qu'une fois, tandis que les fragments distincts d'une meme municipalite participent chacun une fois aux sommes et aux poids. La population, les menages proprietaires et la superficie sont additionnes, puis la densite vaut `population totale / superficie totale`. Le nombre de menages d'une ligne est infere par `menages proprietaires / (pourcentage proprietaire / 100)` lorsque les deux valeurs sont positives. Le pourcentage proprietaire regional vaut ensuite `proprietaires totaux / menages inferes totaux * 100`.
+
+Les parts de maisons individuelles, de logements anterieurs a 1981 et la valeur mediane des logements sont ponderees par les menages inferes. Le revenu median des menages et la navette externe sont ponderes par la population. Les cellules numeriques absentes restent `null` et sont exclues du numerateur et du poids associe; elles ne deviennent jamais zero. Les comptes sont arrondis a l'entier, les densites et pourcentages a une decimale, et les monnaies au dollar.
+
+Les valeurs regionales de revenu et de logement sont des **indicateurs ponderes**, pas des medianes regionales officielles. Le profil transmet `Statistics Canada Census 2021` comme libelle de provenance distinct des sources URL des dossiers. Aucune URL Statistique Canada n'est inventee tant qu'une URL canonique exacte n'est pas configuree.
+
 ## Configuration
 
 Dans PowerShell, configurez les deux cles avant une execution payante :
