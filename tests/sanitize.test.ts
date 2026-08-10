@@ -1,8 +1,15 @@
-import { mkdtemp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { mkdtemp, mkdir, readFile, readdir, rm, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
-import { importEmpireContent, parseCsv, resolveImportPaths } from '../scripts/import-empire-content';
+import {
+  canonicalizePath,
+  importEmpireContent,
+  isPathInside,
+  parseCsv,
+  resolveImportPaths,
+  writeAtomically,
+} from '../scripts/import-empire-content';
 import { sanitizeVisibleContent } from '../src/domain/sanitize';
 
 const temporaryDirectories: string[] = [];
@@ -64,6 +71,12 @@ describe('sanitizeVisibleContent', () => {
     };
 
     expect(sanitizeVisibleContent(value)).toEqual(sanitizeVisibleContent(value));
+  });
+
+  it('preserves nulls, records, numbers, and booleans in mixed arrays', () => {
+    const value = [null, 42, true, { sourceLabel: 'Statistique Canada', facts: [false, null, 'Valeur locale'] }];
+
+    expect(sanitizeVisibleContent(value)).toEqual(value);
   });
 });
 
@@ -152,5 +165,57 @@ describe('Empire content importer', () => {
         roots,
       ),
     ).toThrow(/outside/i);
+  });
+
+  it('uses canonical paths for containment checks', async () => {
+    const roots = await makeFixtureRoots();
+    const engineRoot = join(roots.empireRoot, 'engine_qc');
+
+    await mkdir(engineRoot, { recursive: true });
+
+    expect(isPathInside(canonicalizePath(engineRoot), canonicalizePath(join(engineRoot, 'content.json')))).toBe(true);
+    expect(isPathInside(canonicalizePath(engineRoot), canonicalizePath(roots.projectRoot))).toBe(false);
+  });
+
+  it('rejects source and output links that resolve outside their canonical roots when links are permitted', async () => {
+    const roots = await makeFixtureRoots();
+    const engineRoot = join(roots.empireRoot, 'engine_qc');
+    const importedRoot = join(roots.projectRoot, 'src', 'content', 'imported');
+    const outsideRoot = join(roots.empireRoot, 'outside');
+    const linkedSource = join(engineRoot, 'linked.json');
+    const linkedOutputDirectory = join(importedRoot, 'linked-output');
+
+    await Promise.all([mkdir(engineRoot, { recursive: true }), mkdir(importedRoot, { recursive: true }), mkdir(outsideRoot, { recursive: true })]);
+    await writeFile(join(outsideRoot, 'content.json'), '{}', 'utf8');
+    await writeFile(join(engineRoot, 'inside.json'), '{}', 'utf8');
+
+    try {
+      await symlink(join(outsideRoot, 'content.json'), linkedSource, 'file');
+      await symlink(outsideRoot, linkedOutputDirectory, 'junction');
+    } catch (error: unknown) {
+      if ((error as NodeJS.ErrnoException).code === 'EPERM' || (error as NodeJS.ErrnoException).code === 'EACCES') {
+        return;
+      }
+
+      throw error;
+    }
+
+    expect(() =>
+      resolveImportPaths({ source: linkedSource, service: 'toiture', out: 'src/content/imported/linked-output/toiture.json' }, roots),
+    ).toThrow(/outside/i);
+    expect(() =>
+      resolveImportPaths({ source: join(engineRoot, 'inside.json'), service: 'toiture', out: 'src/content/imported/linked-output/toiture.json' }, roots),
+    ).toThrow(/outside/i);
+  });
+
+  it('writes an import document atomically without leaving a temporary file', async () => {
+    const root = await mkdtemp(join(tmpdir(), 'maiselio-atomic-'));
+    temporaryDirectories.push(root);
+    const output = join(root, 'import.json');
+
+    await writeAtomically(output, '{"service":"toiture"}\n');
+
+    await expect(readFile(output, 'utf8')).resolves.toBe('{"service":"toiture"}\n');
+    expect(await readdir(root)).toEqual(['import.json']);
   });
 });

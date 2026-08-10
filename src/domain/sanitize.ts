@@ -12,6 +12,14 @@ const knownArtifactPatterns = [
   /\[soumissionrenovation-6e3daa7c\]/g,
 ];
 
+export type SanitizedJsonValue =
+  | string
+  | number
+  | boolean
+  | null
+  | SanitizedJsonValue[]
+  | { [key: string]: SanitizedJsonValue };
+
 function isEmptyTechnicalValue(value: unknown): boolean {
   return (
     value === null ||
@@ -31,17 +39,17 @@ function sanitizeString(value: string): string {
   return sanitized === value ? value : sanitized.replace(/[ \t]{2,}/g, ' ').trim();
 }
 
-function sanitizeValue(value: unknown): unknown {
+function sanitizeValue(value: unknown): SanitizedJsonValue {
   if (typeof value === 'string') {
     return sanitizeString(value);
   }
 
   if (Array.isArray(value)) {
-    return value.map(sanitizeValue).filter((item) => item !== null);
+    return value.map(sanitizeValue);
   }
 
   if (value !== null && typeof value === 'object') {
-    const sanitized: Record<string, unknown> = {};
+    const sanitized: { [key: string]: SanitizedJsonValue } = {};
 
     for (const [key, child] of Object.entries(value)) {
       if (technicalFieldNames.has(key.toLowerCase()) && isEmptyTechnicalValue(child)) {
@@ -62,7 +70,7 @@ function sanitizeValue(value: unknown): unknown {
 }
 
 /** Preserves the JSON shape required by the on-disk importer. */
-export function sanitizeImportedContent(value: unknown): unknown {
+export function sanitizeImportedContent(value: unknown): SanitizedJsonValue {
   return sanitizeValue(value);
 }
 
@@ -71,20 +79,6 @@ export function sanitizeImportedContent(value: unknown): unknown {
  * display. It deliberately leaves ordinary prose, Markdown, and source labels
  * untouched.
  */
-export function sanitizeVisibleContent(value: unknown): string | string[] | Record<string, unknown> | null {
-  const sanitized = sanitizeImportedContent(value);
-
-  if (typeof sanitized === 'string' || sanitized === null) {
-    return sanitized;
-  }
-
-  if (Array.isArray(sanitized)) {
-    return sanitized.filter((item): item is string => typeof item === 'string');
-  }
-
-  if (typeof sanitized === 'object') {
-    return sanitized as Record<string, unknown>;
-  }
-
-  return null;
+export function sanitizeVisibleContent(value: unknown): SanitizedJsonValue {
+  return sanitizeImportedContent(value);
 }

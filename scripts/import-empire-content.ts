@@ -1,6 +1,7 @@
-import { existsSync } from 'node:fs';
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
-import { dirname, extname, isAbsolute, relative, resolve, sep } from 'node:path';
+import { existsSync, realpathSync } from 'node:fs';
+import { mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
+import { randomUUID } from 'node:crypto';
+import { basename, dirname, extname, isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { sanitizeImportedContent } from '../src/domain/sanitize.ts';
 
@@ -20,7 +21,24 @@ interface ResolvedImportPaths {
   output: string;
 }
 
-function isPathInside(root: string, candidate: string): boolean {
+export function canonicalizePath(path: string): string {
+  let existingPath = resolve(path);
+  const missingSegments: string[] = [];
+
+  while (!existsSync(existingPath)) {
+    const parent = dirname(existingPath);
+    if (parent === existingPath) {
+      throw new Error(`Could not resolve a real path for ${path}.`);
+    }
+
+    missingSegments.unshift(basename(existingPath));
+    existingPath = parent;
+  }
+
+  return resolve(realpathSync(existingPath), ...missingSegments);
+}
+
+export function isPathInside(root: string, candidate: string): boolean {
   const pathFromRoot = relative(root, candidate);
   return (
     pathFromRoot.length > 0 &&
@@ -64,11 +82,12 @@ export function resolveImportPaths(options: ImportOptions, roots: ImportRoots = 
     throw new Error('Service must be a lowercase slug.');
   }
 
-  const source = resolve(options.source);
-  const importedRoot = resolve(roots.projectRoot, 'src', 'content', 'imported');
-  const output = resolve(roots.projectRoot, options.out);
+  const source = canonicalizePath(options.source);
+  const sourceRoot = canonicalizePath(resolve(roots.empireRoot, 'engine_qc'));
+  const importedRoot = canonicalizePath(resolve(roots.projectRoot, 'src', 'content', 'imported'));
+  const output = canonicalizePath(resolve(roots.projectRoot, options.out));
 
-  assertPathInside(resolve(roots.empireRoot, 'engine_qc'), source, 'Source');
+  assertPathInside(sourceRoot, source, 'Source');
   assertPathInside(importedRoot, output, 'Output');
 
   if (extname(output).toLowerCase() !== '.json') {
@@ -167,10 +186,23 @@ export async function importEmpireContent(options: ImportOptions, roots: ImportR
   const content = sanitizeImportedContent(await parseSource(source));
   const document = `${JSON.stringify({ service: options.service, content }, null, 2)}\n`;
 
-  await mkdir(dirname(output), { recursive: true });
-  await writeFile(output, document, 'utf8');
+  await writeAtomically(output, document);
 
   return output;
+}
+
+export async function writeAtomically(output: string, document: string): Promise<void> {
+  const parent = dirname(output);
+  const temporaryOutput = join(parent, `.${basename(output)}.${randomUUID()}.tmp`);
+
+  await mkdir(parent, { recursive: true });
+
+  try {
+    await writeFile(temporaryOutput, document, 'utf8');
+    await rename(temporaryOutput, output);
+  } finally {
+    await rm(temporaryOutput, { force: true }).catch(() => undefined);
+  }
 }
 
 export function parseImportArguments(argumentsList: string[]): ImportOptions {
