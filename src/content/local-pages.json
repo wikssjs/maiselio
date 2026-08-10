@@ -1,0 +1,50 @@
+[
+  {
+    "service": "toiture",
+    "territory": "montreal",
+    "title": "Toiture à Montréal : préparer vos travaux",
+    "intro": "À Montréal, l'entretien d'une toiture demande de tenir compte des saisons, de l'évacuation de l'eau et de l'état de la couverture afin de planifier les travaux au bon moment.",
+    "sections": [
+      { "heading": "Repérer les priorités", "body": "Une inspection après l'hiver permet de repérer les bardeaux déplacés, les joints fragilisés et les gouttières obstruées qui peuvent accélérer la dégradation de la couverture." },
+      { "heading": "Obtenir des comparaisons utiles", "body": "Demandez des soumissions qui distinguent clairement la réfection, la ventilation, les solins et le nettoyage du chantier pour comparer les interventions proposées avec confiance." },
+      { "heading": "Prévoir l'entretien", "body": "Un calendrier simple de vérification et de nettoyage facilite le suivi de la toiture et aide à documenter les travaux réalisés au fil des années." }
+    ],
+    "sourceUrls": ["https://www.cmhc-schl.gc.ca/"]
+  },
+  {
+    "service": "thermopompe",
+    "territory": "quebec",
+    "title": "Thermopompe à Québec : bien choisir",
+    "intro": "À Québec, le choix d'une thermopompe repose sur les besoins réels de la maison, le climat et les caractéristiques de l'installation pour obtenir un confort constant toute l'année.",
+    "sections": [
+      { "heading": "Évaluer la maison", "body": "Avant de comparer les appareils, notez la superficie, l'isolation et les pièces les plus difficiles à chauffer afin de discuter d'une capacité adaptée avec les professionnels consultés." },
+      { "heading": "Vérifier les détails", "body": "Les performances par temps froid, le niveau sonore, les garanties et l'emplacement du groupe extérieur sont des critères importants pour une installation confortable au quotidien." },
+      { "heading": "Organiser le suivi", "body": "Conservez les documents d'installation et prévoyez l'entretien recommandé pour soutenir le rendement de l'appareil et détecter les ajustements nécessaires rapidement." }
+    ],
+    "sourceUrls": ["https://natural-resources.canada.ca/"]
+  },
+  {
+    "service": "fondations",
+    "territory": "laval",
+    "title": "Fondations à Laval : reconnaître les signes",
+    "intro": "À Laval, les indices observés autour des fondations et au sous-sol méritent une attention rapide afin de comprendre leur cause et de planifier une solution adaptée au bâtiment.",
+    "sections": [
+      { "heading": "Documenter les observations", "body": "Photographier les fissures, relever les zones humides et noter les changements au fil des saisons donne des informations utiles pour décrire le problème lors d'une évaluation." },
+      { "heading": "Examiner l'eau", "body": "Les pentes du terrain, les descentes pluviales et l'état des drains peuvent influencer l'humidité près des fondations; une inspection aide à distinguer les causes possibles." },
+      { "heading": "Planifier les travaux", "body": "Une proposition détaillée doit préciser la portée des travaux, les préparatifs, les correctifs et les garanties afin de choisir une intervention correspondant au diagnostic reçu." }
+    ],
+    "sourceUrls": ["https://www.cmhc-schl.gc.ca/"]
+  },
+  {
+    "service": "inspection-batiment",
+    "territory": "gatineau",
+    "title": "Inspection de bâtiment à Gatineau",
+    "intro": "À Gatineau, une inspection de bâtiment structurée aide les propriétaires et les acheteurs à mieux comprendre l'état général d'une propriété avant de prendre les prochaines décisions.",
+    "sections": [
+      { "heading": "Préparer vos documents", "body": "Les factures, les dates de rénovation et les questions sur les systèmes de la maison donnent du contexte utile et permettent de consacrer la visite aux points les plus importants." },
+      { "heading": "Comprendre les constats", "body": "Les observations du rapport doivent être considérées selon leur urgence, leur risque et les vérifications supplémentaires suggérées, plutôt que comme une simple liste de défauts." },
+      { "heading": "Prioriser les suites", "body": "Après l'inspection, classez les interventions nécessaires et demandez des avis spécialisés pour les éléments importants afin de préparer un plan de travail réaliste." }
+    ],
+    "sourceUrls": ["https://www.option-consommateurs.org/"]
+  }
+]

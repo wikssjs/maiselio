@@ -1,0 +1,12 @@
+[
+  { "slug": "montreal-region", "name": "Montréal", "kind": "region" },
+  { "slug": "monteregie", "name": "Montérégie", "kind": "region" },
+  { "slug": "capitale-nationale", "name": "Capitale-Nationale", "kind": "region" },
+  { "slug": "laurentides", "name": "Laurentides", "kind": "region" },
+  { "slug": "outaouais", "name": "Outaouais", "kind": "region" },
+  { "slug": "montreal", "name": "Montréal", "kind": "city" },
+  { "slug": "quebec", "name": "Québec", "kind": "city" },
+  { "slug": "laval", "name": "Laval", "kind": "city" },
+  { "slug": "gatineau", "name": "Gatineau", "kind": "city" },
+  { "slug": "longueuil", "name": "Longueuil", "kind": "city" }
+]
