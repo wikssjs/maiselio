@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { buildResearchPrompt, RESEARCH_SYSTEM_PROMPT } from '../prompts/research';
 import { dossierSchema, type Dossier, type ResearchJob } from '../domain/schema';
+import { territorialScopeReason } from '../domain/territories';
 
 const DEFAULT_ENDPOINT = 'https://api.perplexity.ai/chat/completions';
 const DEFAULT_MODEL = 'sonar-pro';
@@ -120,6 +121,13 @@ export class PerplexityClient {
 
     if (dossier.id !== job.id || dossier.kind !== job.kind || dossier.slug !== job.slug) {
       throw new PerplexityClientError(`Perplexity returned a dossier for the wrong job "${job.id}".`);
+    }
+
+    const scopeReason = territorialScopeReason(dossier, job);
+    if (scopeReason) {
+      throw new PerplexityClientError(
+        `Perplexity returned an invalid territorial scope for research "${job.id}" (${scopeReason}).`,
+      );
     }
 
     return dossier;

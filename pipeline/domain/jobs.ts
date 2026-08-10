@@ -15,7 +15,7 @@ type LocalPageInput = {
 };
 
 const approvedServices = new Set(services);
-const approvedTerritories = new Set([...territories.regions, ...territories.cities]);
+const approvedTerritories = new Set([...territories.regions, ...territories.cities].map(({ slug }) => slug));
 
 function getConfig(config: unknown): GenerationConfig {
   return generationConfigSchema.parse(config);
@@ -36,8 +36,8 @@ export function buildResearchJobs(config: unknown): ResearchJob[] {
 
   return [
     ...services.map((slug) => ({ id: `service:${slug}`, kind: 'service' as const, slug })),
-    ...territories.regions.map((slug) => ({ id: `region:${slug}`, kind: 'region' as const, slug })),
-    ...territories.cities.map((slug) => ({ id: `city:${slug}`, kind: 'city' as const, slug })),
+    ...territories.regions.map(({ slug }) => ({ id: `region:${slug}`, kind: 'region' as const, slug })),
+    ...territories.cities.map(({ slug }) => ({ id: `city:${slug}`, kind: 'city' as const, slug })),
   ].map((job) => researchJobSchema.parse(job));
 }
 
@@ -53,14 +53,14 @@ export function buildWritingJobs(config: unknown, localPages: readonly LocalPage
       territory: null,
       wordRange: wordRanges.service,
     })),
-    ...territories.regions.map((territory) => ({
+    ...territories.regions.map(({ slug: territory }) => ({
       id: `region:${territory}`,
       kind: 'region' as const,
       service: null,
       territory,
       wordRange: wordRanges.region,
     })),
-    ...territories.cities.map((territory) => ({
+    ...territories.cities.map(({ slug: territory }) => ({
       id: `city:${territory}`,
       kind: 'city' as const,
       service: null,

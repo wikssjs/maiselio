@@ -10,6 +10,7 @@ import { buildWritingJobs } from '../domain/jobs';
 import { ManifestStore } from '../domain/manifest';
 import { runPool } from '../domain/pool';
 import { dossierSchema, type Dossier, type GeneratedPage, type WritingJob } from '../domain/schema';
+import { territorialScopeReason } from '../domain/territories';
 import {
   claimGeneratedPageSignature,
   generatedPageSignature,
@@ -53,8 +54,8 @@ export const defaultWritingRoots: WritingRoots = {
   manifest: join(projectRoot, 'pipeline', 'logs', 'writing-manifest.json'),
 };
 
-const regionSlugs = new Set<string>(territories.regions);
-const citySlugs = new Set<string>(territories.cities);
+const regionSlugs = new Set<string>(territories.regions.map(({ slug }) => slug));
+const citySlugs = new Set<string>(territories.cities.map(({ slug }) => slug));
 
 function generatedOutputPath(roots: WritingRoots, job: WritingJob): string {
   if (job.kind === 'service') return join(roots.generated, 'services', `${job.service}.json`);
@@ -104,7 +105,12 @@ async function loadRequiredDossiers(roots: WritingRoots, job: WritingJob): Promi
       !parsed.success ||
       parsed.data.id !== reference.id ||
       parsed.data.kind !== reference.kind ||
-      parsed.data.slug !== reference.slug
+      parsed.data.slug !== reference.slug ||
+      territorialScopeReason(parsed.data, {
+        id: reference.id,
+        kind: reference.kind,
+        slug: reference.slug,
+      }) !== undefined
     ) {
       throw new Error(`Invalid dossier "${reference.id}" for writing job "${job.id}".`);
     }

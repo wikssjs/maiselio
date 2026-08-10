@@ -1,4 +1,5 @@
 import type { ResearchJob } from '../domain/schema';
+import { getResearchTerritory } from '../domain/territories';
 
 export const RESEARCH_SYSTEM_PROMPT = `You are a factual research assistant for a Québec home-services website.
 Return JSON only: no Markdown fences, commentary, citations outside the JSON, or unsupported claims.
@@ -34,13 +35,24 @@ Règles de preuve :
 - Si la source exacte est introuvable, omets le fait.
 - Produis des faits atomiques : ne mêle jamais une donnée sourcée à une recommandation ou une inférence.`;
 
+  const territory = getResearchTerritory(job);
   const assignment =
     job.kind === 'service'
       ? `Rôle : produire un dossier de service réutilisable sur « ${job.slug} ». Recherche la réglementation applicable, les prix et facteurs de coût, les effets du climat, les matériaux pertinents, les programmes d'aides et les conseils pratiques pour les propriétaires.`
       : job.kind === 'region'
-        ? `Rôle : produire un dossier régional réutilisable sur « ${job.slug} ». Recherche le parc résidentiel, le climat, les permis et règlements, les données démographiques et de logement, puis leurs impacts sur la toiture, la thermopompe, les fondations et l'inspection de bâtiment.`
-        : `Rôle : produire un dossier municipal réutilisable sur « ${job.slug} ». Recherche le parc résidentiel, le climat, les permis et règlements municipaux, les données démographiques et de logement, puis leurs impacts sur la toiture, la thermopompe, les fondations et l'inspection de bâtiment.`;
+        ? `Rôle : produire un dossier régional réutilisable sur « ${territory!.name} ». Recherche le parc résidentiel, le climat, les permis et règlements, les données démographiques et de logement, puis leurs impacts sur la toiture, la thermopompe, les fondations et l'inspection de bâtiment.`
+        : `Rôle : produire un dossier municipal réutilisable sur « ${territory!.name} ». Recherche le parc résidentiel, le climat, les permis et règlements municipaux, les données démographiques et de logement, puis leurs impacts sur la toiture, la thermopompe, les fondations et l'inspection de bâtiment.`;
+
+  const territorialRules = territory
+    ? `Ancrages géographiques acceptés : ${territory.acceptedGeographies.join('; ')}.
+La majorité des facts doit avoir un scope qui contient explicitement une géographie acceptée.
+${
+  territory.excludedGeographies.length > 0
+    ? `Géographies exclues de tout scope : ${territory.excludedGeographies.join('; ')}.`
+    : 'Aucune géographie exclue supplémentaire.'
+}`
+    : '';
 
   const metadata = JSON.stringify({ id: job.id, kind: job.kind, slug: job.slug });
-  return `${common}\n${assignment}\nMetadata à recopier exactement dans le JSON : ${metadata}`;
+  return `${common}\n${assignment}${territorialRules ? `\n${territorialRules}` : ''}\nMetadata à recopier exactement dans le JSON : ${metadata}`;
 }

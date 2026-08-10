@@ -3,8 +3,34 @@ import { buildResearchJobs, buildWritingJobs } from '../pipeline/domain/jobs';
 import config from '../pipeline/config/generation.json';
 import { calculateGeneratedPageWordCount, generatedPageSchema } from '../pipeline/domain/schema';
 import localPages from '../src/content/local-pages.json';
+import territories from '../pipeline/config/territories.json';
 
 describe('pilot jobs', () => {
+  it('defines accepted and excluded geographic anchors for Montreal research', () => {
+    const montrealRegion = territories.regions.find((territory) => territory.slug === 'montreal-region');
+
+    expect(montrealRegion).toMatchObject({ name: 'Région de Montréal' });
+    expect(montrealRegion?.acceptedGeographies).toEqual(
+      expect.arrayContaining([
+        'Montréal',
+        'Agglomération de Montréal',
+        'Région métropolitaine de Montréal',
+        'RMR de Montréal',
+        'Communauté métropolitaine de Montréal',
+      ]),
+    );
+    expect(montrealRegion?.excludedGeographies).toEqual(
+      expect.arrayContaining(['Ville de Québec', 'Capitale-Nationale', 'Québec rural', 'RénoRégion']),
+    );
+    expect([...territories.regions, ...territories.cities]).toHaveLength(11);
+    expect([...territories.regions, ...territories.cities].every((territory) => territory.name.length > 0)).toBe(true);
+    expect(
+      [...territories.regions, ...territories.cities].every(
+        (territory) => territory.acceptedGeographies.length > 0,
+      ),
+    ).toBe(true);
+  });
+
   it('builds 15 reusable research jobs', () => {
     const jobs = buildResearchJobs(config);
     expect(jobs).toHaveLength(15);

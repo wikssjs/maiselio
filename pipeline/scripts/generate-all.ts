@@ -10,6 +10,7 @@ import { OpenAIWriter } from '../clients/openai';
 import { PerplexityClient } from '../clients/perplexity';
 import { buildResearchJobs, buildWritingJobs } from '../domain/jobs';
 import { manifestSchema, type ResearchJob, type WritingJob } from '../domain/schema';
+import { getResearchTerritory } from '../domain/territories';
 import {
   defaultResearchRoots,
   runResearch,
@@ -116,6 +117,7 @@ function fixtureClients(): RunAllClients {
   return {
     perplexity: {
       async research(job) {
+        const scope = getResearchTerritory(job)?.acceptedGeographies[0];
         return {
           id: job.id,
           kind: job.kind,
@@ -124,6 +126,7 @@ function fixtureClients(): RunAllClients {
             ...fact,
             statement: `${fact.statement} Dossier ${job.id}.`,
             consultedAt: researchFixture.consultedAt,
+            ...(scope ? { scope } : {}),
           })),
         };
       },

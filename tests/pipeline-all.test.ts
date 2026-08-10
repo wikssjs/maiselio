@@ -6,6 +6,7 @@ import generationConfig from '../pipeline/config/generation.json';
 import localPages from '../src/content/local-pages.json';
 import { buildResearchJobs, buildWritingJobs } from '../pipeline/domain/jobs';
 import type { Dossier, GeneratedPageInput, ResearchJob, WritingJob } from '../pipeline/domain/schema';
+import { getResearchTerritory } from '../pipeline/domain/territories';
 import { runAll, runAllCli, type RunAllRoots } from '../pipeline/scripts/generate-all';
 
 const temporaryDirectories: string[] = [];
@@ -27,6 +28,7 @@ async function createRoots(): Promise<RunAllRoots> {
 }
 
 function dossierFor(job: ResearchJob): Dossier {
+  const scope = getResearchTerritory(job)?.acceptedGeographies[0] ?? 'Quebec';
   return {
     ...job,
     facts: Array.from({ length: 4 }, (_, index) => ({
@@ -35,7 +37,7 @@ function dossierFor(job: ResearchJob): Dossier {
       sourceUrl: `https://fixture.example/${job.kind}/${job.slug}/${index + 1}`,
       publishedAt: null,
       consultedAt: '2026-08-10',
-      scope: 'Quebec',
+      scope,
     })),
   };
 }

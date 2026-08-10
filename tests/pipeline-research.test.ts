@@ -5,12 +5,18 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { PerplexityClient } from '../pipeline/clients/perplexity';
 import { ManifestStore } from '../pipeline/domain/manifest';
 import { dossierSchema, type Dossier, type ResearchJob } from '../pipeline/domain/schema';
+import { writeJsonAtomic } from '../pipeline/domain/files';
 import { buildResearchPrompt } from '../pipeline/prompts/research';
 import { runResearch, runResearchCli, type ResearchRoots } from '../pipeline/scripts/research';
 
 const temporaryDirectories: string[] = [];
 
 const job: ResearchJob = { id: 'service:toiture', kind: 'service', slug: 'toiture' };
+const montrealRegionJob: ResearchJob = {
+  id: 'region:montreal-region',
+  kind: 'region',
+  slug: 'montreal-region',
+};
 const validDossier: Dossier = {
   id: job.id,
   kind: job.kind,
@@ -47,6 +53,20 @@ function perplexityResponse(content: string, status = 200): Response {
     }),
     { status, headers: { 'content-type': 'application/json', 'x-secret-header': 'do-not-log' } },
   );
+}
+
+function dossierWithScopes(researchJob: ResearchJob, scopes: readonly string[]): Dossier {
+  return {
+    id: researchJob.id,
+    kind: researchJob.kind,
+    slug: researchJob.slug,
+    facts: scopes.map((scope, index) => ({
+      ...validDossier.facts[index % validDossier.facts.length]!,
+      statement: `Fait territorial documenté numéro ${index + 1} pour le dossier de recherche.`,
+      sourceUrl: `https://example.com/territory/source-${index + 1}`,
+      scope,
+    })),
+  };
 }
 
 afterEach(async () => {
@@ -91,6 +111,38 @@ describe('research runner', () => {
     expect(client.research).toHaveBeenCalledOnce();
   });
 
+  it('regenerates a completed schema-valid dossier whose territorial scopes are stale', async () => {
+    const roots = await createRoots();
+    const output = join(roots.research, 'regions', 'montreal-region.json');
+    const staleDossier = dossierWithScopes(montrealRegionJob, [
+      'Province de Québec',
+      'Québec rural',
+      'Programme RénoRégion',
+      'Canada',
+    ]);
+    await writeJsonAtomic(output, staleDossier);
+    const store = await ManifestStore.open(roots.manifest);
+    await store.set(montrealRegionJob.id, { status: 'completed', updatedAt: new Date().toISOString() });
+    const refreshedDossier = dossierWithScopes(montrealRegionJob, [
+      'Montréal',
+      'RMR de Montréal',
+      'Canada',
+      'Province de Québec',
+    ]);
+    const client = { research: vi.fn().mockResolvedValue(refreshedDossier) };
+
+    const summary = await runResearch({
+      jobs: [montrealRegionJob],
+      client,
+      concurrency: 1,
+      force: false,
+      roots,
+    });
+
+    expect(summary).toEqual({ completed: 1, skipped: 0, failed: 0 });
+    expect(client.research).toHaveBeenCalledOnce();
+  });
+
   it('rejects and does not persist a dossier with fewer than four facts', async () => {
     const roots = await createRoots();
     const invalidDossier = { ...validDossier, facts: validDossier.facts.slice(0, 3) };
@@ -109,7 +161,13 @@ describe('research runner', () => {
     const client = {
       research: vi.fn(async (currentJob: ResearchJob) => {
         if (currentJob.id === job.id) throw new Error('request unavailable');
-        return { ...validDossier, id: secondJob.id, kind: secondJob.kind, slug: secondJob.slug };
+        return {
+          ...validDossier,
+          id: secondJob.id,
+          kind: secondJob.kind,
+          slug: secondJob.slug,
+          facts: validDossier.facts.map((fact) => ({ ...fact, scope: 'Ville de Montréal' })),
+        };
       }),
     };
 
@@ -214,6 +272,57 @@ describe('Perplexity HTTP client', () => {
 
     await expect(client.research(job)).rejects.toThrow(`Perplexity request timed out for job "${job.id}".`);
   });
+
+  it('rejects a regional dossier whose facts are entirely provincial or rural', async () => {
+    const dossier = dossierWithScopes(montrealRegionJob, [
+      'Province de Québec',
+      'Québec rural',
+      'Programme RénoRégion',
+      'Canada',
+    ]);
+    const fetchImpl = vi.fn().mockResolvedValue(perplexityResponse(JSON.stringify(dossier)));
+    const client = new PerplexityClient({ apiKey: 'test-key', fetchImpl });
+
+    await expect(client.research(montrealRegionJob)).rejects.toThrow(
+      /territorial_scope:(?:excluded_geography|insufficient_accepted_geography)/i,
+    );
+  });
+
+  it('accepts a regional dossier when at least ceil half its scopes anchor Montreal', async () => {
+    const dossier = dossierWithScopes(montrealRegionJob, [
+      'agglomeration de montreal',
+      'RMR DE MONTRÉAL',
+      'Province de Québec',
+      'Canada',
+    ]);
+    const fetchImpl = vi.fn().mockResolvedValue(perplexityResponse(JSON.stringify(dossier)));
+    const client = new PerplexityClient({ apiKey: 'test-key', fetchImpl });
+
+    await expect(client.research(montrealRegionJob)).resolves.toEqual(dossier);
+  });
+
+  it('rejects one excluded geography even when all other scopes are accepted', async () => {
+    const dossier = dossierWithScopes(montrealRegionJob, [
+      'Montréal',
+      'Communauté métropolitaine de Montréal',
+      'Région métropolitaine de Montréal',
+      'Ville de Québec - données municipales sensibles',
+    ]);
+    const rawExcludedScope = dossier.facts[3]!.scope;
+    const fetchImpl = vi.fn().mockResolvedValue(perplexityResponse(JSON.stringify(dossier)));
+    const client = new PerplexityClient({ apiKey: 'test-key', fetchImpl });
+
+    let received: unknown;
+    try {
+      await client.research(montrealRegionJob);
+    } catch (error) {
+      received = error;
+    }
+
+    expect(received).toBeInstanceOf(Error);
+    expect((received as Error).message).toContain('territorial_scope:excluded_geography');
+    expect((received as Error).message).not.toContain(rawExcludedScope);
+  });
 });
 
 describe('research prompts', () => {
@@ -273,6 +382,21 @@ describe('research prompts', () => {
     expect(prompt).toMatch(/source exacte.*introuvable.*omet/i);
     expect(prompt).toMatch(/faits atomiques/i);
     expect(prompt).toMatch(/ne mêle.*donnée sourcée.*recommandation.*inférence/is);
+  });
+
+  it('anchors Montreal regional research to configured accepted and excluded geographies', () => {
+    const prompt = buildResearchPrompt(montrealRegionJob);
+
+    expect(prompt).toContain('Région de Montréal');
+    expect(prompt).toContain('Agglomération de Montréal');
+    expect(prompt).toContain('Région métropolitaine de Montréal');
+    expect(prompt).toContain('RMR de Montréal');
+    expect(prompt).toContain('Communauté métropolitaine de Montréal');
+    expect(prompt).toContain('Ville de Québec');
+    expect(prompt).toContain('Capitale-Nationale');
+    expect(prompt).toContain('Québec rural');
+    expect(prompt).toContain('RénoRégion');
+    expect(prompt).toMatch(/majorité.*facts.*scope.*géograph/i);
   });
 });
 

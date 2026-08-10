@@ -5,6 +5,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { OpenAIWriter } from '../pipeline/clients/openai';
 import { validateGeneratedPage, type PageValidationLimits } from '../pipeline/domain/validate-page';
 import type { Dossier, GeneratedPageInput, WritingJob } from '../pipeline/domain/schema';
+import { getResearchTerritory } from '../pipeline/domain/territories';
 import {
   runWriting,
   runWritingCli,
@@ -64,6 +65,7 @@ function makePage(job: WritingJob, suffix = ''): GeneratedPageInput {
 }
 
 function makeDossier(kind: Dossier['kind'], slug: string): Dossier {
+  const scope = getResearchTerritory({ id: `${kind}:${slug}`, kind, slug })?.acceptedGeographies[0] ?? 'Québec';
   return {
     id: `${kind}:${slug}`,
     kind,
@@ -74,7 +76,7 @@ function makeDossier(kind: Dossier['kind'], slug: string): Dossier {
       sourceUrl: `https://example.com/${slug}/${index + 1}`,
       publishedAt: null,
       consultedAt: '2026-08-10',
-      scope: 'Québec',
+      scope,
     })),
   };
 }
@@ -350,6 +352,21 @@ describe('writing runner', () => {
     const manifest = JSON.parse(await readFile(roots.manifest, 'utf8'));
     expect(manifest[localJob.id].status).toBe('failed');
     expect(manifest[localJob.id].error).toMatch(/missing dossier/i);
+  });
+
+  it('rejects a persisted city dossier with invalid territorial scopes before calling OpenAI', async () => {
+    const roots = await createRoots();
+    const staleDossier = makeDossier('city', 'montreal');
+    staleDossier.facts = staleDossier.facts.map((fact) => ({ ...fact, scope: 'Province de Québec' }));
+    await writeDossier(roots, staleDossier);
+    const writer = { write: vi.fn() };
+
+    const summary = await runWriting({ jobs: [cityJob], writer, concurrency: 1, force: false, roots });
+
+    expect(summary).toEqual({ completed: 0, skipped: 0, failed: 1 });
+    expect(writer.write).not.toHaveBeenCalled();
+    const manifest = JSON.parse(await readFile(roots.manifest, 'utf8'));
+    expect(manifest[cityJob.id].error).toMatch(/invalid dossier/i);
   });
 
   it('does not reserve a batch signature for a rejected writer result', async () => {

@@ -1,17 +1,75 @@
 {
   "regions": [
-    "montreal-region",
-    "monteregie",
-    "capitale-nationale",
-    "laurentides",
-    "outaouais"
+    {
+      "slug": "montreal-region",
+      "name": "Région de Montréal",
+      "acceptedGeographies": [
+        "Montréal",
+        "Agglomération de Montréal",
+        "Région métropolitaine de Montréal",
+        "RMR de Montréal",
+        "Communauté métropolitaine de Montréal"
+      ],
+      "excludedGeographies": ["Ville de Québec", "Capitale-Nationale", "Québec rural", "RénoRégion"]
+    },
+    {
+      "slug": "monteregie",
+      "name": "Montérégie",
+      "acceptedGeographies": ["Montérégie", "Région de la Montérégie"]
+    },
+    {
+      "slug": "capitale-nationale",
+      "name": "Capitale-Nationale",
+      "acceptedGeographies": ["Capitale-Nationale", "Région de la Capitale-Nationale"]
+    },
+    {
+      "slug": "laurentides",
+      "name": "Laurentides",
+      "acceptedGeographies": ["Laurentides", "Région des Laurentides"]
+    },
+    {
+      "slug": "outaouais",
+      "name": "Outaouais",
+      "acceptedGeographies": ["Outaouais", "Région de l'Outaouais"]
+    }
   ],
   "cities": [
-    "montreal",
-    "quebec",
-    "laval",
-    "gatineau",
-    "longueuil",
-    "saint-jerome"
+    {
+      "slug": "montreal",
+      "name": "Montréal",
+      "acceptedGeographies": ["Montréal", "Ville de Montréal"],
+      "excludedGeographies": [
+        "Agglomération de Montréal",
+        "Région métropolitaine de Montréal",
+        "RMR de Montréal",
+        "Communauté métropolitaine de Montréal"
+      ]
+    },
+    {
+      "slug": "quebec",
+      "name": "Québec",
+      "acceptedGeographies": ["Québec", "Ville de Québec", "Québec (ville)"],
+      "excludedGeographies": ["Province de Québec", "Capitale-Nationale", "Québec rural"]
+    },
+    {
+      "slug": "laval",
+      "name": "Laval",
+      "acceptedGeographies": ["Laval", "Ville de Laval"]
+    },
+    {
+      "slug": "gatineau",
+      "name": "Gatineau",
+      "acceptedGeographies": ["Gatineau", "Ville de Gatineau"]
+    },
+    {
+      "slug": "longueuil",
+      "name": "Longueuil",
+      "acceptedGeographies": ["Longueuil", "Ville de Longueuil"]
+    },
+    {
+      "slug": "saint-jerome",
+      "name": "Saint-Jérôme",
+      "acceptedGeographies": ["Saint-Jérôme", "Ville de Saint-Jérôme"]
+    }
   ]
 }
