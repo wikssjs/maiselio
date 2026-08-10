@@ -129,10 +129,10 @@ describe('research runner', () => {
     const store = await ManifestStore.open(roots.manifest);
     await store.set(montrealRegionJob.id, { status: 'completed', updatedAt: new Date().toISOString() });
     const refreshedDossier = dossierWithScopes(montrealRegionJob, [
-      'Montréal',
-      'RMR de Montréal',
-      'Canada',
-      'Province de Québec',
+      'Région administrative de Montréal',
+      'Agglomération de Montréal',
+      'Île de Montréal',
+      'Montréal (06)',
     ]);
     const client = { research: vi.fn().mockResolvedValue(refreshedDossier) };
 
@@ -413,12 +413,27 @@ describe('Perplexity HTTP client', () => {
     );
   });
 
-  it('accepts a regional dossier when at least ceil half its scopes anchor Montreal', async () => {
+  it('rejects a Montreal administrative-region dossier with any non-06 scope', async () => {
     const dossier = dossierWithScopes(montrealRegionJob, [
       'agglomeration de montreal',
-      'RMR DE MONTRÉAL',
+      'ILE DE MONTRÉAL',
       'Province de Québec',
       'Canada',
+    ]);
+    const fetchImpl = vi.fn().mockResolvedValue(perplexityResponse(JSON.stringify(dossier)));
+    const client = new PerplexityClient({ apiKey: 'test-key', fetchImpl });
+
+    await expect(client.research(montrealRegionJob)).rejects.toThrow(
+      /territorial_scope:insufficient_accepted_geography:2\/4/i,
+    );
+  });
+
+  it('accepts a Montreal administrative-region dossier when every scope anchors region 06', async () => {
+    const dossier = dossierWithScopes(montrealRegionJob, [
+      'Région administrative de Montréal',
+      'MONTRÉAL (06)',
+      'Île de Montréal',
+      'Agglomération de Montréal',
     ]);
     const fetchImpl = vi.fn().mockResolvedValue(perplexityResponse(JSON.stringify(dossier)));
     const client = new PerplexityClient({ apiKey: 'test-key', fetchImpl });
@@ -428,10 +443,10 @@ describe('Perplexity HTTP client', () => {
 
   it('rejects one excluded geography even when all other scopes are accepted', async () => {
     const dossier = dossierWithScopes(montrealRegionJob, [
-      'Montréal',
+      'Région administrative de Montréal',
+      'Agglomération de Montréal',
+      'Île de Montréal',
       'Communauté métropolitaine de Montréal',
-      'Région métropolitaine de Montréal',
-      'Ville de Québec - données municipales sensibles',
     ]);
     const rawExcludedScope = dossier.facts[3]!.scope;
     const fetchImpl = vi.fn().mockResolvedValue(perplexityResponse(JSON.stringify(dossier)));
@@ -528,7 +543,7 @@ describe('research prompts', () => {
     expect(prompt).toMatch(/interdit.*Wikipedia.*Wikidata.*encyclopédies.*agrégateurs.*résumés secondaires/is);
     expect(prompt).toMatch(/sources primaires officielles/is);
     expect(prompt).toMatch(/statcan\.gc\.ca/i);
-    expect(prompt).toMatch(/gouvernements.*municipalités.*CMM.*organismes officiels/is);
+    expect(prompt).toMatch(/gouvernements.*municipalités.*organismes régionaux officiels.*organismes officiels/is);
     expect(prompt).toMatch(/absence totale.*justifi/is);
     expect(prompt).toMatch(/mieux.*omettre/is);
   });
@@ -560,27 +575,34 @@ describe('research prompts', () => {
     const prompt = buildResearchPrompt(montrealRegionJob);
 
     expect(prompt).toContain('Région de Montréal');
+    expect(prompt).toContain('Région administrative de Montréal');
+    expect(prompt).toContain('Montréal (06)');
     expect(prompt).toContain('Agglomération de Montréal');
+    expect(prompt).toContain('Île de Montréal');
     expect(prompt).toContain('Région métropolitaine de Montréal');
     expect(prompt).toContain('RMR de Montréal');
     expect(prompt).toContain('Communauté métropolitaine de Montréal');
-    expect(prompt).toContain('Ville de Québec');
-    expect(prompt).toContain('Capitale-Nationale');
-    expect(prompt).toContain('Québec rural');
-    expect(prompt).toContain('RénoRégion');
-    expect(prompt).toMatch(/majorité.*facts.*scope.*géograph/i);
+    expect(prompt).toContain('Grand Montréal');
+    expect(prompt).toContain('Couronne Nord');
+    expect(prompt).toContain('Couronne Sud');
+    expect(prompt).toContain('Laval');
+    expect(prompt).toContain('Longueuil');
+    expect(prompt).toMatch(/chaque fact.*scope.*géograph.*acceptée/i);
   });
 
-  it('renders only the Montreal region five-sector guidance verbatim', () => {
+  it('distinguishes Montreal administrative region 06 from metropolitan geographies', () => {
     const prompt = buildResearchPrompt(montrealRegionJob);
     const otherPrompt = buildResearchPrompt({ id: 'region:monteregie', kind: 'region', slug: 'monteregie' });
 
     expect(prompt).toContain(
-      'La CMM compte cinq secteurs officiels — agglomération de Montréal, agglomération de Longueuil, Laval, couronne Nord, couronne Sud — ne jamais réduire à trois; utiliser la CMM comme source primaire.',
+      "Ce dossier représente exclusivement la région administrative de Montréal (06), cohérente avec l'île et l'agglomération de Montréal lorsqu'elles correspondent à la regadm 06. Ne jamais l'interchanger avec la CMM, la RMR, la région métropolitaine, le Grand Montréal, les couronnes Nord/Sud ni inclure une municipalité hors de la région administrative 06.",
     );
-    expect(prompt).toMatch(/cinq secteurs officiels.*ne jamais réduire à trois.*CMM.*source primaire/is);
-    expect(prompt).not.toMatch(/Mirabel|stations des Laurentides/i);
-    expect(otherPrompt).not.toMatch(/cinq secteurs officiels|ne jamais réduire à trois|Mirabel/i);
+    expect(prompt).toMatch(/région administrative de Montréal.*06.*regadm 06/is);
+    expect(prompt).toMatch(/ne jamais.*interchanger.*CMM.*RMR.*région métropolitaine.*Grand Montréal/is);
+    expect(prompt).toMatch(/couronnes Nord\/Sud.*municipalité hors.*région administrative 06/is);
+    expect(prompt).not.toMatch(/cinq secteurs officiels|réduire à trois/i);
+    expect(prompt).not.toMatch(/stations des Laurentides/i);
+    expect(otherPrompt).not.toMatch(/regadm 06|CMM.*RMR|Mirabel/i);
   });
 
   it('renders only the Montreal city climate-station guidance verbatim', () => {
@@ -593,8 +615,8 @@ describe('research prompts', () => {
     expect(prompt).toMatch(/climat.*stations.*Ville.*île.*agglomération de Montréal/is);
     expect(prompt).toMatch(/exclure explicitement Mirabel.*station.*Laurentides/is);
     expect(prompt).toMatch(/scope exact.*station.*localité/is);
-    expect(prompt).not.toMatch(/cinq secteurs officiels|réduire à trois/i);
-    expect(otherPrompt).not.toMatch(/Mirabel|stations des Laurentides|cinq secteurs officiels/i);
+    expect(prompt).not.toMatch(/regadm 06|CMM.*RMR/i);
+    expect(otherPrompt).not.toMatch(/Mirabel|stations des Laurentides|regadm 06/i);
   });
 });
 

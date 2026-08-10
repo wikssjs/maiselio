@@ -4,14 +4,27 @@
       "slug": "montreal-region",
       "name": "Région de Montréal",
       "acceptedGeographies": [
-        "Montréal",
-        "Agglomération de Montréal",
-        "Région métropolitaine de Montréal",
-        "RMR de Montréal",
-        "Communauté métropolitaine de Montréal"
+        "Région administrative de Montréal",
+        "Montréal (06)",
+        "Région administrative 06",
+        "Île de Montréal",
+        "Agglomération de Montréal"
       ],
-      "excludedGeographies": ["Ville de Québec", "Capitale-Nationale", "Québec rural", "RénoRégion"],
-      "researchGuidance": "La CMM compte cinq secteurs officiels — agglomération de Montréal, agglomération de Longueuil, Laval, couronne Nord, couronne Sud — ne jamais réduire à trois; utiliser la CMM comme source primaire."
+      "excludedGeographies": [
+        "Communauté métropolitaine de Montréal",
+        "CMM",
+        "RMR de Montréal",
+        "Région métropolitaine de Montréal",
+        "Grand Montréal",
+        "Couronne Nord",
+        "Couronne Sud",
+        "Laval",
+        "Longueuil",
+        "Brossard",
+        "Mirabel"
+      ],
+      "requireAllFactsAccepted": true,
+      "researchGuidance": "Ce dossier représente exclusivement la région administrative de Montréal (06), cohérente avec l'île et l'agglomération de Montréal lorsqu'elles correspondent à la regadm 06. Ne jamais l'interchanger avec la CMM, la RMR, la région métropolitaine, le Grand Montréal, les couronnes Nord/Sud ni inclure une municipalité hors de la région administrative 06."
     },
     {
       "slug": "monteregie",

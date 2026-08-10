@@ -9,6 +9,7 @@ const territoryDefinitionSchema = z
     acceptedGeographies: z.array(z.string().min(1)).min(1),
     excludedGeographies: z.array(z.string().min(1)).default([]),
     researchGuidance: z.string().min(1).optional(),
+    requireAllFactsAccepted: z.boolean().default(false),
   })
   .strict();
 
@@ -65,7 +66,7 @@ export function territorialScopeReason(dossier: Dossier, job: ResearchJob): Terr
   const acceptedCount = dossier.facts.filter((fact) =>
     territory.acceptedGeographies.some((geography) => scopeContains(fact.scope, geography)),
   ).length;
-  const requiredCount = Math.ceil(dossier.facts.length / 2);
+  const requiredCount = territory.requireAllFactsAccepted ? dossier.facts.length : Math.ceil(dossier.facts.length / 2);
   return acceptedCount >= requiredCount
     ? undefined
     : `territorial_scope:insufficient_accepted_geography:${acceptedCount}/${requiredCount}`;
