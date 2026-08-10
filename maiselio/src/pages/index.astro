@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Maiselio | Marketing immobilier"
+  description="Maiselio aide les entreprises immobilières à bâtir une présence numérique claire et performante."
+  canonicalPath="/"
+>
+  <section class="hero site-container" aria-labelledby="hero-title">
+    <p class="eyebrow">Marketing immobilier</p>
+    <h1 id="hero-title">Une présence numérique qui inspire confiance.</h1>
+    <p>Le shell Maiselio est prêt.</p>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    padding-block: clamp(4rem, 12vw, 9rem);
+  }
+
+  .eyebrow {
+    margin: 0 0 1rem;
+    color: var(--blue);
+    font-size: 0.875rem;
+    font-weight: 750;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  h1 {
+    max-width: 13ch;
+    margin: 0;
+    font-size: clamp(2.75rem, 8vw, 5.75rem);
+    line-height: 0.98;
+    letter-spacing: -0.06em;
+  }
+
+  p:not(.eyebrow) {
+    max-width: 38rem;
+    margin: 1.5rem 0 0;
+    font-size: 1.125rem;
+    line-height: 1.6;
+  }
+</style>

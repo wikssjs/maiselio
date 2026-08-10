@@ -1,0 +1,47 @@
+<header class="site-header">
+  <div class="site-container header-inner">
+    <a class="brand" href="/" aria-label="Maiselio, accueil">Maiselio</a>
+    <nav aria-label="Navigation principale">
+      <a href="mailto:bonjour@maiselio.ca">Nous joindre</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    background: var(--white);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .header-inner {
+    min-height: 4.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .brand {
+    color: var(--blue);
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    text-decoration: none;
+  }
+
+  nav {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.75rem, 3vw, 1.5rem);
+    font-size: 0.9375rem;
+    font-weight: 650;
+  }
+
+  nav a {
+    text-decoration: none;
+  }
+
+  nav a:hover {
+    color: var(--blue);
+  }
+</style>
