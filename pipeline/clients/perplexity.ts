@@ -7,6 +7,39 @@ const DEFAULT_ENDPOINT = 'https://api.perplexity.ai/chat/completions';
 const DEFAULT_MODEL = 'sonar-deep-research';
 const DEFAULT_TIMEOUT_MS = 600_000;
 
+const DOSSIER_RESPONSE_FORMAT = {
+  type: 'json_schema',
+  json_schema: {
+    name: 'maiseliodossier',
+    schema: {
+      type: 'object',
+      properties: {
+        id: { type: 'string' },
+        kind: { type: 'string', enum: ['service', 'region', 'city'] },
+        slug: { type: 'string' },
+        facts: {
+          type: 'array',
+          items: {
+            type: 'object',
+            properties: {
+              statement: { type: 'string' },
+              sourceLabel: { type: 'string' },
+              sourceUrl: { type: 'string' },
+              publishedAt: { type: ['string', 'null'] },
+              consultedAt: { type: 'string' },
+              scope: { type: 'string' },
+            },
+            required: ['statement', 'sourceLabel', 'sourceUrl', 'publishedAt', 'consultedAt', 'scope'],
+            additionalProperties: false,
+          },
+        },
+      },
+      required: ['id', 'kind', 'slug', 'facts'],
+      additionalProperties: false,
+    },
+  },
+} as const;
+
 const responseSchema = z.looseObject({
   choices: z
     .array(
@@ -76,6 +109,7 @@ export class PerplexityClient {
         },
         body: JSON.stringify({
           model: this.model,
+          response_format: DOSSIER_RESPONSE_FORMAT,
           messages: [
             { role: 'system', content: RESEARCH_SYSTEM_PROMPT },
             { role: 'user', content: buildResearchPrompt(job) },

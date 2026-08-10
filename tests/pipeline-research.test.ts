@@ -190,6 +190,38 @@ describe('Perplexity HTTP client', () => {
     const request = fetchImpl.mock.calls[0]?.[1] as RequestInit;
     const body = JSON.parse(String(request.body));
     expect(body.model).toBe('sonar-deep-research');
+    expect(body.response_format).toEqual({
+      type: 'json_schema',
+      json_schema: {
+        name: 'maiseliodossier',
+        schema: {
+          type: 'object',
+          properties: {
+            id: { type: 'string' },
+            kind: { type: 'string', enum: ['service', 'region', 'city'] },
+            slug: { type: 'string' },
+            facts: {
+              type: 'array',
+              items: {
+                type: 'object',
+                properties: {
+                  statement: { type: 'string' },
+                  sourceLabel: { type: 'string' },
+                  sourceUrl: { type: 'string' },
+                  publishedAt: { type: ['string', 'null'] },
+                  consultedAt: { type: 'string' },
+                  scope: { type: 'string' },
+                },
+                required: ['statement', 'sourceLabel', 'sourceUrl', 'publishedAt', 'consultedAt', 'scope'],
+                additionalProperties: false,
+              },
+            },
+          },
+          required: ['id', 'kind', 'slug', 'facts'],
+          additionalProperties: false,
+        },
+      },
+    });
     expect(timeoutSpy).toHaveBeenCalledWith(600_000);
     const prompt = body.messages.map((message: { content: string }) => message.content).join('\n');
     expect(prompt).toMatch(/JSON only/i);
