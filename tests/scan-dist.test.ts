@@ -153,4 +153,32 @@ describe('generated output scanner', () => {
     ]);
     expect(result.errors.join('\n')).not.toContain('services/fondations/index.html: visible word count');
   });
+
+  it('accepts two distinct institutional HTTPS source links for generated content', async () => {
+    const root = await fixtureDist({
+      'services/toiture/index.html': `<!doctype html><head>${canonical('services/toiture/')}</head><body><a href="/soumission/toiture/">Soumission</a><section data-service-section="sources"><a href="https://www.quebec.ca/habitation-territoire">Quebec.ca</a><a href="https://www.rbq.gouv.qc.ca/">RBQ</a></section><p>${Array.from({ length: 1500 }, () => 'mot').join(' ')}</p></body>`,
+    });
+    const generatedRoot = join(root, '.generated-fixtures');
+    await mkdir(join(generatedRoot, 'services'), { recursive: true });
+    await writeFile(join(generatedRoot, 'services', 'toiture.json'), '{}', 'utf8');
+
+    const scanDist = await loadScanDist();
+    await expect(scanDist(root, { generatedRoot })).resolves.toMatchObject({ errors: [] });
+  });
+
+  it('rejects two distinct reserved placeholder domains as generated sources', async () => {
+    const root = await fixtureDist({
+      'services/toiture/index.html': `<!doctype html><head>${canonical('services/toiture/')}</head><body><a href="/soumission/toiture/">Soumission</a><section data-service-section="sources"><a href="https://example.com/source-one">Placeholder one</a><a href="https://sources.example/source-two">Placeholder two</a></section><p>${Array.from({ length: 1500 }, () => 'mot').join(' ')}</p></body>`,
+    });
+    const generatedRoot = join(root, '.generated-fixtures');
+    await mkdir(join(generatedRoot, 'services'), { recursive: true });
+    await writeFile(join(generatedRoot, 'services', 'toiture.json'), '{}', 'utf8');
+
+    const scanDist = await loadScanDist();
+    const result = await scanDist(root, { generatedRoot });
+
+    expect(result.errors).toEqual([
+      expect.stringContaining('services/toiture/index.html: at least two distinct HTTPS source links'),
+    ]);
+  });
 });

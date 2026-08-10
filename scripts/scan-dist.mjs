@@ -114,6 +114,25 @@ function visibleWordCount(html) {
   return text === '' ? 0 : text.split(/\s+/u).length;
 }
 
+function isReservedSourceHostname(hostname) {
+  const normalized = hostname.toLowerCase().replace(/\.$/u, '');
+  if (
+    normalized === 'localhost' ||
+    normalized.endsWith('.localhost') ||
+    normalized === 'example.com' ||
+    normalized.endsWith('.example.com') ||
+    ['example', 'invalid', 'test'].some(
+      (reservedSuffix) => normalized === reservedSuffix || normalized.endsWith(`.${reservedSuffix}`),
+    )
+  ) {
+    return true;
+  }
+
+  if (normalized === '::1' || normalized === '[::1]') return true;
+  const ipv4 = normalized.match(/^(\d+)\.(\d+)\.(\d+)\.(\d+)$/u);
+  return ipv4?.[1] === '127';
+}
+
 function sourceHrefs(html) {
   const rendered = removeNonRenderedContent(html);
   const sections = rendered.match(/<section\b[^>]*>[\s\S]*?<\/section\s*>/gi) ?? [];
@@ -127,7 +146,7 @@ function sourceHrefs(html) {
       const href = attributes(tag).get('href') ?? '';
       try {
         const url = new URL(href);
-        if (url.protocol === 'https:') hrefs.push(url.href);
+        if (url.protocol === 'https:' && !isReservedSourceHostname(url.hostname)) hrefs.push(url.href);
       } catch {
         // Relative and malformed links are not source references.
       }
