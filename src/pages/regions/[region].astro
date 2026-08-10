@@ -1,0 +1,218 @@
+---
+import TerritoryContext from '../../components/TerritoryContext.astro';
+import { getLocalPages, getServices, getTerritories } from '../../domain/content';
+import {
+  buildLocalRoutes,
+  getServiceHrefForTerritory,
+  type LocalRoute,
+} from '../../domain/local-routes';
+import type { Service, Territory } from '../../domain/schema';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+interface Props {
+  region: Territory;
+  services: readonly Service[];
+  routes: readonly LocalRoute[];
+  cities: readonly Territory[];
+}
+
+export function getStaticPaths() {
+  const citySlugsByRegion: Record<string, readonly string[]> = {
+    'montreal-region': ['montreal'],
+    monteregie: ['longueuil'],
+    'capitale-nationale': ['quebec'],
+    laurentides: [],
+    outaouais: ['gatineau'],
+  };
+  const territories = getTerritories();
+  const services = getServices();
+  const routes = buildLocalRoutes(getLocalPages(), services, territories);
+  const cities = territories.filter((territory) => territory.kind === 'city');
+
+  return territories
+    .filter((territory) => territory.kind === 'region')
+    .map((region) => ({
+      params: { region: region.slug },
+      props: {
+        region,
+        services,
+        routes,
+        cities: cities.filter((city) => citySlugsByRegion[region.slug]?.includes(city.slug)),
+      },
+    }));
+}
+
+const { region, services, routes, cities } = Astro.props;
+const serviceLinks = services.map((service) => {
+  const href = getServiceHrefForTerritory(service.slug, region.slug, routes);
+  return { service, href, isLocal: href !== `/services/${service.slug}/` };
+});
+---
+
+<BaseLayout
+  title={`Services résidentiels — ${region.name} | Maiselio`}
+  description={`Consultez les guides résidentiels Maiselio pour la région de ${region.name}, avec des fiches locales uniquement lorsqu’elles sont publiées.`}
+  canonicalPath={`/regions/${region.slug}/`}
+>
+  <TerritoryContext
+    territory={region}
+    eyebrow="Guides par région"
+    title={`Vos projets dans la région de ${region.name}`}
+    intro="Parcourez les services résidentiels disponibles. Lorsqu’un guide propre à la région est publié, le lien vous y mène directement; sinon, vous conservez le guide québécois complet."
+    backHref="/regions/"
+    backLabel="Toutes les régions"
+  />
+
+  <section class="site-container regional-services" aria-labelledby="regional-services-title">
+    <div class="section-heading">
+      <p class="eyebrow">Guides résidentiels</p>
+      <h2 id="regional-services-title">Choisir un service</h2>
+      <p>Les fiches portant l’étiquette « guide local » font partie du manifeste pilote publié.</p>
+    </div>
+    <div class="service-list">
+      {serviceLinks.map(({ service, href, isLocal }) => (
+        <a href={href}>
+          <span>
+            <small>{isLocal ? 'Guide local' : service.category}</small>
+            <strong>{service.name}</strong>
+          </span>
+          <span aria-hidden="true">→</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="regional-cities" aria-labelledby="regional-cities-title">
+    <div class="site-container cities-layout">
+      <div>
+        <p class="eyebrow">Repères urbains</p>
+        <h2 id="regional-cities-title">Villes du répertoire</h2>
+      </div>
+      {
+        cities.length > 0 ? (
+          <div class="city-links">
+            {cities.map((city) => (
+              <a href={`/villes/${city.slug}/`}>
+                <span>{city.name}</span><span aria-hidden="true">→</span>
+              </a>
+            ))}
+          </div>
+        ) : (
+          <div class="empty-city-state">
+            <p>Aucune ville de cette région ne fait encore partie du répertoire pilote.</p>
+            <a href="/regions/">Voir toutes les villes publiées <span aria-hidden="true">→</span></a>
+          </div>
+        )
+      }
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .regional-services,
+  .cities-layout {
+    display: grid;
+    grid-template-columns: minmax(14rem, 0.7fr) minmax(0, 1.3fr);
+    gap: clamp(2.5rem, 8vw, 7rem);
+  }
+
+  .regional-services {
+    padding-block: clamp(4rem, 8vw, 7rem);
+  }
+
+  .eyebrow {
+    margin: 0 0 0.75rem;
+    color: #1463ff;
+    font-size: 0.76rem;
+    font-weight: 850;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  h2 {
+    max-width: 12ch;
+    margin: 0;
+    font-family: "Aptos Display", Arial, sans-serif;
+    font-size: clamp(2.1rem, 4vw, 3.5rem);
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+
+  .section-heading > p:last-child {
+    max-width: 29rem;
+    margin: 1.25rem 0 0;
+    color: #52677e;
+    line-height: 1.65;
+  }
+
+  .service-list,
+  .city-links {
+    border-top: 1px solid #cbd8e8;
+  }
+
+  .service-list > a,
+  .city-links > a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 1rem;
+    border-bottom: 1px solid #cbd8e8;
+    text-decoration: none;
+  }
+
+  .service-list a > span:first-child {
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  .service-list small {
+    color: #52677e;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .service-list strong,
+  .city-links a > span:first-child {
+    font-size: 1.1rem;
+  }
+
+  .service-list a > span:last-child,
+  .city-links a > span:last-child {
+    color: #1463ff;
+    font-size: 1.3rem;
+  }
+
+  .regional-cities {
+    padding-block: clamp(4rem, 8vw, 6rem);
+    background: #eaf2ff;
+    border-block: 1px solid #cbd8e8;
+  }
+
+  .empty-city-state {
+    padding: 1.5rem;
+    background: #ffffff;
+    border: 1px solid #cbd8e8;
+  }
+
+  .empty-city-state p {
+    margin: 0 0 1rem;
+    color: #52677e;
+    line-height: 1.65;
+  }
+
+  .empty-city-state a {
+    color: #1463ff;
+    font-weight: 800;
+    text-decoration: none;
+  }
+
+  @media (max-width: 46rem) {
+    .regional-services,
+    .cities-layout {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

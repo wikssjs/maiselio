@@ -1,0 +1,208 @@
+---
+import TerritoryContext from '../../components/TerritoryContext.astro';
+import { getLocalPages, getServices, getTerritories } from '../../domain/content';
+import {
+  buildLocalRoutes,
+  getServiceHrefForTerritory,
+  type LocalRoute,
+} from '../../domain/local-routes';
+import type { Service, Territory } from '../../domain/schema';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+interface Props {
+  city: Territory;
+  services: readonly Service[];
+  routes: readonly LocalRoute[];
+}
+
+export function getStaticPaths() {
+  const territories = getTerritories();
+  const services = getServices();
+  const routes = buildLocalRoutes(getLocalPages(), services, territories);
+
+  return territories
+    .filter((territory) => territory.kind === 'city')
+    .map((city) => ({
+      params: { city: city.slug },
+      props: { city, services, routes },
+    }));
+}
+
+const { city, services, routes } = Astro.props;
+const serviceLinks = services.map((service) => {
+  const provincialHref = `/services/${service.slug}/`;
+  const href = getServiceHrefForTerritory(service.slug, city.slug, routes);
+  return { service, href, isLocal: href !== provincialHref };
+});
+const localCount = serviceLinks.filter((link) => link.isLocal).length;
+---
+
+<BaseLayout
+  title={`Services résidentiels à ${city.name} | Maiselio`}
+  description={`Trouvez les guides Maiselio pour vos projets résidentiels à ${city.name}, avec un repli clair vers le guide québécois lorsqu’aucune fiche locale n’est publiée.`}
+  canonicalPath={`/villes/${city.slug}/`}
+>
+  <TerritoryContext
+    territory={city}
+    eyebrow="Guides par ville"
+    title={`Préparer vos projets à ${city.name}`}
+    intro="Choisissez le service qui correspond à votre projet. Maiselio ouvre la fiche locale lorsqu’elle existe et le guide québécois dans tous les autres cas."
+    backHref="/regions/"
+    backLabel="Régions et villes"
+  />
+
+  <section class="site-container city-services" aria-labelledby="city-services-title">
+    <div class="section-heading">
+      <p class="eyebrow">Répertoire résidentiel</p>
+      <h2 id="city-services-title">Services pour {city.name}</h2>
+      <p>
+        {localCount > 0
+          ? `${localCount} ${localCount === 1 ? 'fiche locale est publiée' : 'fiches locales sont publiées'} pour cette ville.`
+          : 'Les guides québécois restent disponibles pendant que le répertoire local se développe.'}
+      </p>
+    </div>
+    <div class="service-list">
+      {serviceLinks.map(({ service, href, isLocal }) => (
+        <a href={href} data-local-guide={isLocal ? 'true' : 'false'}>
+          <span class="service-copy">
+            <small>{isLocal ? `Guide local · ${city.name}` : 'Guide québécois'}</small>
+            <strong>{service.name}</strong>
+            <span>{service.summary}</span>
+          </span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <aside class="fallback-note">
+    <div class="site-container note-layout">
+      <p class="eyebrow">Publication progressive</p>
+      <p>
+        Un guide local apparaît ici seulement après son ajout au manifeste éditorial. Aucun lien n’est
+        fabriqué pour compléter automatiquement toutes les combinaisons de services et de villes.
+      </p>
+      <a href="/services/">Voir tous les guides <span aria-hidden="true">→</span></a>
+    </div>
+  </aside>
+</BaseLayout>
+
+<style>
+  .city-services {
+    display: grid;
+    grid-template-columns: minmax(14rem, 0.7fr) minmax(0, 1.3fr);
+    gap: clamp(2.5rem, 8vw, 7rem);
+    padding-block: clamp(4rem, 8vw, 7rem);
+  }
+
+  .eyebrow {
+    margin: 0 0 0.75rem;
+    color: #1463ff;
+    font-size: 0.76rem;
+    font-weight: 850;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  h2 {
+    max-width: 12ch;
+    margin: 0;
+    font-family: "Aptos Display", Arial, sans-serif;
+    font-size: clamp(2.1rem, 4vw, 3.5rem);
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+
+  .section-heading > p:last-child {
+    max-width: 28rem;
+    margin: 1.25rem 0 0;
+    color: #52677e;
+    line-height: 1.65;
+  }
+
+  .service-list {
+    border-top: 1px solid #cbd8e8;
+  }
+
+  .service-list > a {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 1.5rem;
+    padding-block: 1.25rem;
+    border-bottom: 1px solid #cbd8e8;
+    text-decoration: none;
+  }
+
+  .service-copy {
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  .service-copy small {
+    color: #52677e;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .service-copy strong {
+    font-family: "Aptos Display", Arial, sans-serif;
+    font-size: 1.45rem;
+    letter-spacing: -0.03em;
+  }
+
+  .service-copy > span {
+    max-width: 38rem;
+    color: #52677e;
+    font-size: 0.93rem;
+    line-height: 1.55;
+  }
+
+  .service-list a[data-local-guide='true'] small,
+  .arrow {
+    color: #1463ff;
+  }
+
+  .arrow {
+    font-size: 1.4rem;
+  }
+
+  .fallback-note {
+    padding-block: clamp(3rem, 6vw, 4.5rem);
+    color: #ffffff;
+    background: #10243e;
+  }
+
+  .fallback-note .eyebrow {
+    margin: 0;
+    color: #8db8ff;
+  }
+
+  .note-layout {
+    display: grid;
+    grid-template-columns: minmax(10rem, 0.4fr) minmax(18rem, 1fr) auto;
+    align-items: center;
+    gap: clamp(1.5rem, 5vw, 4rem);
+  }
+
+  .note-layout > p:not(.eyebrow) {
+    margin: 0;
+    color: #d6e2ee;
+    line-height: 1.7;
+  }
+
+  .note-layout a {
+    color: #ffffff;
+    font-weight: 800;
+    text-decoration: none;
+  }
+
+  @media (max-width: 50rem) {
+    .city-services,
+    .note-layout {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

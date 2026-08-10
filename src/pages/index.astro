@@ -88,7 +88,7 @@ const cities = territories.filter((territory) => territory.kind === 'city');
           <h3>Régions</h3>
           <div class="territory-links">
             {regions.map((territory) => (
-              <a href="/services/" data-territory-link={territory.slug}>{territory.name}</a>
+              <a href={`/regions/${territory.slug}/`} data-territory-link={territory.slug}>{territory.name}</a>
             ))}
           </div>
         </div>
@@ -96,7 +96,7 @@ const cities = territories.filter((territory) => territory.kind === 'city');
           <h3>Villes</h3>
           <div class="territory-links">
             {cities.map((territory) => (
-              <a href="/services/" data-territory-link={territory.slug}>{territory.name}</a>
+              <a href={`/villes/${territory.slug}/`} data-territory-link={territory.slug}>{territory.name}</a>
             ))}
           </div>
         </div>

@@ -37,7 +37,7 @@ describe('content contracts', () => {
   });
 
   it('validates local pages before exposing them', () => {
-    expect(getLocalPages()).toHaveLength(4);
+    expect(getLocalPages()).toHaveLength(16);
     expect(getLocalPages()[0]).toMatchObject({ service: 'toiture', territory: 'montreal' });
   });
 

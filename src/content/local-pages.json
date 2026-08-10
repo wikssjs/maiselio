@@ -2,49 +2,337 @@
   {
     "service": "toiture",
     "territory": "montreal",
-    "title": "Toiture à Montréal : préparer vos travaux",
-    "intro": "À Montréal, l'entretien d'une toiture demande de tenir compte des saisons, de l'évacuation de l'eau et de l'état de la couverture afin de planifier les travaux au bon moment.",
+    "title": "Toiture à Montréal : préparer une intervention durable",
+    "intro": "Pour planifier des travaux de toiture à Montréal, commencez par documenter l’état de la couverture, les traces d’eau et les réparations antérieures afin de demander des propositions comparables.",
     "sections": [
-      { "heading": "Repérer les priorités", "body": "Une inspection après l'hiver permet de repérer les bardeaux déplacés, les joints fragilisés et les gouttières obstruées qui peuvent accélérer la dégradation de la couverture." },
-      { "heading": "Obtenir des comparaisons utiles", "body": "Demandez des soumissions qui distinguent clairement la réfection, la ventilation, les solins et le nettoyage du chantier pour comparer les interventions proposées avec confiance." },
-      { "heading": "Prévoir l'entretien", "body": "Un calendrier simple de vérification et de nettoyage facilite le suivi de la toiture et aide à documenter les travaux réalisés au fil des années." }
+      {
+        "heading": "Faire le relevé du toit montréalais",
+        "body": "Photographiez les bardeaux, les solins, les joints et les points d’évacuation visibles sans monter sur le toit. Ce relevé daté aide le couvreur à comprendre la demande et à préparer sa visite avec les bonnes questions."
+      },
+      {
+        "heading": "Distinguer réfection et réparation à Montréal",
+        "body": "Demandez à chaque entrepreneur d’expliquer la portée proposée, les matériaux retirés ou conservés, la ventilation et la gestion des débris. Ces précisions permettent de comparer autre chose qu’un montant global."
+      },
+      {
+        "heading": "Organiser le chantier sur votre propriété",
+        "body": "Clarifiez l’accès au bâtiment, la protection des abords, les heures de travail et le nettoyage final avant de signer. Un déroulement écrit réduit les ambiguïtés pour les occupants comme pour l’équipe de toiture."
+      }
+    ],
+    "sourceUrls": ["https://www.cmhc-schl.gc.ca/"]
+  },
+  {
+    "service": "toiture",
+    "territory": "quebec",
+    "title": "Toiture à Québec : structurer votre projet de réfection",
+    "intro": "Un projet de toiture à Québec gagne à être défini avant les soumissions : type de couverture, problèmes observés, accès disponible et résultat attendu doivent être décrits clairement.",
+    "sections": [
+      {
+        "heading": "Retracer l’historique de la couverture",
+        "body": "Rassemblez les factures, garanties, photos et dates approximatives des interventions précédentes. L’historique permet de situer une infiltration ou une usure dans son contexte avant de retenir un correctif."
+      },
+      {
+        "heading": "Comparer les systèmes proposés à Québec",
+        "body": "Vérifiez que chaque offre précise la membrane ou le revêtement, la sous-couche, les solins, la ventilation et les travaux connexes. Une description complète rend les écarts entre propositions plus faciles à expliquer."
+      },
+      {
+        "heading": "Préparer la réception des travaux",
+        "body": "Convenez des documents remis à la fin du chantier, notamment les garanties, les consignes d’entretien et les photos utiles. Faites aussi préciser comment seront traitées les corrections constatées après l’inspection finale."
+      }
+    ],
+    "sourceUrls": ["https://www.cmhc-schl.gc.ca/"]
+  },
+  {
+    "service": "toiture",
+    "territory": "laval",
+    "title": "Toiture à Laval : comparer des travaux bien définis",
+    "intro": "Avant de choisir un couvreur à Laval, transformez vos observations en demande précise et faites détailler chaque étape du projet, de la protection du bâtiment au nettoyage final.",
+    "sections": [
+      {
+        "heading": "Décrire les symptômes observés à Laval",
+        "body": "Notez l’emplacement des taches, odeurs ou matériaux déplacés et les circonstances dans lesquelles ils apparaissent. Ces détails orientent l’examen sans présumer de la cause ni de la réparation nécessaire."
+      },
+      {
+        "heading": "Examiner ventilation et évacuation",
+        "body": "Demandez que la ventilation de l’entretoit et l’écoulement de l’eau soient considérés dans l’évaluation. Une proposition cohérente doit expliquer les interactions entre la couverture et ces composantes."
+      },
+      {
+        "heading": "Valider les exclusions de la soumission",
+        "body": "Lisez les exclusions, les travaux conditionnels et la méthode prévue si un support endommagé est découvert. Des règles écrites pour les imprévus facilitent les décisions pendant le chantier."
+      }
+    ],
+    "sourceUrls": ["https://www.cmhc-schl.gc.ca/"]
+  },
+  {
+    "service": "toiture",
+    "territory": "monteregie",
+    "title": "Toiture en Montérégie : planifier l’évaluation et les travaux",
+    "intro": "Pour un projet de toiture en Montérégie, une demande bien préparée relie les signes observés, le système de couverture existant et les travaux proposés sans conclure trop tôt.",
+    "sections": [
+      {
+        "heading": "Observer aussi l’intérieur du bâtiment",
+        "body": "Inspectez visuellement les plafonds et l’entretoit lorsqu’ils sont accessibles en toute sécurité, puis notez les traces ou odeurs inhabituelles. Ces indices complètent l’examen extérieur réalisé par un professionnel."
+      },
+      {
+        "heading": "Faire préciser la préparation du support",
+        "body": "La soumission devrait décrire le retrait prévu, l’examen du support et le traitement des zones qui exigeraient une correction. Demandez comment toute découverte supplémentaire sera documentée et autorisée."
+      },
+      {
+        "heading": "Établir un entretien après réfection",
+        "body": "À la remise des travaux, obtenez les recommandations d’inspection et d’entretien propres au système installé. Conservez-les avec la preuve d’achat pour suivre la couverture au fil du temps."
+      }
+    ],
+    "sourceUrls": ["https://www.cmhc-schl.gc.ca/"]
+  },
+  {
+    "service": "toiture",
+    "territory": "capitale-nationale",
+    "title": "Toiture dans la Capitale-Nationale : cadrer le chantier",
+    "intro": "Dans la Capitale-Nationale, le bon point de départ pour une toiture consiste à définir la portée, vérifier les composantes connexes et convenir d’un processus clair pour les imprévus.",
+    "sections": [
+      {
+        "heading": "Séparer les besoins immédiats et préventifs",
+        "body": "Classez les problèmes qui demandent une attention rapide et les améliorations souhaitées à plus long terme. Cette distinction aide les entrepreneurs à présenter des options dont la portée reste compréhensible."
+      },
+      {
+        "heading": "Questionner les détails de rive et de pénétration",
+        "body": "Demandez comment seront traités les bordures, évents, cheminées et autres traversées de la toiture. Les réponses devraient nommer les matériaux et la méthode, plutôt que promettre un résultat général."
+      },
+      {
+        "heading": "Confirmer responsabilités et garanties",
+        "body": "Vérifiez qui coordonne les travaux connexes, protège les lieux et répond aux déficiences. Les garanties devraient identifier leur émetteur, leur portée et la démarche à suivre pour demander un correctif."
+      }
     ],
     "sourceUrls": ["https://www.cmhc-schl.gc.ca/"]
   },
   {
     "service": "thermopompe",
-    "territory": "quebec",
-    "title": "Thermopompe à Québec : bien choisir",
-    "intro": "À Québec, le choix d'une thermopompe repose sur les besoins réels de la maison, le climat et les caractéristiques de l'installation pour obtenir un confort constant toute l'année.",
+    "territory": "montreal",
+    "title": "Thermopompe à Montréal : choisir selon votre logement",
+    "intro": "Le choix d’une thermopompe à Montréal commence par les caractéristiques réelles du logement, les pièces à desservir et le système de chauffage déjà en place, avant la comparaison des appareils.",
     "sections": [
-      { "heading": "Évaluer la maison", "body": "Avant de comparer les appareils, notez la superficie, l'isolation et les pièces les plus difficiles à chauffer afin de discuter d'une capacité adaptée avec les professionnels consultés." },
-      { "heading": "Vérifier les détails", "body": "Les performances par temps froid, le niveau sonore, les garanties et l'emplacement du groupe extérieur sont des critères importants pour une installation confortable au quotidien." },
-      { "heading": "Organiser le suivi", "body": "Conservez les documents d'installation et prévoyez l'entretien recommandé pour soutenir le rendement de l'appareil et détecter les ajustements nécessaires rapidement." }
+      {
+        "heading": "Décrire les zones de confort à Montréal",
+        "body": "Repérez les pièces trop chaudes ou trop froides, les usages de chaque espace et les contraintes d’installation visibles. Ce portrait aide l’installateur à discuter du nombre d’unités et de leur emplacement."
+      },
+      {
+        "heading": "Lire les performances utiles de l’appareil",
+        "body": "Comparez les fiches techniques en portant attention au rendement selon la température, au niveau sonore et aux commandes offertes. Demandez d’expliquer comment ces données répondent aux besoins du logement."
+      },
+      {
+        "heading": "Prévoir condensats et entretien",
+        "body": "Faites préciser le chemin d’évacuation des condensats, l’accès aux filtres et les dégagements nécessaires autour des unités. Un entretien praticable soutient l’utilisation régulière du système."
+      }
+    ],
+    "sourceUrls": ["https://natural-resources.canada.ca/"]
+  },
+  {
+    "service": "thermopompe",
+    "territory": "quebec",
+    "title": "Thermopompe à Québec : préparer une installation cohérente",
+    "intro": "À Québec, une soumission de thermopompe devrait relier le dimensionnement, l’emplacement des unités et l’intégration au chauffage existant dans une proposition facile à vérifier.",
+    "sections": [
+      {
+        "heading": "Rassembler les données du bâtiment",
+        "body": "Préparez la superficie approximative, les rénovations d’isolation connues et les caractéristiques des fenêtres. Ces informations donnent du contexte, mais ne remplacent pas l’évaluation faite sur place."
+      },
+      {
+        "heading": "Comprendre le choix de capacité à Québec",
+        "body": "Demandez sur quelles observations ou quels calculs repose la capacité recommandée et comment l’appareil fonctionnera avec le chauffage d’appoint. La réponse doit aller au-delà de la seule superficie."
+      },
+      {
+        "heading": "Encadrer la mise en service",
+        "body": "La proposition devrait inclure les vérifications au démarrage, l’explication des commandes et les documents remis au propriétaire. Notez aussi le contact à utiliser si un ajustement devient nécessaire."
+      }
+    ],
+    "sourceUrls": ["https://natural-resources.canada.ca/"]
+  },
+  {
+    "service": "thermopompe",
+    "territory": "monteregie",
+    "title": "Thermopompe en Montérégie : évaluer le système complet",
+    "intro": "Pour comparer des thermopompes en Montérégie, considérez le bâtiment, la distribution de l’air, l’alimentation électrique et les conditions d’entretien comme un seul projet.",
+    "sections": [
+      {
+        "heading": "Cartographier les espaces à desservir",
+        "body": "Indiquez les étages, les portes habituellement fermées et les zones où le confort varie. L’installateur peut alors expliquer la circulation d’air attendue et les limites de la configuration proposée."
+      },
+      {
+        "heading": "Vérifier les travaux complémentaires",
+        "body": "Faites inscrire les modifications électriques, supports, conduits ou percements compris dans le prix. Si un autre métier doit intervenir, clarifiez qui le mandate et coordonne son passage."
+      },
+      {
+        "heading": "Comparer garanties et service après-vente",
+        "body": "Distinguez la garantie du fabricant de celle portant sur l’installation et demandez la procédure de service. Une réponse écrite aide à comprendre les responsabilités après la mise en marche."
+      }
+    ],
+    "sourceUrls": ["https://natural-resources.canada.ca/"]
+  },
+  {
+    "service": "thermopompe",
+    "territory": "capitale-nationale",
+    "title": "Thermopompe dans la Capitale-Nationale : comparer avec méthode",
+    "intro": "Dans la Capitale-Nationale, comparez une thermopompe à partir de sa capacité proposée, de son comportement par temps froid et de la qualité prévue pour l’installation.",
+    "sections": [
+      {
+        "heading": "Définir le rôle du chauffage d’appoint",
+        "body": "Demandez à quel moment le système existant devrait compléter la thermopompe et comment les commandes coordonneront les deux sources. Cette explication rend la stratégie de chauffage plus concrète."
+      },
+      {
+        "heading": "Choisir un emplacement fonctionnel",
+        "body": "Évaluez avec l’installateur le bruit, les dégagements, l’accès pour l’entretien et le trajet des conduites. L’emplacement doit être justifié par le fonctionnement et l’usage des lieux."
+      },
+      {
+        "heading": "Obtenir un devis vérifiable",
+        "body": "Le devis devrait identifier les modèles, accessoires, travaux inclus, modalités de mise en service et garanties. Ces éléments évitent de comparer des ensembles dont la composition diffère."
+      }
     ],
     "sourceUrls": ["https://natural-resources.canada.ca/"]
   },
   {
     "service": "fondations",
-    "territory": "laval",
-    "title": "Fondations à Laval : reconnaître les signes",
-    "intro": "À Laval, les indices observés autour des fondations et au sous-sol méritent une attention rapide afin de comprendre leur cause et de planifier une solution adaptée au bâtiment.",
+    "territory": "montreal",
+    "title": "Fondations à Montréal : documenter avant de corriger",
+    "intro": "Devant un problème possible de fondations à Montréal, documentez son évolution et faites distinguer les causes envisagées avant de retenir une méthode de réparation ou de drainage.",
     "sections": [
-      { "heading": "Documenter les observations", "body": "Photographier les fissures, relever les zones humides et noter les changements au fil des saisons donne des informations utiles pour décrire le problème lors d'une évaluation." },
-      { "heading": "Examiner l'eau", "body": "Les pentes du terrain, les descentes pluviales et l'état des drains peuvent influencer l'humidité près des fondations; une inspection aide à distinguer les causes possibles." },
-      { "heading": "Planifier les travaux", "body": "Une proposition détaillée doit préciser la portée des travaux, les préparatifs, les correctifs et les garanties afin de choisir une intervention correspondant au diagnostic reçu." }
+      {
+        "heading": "Créer un dossier d’observations montréalais",
+        "body": "Prenez des photos cadrées de la même façon, datez les changements et notez les conditions lors desquelles l’humidité apparaît. Un dossier cohérent est plus utile qu’une série d’impressions isolées."
+      },
+      {
+        "heading": "Relier structure et gestion de l’eau",
+        "body": "Demandez que l’évaluation considère les fissures, les pentes, les descentes pluviales et les signes intérieurs. Ces éléments peuvent se répondre et méritent une explication avant les travaux."
+      },
+      {
+        "heading": "Exiger une méthode de réparation détaillée",
+        "body": "La proposition devrait situer les zones traitées, nommer les matériaux, décrire l’excavation ou l’accès requis et prévoir la remise en état. Faites aussi écrire la façon de gérer toute découverte."
+      }
+    ],
+    "sourceUrls": ["https://www.cmhc-schl.gc.ca/"]
+  },
+  {
+    "service": "fondations",
+    "territory": "laval",
+    "title": "Fondations à Laval : passer des signes au diagnostic",
+    "intro": "À Laval, des fissures ou de l’humidité au sous-sol demandent d’abord une lecture structurée des signes, de leur évolution et de la gestion de l’eau autour du bâtiment.",
+    "sections": [
+      {
+        "heading": "Mesurer les changements sans conclure",
+        "body": "Consignez la longueur et l’apparence des fissures avec une référence visuelle et une date. Évitez toutefois d’attribuer vous-même une cause : ces notes servent à orienter l’évaluation professionnelle."
+      },
+      {
+        "heading": "Examiner le parcours de l’eau à Laval",
+        "body": "Observez où se dirigent les descentes pluviales et si de l’eau demeure près des murs après une pluie. Transmettez ces observations afin que le diagnostic tienne compte du drainage apparent."
+      },
+      {
+        "heading": "Comparer la portée des correctifs",
+        "body": "Deux propositions peuvent viser des causes ou des zones différentes. Faites préciser le problème traité, la préparation, les matériaux, les limites de l’intervention et le suivi recommandé."
+      }
+    ],
+    "sourceUrls": ["https://www.cmhc-schl.gc.ca/"]
+  },
+  {
+    "service": "fondations",
+    "territory": "monteregie",
+    "title": "Fondations en Montérégie : encadrer l’évaluation du bâtiment",
+    "intro": "Pour des fondations en Montérégie, une évaluation utile doit mettre en relation les signes intérieurs, l’état visible des murs et le drainage sans réduire le problème à une seule fissure.",
+    "sections": [
+      {
+        "heading": "Préparer l’accès aux zones concernées",
+        "body": "Dégagez les murs accessibles et rassemblez les photos des zones cachées par une finition lorsqu’elles existent. Signalez aussi les endroits impossibles à examiner afin que les limites soient connues."
+      },
+      {
+        "heading": "Demander les raisons du diagnostic",
+        "body": "Un professionnel devrait pouvoir expliquer quelles observations soutiennent son hypothèse et quelles vérifications restent nécessaires. Cette logique aide à distinguer le constat, la cause possible et le correctif."
+      },
+      {
+        "heading": "Planifier excavation et remise en état",
+        "body": "Si des travaux extérieurs sont proposés, faites détailler l’accès, la protection des lieux, le remblai et la remise en état des surfaces. Ces étapes influencent fortement l’organisation du projet."
+      }
+    ],
+    "sourceUrls": ["https://www.cmhc-schl.gc.ca/"]
+  },
+  {
+    "service": "fondations",
+    "territory": "laurentides",
+    "title": "Fondations dans les Laurentides : préparer un plan de correction",
+    "intro": "Dans les Laurentides, préparez un projet de fondations en réunissant les indices observés, l’historique des travaux et les questions sur le drainage avant de comparer les correctifs.",
+    "sections": [
+      {
+        "heading": "Reconstituer les interventions passées",
+        "body": "Cherchez les factures, plans, garanties et photos liés aux fondations, au drain ou à l’aménagement du terrain. Ces documents peuvent expliquer des traces visibles et éviter de répéter un travail."
+      },
+      {
+        "heading": "Faire délimiter la zone touchée",
+        "body": "Demandez si le problème paraît localisé ou s’il appelle des vérifications ailleurs sur le bâtiment. La réponse devrait s’appuyer sur les observations réalisées et nommer les limites de l’examen."
+      },
+      {
+        "heading": "Prévoir le contrôle après travaux",
+        "body": "Faites préciser les vérifications finales, les documents remis et les signes à surveiller après l’intervention. Un suivi défini permet de savoir quand recontacter l’entrepreneur ou un spécialiste."
+      }
     ],
     "sourceUrls": ["https://www.cmhc-schl.gc.ca/"]
   },
   {
     "service": "inspection-batiment",
-    "territory": "gatineau",
-    "title": "Inspection de bâtiment à Gatineau",
-    "intro": "À Gatineau, une inspection de bâtiment structurée aide les propriétaires et les acheteurs à mieux comprendre l'état général d'une propriété avant de prendre les prochaines décisions.",
+    "territory": "montreal",
+    "title": "Inspection de bâtiment à Montréal : préparer une visite utile",
+    "intro": "Une inspection de bâtiment à Montréal devient plus utile lorsque les documents disponibles, les questions prioritaires et les limites de la visite sont clarifiés avant le rendez-vous.",
     "sections": [
-      { "heading": "Préparer vos documents", "body": "Les factures, les dates de rénovation et les questions sur les systèmes de la maison donnent du contexte utile et permettent de consacrer la visite aux points les plus importants." },
-      { "heading": "Comprendre les constats", "body": "Les observations du rapport doivent être considérées selon leur urgence, leur risque et les vérifications supplémentaires suggérées, plutôt que comme une simple liste de défauts." },
-      { "heading": "Prioriser les suites", "body": "Après l'inspection, classez les interventions nécessaires et demandez des avis spécialisés pour les éléments importants afin de préparer un plan de travail réaliste." }
+      {
+        "heading": "Réunir le dossier de la propriété",
+        "body": "Rassemblez les déclarations disponibles, factures de travaux, garanties et rapports antérieurs. Transmettez les documents pertinents assez tôt pour que l’inspecteur puisse les intégrer à sa préparation."
+      },
+      {
+        "heading": "Participer activement à la visite",
+        "body": "Lorsque les conditions le permettent, suivez l’inspecteur et demandez de situer les observations importantes. Notez les termes à faire expliquer plutôt que d’interrompre chaque étape de l’examen."
+      },
+      {
+        "heading": "Transformer le rapport en priorités",
+        "body": "Classez les constats selon les délais suggérés et les expertises complémentaires recommandées. Le rapport éclaire la décision, mais certaines observations exigent l’avis d’un spécialiste."
+      }
     ],
-    "sourceUrls": ["https://www.option-consommateurs.org/"]
+    "sourceUrls": ["https://www.oaciq.com/"]
+  },
+  {
+    "service": "inspection-batiment",
+    "territory": "quebec",
+    "title": "Inspection de bâtiment à Québec : comprendre le rapport",
+    "intro": "À Québec, préparez l’inspection d’un bâtiment en définissant vos préoccupations, puis utilisez le rapport pour distinguer l’entretien courant des vérifications plus spécialisées.",
+    "sections": [
+      {
+        "heading": "Nommer vos questions avant l’inspection",
+        "body": "Écrivez les questions sur les composantes, les rénovations et les signes qui vous préoccupent. Une liste courte et précise aide à couvrir vos priorités sans modifier la portée convenue de l’inspection."
+      },
+      {
+        "heading": "Reconnaître les limites de l’examen",
+        "body": "Lisez les exclusions et les zones inaccessibles mentionnées dans le mandat et le rapport. Demandez quelles démarches seraient appropriées lorsqu’une composante n’a pas pu être observée."
+      },
+      {
+        "heading": "Demander les suivis appropriés à Québec",
+        "body": "Pour un constat important, identifiez le type de professionnel recommandé et les informations à lui transmettre. Évitez de convertir une observation visuelle en estimation de travaux sans évaluation adaptée."
+      }
+    ],
+    "sourceUrls": ["https://www.oaciq.com/"]
+  },
+  {
+    "service": "inspection-batiment",
+    "territory": "gatineau",
+    "title": "Inspection de bâtiment à Gatineau : organiser les prochaines étapes",
+    "intro": "À Gatineau, une inspection de bâtiment bien préparée relie les observations de la visite aux documents de la propriété et à un plan de vérifications après la remise du rapport.",
+    "sections": [
+      {
+        "heading": "Signaler les rénovations connues à Gatineau",
+        "body": "Indiquez les travaux dont vous connaissez la date et fournissez les documents disponibles sans supposer leur conformité. L’inspecteur pourra tenir compte de ce contexte dans les limites de son mandat."
+      },
+      {
+        "heading": "Distinguer constat et recommandation",
+        "body": "Dans le rapport, séparez ce qui a été observé, le risque décrit et l’action suggérée. Cette lecture évite de traiter toutes les mentions comme équivalentes ou immédiatement urgentes."
+      },
+      {
+        "heading": "Conserver une trace des vérifications",
+        "body": "Archivez le rapport, les réponses obtenues et les évaluations spécialisées demandées par la suite. Ce dossier aide à suivre les correctifs et à préparer les entretiens futurs du bâtiment."
+      }
+    ],
+    "sourceUrls": ["https://www.oaciq.com/"]
   }
 ]

@@ -1,0 +1,186 @@
+---
+import { getTerritories } from '../../domain/content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const territories = getTerritories();
+const regions = territories.filter((territory) => territory.kind === 'region');
+const cities = territories.filter((territory) => territory.kind === 'city');
+---
+
+<BaseLayout
+  title="Guides par région et par ville | Maiselio"
+  description="Explorez les services résidentiels Maiselio par région et par ville, avec des fiches locales uniquement lorsqu’elles sont publiées."
+  canonicalPath="/regions/"
+>
+  <header class="territory-directory-hero">
+    <div class="site-container hero-layout">
+      <div>
+        <p class="eyebrow">Répertoire territorial</p>
+        <h1>Commencez près de chez vous.</h1>
+      </div>
+      <p>
+        Choisissez une région ou une ville pour consulter les guides disponibles. Un lien local est
+        affiché seulement lorsqu’une fiche dédiée existe; autrement, le guide québécois demeure la référence.
+      </p>
+    </div>
+  </header>
+
+  <div class="site-container territory-directory">
+    <section class="directory-group" aria-labelledby="region-list-title">
+      <div class="group-heading">
+        <p>{regions.length} régions</p>
+        <h2 id="region-list-title">Explorer les régions</h2>
+      </div>
+      <div class="territory-grid">
+        {regions.map((region) => (
+          <a href={`/regions/${region.slug}/`}>
+            <small>Région</small>
+            <strong>{region.name}</strong>
+            <span aria-hidden="true">→</span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="directory-group" aria-labelledby="city-list-title">
+      <div class="group-heading">
+        <p>{cities.length} villes</p>
+        <h2 id="city-list-title">Accéder aux villes</h2>
+      </div>
+      <div class="territory-grid">
+        {cities.map((city) => (
+          <a href={`/villes/${city.slug}/`}>
+            <small>Ville</small>
+            <strong>{city.name}</strong>
+            <span aria-hidden="true">→</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .territory-directory-hero {
+    padding-block: clamp(3.5rem, 8vw, 6.5rem);
+    background: #eaf2ff;
+    border-bottom: 1px solid #cbd8e8;
+  }
+
+  .hero-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(18rem, 0.65fr);
+    align-items: end;
+    gap: clamp(2rem, 8vw, 7rem);
+  }
+
+  .eyebrow,
+  .group-heading p {
+    margin: 0 0 0.85rem;
+    color: #1463ff;
+    font-size: 0.76rem;
+    font-weight: 850;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  h1,
+  h2 {
+    font-family: "Aptos Display", Arial, sans-serif;
+    letter-spacing: -0.045em;
+  }
+
+  h1 {
+    max-width: 10ch;
+    margin: 0;
+    font-size: clamp(3rem, 7vw, 5.6rem);
+    line-height: 0.95;
+  }
+
+  .hero-layout > p {
+    margin: 0;
+    color: #52677e;
+    line-height: 1.75;
+  }
+
+  .territory-directory {
+    padding-block: clamp(4rem, 8vw, 7rem);
+  }
+
+  .directory-group {
+    display: grid;
+    grid-template-columns: minmax(11rem, 0.34fr) minmax(0, 1.66fr);
+    gap: clamp(1.5rem, 5vw, 4rem);
+    padding-block: 2rem;
+    border-top: 1px solid #cbd8e8;
+  }
+
+  .group-heading p {
+    color: #52677e;
+  }
+
+  .group-heading h2 {
+    max-width: 8ch;
+    margin: 0;
+    font-size: clamp(1.7rem, 3vw, 2.5rem);
+    line-height: 1;
+  }
+
+  .territory-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+  }
+
+  .territory-grid a {
+    position: relative;
+    min-height: 9rem;
+    display: grid;
+    align-content: end;
+    padding: 1.35rem;
+    background: #ffffff;
+    border: 1px solid #cbd8e8;
+    text-decoration: none;
+  }
+
+  .territory-grid a:hover {
+    border-color: #1463ff;
+  }
+
+  .territory-grid small {
+    margin-bottom: 0.3rem;
+    color: #52677e;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .territory-grid strong {
+    padding-right: 2rem;
+    font-family: "Aptos Display", Arial, sans-serif;
+    font-size: 1.55rem;
+    letter-spacing: -0.035em;
+  }
+
+  .territory-grid span {
+    position: absolute;
+    right: 1.35rem;
+    bottom: 1.25rem;
+    color: #1463ff;
+    font-size: 1.3rem;
+  }
+
+  @media (max-width: 48rem) {
+    .hero-layout,
+    .directory-group {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 36rem) {
+    .territory-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -2,6 +2,8 @@
   <div class="site-container header-inner">
     <a class="brand" href="/" aria-label="Maiselio, accueil">Maiselio</a>
     <nav aria-label="Navigation principale">
+      <a href="/services/">Services</a>
+      <a href="/regions/">Régions</a>
       <a href="mailto:bonjour@maiselio.ca">Nous joindre</a>
     </nav>
   </div>
@@ -35,6 +37,12 @@
     gap: clamp(0.75rem, 3vw, 1.5rem);
     font-size: 0.9375rem;
     font-weight: 650;
+  }
+
+  @media (max-width: 32rem) {
+    nav a:last-child {
+      display: none;
+    }
   }
 
   nav a {
