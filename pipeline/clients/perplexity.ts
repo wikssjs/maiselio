@@ -4,8 +4,8 @@ import { dossierSchema, type Dossier, type ResearchJob } from '../domain/schema'
 import { territorialScopeReason } from '../domain/territories';
 
 const DEFAULT_ENDPOINT = 'https://api.perplexity.ai/chat/completions';
-const DEFAULT_MODEL = 'sonar-pro';
-const DEFAULT_TIMEOUT_MS = 60_000;
+const DEFAULT_MODEL = 'sonar-deep-research';
+const DEFAULT_TIMEOUT_MS = 600_000;
 
 const responseSchema = z.looseObject({
   choices: z
@@ -54,7 +54,7 @@ export class PerplexityClient {
   }: PerplexityClientOptions) {
     if (apiKey.trim() === '') throw new TypeError('A Perplexity API key is required.');
     if (model.trim() === '') throw new TypeError('A Perplexity model is required.');
-    if (!Number.isInteger(timeoutMs) || timeoutMs < 1) throw new RangeError('Timeout must be a positive integer.');
+    if (!Number.isSafeInteger(timeoutMs) || timeoutMs < 1) throw new RangeError('Timeout must be a positive integer.');
 
     this.apiKey = apiKey;
     this.model = model;

@@ -6,6 +6,12 @@ import localPages from '../src/content/local-pages.json';
 import territories from '../pipeline/config/territories.json';
 
 describe('pilot jobs', () => {
+  it('configures deep research with the approved concurrency and ten-minute timeout', () => {
+    expect(config.models.perplexity.default).toBe('sonar-deep-research');
+    expect(config.perplexityTimeoutMs).toBe(600_000);
+    expect(config.perplexityConcurrency).toBe(8);
+  });
+
   it('defines accepted and excluded geographic anchors for Montreal research', () => {
     const montrealRegion = territories.regions.find((territory) => territory.slug === 'montreal-region');
 

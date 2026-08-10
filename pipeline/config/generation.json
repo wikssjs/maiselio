@@ -1,10 +1,11 @@
 {
   "perplexityConcurrency": 8,
+  "perplexityTimeoutMs": 600000,
   "openaiConcurrency": 300,
   "models": {
     "perplexity": {
       "environment": "PERPLEXITY_MODEL",
-      "default": "sonar-pro"
+      "default": "sonar-deep-research"
     },
     "openai": {
       "environment": "OPENAI_MODEL",

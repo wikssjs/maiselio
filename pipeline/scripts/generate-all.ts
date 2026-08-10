@@ -13,6 +13,7 @@ import { manifestSchema, type ResearchJob, type WritingJob } from '../domain/sch
 import { getResearchTerritory } from '../domain/territories';
 import {
   defaultResearchRoots,
+  resolvePerplexityTimeoutMs,
   runResearch,
   type ResearchClient,
   type RunSummary,
@@ -211,12 +212,20 @@ export async function runAllCli({
       logger.error('PERPLEXITY_API_KEY and OPENAI_API_KEY are required for content:all.');
       return 1;
     }
+    let perplexityTimeoutMs: number;
+    try {
+      perplexityTimeoutMs = resolvePerplexityTimeoutMs(env);
+    } catch (error) {
+      logger.error(error instanceof Error ? error.message : 'Invalid Perplexity timeout.');
+      return 1;
+    }
     clients = {
       perplexity: new PerplexityClient({
         apiKey: perplexityApiKey,
         model:
           env[generationConfig.models.perplexity.environment]?.trim() ||
           generationConfig.models.perplexity.default,
+        timeoutMs: perplexityTimeoutMs,
       }),
       openai: new OpenAIWriter({
         apiKey: openAIApiKey,

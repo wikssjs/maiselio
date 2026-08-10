@@ -140,6 +140,7 @@ const wordRangeSchema = z
 export const generationConfigSchema = z
   .object({
     perplexityConcurrency: z.number().int().positive(),
+    perplexityTimeoutMs: z.number().int().positive(),
     openaiConcurrency: z.number().int().positive(),
     models: z
       .object({

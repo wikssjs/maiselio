@@ -48,7 +48,7 @@ function perplexityResponse(content: string, status = 200): Response {
   return new Response(
     JSON.stringify({
       id: 'answer-1',
-      model: 'sonar-pro',
+      model: 'sonar-deep-research',
       choices: [{ index: 0, message: { role: 'assistant', content }, finish_reason: 'stop' }],
     }),
     { status, headers: { 'content-type': 'application/json', 'x-secret-header': 'do-not-log' } },
@@ -180,15 +180,17 @@ describe('research runner', () => {
 });
 
 describe('Perplexity HTTP client', () => {
-  it('parses and validates JSON returned by the configured model', async () => {
+  it('uses deep research by default and validates its JSON response', async () => {
+    const timeoutSpy = vi.spyOn(AbortSignal, 'timeout').mockReturnValue(new AbortController().signal);
     const fetchImpl = vi.fn().mockResolvedValue(perplexityResponse(JSON.stringify(validDossier)));
-    const client = new PerplexityClient({ apiKey: 'test-key', model: 'sonar-pro', fetchImpl });
+    const client = new PerplexityClient({ apiKey: 'test-key', fetchImpl });
 
     await expect(client.research(job)).resolves.toEqual(validDossier);
 
     const request = fetchImpl.mock.calls[0]?.[1] as RequestInit;
     const body = JSON.parse(String(request.body));
-    expect(body.model).toBe('sonar-pro');
+    expect(body.model).toBe('sonar-deep-research');
+    expect(timeoutSpy).toHaveBeenCalledWith(600_000);
     const prompt = body.messages.map((message: { content: string }) => message.content).join('\n');
     expect(prompt).toMatch(/JSON only/i);
     expect(prompt).toMatch(/Québec|Canada|municipal/i);
@@ -466,6 +468,72 @@ describe('research CLI', () => {
       'PERPLEXITY_API_KEY is required. Set it in your environment and run content:research again.',
     );
   });
+
+  it('passes the configured deep-research model and ten-minute timeout to the client', async () => {
+    const roots = await createRoots();
+    const research = vi.fn().mockResolvedValue(validDossier);
+    const clientFactory = vi.fn(() => ({ research }));
+
+    const exitCode = await runResearchCli({
+      argv: ['--id', job.id],
+      env: { PERPLEXITY_API_KEY: 'test-key' },
+      jobs: [job],
+      roots,
+      logger: { error: vi.fn() },
+      clientFactory,
+    });
+
+    expect(exitCode).toBe(0);
+    expect(clientFactory).toHaveBeenCalledWith({
+      apiKey: 'test-key',
+      model: 'sonar-deep-research',
+      timeoutMs: 600_000,
+    });
+  });
+
+  it('accepts positive model and timeout environment overrides', async () => {
+    const roots = await createRoots();
+    const research = vi.fn().mockResolvedValue(validDossier);
+    const clientFactory = vi.fn(() => ({ research }));
+
+    const exitCode = await runResearchCli({
+      argv: ['--id', job.id],
+      env: {
+        PERPLEXITY_API_KEY: 'test-key',
+        PERPLEXITY_MODEL: 'sonar-pro',
+        PERPLEXITY_TIMEOUT_MS: '12345',
+      },
+      jobs: [job],
+      roots,
+      logger: { error: vi.fn() },
+      clientFactory,
+    });
+
+    expect(exitCode).toBe(0);
+    expect(clientFactory).toHaveBeenCalledWith({ apiKey: 'test-key', model: 'sonar-pro', timeoutMs: 12_345 });
+  });
+
+  it.each(['0', '-1', '1.5', 'not-a-number'])(
+    'rejects invalid PERPLEXITY_TIMEOUT_MS %s before creating a client',
+    async (timeout) => {
+      const roots = await createRoots();
+      const logger = { error: vi.fn() };
+      const clientFactory = vi.fn();
+
+      const exitCode = await runResearchCli({
+        argv: ['--id', job.id],
+        env: { PERPLEXITY_API_KEY: 'test-key', PERPLEXITY_TIMEOUT_MS: timeout },
+        jobs: [job],
+        roots,
+        logger,
+        clientFactory,
+      });
+
+      expect(exitCode).toBe(1);
+      expect(clientFactory).not.toHaveBeenCalled();
+      expect(logger.error).toHaveBeenCalledWith('PERPLEXITY_TIMEOUT_MS must be a positive integer.');
+    },
+  );
 
   it('forces a targeted completed job through the injected client', async () => {
     const roots = await createRoots();

@@ -133,6 +133,19 @@ type RunResearchCliOptions = {
   clientFactory?: (options: PerplexityClientOptions) => ResearchClient;
 };
 
+export function resolvePerplexityTimeoutMs(env: NodeJS.ProcessEnv): number {
+  const rawTimeout = env.PERPLEXITY_TIMEOUT_MS;
+  if (rawTimeout === undefined) return generationConfig.perplexityTimeoutMs;
+
+  const normalized = rawTimeout.trim();
+  if (!/^\d+$/u.test(normalized)) throw new Error('PERPLEXITY_TIMEOUT_MS must be a positive integer.');
+  const timeoutMs = Number(normalized);
+  if (!Number.isSafeInteger(timeoutMs) || timeoutMs < 1) {
+    throw new Error('PERPLEXITY_TIMEOUT_MS must be a positive integer.');
+  }
+  return timeoutMs;
+}
+
 function parseArguments(argv: readonly string[]): { id?: string; force: boolean } {
   let id: string | undefined;
   let force = false;
@@ -183,7 +196,14 @@ export async function runResearchCli({
 
   const modelEnvironment = generationConfig.models.perplexity.environment;
   const model = env[modelEnvironment]?.trim() || generationConfig.models.perplexity.default;
-  const client = clientFactory({ apiKey, model });
+  let timeoutMs: number;
+  try {
+    timeoutMs = resolvePerplexityTimeoutMs(env);
+  } catch (error) {
+    logger.error(error instanceof Error ? error.message : 'Invalid Perplexity timeout.');
+    return 1;
+  }
+  const client = clientFactory({ apiKey, model, timeoutMs });
   const summary = await runResearch({
     jobs: selectedJobs,
     client,

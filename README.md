@@ -28,6 +28,17 @@ npm.cmd run qa
 build, then the generated-HTML scanner. These steps are sequential so the scan
 never reads a stale or concurrently rebuilt `dist/` directory.
 
+## Factual research pipeline
+
+Perplexity factual dossiers use `sonar-deep-research` by default. This model costs
+more than standard Sonar models and a research request can take several minutes,
+so the default timeout is ten minutes. Operators may override the model with
+`PERPLEXITY_MODEL` and a positive-integer timeout in milliseconds with
+`PERPLEXITY_TIMEOUT_MS`. Perplexity concurrency remains configurable and defaults
+to 8 workers.
+
+See `pipeline/README.md` for offline validation and paid-run commands.
+
 ## Deploy to Cloudflare Workers
 
 Authenticate once, then deploy from the project root:
