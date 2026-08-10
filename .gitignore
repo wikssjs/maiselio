@@ -7,3 +7,6 @@ dist/
 .env
 .env.*
 !.env.example
+pipeline/research/
+pipeline/logs/
+pipeline/generated/.tmp/

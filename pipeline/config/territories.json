@@ -1,0 +1,17 @@
+{
+  "regions": [
+    "montreal-region",
+    "monteregie",
+    "capitale-nationale",
+    "laurentides",
+    "outaouais"
+  ],
+  "cities": [
+    "montreal",
+    "quebec",
+    "laval",
+    "gatineau",
+    "longueuil",
+    "saint-jerome"
+  ]
+}

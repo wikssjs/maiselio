@@ -1,0 +1,187 @@
+import { z } from 'zod';
+
+const slugSchema = z.string().regex(/^[a-z0-9-]+$/);
+const dateSchema = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
+
+export const factSchema = z
+  .object({
+    statement: z.string().min(20),
+    sourceLabel: z.string().min(2),
+    sourceUrl: z.url(),
+    publishedAt: dateSchema.nullable(),
+    consultedAt: dateSchema,
+    scope: z.string().min(2),
+  })
+  .strict();
+
+export const dossierSchema = z
+  .object({
+    id: z.string().min(2),
+    kind: z.enum(['service', 'region', 'city']),
+    slug: slugSchema,
+    facts: z.array(factSchema).min(4),
+  })
+  .strict();
+
+export const manifestEntrySchema = z
+  .object({
+    status: z.enum(['pending', 'completed', 'failed']),
+    updatedAt: z.string().datetime(),
+    error: z.string().optional(),
+  })
+  .strict();
+
+export const manifestSchema = z.record(z.string(), manifestEntrySchema);
+
+export const generatedSectionSchema = z
+  .object({
+    heading: z.string().min(2),
+    body: z.string().min(20),
+  })
+  .strict();
+
+export const faqSchema = z
+  .object({
+    question: z.string().min(5),
+    answer: z.string().min(20),
+  })
+  .strict();
+
+export const pageSourceSchema = z
+  .object({
+    label: z.string().min(2),
+    url: z.url(),
+    consultedAt: dateSchema,
+  })
+  .strict();
+
+const generatedPageFields = {
+  id: z.string().min(2),
+  title: z.string().min(10),
+  description: z.string().min(20),
+  intro: z.string().min(20),
+  sections: z.array(generatedSectionSchema).min(4),
+  faqs: z.array(faqSchema).min(3),
+  sources: z.array(pageSourceSchema).min(2),
+  wordCount: z.number().int().nonnegative(),
+};
+
+export const generatedPageSchema = z.discriminatedUnion('kind', [
+  z
+    .object({
+      ...generatedPageFields,
+      kind: z.literal('service'),
+      service: slugSchema,
+      territory: z.null(),
+    })
+    .strict(),
+  z
+    .object({
+      ...generatedPageFields,
+      kind: z.literal('region'),
+      service: z.null(),
+      territory: slugSchema,
+    })
+    .strict(),
+  z
+    .object({
+      ...generatedPageFields,
+      kind: z.literal('city'),
+      service: z.null(),
+      territory: slugSchema,
+    })
+    .strict(),
+  z
+    .object({
+      ...generatedPageFields,
+      kind: z.literal('local'),
+      service: slugSchema,
+      territory: slugSchema,
+    })
+    .strict(),
+]);
+
+const wordRangeSchema = z
+  .object({
+    min: z.number().int().positive(),
+    max: z.number().int().positive(),
+  })
+  .strict()
+  .refine((range) => range.max >= range.min, 'Maximum word count must be at least the minimum.');
+
+export const generationConfigSchema = z
+  .object({
+    perplexityConcurrency: z.number().int().positive(),
+    openaiConcurrency: z.number().int().positive(),
+    models: z
+      .object({
+        perplexity: z.object({ environment: z.string().min(1), default: z.string().min(1) }).strict(),
+        openai: z.object({ environment: z.string().min(1), default: z.string().min(1) }).strict(),
+      })
+      .strict(),
+    wordRanges: z
+      .object({
+        service: wordRangeSchema,
+        region: wordRangeSchema,
+        city: wordRangeSchema,
+        local: wordRangeSchema,
+      })
+      .strict(),
+  })
+  .strict();
+
+export const researchJobSchema = z
+  .object({
+    id: z.string().min(2),
+    kind: z.enum(['service', 'region', 'city']),
+    slug: slugSchema,
+  })
+  .strict();
+
+const writingJobFields = {
+  id: z.string().min(2),
+  wordRange: wordRangeSchema,
+};
+
+export const writingJobSchema = z.discriminatedUnion('kind', [
+  z
+    .object({
+      ...writingJobFields,
+      kind: z.literal('service'),
+      service: slugSchema,
+      territory: z.null(),
+    })
+    .strict(),
+  z
+    .object({
+      ...writingJobFields,
+      kind: z.literal('region'),
+      service: z.null(),
+      territory: slugSchema,
+    })
+    .strict(),
+  z
+    .object({
+      ...writingJobFields,
+      kind: z.literal('city'),
+      service: z.null(),
+      territory: slugSchema,
+    })
+    .strict(),
+  z
+    .object({
+      ...writingJobFields,
+      kind: z.literal('local'),
+      service: slugSchema,
+      territory: slugSchema,
+    })
+    .strict(),
+]);
+
+export type Fact = z.infer<typeof factSchema>;
+export type Dossier = z.infer<typeof dossierSchema>;
+export type GeneratedPage = z.infer<typeof generatedPageSchema>;
+export type Manifest = z.infer<typeof manifestSchema>;
+export type GenerationConfig = z.infer<typeof generationConfigSchema>;
+export type ResearchJob = z.infer<typeof researchJobSchema>;
+export type WritingJob = z.infer<typeof writingJobSchema>;
