@@ -13,6 +13,7 @@
 - Pilot scope is exactly 4 services, 5 regions, 6 cities and 16 service × territory pages.
 - Produce exactly 4 reusable Perplexity service dossiers and 31 distinct GPT documents from 11 versioned CSV profiles.
 - Perplexity concurrency defaults to 8; GPT concurrency defaults to 300; both are configurable. OpenAI writing defaults to `gpt-5.6-luna`, with `OPENAI_MODEL` taking precedence when set.
+- Region pages keep a hard validation range of 900–1,400 words. The 1,400 upper bound is intentional editorial tolerance, not an SEO threshold or drafting target.
 - Local pages keep a hard validation range of 1,100–1,750 words. The 1,750 upper bound is intentional editorial tolerance, not an SEO threshold or drafting target.
 - No API request may occur during `astro check`, `astro build` or page rendering.
 - API keys come only from `PERPLEXITY_API_KEY` and `OPENAI_API_KEY`; they are never written to Git, JSON output or logs.

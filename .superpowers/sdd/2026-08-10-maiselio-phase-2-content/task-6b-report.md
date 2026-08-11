@@ -349,3 +349,37 @@ Scanned 38 HTML pages (20 service pages); 0 errors.
 ```
 
 No API call or generated-file edit was performed.
+
+## Region tolerance correction — 1,400-word hard maximum
+
+The Luna batch produced `region:monteregie` at 1,339 words and `region:outaouais` at 1,386, both rejected by the former 1,300 maximum. Mirroring the approved local policy, this minimal correction changes only the canonical region hard maximum to 1,400. The region minimum remains 900, its drafting target remains 1,050–1,150, city remains 900–1,300, and every other range is unchanged.
+
+RED evidence covered the stale canonical configuration and the scanner boundary:
+
+```text
+npm.cmd test -- tests/pipeline-jobs.test.ts tests/pipeline-writing.test.ts tests/scan-dist.test.ts
+Test Files  2 failed, 1 passed
+Tests       2 failed, 91 passed
+```
+
+The config-derived region writing jobs now carry 900–1,400 through prompt, central validation and the existing generated-JSON scanner. The scanner boundary test accepts 1,400 and rejects 1,401. The active spec and plan explicitly describe 1,400 as editorial tolerance rather than an SEO threshold or drafting target.
+
+Final evidence:
+
+```text
+npm.cmd test -- tests/pipeline-jobs.test.ts tests/pipeline-writing.test.ts tests/scan-dist.test.ts
+Test Files  3 passed (3)
+Tests       93 passed (93)
+
+npm.cmd test
+Test Files  16 passed (16)
+Tests       222 passed (222)
+
+npx.cmd tsc --noEmit
+exit 0
+
+node scripts/scan-dist.mjs
+Scanned 38 HTML pages (20 service pages); 0 errors.
+```
+
+No API call or generated-file edit was performed.

@@ -175,6 +175,26 @@ describe('generated output scanner', () => {
     ]);
   });
 
+  it('accepts the intentional region tolerance through 1400 words and rejects 1401', async () => {
+    const prose = Array.from({ length: 900 }, () => 'mot').join(' ');
+    const marker = '<p data-content-provenance>Statistics Canada Census 2021</p>';
+    const root = await fixtureDist({
+      'regions/monteregie/index.html': `<!doctype html><head>${canonical('regions/monteregie/')}</head><body>${marker}<p>${prose}</p></body>`,
+      'regions/outaouais/index.html': `<!doctype html><head>${canonical('regions/outaouais/')}</head><body>${marker}<p>${prose}</p></body>`,
+    });
+    const generatedRoot = join(root, '.generated-fixtures');
+    await mkdir(join(generatedRoot, 'regions'), { recursive: true });
+    await writeFile(join(generatedRoot, 'regions', 'monteregie.json'), JSON.stringify({ wordCount: 1400 }), 'utf8');
+    await writeFile(join(generatedRoot, 'regions', 'outaouais.json'), JSON.stringify({ wordCount: 1401 }), 'utf8');
+
+    const scanDist = await loadScanDist();
+    const result = await scanDist(root, { generatedRoot });
+
+    expect(result.errors).toEqual([
+      expect.stringContaining('regions/outaouais/index.html: generated region word count 1401 exceeds maximum 1400'),
+    ]);
+  });
+
   it('accepts two distinct institutional HTTPS source links for generated content', async () => {
     const root = await fixtureDist({
       'services/toiture/index.html': `<!doctype html><head>${canonical('services/toiture/')}</head><body><a href="/soumission/toiture/">Soumission</a><section data-service-section="sources"><a href="https://www.quebec.ca/habitation-territoire">Quebec.ca</a><a href="https://www.rbq.gouv.qc.ca/">RBQ</a></section><p>${Array.from({ length: 1500 }, () => 'mot').join(' ')}</p></body>`,

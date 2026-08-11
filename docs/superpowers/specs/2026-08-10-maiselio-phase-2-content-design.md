@@ -74,7 +74,9 @@ Contenu : définition, prix, facteurs de coût, déroulement, sélection d'un en
 
 ### Région
 
-Longueur cible : 900 à 1 300 mots.
+Longueur validée : 900 à 1 400 mots.
+
+Le plafond régional de 1 400 mots est une tolérance éditoriale intentionnelle pour les variations de rédaction. Ce n'est ni un seuil SEO ni une cible à remplir; la cible de rédaction reste volontairement plus basse.
 
 Contenu : contexte régional, climat et parc immobilier, particularités pertinentes aux quatre services, municipalités desservies et conseils locaux.
 

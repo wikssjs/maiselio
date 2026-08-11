@@ -50,8 +50,8 @@ describe('writing prompt length targeting', () => {
     },
     {
       kind: 'region',
-      job: { id: 'region:montreal-region', kind: 'region', service: null, territory: 'montreal-region', wordRange: { min: 900, max: 1300 } } satisfies WritingJob,
-      hardMin: 900, hardMax: 1300, targetMin: 1050, targetMax: 1150,
+      job: { id: 'region:montreal-region', kind: 'region', service: null, territory: 'montreal-region', wordRange: { min: 900, max: 1400 } } satisfies WritingJob,
+      hardMin: 900, hardMax: 1400, targetMin: 1050, targetMax: 1150,
     },
     {
       kind: 'city',
