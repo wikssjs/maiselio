@@ -6,6 +6,7 @@ import { OpenAIWriter, OpenAIWriterError } from '../pipeline/clients/openai';
 import { validateGeneratedPage, type PageValidationLimits } from '../pipeline/domain/validate-page';
 import { getMunicipalProfile } from '../pipeline/domain/municipal-data';
 import type { Dossier, GeneratedPageInput, WritingContext, WritingJob } from '../pipeline/domain/schema';
+import { buildWritingPrompt } from '../pipeline/prompts/writing';
 import {
   runWriting,
   runWritingCli,
@@ -39,6 +40,47 @@ const localJob: WritingJob = {
 };
 
 const limits: PageValidationLimits = { min: 40, max: 500 };
+
+describe('writing prompt length targeting', () => {
+  it.each([
+    {
+      kind: 'service',
+      job: { id: 'service:toiture', kind: 'service', service: 'toiture', territory: null, wordRange: { min: 1500, max: 2200 } } satisfies WritingJob,
+      hardMin: 1500, hardMax: 2200, targetMin: 1650, targetMax: 1870,
+    },
+    {
+      kind: 'region',
+      job: { id: 'region:montreal-region', kind: 'region', service: null, territory: 'montreal-region', wordRange: { min: 900, max: 1300 } } satisfies WritingJob,
+      hardMin: 900, hardMax: 1300, targetMin: 990, targetMax: 1105,
+    },
+    {
+      kind: 'city',
+      job: { id: 'city:montreal', kind: 'city', service: null, territory: 'montreal', wordRange: { min: 900, max: 1300 } } satisfies WritingJob,
+      hardMin: 900, hardMax: 1300, targetMin: 990, targetMax: 1105,
+    },
+    {
+      kind: 'local',
+      job: { id: 'local:toiture:montreal', kind: 'local', service: 'toiture', territory: 'montreal', wordRange: { min: 1100, max: 1600 } } satisfies WritingJob,
+      hardMin: 1100, hardMax: 1600, targetMin: 1210, targetMax: 1360,
+    },
+  ] as const)(
+    'gives $kind an inset target while retaining its hard validation range',
+    ({ kind, job, hardMin, hardMax, targetMin, targetMax }) => {
+      const profile = kind === 'service' ? undefined : getMunicipalProfile(job.territory)!;
+      const context: WritingContext = {
+        dossiers: kind === 'region' || kind === 'city' ? [] : [makeDossier('service', 'toiture')],
+        ...(profile ? { municipalProfile: profile } : {}),
+      };
+
+      const prompt = buildWritingPrompt(job, context);
+
+      expect(prompt).toContain(`Cible impérative : ${targetMin} à ${targetMax} mots au total`);
+      expect(prompt).toContain(`Plage absolue de validation : ${hardMin} à ${hardMax} mots.`);
+      expect(prompt).toContain(`Ne dépasse jamais ${hardMax} mots.`);
+      expect(prompt).toMatch(/titres et corps des sections[\s\S]*questions et réponses de FAQ/i);
+    },
+  );
+});
 
 function makePage(job: WritingJob, suffix = ''): GeneratedPageInput {
   const municipalProfile = job.kind === 'service' ? undefined : getMunicipalProfile(job.territory);

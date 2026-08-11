@@ -93,6 +93,8 @@ export function buildWritingPrompt(
   job: WritingJob,
   context: WritingContext,
 ): string {
+  const targetWordMin = Math.ceil((job.wordRange.min * 110) / 100);
+  const targetWordMax = Math.floor((job.wordRange.max * 85) / 100);
   const authorizedInput = {
     job,
     ...(context.municipalProfile ? { municipalProfile: context.municipalProfile } : {}),
@@ -109,6 +111,6 @@ export function buildWritingPrompt(
   return `Rédige la page correspondant exactement à ce travail :
 ${JSON.stringify(authorizedInput, null, 2)}
 
-Respecte une longueur de ${job.wordRange.min} à ${job.wordRange.max} mots pour l’introduction, les sections et les FAQ. Les champs id, kind, service et territory doivent reprendre exactement le travail ci-dessus.
+Cible impérative : ${targetWordMin} à ${targetWordMax} mots au total. Ce total doit rester dans cette cible et compte l’introduction, les titres et corps des sections, ainsi que toutes les questions et réponses de FAQ. Plage absolue de validation : ${job.wordRange.min} à ${job.wordRange.max} mots. Ne dépasse jamais ${job.wordRange.max} mots. Les champs id, kind, service et territory doivent reprendre exactement le travail ci-dessus.
 ${pageKindInstructions}`;
 }

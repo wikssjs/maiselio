@@ -8,6 +8,15 @@ import { territoriesConfigSchema } from '../pipeline/domain/territories';
 import { getMunicipalProfile } from '../pipeline/domain/municipal-data';
 
 describe('pilot jobs', () => {
+  it('keeps the approved hard validation ranges for every page kind', () => {
+    expect(config.wordRanges).toEqual({
+      service: { min: 1500, max: 2200 },
+      region: { min: 900, max: 1300 },
+      city: { min: 900, max: 1300 },
+      local: { min: 1100, max: 1600 },
+    });
+  });
+
   it('configures deep research with the approved concurrency and ten-minute timeout', () => {
     expect(config.models.perplexity.default).toBe('sonar-deep-research');
     expect(config.perplexityTimeoutMs).toBe(600_000);

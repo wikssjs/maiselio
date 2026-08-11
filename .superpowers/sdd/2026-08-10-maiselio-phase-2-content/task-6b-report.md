@@ -244,3 +244,36 @@ exit 0
 ```
 
 No API call or generated-file edit was performed.
+
+## Post-gate prompt targeting — conservative word-count bands
+
+The Luna paid gate proved that city output fit its hard range, while service (2,665 words), region (1,476) and local (1,838) exceeded theirs. The hard validators and approved specification ranges remain unchanged; this correction acts only on the writing instruction.
+
+Four prompt-level RED failures covered every page kind:
+
+```text
+npm.cmd test -- tests/pipeline-writing.test.ts tests/pipeline-jobs.test.ts
+Test Files  1 failed, 1 passed
+Tests       4 failed, 64 passed
+```
+
+`buildWritingPrompt` now computes exact integer target endpoints with `ceil(min × 110%)` and `floor(max × 85%)`. The resulting targets are service 1,650–1,870, region 990–1,105, city 990–1,105 and local 1,210–1,360 words. The prompt states that its total includes the introduction, section headings and bodies, and FAQ questions and answers. It separately repeats the original hard validation range and explicitly forbids exceeding the hard maximum.
+
+A configuration characterization test locks the validators at service 1,500–2,200, region 900–1,300, city 900–1,300 and local 1,100–1,600. No validator, schema, specification range or OpenAI request parameter changed.
+
+Final evidence:
+
+```text
+npm.cmd test -- tests/pipeline-writing.test.ts tests/pipeline-jobs.test.ts
+Test Files  2 passed (2)
+Tests       68 passed (68)
+
+npm.cmd test
+Test Files  16 passed (16)
+Tests       220 passed (220)
+
+npx.cmd tsc --noEmit
+exit 0
+```
+
+No API call or generated-file edit was performed.
