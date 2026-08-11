@@ -121,6 +121,12 @@ describe('pilot jobs', () => {
         researchPolicy: { ...job.researchPolicy, unexpectedPolicyRule: 'not allowed' },
       }),
     ).toThrow();
+    expect(() =>
+      researchJobSchema.parse({
+        ...job,
+        researchPolicy: { ...job.researchPolicy, factBudget: { min: 15, max: 8 } },
+      }),
+    ).toThrow();
   });
 
   it('keeps every region, city, and local writing job while adding all catalogue services', () => {

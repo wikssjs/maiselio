@@ -1,12 +1,14 @@
 export const expectedResearchPolicies = {
   beton: {
+    factBudget: { min: 8, max: 14 },
     allowedTopics: [
       'travaux de béton résidentiel relevant directement du service Béton',
       'prix, matériaux, préparation, cure, entretien et réparation du béton résidentiel',
     ],
     excludedTopics: [
       'patios, terrasses, balcons, contours de piscine et escaliers extérieurs',
-      'pavage, fondations et détails génériques de permis municipaux',
+      'pavage et détails génériques de permis municipaux',
+      'fondations, murs de fondation, isolation, bris thermiques, sous-sols et pyrite',
     ],
     municipalScopePolicy:
       'Pour le béton, nomme la municipalité exacte de toute règle de permis; ne transforme jamais « la plupart des municipalités » en règle québécoise.',
@@ -16,6 +18,7 @@ export const expectedResearchPolicies = {
       'Pour le béton, présente seulement une exigence de code dont l’édition actuellement en vigueur et la portée résidentielle sont directement sourcées.',
   },
   electricite: {
+    factBudget: { min: 8, max: 14 },
     allowedTopics: [
       'travaux d’électricité résidentielle relevant directement du service Électricité',
       'prix, sécurité, mise aux normes, panneaux, câblage et permis propres aux travaux électriques résidentiels',
@@ -32,6 +35,7 @@ export const expectedResearchPolicies = {
       'Pour l’électricité, présente seulement une exigence de code dont l’édition actuellement en vigueur et l’autorité compétente sont directement sourcées.',
   },
   excavation: {
+    factBudget: { min: 8, max: 14 },
     allowedTopics: [
       'travaux d’excavation résidentielle eux-mêmes',
       'prix, accès, machinerie, localisation des réseaux, sols, sécurité, déblai, remblai et remise en état directement liés à l’excavation',
@@ -48,6 +52,7 @@ export const expectedResearchPolicies = {
       'Pour l’excavation, présente seulement une exigence de code actuellement en vigueur qui vise directement le chantier résidentiel décrit.',
   },
   maconnerie: {
+    factBudget: { min: 8, max: 14 },
     allowedTopics: [
       'travaux de maçonnerie résidentielle relevant directement du service Maçonnerie',
       'brique, mortier, rejointoiement, efflorescence, gel-dégel et réparation de maçonnerie résidentielle',
@@ -64,6 +69,7 @@ export const expectedResearchPolicies = {
       'Pour la maçonnerie, présente seulement une exigence de code dont l’édition actuelle et l’application aux travaux résidentiels exacts sont directement sourcées.',
   },
   'revetement-exterieur': {
+    factBudget: { min: 8, max: 14 },
     allowedTopics: [
       'travaux de revêtement extérieur résidentiel relevant directement du service Revêtement extérieur',
       'matériaux, pose, coûts, entretien et règles visant directement le parement résidentiel',
@@ -80,6 +86,7 @@ export const expectedResearchPolicies = {
       'Pour le revêtement extérieur, présente seulement une exigence de code actuellement en vigueur et directement applicable au parement résidentiel décrit.',
   },
   terrasse: {
+    factBudget: { min: 8, max: 14 },
     allowedTopics: [
       'construction et remplacement de terrasses ou patios résidentiels',
       'matériaux, coûts, structure et règles actuelles visant directement une terrasse résidentielle',
@@ -96,4 +103,3 @@ export const expectedResearchPolicies = {
       'Pour une terrasse, utilise seulement l’édition actuellement en vigueur du code applicable; ne présente jamais le CNB 1995 comme règle courante.',
   },
 } as const;
-

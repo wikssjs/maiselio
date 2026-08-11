@@ -7,38 +7,42 @@ const DEFAULT_MODEL = 'sonar-deep-research';
 const DEFAULT_TIMEOUT_MS = 600_000;
 const FORBIDDEN_SOURCE_HOSTS = ['wikipedia.org', 'wikidata.org'] as const;
 
-const DOSSIER_RESPONSE_FORMAT = {
-  type: 'json_schema',
-  json_schema: {
-    name: 'maiseliodossier',
-    schema: {
-      type: 'object',
-      properties: {
-        id: { type: 'string' },
-        kind: { type: 'string', enum: ['service', 'region', 'city'] },
-        slug: { type: 'string' },
-        facts: {
-          type: 'array',
-          items: {
-            type: 'object',
-            properties: {
-              statement: { type: 'string' },
-              sourceLabel: { type: 'string' },
-              sourceUrl: { type: 'string' },
-              publishedAt: { type: ['string', 'null'] },
-              consultedAt: { type: 'string' },
-              scope: { type: 'string' },
+function buildDossierResponseFormat(job: ResearchJob) {
+  const factBudget = job.researchPolicy?.factBudget;
+  return {
+    type: 'json_schema',
+    json_schema: {
+      name: 'maiseliodossier',
+      schema: {
+        type: 'object',
+        properties: {
+          id: { type: 'string' },
+          kind: { type: 'string', enum: ['service', 'region', 'city'] },
+          slug: { type: 'string' },
+          facts: {
+            type: 'array',
+            ...(factBudget === undefined ? {} : { minItems: factBudget.min, maxItems: factBudget.max }),
+            items: {
+              type: 'object',
+              properties: {
+                statement: { type: 'string' },
+                sourceLabel: { type: 'string' },
+                sourceUrl: { type: 'string' },
+                publishedAt: { type: ['string', 'null'] },
+                consultedAt: { type: 'string' },
+                scope: { type: 'string' },
+              },
+              required: ['statement', 'sourceLabel', 'sourceUrl', 'publishedAt', 'consultedAt', 'scope'],
+              additionalProperties: false,
             },
-            required: ['statement', 'sourceLabel', 'sourceUrl', 'publishedAt', 'consultedAt', 'scope'],
-            additionalProperties: false,
           },
         },
+        required: ['id', 'kind', 'slug', 'facts'],
+        additionalProperties: false,
       },
-      required: ['id', 'kind', 'slug', 'facts'],
-      additionalProperties: false,
     },
-  },
-} as const;
+  } as const;
+}
 
 const responseSchema = z.looseObject({
   choices: z
@@ -115,6 +119,12 @@ function sourceGroundingReason(dossier: Dossier, searchResults: SearchResult[] |
     : 'source_grounding:unmatched_url';
 }
 
+function factBudgetReason(dossier: Dossier, job: ResearchJob): string | undefined {
+  const budget = job.researchPolicy?.factBudget;
+  if (!budget || (dossier.facts.length >= budget.min && dossier.facts.length <= budget.max)) return undefined;
+  return `fact_budget:expected_${budget.min}_to_${budget.max}`;
+}
+
 export class PerplexityClientError extends Error {
   constructor(message: string, readonly status?: number) {
     super(message);
@@ -168,7 +178,7 @@ export class PerplexityClient {
         },
         body: JSON.stringify({
           model: this.model,
-          response_format: DOSSIER_RESPONSE_FORMAT,
+          response_format: buildDossierResponseFormat(job),
           messages: [
             { role: 'system', content: RESEARCH_SYSTEM_PROMPT },
             { role: 'user', content: buildResearchPrompt(job) },
@@ -216,6 +226,13 @@ export class PerplexityClient {
 
     if (dossier.id !== job.id || dossier.kind !== job.kind || dossier.slug !== job.slug) {
       throw new PerplexityClientError(`Perplexity returned a dossier for the wrong job "${job.id}".`);
+    }
+
+    const budgetReason = factBudgetReason(dossier, job);
+    if (budgetReason) {
+      throw new PerplexityClientError(
+        `Perplexity returned a dossier outside the fact budget for research "${job.id}" (${budgetReason}).`,
+      );
     }
 
     const sourceReason = sourcePolicyReason(dossier);

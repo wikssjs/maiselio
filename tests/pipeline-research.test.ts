@@ -198,6 +198,50 @@ describe('Perplexity HTTP client', () => {
     expect(prompt).not.toMatch(/\bjob\b/i);
   });
 
+  it('adds the job fact budget to the structured response schema', async () => {
+    const policyJob = buildResearchJobs(config).find(({ slug }) => slug === 'beton')!;
+    const dossier = {
+      ...validDossier,
+      id: policyJob.id,
+      slug: policyJob.slug,
+      facts: Array.from({ length: 8 }, (_, index) => ({
+        ...validDossier.facts[index % validDossier.facts.length]!,
+        statement: `Fait béton résidentiel strictement pertinent numéro ${index + 1}.`,
+        sourceUrl: `https://example.com/beton-${index + 1}`,
+      })),
+    };
+    const fetchImpl = vi.fn().mockResolvedValue(perplexityResponse(JSON.stringify(dossier)));
+    const client = new PerplexityClient({ apiKey: 'test-key', fetchImpl });
+
+    await expect(client.research(policyJob)).resolves.toEqual(dossier);
+
+    const request = fetchImpl.mock.calls[0]?.[1] as RequestInit;
+    const body = JSON.parse(String(request.body));
+    expect(body.response_format.json_schema.schema.properties.facts).toMatchObject({
+      type: 'array',
+      minItems: 8,
+      maxItems: 14,
+    });
+  });
+
+  it.each([7, 15])('rejects rather than edits a policy dossier containing %i facts', async (factCount) => {
+    const policyJob = buildResearchJobs(config).find(({ slug }) => slug === 'beton')!;
+    const dossier = {
+      ...validDossier,
+      id: policyJob.id,
+      slug: policyJob.slug,
+      facts: Array.from({ length: factCount }, (_, index) => ({
+        ...validDossier.facts[index % validDossier.facts.length]!,
+        statement: `Fait béton résidentiel strictement pertinent numéro ${index + 1}.`,
+        sourceUrl: `https://example.com/beton-${index + 1}`,
+      })),
+    };
+    const fetchImpl = vi.fn().mockResolvedValue(perplexityResponse(JSON.stringify(dossier)));
+    const client = new PerplexityClient({ apiKey: 'test-key', fetchImpl });
+
+    await expect(client.research(policyJob)).rejects.toThrow(/fact_budget:expected_8_to_14/i);
+  });
+
   it('rejects invalid JSON returned by the API', async () => {
     const fetchImpl = vi.fn().mockResolvedValue(perplexityResponse('not-json'));
     const client = new PerplexityClient({ apiKey: 'test-key', fetchImpl });
@@ -582,6 +626,10 @@ describe('research prompts', () => {
       expect(job.researchPolicy).toEqual(expectedPolicy);
       expect(prompt).toContain('Politique de recherche propre à ce service');
       expect(prompt).toMatch(/politique.*prime.*synonymes.*consigne générale/is);
+      expect(prompt).toMatch(/entre 8 et 14 faits/is);
+      expect(prompt).toContain(
+        'Return fewer facts rather than fill with adjacent topics; every fact must match allowedTopics and none excludedTopics.',
+      );
       for (const topic of expectedPolicy.allowedTopics) expect(prompt).toContain(topic);
       for (const topic of expectedPolicy.excludedTopics) expect(prompt).toContain(topic);
       expect(prompt).toContain(expectedPolicy.municipalScopePolicy);
@@ -603,11 +651,20 @@ describe('research prompts', () => {
 
     expect(job).not.toHaveProperty('researchPolicy');
     expect(prompt).not.toContain('Politique de recherche propre à ce service');
+    expect(prompt).not.toContain('Return fewer facts rather than fill with adjacent topics');
     for (const policy of Object.values(expectedResearchPolicies)) {
       expect(prompt).not.toContain(policy.municipalScopePolicy);
       expect(prompt).not.toContain(policy.aidPolicy);
       expect(prompt).not.toContain(policy.currentCodePolicy);
     }
+  });
+
+  it('makes the post-canary concrete exclusions explicit for service:beton', () => {
+    const job = buildResearchJobs(config).find(({ slug }) => slug === 'beton')!;
+    const prompt = buildResearchPrompt(job);
+
+    expect(prompt).toMatch(/fondations.*murs de fondation.*isolation.*bris thermiques.*sous-sols.*pyrite/is);
+    expect(prompt).toMatch(/sujets exclus/is);
   });
 
 });

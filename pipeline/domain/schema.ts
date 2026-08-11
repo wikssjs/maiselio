@@ -196,6 +196,13 @@ export const generationConfigSchema = z
 
 export const researchPolicySchema = z
   .object({
+    factBudget: z
+      .object({
+        min: z.number().int().min(4),
+        max: z.number().int().min(4),
+      })
+      .strict()
+      .refine(({ min, max }) => max >= min, 'Maximum fact count must be at least the minimum.'),
     allowedTopics: z.array(z.string().min(10)).min(1),
     excludedTopics: z.array(z.string().min(10)).min(1),
     municipalScopePolicy: z.string().min(20),

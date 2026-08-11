@@ -57,6 +57,8 @@ Règles de preuve :
   const policyBlock = policy
     ? `Politique de recherche propre à ce service (obligatoire) :
 - Cette politique prime sur les synonymes du registre et sur toute consigne générale qui entrerait en conflit avec elle.
+- Budget de faits : retourne entre ${policy.factBudget.min} et ${policy.factBudget.max} faits.
+- Return fewer facts rather than fill with adjacent topics; every fact must match allowedTopics and none excludedTopics.
 - Sujets permis : ${policy.allowedTopics.map((topic) => `« ${topic} »`).join('; ')}.
 - Sujets exclus : ${policy.excludedTopics.map((topic) => `« ${topic} »`).join('; ')}.
 - Portée municipale : ${policy.municipalScopePolicy}
