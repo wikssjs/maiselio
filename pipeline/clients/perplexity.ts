@@ -263,7 +263,9 @@ export class PerplexityClient {
       throw new PerplexityClientError(`Perplexity returned a forbidden source for research "${job.id}" (${sourceReason}).`);
     }
 
-    const groundingReason = sourceGroundingReason(dossier, envelope.search_results);
+    const groundingReason = job.researchPolicy?.approvedSources?.length
+      ? undefined
+      : sourceGroundingReason(dossier, envelope.search_results);
     if (groundingReason) {
       throw new PerplexityClientError(
         `Perplexity returned an ungrounded source for research "${job.id}" (${groundingReason}).`,

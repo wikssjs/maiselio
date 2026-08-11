@@ -246,7 +246,7 @@ describe('Perplexity HTTP client', () => {
     await expect(client.research(policyJob)).rejects.toThrow(/fact_budget:expected_4_to_7/i);
   });
 
-  it('accepts an exact approved source URL with its exact scope and publication date', async () => {
+  it('accepts an exact approved source absent from provider search results without mutating the dossier', async () => {
     const policyJob = buildResearchJobs(config).find(({ slug }) => slug === 'beton')!;
     const source = policyJob.researchPolicy!.approvedSources[0]!;
     const dossier = {
@@ -262,7 +262,7 @@ describe('Perplexity HTTP client', () => {
         scope: source.scope,
       })),
     };
-    const fetchImpl = vi.fn().mockResolvedValue(perplexityResponse(JSON.stringify(dossier)));
+    const fetchImpl = vi.fn().mockResolvedValue(perplexityResponse(JSON.stringify(dossier), 200, []));
     const client = new PerplexityClient({ apiKey: 'test-key', fetchImpl });
 
     await expect(client.research(policyJob)).resolves.toEqual(dossier);
@@ -339,6 +339,28 @@ describe('Perplexity HTTP client', () => {
       })),
     };
     const fetchImpl = vi.fn().mockResolvedValue(perplexityResponse(JSON.stringify(dossier)));
+    const client = new PerplexityClient({ apiKey: 'test-key', fetchImpl });
+
+    await expect(client.research(policyJob)).rejects.toThrow(/approved_source:not_allowlisted/i);
+  });
+
+  it('rejects a foreign URL absent from provider search results before applying grounding', async () => {
+    const policyJob = buildResearchJobs(config).find(({ slug }) => slug === 'beton')!;
+    const source = policyJob.researchPolicy!.approvedSources[0]!;
+    const dossier = {
+      ...validDossier,
+      id: policyJob.id,
+      slug: policyJob.slug,
+      facts: Array.from({ length: 4 }, (_, index) => ({
+        ...validDossier.facts[index % validDossier.facts.length]!,
+        statement: `Fait étranger non sourcé numéro ${index + 1} sur le béton résidentiel.`,
+        sourceLabel: source.label,
+        sourceUrl: 'https://example.com/unapproved-source',
+        publishedAt: source.publishedAt,
+        scope: source.scope,
+      })),
+    };
+    const fetchImpl = vi.fn().mockResolvedValue(perplexityResponse(JSON.stringify(dossier), 200, []));
     const client = new PerplexityClient({ apiKey: 'test-key', fetchImpl });
 
     await expect(client.research(policyJob)).rejects.toThrow(/approved_source:not_allowlisted/i);
@@ -473,6 +495,13 @@ describe('Perplexity HTTP client', () => {
     const fetchImpl = vi
       .fn()
       .mockResolvedValue(perplexityResponse(JSON.stringify(dossier), 200, searchResults));
+    const client = new PerplexityClient({ apiKey: 'test-key', fetchImpl });
+
+    await expect(client.research(job)).rejects.toThrow(/source_grounding:unmatched_url/i);
+  });
+
+  it('keeps strict provider grounding for a job without approved sources', async () => {
+    const fetchImpl = vi.fn().mockResolvedValue(perplexityResponse(JSON.stringify(validDossier), 200, []));
     const client = new PerplexityClient({ apiKey: 'test-key', fetchImpl });
 
     await expect(client.research(job)).rejects.toThrow(/source_grounding:unmatched_url/i);
