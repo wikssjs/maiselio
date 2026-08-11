@@ -178,3 +178,36 @@ Tests       208 passed (208)
 Astro       0 errors, 0 warnings, 1 pre-existing hint
 Scanner     38 HTML pages, 0 errors
 ```
+
+## Post-gate diagnostic fix — safe writer validation reasons
+
+The Montréal force-write failure was reduced to its root cause: `OpenAIWriter` caught every domain validation exception and replaced it with one generic invalid-page message. Because the rejected model response was not retained, the exact historical failure reason cannot be recovered. Diagnosing that city now requires another paid attempt after this fix; none was made here.
+
+Five focused RED tests established the missing contract:
+
+```text
+npm.cmd test -- tests/pipeline-writing.test.ts
+Test Files  1 failed (1)
+Tests       5 failed, 48 passed
+```
+
+Generated-page validation now raises a typed error containing only a stable reason code and a sanitized structural target. `OpenAIWriterError` safely exposes diagnostics such as `raw_url:sections.2.body`, `profile_field_artifact:intro`, `word_count:39_outside_40-500`, `provenance:dataProvenance.label`, and `schema:sections.1.heading`. The formatter never incorporates model prose, invalid values, source URLs, source claims, response bodies or API keys. Tests inject unique secrets into every guarded failure category and assert those secrets and URL values are absent from the surfaced error.
+
+The complete suite initially exposed one test-only Unicode whitespace mismatch between an immutable generated heading and rendered HTML. Expected and rendered visible prose now share NFKC/whitespace normalization; production code and generated JSON remain unchanged.
+
+Final evidence:
+
+```text
+npm.cmd test -- tests/pipeline-writing.test.ts tests/discovery-pages.test.ts
+Test Files  2 passed (2)
+Tests       63 passed (63)
+
+npm.cmd test
+Test Files  16 passed (16)
+Tests       213 passed (213)
+
+npx.cmd tsc --noEmit
+exit 0
+```
+
+No API call or generated-file edit was performed.

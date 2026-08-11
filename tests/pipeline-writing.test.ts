@@ -2,7 +2,7 @@ import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { OpenAIWriter } from '../pipeline/clients/openai';
+import { OpenAIWriter, OpenAIWriterError } from '../pipeline/clients/openai';
 import { validateGeneratedPage, type PageValidationLimits } from '../pipeline/domain/validate-page';
 import { getMunicipalProfile } from '../pipeline/domain/municipal-data';
 import type { Dossier, GeneratedPageInput, WritingContext, WritingJob } from '../pipeline/domain/schema';
@@ -115,6 +115,26 @@ function openAIResponse(candidate: unknown, status = 200): Response {
     }),
     { status, headers: { 'content-type': 'application/json', 'x-secret-header': 'do-not-log' } },
   );
+}
+
+async function captureOpenAIWriterError(
+  job: WritingJob,
+  context: WritingContext,
+  candidate: unknown,
+  apiKey: string,
+): Promise<OpenAIWriterError> {
+  const writer = new OpenAIWriter({
+    apiKey,
+    fetchImpl: vi.fn().mockResolvedValue(openAIResponse(candidate)),
+  });
+
+  try {
+    await writer.write(job, context);
+  } catch (error) {
+    expect(error).toBeInstanceOf(OpenAIWriterError);
+    return error as OpenAIWriterError;
+  }
+  throw new Error('Expected OpenAIWriter to reject invalid generated content.');
 }
 
 function unsupportedStructuredOutputFeatures(schema: unknown, path = '$'): string[] {
@@ -394,6 +414,100 @@ describe('OpenAI Responses writer', () => {
     await expect(countedWriter.write(serviceJob, { dossiers: [makeDossier('service', 'toiture')] })).rejects.toThrow(
       /invalid generated page/i,
     );
+  });
+
+  it('reports a safe raw-URL field path without echoing model content, URL or API key', async () => {
+    const secret = 'MODEL_SECRET_RAW_URL_7f39';
+    const apiKey = `sk-${secret}`;
+    const candidate = makePage(serviceJob);
+    candidate.sections[2]!.body = `${candidate.sections[2]!.body} https://private.example/${secret}`;
+
+    const error = await captureOpenAIWriterError(
+      serviceJob,
+      { dossiers: [makeDossier('service', 'toiture')] },
+      candidate,
+      apiKey,
+    );
+
+    expect(error.message).toContain('(raw_url:sections.2.body)');
+    expect(error.message).not.toContain(secret);
+    expect(error.message).not.toContain(apiKey);
+    expect(error.message).not.toContain('https://');
+  });
+
+  it('reports a safe profile-field path without echoing the invalid claim', async () => {
+    const secret = 'MODEL_SECRET_PROFILE_FIELD_1ab4';
+    const candidate = makePage(cityJob);
+    candidate.intro = `${candidate.intro} externalCommutePercent ${secret}`;
+
+    const error = await captureOpenAIWriterError(
+      cityJob,
+      { dossiers: [], municipalProfile: getMunicipalProfile('montreal')! },
+      candidate,
+      `sk-${secret}`,
+    );
+
+    expect(error.message).toContain('(profile_field_artifact:intro)');
+    expect(error.message).not.toContain(secret);
+    expect(error.message).not.toContain('externalCommutePercent');
+  });
+
+  it('reports a safe word-band diagnostic without echoing source labels or secrets', async () => {
+    const secret = 'MODEL_SECRET_WORD_COUNT_88ac';
+    const candidate = makePage(serviceJob);
+    candidate.intro = 'Introduction suffisamment longue.';
+    candidate.sections = Array.from({ length: 4 }, (_, index) => ({
+      heading: `Section ${index + 1}`,
+      body: `Contenuvalideetdocumente${index}`,
+    }));
+    candidate.faqs = Array.from({ length: 3 }, (_, index) => ({
+      question: `Question${index + 1}?`,
+      answer: `Reponsevalideetdocumentee${index}`,
+    }));
+    candidate.sources[0]!.label = secret;
+
+    const error = await captureOpenAIWriterError(
+      serviceJob,
+      { dossiers: [makeDossier('service', 'toiture')] },
+      candidate,
+      `sk-${secret}`,
+    );
+
+    expect(error.message).toMatch(/\(word_count:\d+_outside_40-500\)/);
+    expect(error.message).not.toContain(secret);
+  });
+
+  it('reports a safe provenance path without echoing the rejected label', async () => {
+    const secret = 'MODEL_SECRET_PROVENANCE_2c0d';
+    const candidate = makePage(cityJob);
+    candidate.dataProvenance = { label: secret as 'Statistics Canada Census 2021', censusYear: 2021 };
+
+    const error = await captureOpenAIWriterError(
+      cityJob,
+      { dossiers: [], municipalProfile: getMunicipalProfile('montreal')! },
+      candidate,
+      `sk-${secret}`,
+    );
+
+    expect(error.message).toContain('(provenance:dataProvenance.label)');
+    expect(error.message).not.toContain(secret);
+  });
+
+  it('reports only a sanitized schema path and never the invalid response field value', async () => {
+    const secret = 'MODEL_SECRET_SCHEMA_d913';
+    const candidate = makePage(serviceJob);
+    candidate.description = `${candidate.description} ${secret}`;
+    candidate.sections[1]!.heading = '';
+
+    const error = await captureOpenAIWriterError(
+      serviceJob,
+      { dossiers: [makeDossier('service', 'toiture')] },
+      candidate,
+      `sk-${secret}`,
+    );
+
+    expect(error.message).toContain('(schema:sections.1.heading)');
+    expect(error.message).not.toContain(secret);
   });
 
   it('rejects a returned source that is absent from the supplied dossiers', async () => {

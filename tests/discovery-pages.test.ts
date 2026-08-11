@@ -24,15 +24,18 @@ function builtServicePage(slug: string): string {
   return readFileSync(new URL(`../dist/services/${slug}/index.html`, import.meta.url), 'utf8');
 }
 
+function normalizeVisibleText(value: string): string {
+  return value.normalize('NFKC').replace(/\s+/gu, ' ').trim();
+}
+
 function visibleText(html: string): string {
-  return html
+  return normalizeVisibleText(html
     .replace(/<[^>]+>/g, ' ')
     .replace(/&#(\d+);/g, (_, code: string) => String.fromCodePoint(Number(code)))
     .replaceAll('&amp;', '&')
     .replaceAll('&quot;', '"')
     .replaceAll('&lt;', '<')
-    .replaceAll('&gt;', '>')
-    .replace(/\s+/g, ' ');
+    .replaceAll('&gt;', '>'));
 }
 
 describe('discovery pages', () => {
@@ -187,10 +190,10 @@ describe('service guide pages', () => {
       const generated = getGeneratedService(service.slug);
 
       expect(page).toMatch(new RegExp(`<h1[^>]*>${generated?.title ?? service.name}</h1>`));
-      expect(text).toContain(generated?.intro ?? service.summary);
+      expect(text).toContain(normalizeVisibleText(generated?.intro ?? service.summary));
       for (const section of generated?.sections ?? service.sections) {
-        expect(text).toContain(section.heading);
-        expect(text).toContain(section.body);
+        expect(text).toContain(normalizeVisibleText(section.heading));
+        expect(text).toContain(normalizeVisibleText(section.body));
       }
     }
   });
@@ -238,7 +241,7 @@ describe('service guide pages', () => {
       expect(page).not.toContain('data-service-section="prices"');
       for (const source of sources) {
         expect(page).toContain(`href="${source.url}"`);
-        expect(text).toContain(source.label);
+        expect(text).toContain(normalizeVisibleText(source.label));
       }
     }
   });

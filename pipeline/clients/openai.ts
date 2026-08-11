@@ -7,7 +7,7 @@ import {
   type WritingContext,
   type WritingJob,
 } from '../domain/schema';
-import { validateGeneratedPage } from '../domain/validate-page';
+import { formatGeneratedPageValidationError, validateGeneratedPage } from '../domain/validate-page';
 import { buildWritingPrompt, generatedPageJsonSchemaFor, WRITING_SYSTEM_PROMPT } from '../prompts/writing';
 
 const DEFAULT_ENDPOINT = 'https://api.openai.com/v1/responses';
@@ -158,6 +158,12 @@ export class OpenAIWriter {
       return page;
     } catch (error) {
       if (error instanceof OpenAIWriterError) throw error;
+      const diagnostic = formatGeneratedPageValidationError(error);
+      if (diagnostic) {
+        throw new OpenAIWriterError(
+          `OpenAI returned an invalid generated page for job "${job.id}" (${diagnostic}).`,
+        );
+      }
       throw new OpenAIWriterError(`OpenAI returned an invalid generated page for job "${job.id}".`);
     }
   }
