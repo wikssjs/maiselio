@@ -11,6 +11,7 @@
     "test": "vitest run --no-file-parallelism",
     "content:sync-services": "node scripts/sync-service-registry.mjs",
     "content:municipal-data": "node --require ./scripts/tsx-windows-user-shim.cjs --import tsx pipeline/scripts/import-municipal-data.ts",
+    "content:site-ages": "node --require ./scripts/tsx-windows-user-shim.cjs --import tsx pipeline/scripts/import-site-ages.ts",
     "content:research": "node --require ./scripts/tsx-windows-user-shim.cjs --import tsx pipeline/scripts/research.ts",
     "content:write": "node --require ./scripts/tsx-windows-user-shim.cjs --import tsx pipeline/scripts/write-content.ts",
     "content:all": "node --require ./scripts/tsx-windows-user-shim.cjs --import tsx pipeline/scripts/generate-all.ts",
