@@ -223,6 +223,72 @@ describe('bounded research curation CLI', () => {
     expect(writeDossier).not.toHaveBeenCalled();
   });
 
+  it('compiles source bytes on the first run and no-ops byte-identically on the second run', async () => {
+    const bytes = sourceBytes();
+    const entry = curationEntry(bytes);
+    const output = Buffer.from(`${JSON.stringify(compileCuratedResearchDossier(bytes, entry), null, 2)}\n`);
+    const provenanceEntries = [{
+      slug: entry.slug,
+      mode: 'perplexity-curated' as const,
+      sourceSha256: entry.sourceSha256,
+      outputSha256: sha256Hex(output),
+      approvedFactIds: entry.approvedFactIds,
+    }];
+    const writeDossier = vi.fn();
+
+    expect(await runResearchCurationCli({
+      manifest: { version: 1, services: [entry] }, provenanceEntries, readSource: async () => bytes, writeDossier,
+      logger: { info: vi.fn(), error: vi.fn() },
+    })).toBe(0);
+    expect(writeDossier).toHaveBeenCalledOnce();
+    writeDossier.mockClear();
+    expect(await runResearchCurationCli({
+      manifest: { version: 1, services: [entry] }, provenanceEntries, readSource: async () => output, writeDossier,
+      logger: { info: vi.fn(), error: vi.fn() },
+    })).toBe(0);
+    expect(writeDossier).not.toHaveBeenCalled();
+  });
+
+  it('rejects a tampered purported output instead of trusting provenance', async () => {
+    const bytes = sourceBytes();
+    const entry = curationEntry(bytes);
+    const output = Buffer.from(`${JSON.stringify(compileCuratedResearchDossier(bytes, entry), null, 2)}\n`);
+    const tampered = Buffer.from(output);
+    tampered[tampered.length - 2] = 0x20;
+    const writeDossier = vi.fn();
+
+    const exitCode = await runResearchCurationCli({
+      manifest: { version: 1, services: [entry] },
+      provenanceEntries: [{ slug: entry.slug, mode: 'perplexity-curated', sourceSha256: entry.sourceSha256,
+        outputSha256: sha256Hex(output), approvedFactIds: entry.approvedFactIds }],
+      readSource: async () => tampered, writeDossier, logger: { info: vi.fn(), error: vi.fn() },
+    });
+
+    expect(exitCode).toBe(1);
+    expect(writeDossier).not.toHaveBeenCalled();
+  });
+
+  it('handles mixed source and already-curated services without rewriting the no-op output', async () => {
+    const sourceA = sourceBytes(sourceDossier('source-service'));
+    const sourceB = sourceBytes(sourceDossier('output-service'));
+    const first = { ...curationEntry(sourceA), slug: 'source-service', sourceSha256: sha256Hex(sourceA) };
+    const second = { ...curationEntry(sourceB), slug: 'output-service', sourceSha256: sha256Hex(sourceB) };
+    const outputB = Buffer.from(`${JSON.stringify(compileCuratedResearchDossier(sourceB, second), null, 2)}\n`);
+    const writeDossier = vi.fn();
+
+    const exitCode = await runResearchCurationCli({
+      manifest: { version: 1, services: [first, second] },
+      provenanceEntries: [{ slug: second.slug, mode: 'perplexity-curated', sourceSha256: second.sourceSha256,
+        outputSha256: sha256Hex(outputB), approvedFactIds: second.approvedFactIds }],
+      readSource: async ({ slug }) => slug === first.slug ? sourceA : outputB,
+      writeDossier, logger: { info: vi.fn(), error: vi.fn() },
+    });
+
+    expect(exitCode).toBe(0);
+    expect(writeDossier).toHaveBeenCalledOnce();
+    expect(writeDossier.mock.calls[0]![0].slug).toBe(first.slug);
+  });
+
   it('refuses path traversal instead of resolving outside research services', () => {
     const entry = { ...curationEntry(), slug: '../escape' } as CurationService;
 

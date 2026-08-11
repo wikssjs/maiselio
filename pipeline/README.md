@@ -47,6 +47,15 @@ $env:OPENAI_MODEL = "gpt-5.6-luna"
 npm.cmd run content:dry-run
 ```
 
+La curation versionnee des 21 dossiers Perplexity audites se rejoue aussi hors ligne :
+
+```powershell
+npm.cmd run content:curate-research
+npm.cmd run content:curate-research -- --id service:cuisine
+```
+
+La commande compile un dossier seulement si son SHA courant correspond au SHA source du manifeste. Si le SHA correspond plutot a la sortie versionnee dans `service-research-provenance.json`, elle valide encore le schema, l'identite, la decision approuvee, le nombre de faits et le nombre de sources avant un no-op byte-identique. Toute autre valeur, y compris une sortie modifiee, echoue comme source stale. La selection entiere est validee avant la premiere ecriture; la commande ne lit aucune cle et ne fait aucun appel reseau.
+
 Cette commande inspecte uniquement les JSON deja versionnes. Elle ne lit aucune cle API, ne construit aucun client, ne fait aucune requete reseau et n'ecrit aucun fichier. Sa sortie JSON separe explicitement `researchMissing`, `serviceWritingMissing` et `localWritingMissing`, avec les sorties valides ignorees, les modeles par defaut, le nombre de workers, le statut d'approbation et une commande ciblee par ID.
 
 Pour l'inventaire versionne actuel, le resultat attendu est :

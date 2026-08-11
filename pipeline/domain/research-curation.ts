@@ -60,7 +60,7 @@ const provenanceBase = {
   slug: slugSchema,
   outputSha256: sha256Schema,
 };
-const provenanceEntrySchema = z.discriminatedUnion('mode', [
+export const provenanceEntrySchema = z.discriminatedUnion('mode', [
   z.object({ ...provenanceBase, mode: z.literal('perplexity') }).strict(),
   z
     .object({
@@ -90,6 +90,10 @@ export const serviceResearchProvenanceSchema = z
 export type CurationService = z.infer<typeof curationServiceSchema>;
 export type CurationManifest = z.infer<typeof curationManifestSchema>;
 export type ServiceResearchProvenance = z.infer<typeof serviceResearchProvenanceSchema>;
+export type CuratedResearchProvenanceEntry = Extract<
+  ServiceResearchProvenance['services'][number],
+  { mode: 'perplexity-curated' }
+>;
 
 export const curationManifest = curationManifestSchema.parse(curationManifestData);
 const projectRoot = dirname(dirname(dirname(fileURLToPath(import.meta.url))));
@@ -144,6 +148,42 @@ export function compileCuratedResearchDossier(sourceBytes: Uint8Array, decision:
   }
 
   return dossierSchema.parse({ ...source, facts });
+}
+
+export function validateCuratedResearchOutput(
+  outputBytes: Uint8Array,
+  decision: CurationService,
+  provenance: CuratedResearchProvenanceEntry,
+): Dossier {
+  const service = validatedCurationService(decision);
+  const parsedProvenance = provenanceEntrySchema.parse(provenance);
+  if (parsedProvenance.mode !== 'perplexity-curated' || parsedProvenance.slug !== service.slug) {
+    throw new Error(`Curated provenance identity mismatch for service:${service.slug}.`);
+  }
+  if (parsedProvenance.sourceSha256 !== service.sourceSha256 ||
+      JSON.stringify(parsedProvenance.approvedFactIds) !== JSON.stringify(service.approvedFactIds)) {
+    throw new Error(`Curated provenance decision mismatch for service:${service.slug}.`);
+  }
+  if (sha256Hex(outputBytes) !== parsedProvenance.outputSha256) {
+    throw new Error(`Stale curated output SHA for service:${service.slug}.`);
+  }
+
+  let dossier: Dossier;
+  try {
+    dossier = dossierSchema.parse(JSON.parse(new TextDecoder().decode(outputBytes)));
+  } catch {
+    throw new Error(`Invalid curated output dossier for service:${service.slug}.`);
+  }
+  if (dossier.id !== `service:${service.slug}` || dossier.kind !== 'service' || dossier.slug !== service.slug) {
+    throw new Error(`Curated output identity mismatch for service:${service.slug}.`);
+  }
+  if (dossier.facts.length !== service.approvedFactIds.length) {
+    throw new Error(`Curated output approved subset mismatch for service:${service.slug}.`);
+  }
+  if (new Set(dossier.facts.map(({ sourceUrl }) => sourceUrl)).size !== service.approvedSourceCount) {
+    throw new Error(`Curated output approved source count mismatch for service:${service.slug}.`);
+  }
+  return dossier;
 }
 
 export function curatedResearchOutputPath(decision: CurationService): string {

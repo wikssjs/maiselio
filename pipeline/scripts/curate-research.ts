@@ -1,10 +1,15 @@
 import { readFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
+import provenanceData from '../config/service-research-provenance.json';
 import {
   compileCuratedResearchDossier,
   curatedResearchOutputPath,
   curationManifest,
   curationManifestSchema,
+  serviceResearchProvenanceSchema,
+  sha256Hex,
+  validateCuratedResearchOutput,
+  type CuratedResearchProvenanceEntry,
   type CurationManifest,
   type CurationService,
 } from '../domain/research-curation';
@@ -25,7 +30,12 @@ type RunResearchCurationCliOptions = {
   readSource?: SourceReader;
   writeDossier?: DossierWriter;
   logger?: CurationLogger;
+  provenanceEntries?: readonly CuratedResearchProvenanceEntry[];
 };
+
+const defaultProvenanceEntries = serviceResearchProvenanceSchema.parse(provenanceData).services.filter(
+  (entry): entry is CuratedResearchProvenanceEntry => entry.mode === 'perplexity-curated',
+);
 
 function parseArguments(argv: readonly string[]): { id?: string } {
   if (argv.length === 0) return {};
@@ -47,6 +57,7 @@ export async function runResearchCurationCli({
   readSource = readProductionSource,
   writeDossier = writeProductionDossier,
   logger = console,
+  provenanceEntries = defaultProvenanceEntries,
 }: RunResearchCurationCliOptions = {}): Promise<number> {
   try {
     const validatedManifest = curationManifestSchema.parse(manifest);
@@ -57,13 +68,19 @@ export async function runResearchCurationCli({
     if (id && selected.length === 0) throw new Error(`Research job "${id}" is not in the curation manifest.`);
 
     const sources = await Promise.all(selected.map(async (service) => ({ service, bytes: await readSource(service) })));
-    const compiled = sources.map(({ service, bytes }) => ({
-      service,
-      dossier: compileCuratedResearchDossier(bytes, service),
-    }));
+    const provenanceBySlug = new Map(provenanceEntries.map((entry) => [entry.slug, entry]));
+    const compiled = sources.flatMap(({ service, bytes }) => {
+      if (sha256Hex(bytes) === service.sourceSha256) {
+        return [{ service, dossier: compileCuratedResearchDossier(bytes, service) }];
+      }
+      const provenance = provenanceBySlug.get(service.slug);
+      if (!provenance) throw new Error(`Stale source SHA for service:${service.slug}.`);
+      validateCuratedResearchOutput(bytes, service, provenance);
+      return [];
+    });
     for (const { service, dossier } of compiled) await writeDossier(service, dossier);
 
-    logger.info(`Research curation complete: ${compiled.length} completed.`);
+    logger.info(`Research curation complete: ${compiled.length} compiled, ${selected.length - compiled.length} unchanged.`);
     return 0;
   } catch (error) {
     logger.error(error instanceof Error ? error.message : 'Research curation failed.');
