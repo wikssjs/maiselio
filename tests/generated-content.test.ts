@@ -207,6 +207,11 @@ describe('generated content repository', () => {
         join(projectRoot, 'pipeline/domain/schema.ts'),
         join(simulatedProject, 'pipeline/domain/schema.ts'),
       );
+      mkdirSync(join(simulatedProject, 'pipeline/config'), { recursive: true });
+      cpSync(
+        join(projectRoot, 'pipeline/config/service-registry.json'),
+        join(simulatedProject, 'pipeline/config/service-registry.json'),
+      );
       for (const file of ['astro.config.mjs', 'package.json', 'tsconfig.json']) {
         cpSync(join(projectRoot, file), join(simulatedProject, file));
       }

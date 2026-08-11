@@ -102,10 +102,10 @@ describe('complete content pipeline', () => {
       concurrency: { perplexity: 2, openai: 3 },
     });
 
-    expect(first.research).toEqual({ completed: 4, skipped: 0, failed: 0 });
-    expect(first.writing).toEqual({ completed: 31, skipped: 0, failed: 0 });
-    expect(research).toHaveBeenCalledTimes(4);
-    expect(write).toHaveBeenCalledTimes(31);
+    expect(first.research).toEqual({ completed: 35, skipped: 0, failed: 0 });
+    expect(first.writing).toEqual({ completed: 62, skipped: 0, failed: 0 });
+    expect(research).toHaveBeenCalledTimes(35);
+    expect(write).toHaveBeenCalledTimes(62);
     expect(write.mock.calls.find(([job]) => job.id === 'service:toiture')?.[1]).toMatchObject({
       dossiers: [{ id: 'service:toiture' }],
     });
@@ -141,8 +141,8 @@ describe('complete content pipeline', () => {
       concurrency: { perplexity: 2, openai: 3 },
     });
 
-    expect(second.research).toEqual({ completed: 0, skipped: 4, failed: 0 });
-    expect(second.writing).toEqual({ completed: 0, skipped: 31, failed: 0 });
+    expect(second.research).toEqual({ completed: 0, skipped: 35, failed: 0 });
+    expect(second.writing).toEqual({ completed: 0, skipped: 62, failed: 0 });
     expect(failingIfCalledClients.perplexity.research).not.toHaveBeenCalled();
     expect(failingIfCalledClients.openai.write).not.toHaveBeenCalled();
   });
@@ -201,8 +201,8 @@ describe('complete content pipeline', () => {
 
     expect(exitCode).toBe(0);
     expect(logger.info.mock.calls.map(([message]) => message)).toEqual([
-      'Research: 4 completed, 0 skipped, 0 failed',
-      'Writing: 31 completed, 0 skipped, 0 failed',
+      'Research: 35 completed, 0 skipped, 0 failed',
+      'Writing: 62 completed, 0 skipped, 0 failed',
     ]);
     expect(logger.error).not.toHaveBeenCalled();
     await expect(access(roots.researchManifest)).rejects.toThrow();

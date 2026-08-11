@@ -32,7 +32,9 @@ export const serviceSchema = z
     name: z.string().min(2),
     category: z.string().min(2),
     summary: z.string().min(40),
-    partnerUrl: z.url(),
+    partnerUrl: httpsUrlSchema,
+    synonyms: z.array(z.string().min(2)).min(1),
+    legacyDomains: z.array(z.string().regex(/^[a-z0-9.-]+\.[a-z]{2,}$/)).min(1),
     sections: z.array(sectionSchema).min(3),
     sources: z.array(sourceSchema).default([]),
   })

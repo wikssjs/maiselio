@@ -6,6 +6,7 @@ import localPages from '../src/content/local-pages.json';
 import territories from '../pipeline/config/territories.json';
 import { territoriesConfigSchema } from '../pipeline/domain/territories';
 import { getMunicipalProfile } from '../pipeline/domain/municipal-data';
+import { getServices } from '../src/domain/content';
 
 describe('pilot jobs', () => {
   it('keeps the approved hard validation ranges for every page kind', () => {
@@ -59,26 +60,21 @@ describe('pilot jobs', () => {
     expect(territories.regions.find(({ slug }) => slug === profile?.slug)).toMatchObject({ name: 'Région de Montréal' });
   });
 
-  it('builds exactly four reusable service research jobs', () => {
+  it('builds a research job for every canonical service in exact catalogue order', () => {
     const jobs = buildResearchJobs(config);
-    expect(jobs).toHaveLength(4);
-    expect(new Set(jobs.map((job) => job.id)).size).toBe(4);
-    expect(jobs.map((job) => job.id)).toEqual([
-      'service:toiture',
-      'service:thermopompe',
-      'service:fondations',
-      'service:inspection-batiment',
-    ]);
+    expect(jobs).toHaveLength(35);
+    expect(new Set(jobs.map((job) => job.id)).size).toBe(35);
+    expect(jobs.map((job) => job.slug)).toEqual(getServices().map((service) => service.slug));
     expect(jobs.every(({ kind }) => kind === 'service')).toBe(true);
   });
 
-  it('builds exactly 31 writing jobs', () => {
+  it('keeps every region, city, and local writing job while adding all catalogue services', () => {
     const jobs = buildWritingJobs(config, localPages);
-    expect(jobs.filter((job) => job.kind === 'service')).toHaveLength(4);
+    expect(jobs.filter((job) => job.kind === 'service')).toHaveLength(35);
     expect(jobs.filter((job) => job.kind === 'region')).toHaveLength(5);
     expect(jobs.filter((job) => job.kind === 'city')).toHaveLength(6);
     expect(jobs.filter((job) => job.kind === 'local')).toHaveLength(16);
-    expect(new Set(jobs.map((job) => job.id)).size).toBe(31);
+    expect(new Set(jobs.map((job) => job.id)).size).toBe(62);
     expect(jobs.filter((job) => job.kind === 'local').map((job) => job.id)).toEqual([
       'local:toiture:montreal',
       'local:toiture:quebec',

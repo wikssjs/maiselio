@@ -38,7 +38,12 @@ function resolveWithin(root: string, path: string, label: string): string {
 function copyFixtureProject(sourceRoot: string, fixtureRoot: string): void {
   cpSync(join(sourceRoot, 'src'), join(fixtureRoot, 'src'), { recursive: true });
   mkdirSync(join(fixtureRoot, 'pipeline/domain'), { recursive: true });
+  mkdirSync(join(fixtureRoot, 'pipeline/config'), { recursive: true });
   cpSync(join(sourceRoot, 'pipeline/domain/schema.ts'), join(fixtureRoot, 'pipeline/domain/schema.ts'));
+  cpSync(
+    join(sourceRoot, 'pipeline/config/service-registry.json'),
+    join(fixtureRoot, 'pipeline/config/service-registry.json'),
+  );
 
   for (const file of ['astro.config.mjs', 'package.json', 'tsconfig.json']) {
     cpSync(join(sourceRoot, file), join(fixtureRoot, file));

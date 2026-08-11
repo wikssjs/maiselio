@@ -1,5 +1,5 @@
 import localPagesData from '../content/local-pages.json';
-import servicesData from '../content/services.json';
+import serviceRegistryData from '../../pipeline/config/service-registry.json';
 import territoriesData from '../content/territories.json';
 import {
   type LocalPage,
@@ -48,10 +48,49 @@ export function deepFreeze<T>(value: T): T {
   return value;
 }
 
-const parsedServices = serviceSchema.array().parse(servicesData);
+const sharedServiceSections = [
+  {
+    heading: 'Définir le projet',
+    body: 'Décrivez les travaux souhaités, l’état actuel, les contraintes d’accès et les priorités afin de comparer des propositions adaptées à votre propriété et à votre échéancier.',
+  },
+  {
+    heading: 'Comparer les soumissions',
+    body: 'Demandez des soumissions détaillées qui précisent la portée des travaux, les matériaux, les exclusions, les garanties et le calendrier avant de choisir un professionnel.',
+  },
+  {
+    heading: 'Planifier les travaux',
+    body: 'Confirmez les permis requis, les protections du chantier et les étapes de communication avec l’entrepreneur pour préparer une intervention claire et bien coordonnée.',
+  },
+];
+
+function normalizeSynonym(value: string): string {
+  return value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+}
+
+function validateServiceRegistry(entries: readonly Service[]): void {
+  const synonyms = new Set<string>();
+
+  for (const service of entries) {
+    for (const synonym of service.synonyms) {
+      const normalized = normalizeSynonym(synonym);
+      if (synonyms.has(normalized)) {
+        throw new Error(`Duplicate normalized service synonym "${synonym}".`);
+      }
+      synonyms.add(normalized);
+    }
+  }
+}
+
+const parsedServices = serviceSchema.array().parse(
+  serviceRegistryData.map((service) => ({
+    ...service,
+    sections: service.sections.length === 0 ? sharedServiceSections : service.sections,
+  })),
+);
 const parsedTerritories = territorySchema.array().parse(territoriesData);
 const parsedLocalPages = localPageSchema.array().parse(localPagesData);
 
+validateServiceRegistry(parsedServices);
 validateLocalPageReferences(parsedLocalPages, parsedServices, parsedTerritories);
 
 const services = deepFreeze(parsedServices);

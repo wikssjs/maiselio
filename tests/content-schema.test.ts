@@ -1,4 +1,7 @@
 import { describe, expect, it } from 'vitest';
+import serviceRegistryData from '../pipeline/config/service-registry.json';
+import pipelineServiceSlugs from '../pipeline/config/services.json';
+import serviceCompatibilityData from '../src/content/services.json';
 import {
   getLocalPages,
   getService,
@@ -18,24 +21,45 @@ describe('content contracts', () => {
     expect(() => localPageSchema.parse({ service: 'toiture' })).toThrow();
   });
 
-  it('loads the four pilot services and resolves a service by slug', () => {
+  it('loads the canonical 35-service catalogue in its exact order', () => {
     expect(getServices().map((service) => service.slug)).toEqual([
-      'toiture',
-      'thermopompe',
-      'fondations',
-      'inspection-batiment',
+      'agrandissement', 'beton', 'calfeutrage', 'ceramique', 'chauffage', 'cloture', 'cuisine',
+      'decontamination', 'drain-francais', 'electricite', 'emondage', 'excavation', 'extermination',
+      'fondations', 'fosse-septique', 'foyer', 'gouttieres', 'inspection-batiment', 'isolation',
+      'maconnerie', 'nettoyage-conduits', 'pavage', 'paysagement', 'peinture', 'piscine', 'plancher',
+      'plomberie', 'porte-garage', 'portes-fenetres', 'revetement-exterieur', 'salle-de-bain', 'sous-sol',
+      'terrasse', 'thermopompe', 'toiture',
     ]);
-    expect(Object.fromEntries(getServices().map(({ slug, partnerUrl }) => [slug, partnerUrl]))).toEqual({
-      toiture:
-        'https://soumissionrenovation.ca/fr/formulaire/service/toiture-nonmetallique-exbardeaux?landing&steps',
-      thermopompe:
-        'https://soumissionrenovation.ca/fr/formulaire/service/climatisation?landing&steps',
-      fondations:
-        'https://soumissionrenovation.ca/fr/formulaire/service/fondation-complete?slug=accueil#p-0',
-      'inspection-batiment':
-        'https://soumissionrenovation.ca/fr/formulaire/service/inspecteur-en-batiment?slug=accueil#p-0',
-    });
+    expect(getService('toiture')?.partnerUrl).toBe(
+      'https://soumissionrenovation.ca/fr/formulaire/service/toiture-nonmetallique-exbardeaux?landing&steps',
+    );
+    expect(getService('thermopompe')?.partnerUrl).toBe(
+      'https://soumissionrenovation.ca/fr/formulaire/service/climatisation?landing&steps',
+    );
+    expect(getService('fondations')?.partnerUrl).toBe(
+      'https://soumissionrenovation.ca/fr/formulaire/service/fondation-complete?slug=accueil#p-0',
+    );
+    expect(getService('inspection-batiment')?.partnerUrl).toBe(
+      'https://soumissionrenovation.ca/fr/formulaire/service/inspecteur-en-batiment?slug=accueil#p-0',
+    );
     expect(getService('inconnu')).toBeUndefined();
+  });
+
+  it('requires unique normalized synonyms, HTTPS destinations, and legacy domains', () => {
+    const normalizedSynonyms = getServices().flatMap((service) =>
+      service.synonyms.map((synonym) => synonym.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()),
+    );
+
+    expect(new Set(normalizedSynonyms).size).toBe(normalizedSynonyms.length);
+    for (const service of getServices()) {
+      expect(new URL(service.partnerUrl).protocol).toBe('https:');
+      expect(service.legacyDomains.length).toBeGreaterThan(0);
+    }
+  });
+
+  it('keeps JSON compatibility artifacts generated from the canonical registry', () => {
+    expect(serviceCompatibilityData).toEqual(serviceRegistryData);
+    expect(pipelineServiceSlugs).toEqual(serviceRegistryData.map(({ slug }) => slug));
   });
 
   it('loads the pilot territories and resolves them by unique slug', () => {

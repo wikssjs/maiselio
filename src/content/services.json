@@ -1,63 +1,576 @@
 [
   {
-    "slug": "toiture",
-    "name": "Toiture",
+    "slug": "agrandissement",
+    "name": "Agrandissement",
     "category": "Habitation",
-    "summary": "Conseils pratiques pour planifier, entretenir et faire évaluer votre toiture au Québec.",
-    "partnerUrl": "https://soumissionrenovation.ca/fr/formulaire/service/toiture-nonmetallique-exbardeaux?landing&steps",
-    "sections": [
-      { "heading": "Évaluer l'état du toit", "body": "Une inspection visuelle régulière aide à repérer les bardeaux relevés, les solins endommagés et les signes d'infiltration avant que les réparations ne deviennent plus importantes." },
-      { "heading": "Préparer les travaux", "body": "Comparez des soumissions détaillées qui précisent les matériaux, les travaux de ventilation, l'échéancier et la gestion des débris afin de choisir une intervention adaptée à votre maison." },
-      { "heading": "Entretenir durablement", "body": "Le nettoyage des gouttières, la surveillance des joints et le retrait prudent des accumulations de neige peuvent contribuer à prolonger la durée de vie utile de la couverture." }
+    "summary": "Repères pour préparer un projet d’agrandissement au Québec et comparer des professionnels qualifiés.",
+    "partnerUrl": "https://soumissionrenovation.ca/fr/formulaire/service/agrandissement?slug=accueil&utm_campaign=jb#p-0",
+    "synonyms": [
+      "extension de maison",
+      "ajout de pièce",
+      "agrandir maison"
     ],
-    "sources": [
-      { "label": "RBQ — Licence requise pour les travaux de rénovation", "url": "https://www.rbq.gouv.qc.ca/foire-aux-questions-faq/constructeur-proprietaire/licence/" }
-    ]
+    "legacyDomains": [
+      "soumission-agrandissement.ca"
+    ],
+    "sections": [],
+    "sources": []
   },
   {
-    "slug": "thermopompe",
-    "name": "Thermopompe",
-    "category": "Confort et énergie",
-    "summary": "Repères pour choisir une thermopompe efficace et planifier son installation résidentielle.",
-    "partnerUrl": "https://soumissionrenovation.ca/fr/formulaire/service/climatisation?landing&steps",
-    "sections": [
-      { "heading": "Comprendre les besoins", "body": "La superficie, l'isolation, l'orientation de la maison et les habitudes des occupants permettent de mieux estimer la capacité de chauffage et de climatisation recherchée." },
-      { "heading": "Comparer les appareils", "body": "Examinez les performances saisonnières, le niveau sonore, les garanties et la compatibilité avec votre système existant plutôt que de comparer uniquement le prix d'achat." },
-      { "heading": "Planifier l'installation", "body": "Un emplacement extérieur bien dégagé, une installation conforme et un entretien annuel favorisent le rendement de l'appareil et limitent les interruptions pendant les périodes très froides." }
+    "slug": "beton",
+    "name": "Béton",
+    "category": "Aménagement",
+    "summary": "Repères pour préparer des travaux de béton au Québec et comparer des professionnels qualifiés.",
+    "partnerUrl": "https://soumissionrenovation.ca/fr/formulaire/service/beton-escalierdalle?slug=accueil&utm_campaign=jb#p-0",
+    "synonyms": [
+      "dalle de béton",
+      "escalier de béton"
     ],
-    "sources": [
-      { "label": "Hydro-Québec — Programme LogisVert résidentiel", "url": "https://www.hydroquebec.com/residentiel/mieux-consommer/aides-financieres/logisvert/residentiel.html" }
-    ]
+    "legacyDomains": [
+      "prix-beton.ca"
+    ],
+    "sections": [],
+    "sources": []
+  },
+  {
+    "slug": "calfeutrage",
+    "name": "Calfeutrage",
+    "category": "Enveloppe du bâtiment",
+    "summary": "Repères pour préparer un projet de calfeutrage au Québec et comparer des professionnels qualifiés.",
+    "partnerUrl": "https://soumissionrenovation.ca/fr/formulaire/service/calfeutrage?utm_campaign=jb",
+    "synonyms": [
+      "scellant fenêtres",
+      "joints extérieurs"
+    ],
+    "legacyDomains": [
+      "expertcalfeutrage.ca"
+    ],
+    "sections": [],
+    "sources": []
+  },
+  {
+    "slug": "ceramique",
+    "name": "Céramique",
+    "category": "Finition intérieure",
+    "summary": "Repères pour préparer un projet de céramique au Québec et comparer des professionnels qualifiés.",
+    "partnerUrl": "https://soumissionrenovation.ca/fr/formulaire/service/carreleur?slug=accueil&utm_campaign=jb#p-0",
+    "synonyms": [
+      "carrelage",
+      "pose de tuile"
+    ],
+    "legacyDomains": [
+      "prix-ceramique.ca"
+    ],
+    "sections": [],
+    "sources": []
+  },
+  {
+    "slug": "chauffage",
+    "name": "Chauffage",
+    "category": "Confort et énergie",
+    "summary": "Repères pour préparer un projet de chauffage au Québec et comparer des professionnels qualifiés.",
+    "partnerUrl": "https://soumissionrenovation.ca/fr/formulaire/service/climatisation?slug=accueil&utm_campaign=jb#p-0",
+    "synonyms": [
+      "système de chauffage",
+      "chauffage résidentiel"
+    ],
+    "legacyDomains": [
+      "experts-chauffage.ca"
+    ],
+    "sections": [],
+    "sources": []
+  },
+  {
+    "slug": "cloture",
+    "name": "Clôture",
+    "category": "Aménagement",
+    "summary": "Repères pour préparer un projet de clôture au Québec et comparer des professionnels qualifiés.",
+    "partnerUrl": "https://soumissionrenovation.ca/fr/formulaire/service/cloture?slug=accueil&utm_campaign=jb#p-0",
+    "synonyms": [
+      "installation de clôture",
+      "clôture de terrain"
+    ],
+    "legacyDomains": [
+      "soumission-cloture.ca"
+    ],
+    "sections": [],
+    "sources": []
+  },
+  {
+    "slug": "cuisine",
+    "name": "Cuisine",
+    "category": "Rénovation intérieure",
+    "summary": "Repères pour préparer une rénovation de cuisine au Québec et comparer des professionnels qualifiés.",
+    "partnerUrl": "https://soumissionrenovation.ca/fr/formulaire/service/renovation-cuisine-avec-electricite-pl?slug=accueil&utm_campaign=jb#p-0",
+    "synonyms": [
+      "rénovation cuisine",
+      "armoires de cuisine"
+    ],
+    "legacyDomains": [
+      "prix-cuisine.ca"
+    ],
+    "sections": [],
+    "sources": []
+  },
+  {
+    "slug": "decontamination",
+    "name": "Décontamination",
+    "category": "Santé du bâtiment",
+    "summary": "Repères pour préparer une décontamination au Québec et comparer des professionnels qualifiés.",
+    "partnerUrl": "https://soumissionrenovation.ca/fr/formulaire/service/decontamination?slug=accueil&utm_campaign=jb#p-0",
+    "synonyms": [
+      "décontamination moisissure",
+      "assainissement bâtiment"
+    ],
+    "legacyDomains": [
+      "experts-decontamination.ca"
+    ],
+    "sections": [],
+    "sources": []
+  },
+  {
+    "slug": "drain-francais",
+    "name": "Drain français",
+    "category": "Structure et drainage",
+    "summary": "Repères pour préparer des travaux de drain français au Québec et comparer des professionnels qualifiés.",
+    "partnerUrl": "https://soumissionrenovation.ca/fr/formulaire/service/drain-francais?landing&steps&utm_campaign=jb",
+    "synonyms": [
+      "drain de fondation",
+      "drainage extérieur"
+    ],
+    "legacyDomains": [
+      "prix-drain.ca"
+    ],
+    "sections": [],
+    "sources": []
+  },
+  {
+    "slug": "electricite",
+    "name": "Électricité",
+    "category": "Systèmes résidentiels",
+    "summary": "Repères pour préparer des travaux d’électricité au Québec et comparer des professionnels qualifiés.",
+    "partnerUrl": "https://soumissionrenovation.ca/fr/formulaire/service/electricien?slug=accueil&utm_campaign=jb#p-0",
+    "synonyms": [
+      "électricien",
+      "travaux électriques"
+    ],
+    "legacyDomains": [
+      "prix-electricien.ca"
+    ],
+    "sections": [],
+    "sources": []
+  },
+  {
+    "slug": "emondage",
+    "name": "Émondage",
+    "category": "Aménagement",
+    "summary": "Repères pour préparer un projet d’émondage au Québec et comparer des professionnels qualifiés.",
+    "partnerUrl": "https://soumissionrenovation.ca/fr/formulaire/service/arbres-et-haies?utm_campaign=jb",
+    "synonyms": [
+      "taille d’arbres",
+      "élagage"
+    ],
+    "legacyDomains": [
+      "prix-emondage.ca"
+    ],
+    "sections": [],
+    "sources": []
+  },
+  {
+    "slug": "excavation",
+    "name": "Excavation",
+    "category": "Structure et drainage",
+    "summary": "Repères pour préparer un projet d’excavation au Québec et comparer des professionnels qualifiés.",
+    "partnerUrl": "https://soumissionrenovation.ca/fr/formulaire/service/amenagement-paysager-excavation?utm_campaign=jb",
+    "synonyms": [
+      "travaux d’excavation",
+      "excavatrice résidentielle"
+    ],
+    "legacyDomains": [
+      "experts-excavation.ca"
+    ],
+    "sections": [],
+    "sources": []
+  },
+  {
+    "slug": "extermination",
+    "name": "Extermination",
+    "category": "Santé du bâtiment",
+    "summary": "Repères pour préparer une extermination au Québec et comparer des professionnels qualifiés.",
+    "partnerUrl": "https://soumissionrenovation.ca/fr/formulaire/service/extermination?landing&steps&utm_campaign=jb",
+    "synonyms": [
+      "exterminateur",
+      "gestion parasitaire"
+    ],
+    "legacyDomains": [
+      "prixextermination.ca"
+    ],
+    "sections": [],
+    "sources": []
   },
   {
     "slug": "fondations",
     "name": "Fondations",
     "category": "Structure et drainage",
-    "summary": "Information locale pour reconnaître les problèmes de fondations et organiser les travaux requis.",
+    "summary": "Repères pour préparer des travaux de fondations au Québec et comparer des professionnels qualifiés.",
     "partnerUrl": "https://soumissionrenovation.ca/fr/formulaire/service/fondation-complete?slug=accueil#p-0",
-    "sections": [
-      { "heading": "Observer les signaux", "body": "Des fissures qui évoluent, une porte qui frotte ou des traces d'humidité au sous-sol peuvent justifier une évaluation professionnelle de la structure et du drainage." },
-      { "heading": "Définir la cause", "body": "La gestion de l'eau autour du bâtiment, le nivellement du terrain et l'état des drains influencent souvent la solution proposée; un diagnostic clair évite les interventions inutiles." },
-      { "heading": "Choisir une intervention", "body": "Une soumission complète devrait présenter les travaux de préparation, les correctifs recommandés, les matériaux prévus et les conditions de garantie avant le début du chantier." }
+    "synonyms": [
+      "réparation de fondation",
+      "fissure de fondation",
+      "fissures de fondation"
     ],
-    "sources": [
-      { "label": "Québec.ca — Isolation et étanchéité des fondations", "url": "https://www.quebec.ca/habitation-territoire/chauffage-consommation-energie/conseils-consommation-energie-maison/isolation-etancheite-ventilation/isolation" }
-    ]
+    "legacyDomains": [
+      "reparation-fondation.ca"
+    ],
+    "sections": [],
+    "sources": []
+  },
+  {
+    "slug": "fosse-septique",
+    "name": "Fosse septique",
+    "category": "Systèmes résidentiels",
+    "summary": "Repères pour préparer un projet de fosse septique au Québec et comparer des professionnels qualifiés.",
+    "partnerUrl": "https://soumissionrenovation.ca/fr/formulaire/service/fosse-septique?utm_campaign=jb",
+    "synonyms": [
+      "installation septique",
+      "système septique"
+    ],
+    "legacyDomains": [
+      "experts-fosseseptique.ca"
+    ],
+    "sections": [],
+    "sources": []
+  },
+  {
+    "slug": "foyer",
+    "name": "Foyer",
+    "category": "Confort et énergie",
+    "summary": "Repères pour préparer un projet de foyer au Québec et comparer des professionnels qualifiés.",
+    "partnerUrl": "https://soumissionrenovation.ca/fr/formulaire/service/foyer-et-poele?slug=accueil&utm_campaign=jb#p-0",
+    "synonyms": [
+      "foyer au bois",
+      "poêle à bois"
+    ],
+    "legacyDomains": [
+      "prix-foyer.ca"
+    ],
+    "sections": [],
+    "sources": []
+  },
+  {
+    "slug": "gouttieres",
+    "name": "Gouttières",
+    "category": "Enveloppe du bâtiment",
+    "summary": "Repères pour préparer un projet de gouttières au Québec et comparer des professionnels qualifiés.",
+    "partnerUrl": "https://soumissionrenovation.ca/fr/formulaire/service/soffitesfasciasgouttieres?slug=accueil&utm_campaign=jb#p-0",
+    "synonyms": [
+      "installation gouttières",
+      "soffites et fascias"
+    ],
+    "legacyDomains": [
+      "prix-gouttieres.ca"
+    ],
+    "sections": [],
+    "sources": []
   },
   {
     "slug": "inspection-batiment",
     "name": "Inspection de bâtiment",
     "category": "Achat et entretien",
-    "summary": "Guide pour préparer une inspection de bâtiment et interpréter les observations d'un rapport.",
+    "summary": "Repères pour préparer une inspection de bâtiment au Québec et comparer des professionnels qualifiés.",
     "partnerUrl": "https://soumissionrenovation.ca/fr/formulaire/service/inspecteur-en-batiment?slug=accueil#p-0",
-    "sections": [
-      { "heading": "Préparer la visite", "body": "Rassemblez les factures de travaux, les documents sur les rénovations et vos questions prioritaires afin que l'inspection couvre les éléments qui comptent pour votre projet." },
-      { "heading": "Lire le rapport", "body": "Le rapport distingue généralement les constats observés, les entretiens recommandés et les situations à faire vérifier; il fournit une base utile pour planifier les prochaines étapes." },
-      { "heading": "Agir avec méthode", "body": "Pour les enjeux importants, demandez l'avis d'un professionnel qualifié et conservez les documents d'évaluation afin de prioriser les interventions selon le risque et votre budget." }
+    "synonyms": [
+      "inspecteur en bâtiment",
+      "inspection préachat"
     ],
-    "sources": [
-      { "label": "RBQ — Faire inspecter une propriété", "url": "https://www.rbq.gouv.qc.ca/vous-etes/citoyen/achat-ou-construction-dune-propriete/faire-inspecter-une-propriete/" },
-      { "label": "OACIQ — L’inspection préachat", "url": "https://www.oaciq.com/fr/grand-public/acheter/guide-acheteur/acheteur-pendant-une-propriete-vous-interesse/acheteur-linspection/" }
-    ]
+    "legacyDomains": [
+      "inspectoquebec.ca"
+    ],
+    "sections": [],
+    "sources": []
+  },
+  {
+    "slug": "isolation",
+    "name": "Isolation",
+    "category": "Confort et énergie",
+    "summary": "Repères pour préparer un projet d’isolation au Québec et comparer des professionnels qualifiés.",
+    "partnerUrl": "https://soumissionrenovation.ca/fr/service/isolation?utm_campaign=jb",
+    "synonyms": [
+      "isolation maison",
+      "isolation thermique"
+    ],
+    "legacyDomains": [
+      "prix-isolation.ca"
+    ],
+    "sections": [],
+    "sources": []
+  },
+  {
+    "slug": "maconnerie",
+    "name": "Maçonnerie",
+    "category": "Enveloppe du bâtiment",
+    "summary": "Repères pour préparer des travaux de maçonnerie au Québec et comparer des professionnels qualifiés.",
+    "partnerUrl": "https://soumissionrenovation.ca/fr/formulaire/service/maconnerie-exterieure?slug=accueil&utm_campaign=jb#p-0",
+    "synonyms": [
+      "maçonnerie extérieure",
+      "réparation de briques"
+    ],
+    "legacyDomains": [
+      "experts-maconnerie.ca"
+    ],
+    "sections": [],
+    "sources": []
+  },
+  {
+    "slug": "nettoyage-conduits",
+    "name": "Nettoyage de conduits",
+    "category": "Confort et énergie",
+    "summary": "Repères pour préparer un nettoyage de conduits au Québec et comparer des professionnels qualifiés.",
+    "partnerUrl": "https://soumissionrenovation.ca/fr/formulaire/service/nettoyage-de-conduit?slug=accueil&utm_campaign=jb#p-0",
+    "synonyms": [
+      "nettoyage de conduits d’air",
+      "entretien ventilation"
+    ],
+    "legacyDomains": [
+      "experts-conduits.ca"
+    ],
+    "sections": [],
+    "sources": []
+  },
+  {
+    "slug": "pavage",
+    "name": "Pavage",
+    "category": "Aménagement",
+    "summary": "Repères pour préparer un projet de pavage au Québec et comparer des professionnels qualifiés.",
+    "partnerUrl": "https://soumissionrenovation.ca/fr/formulaire/service/amenagement-paysager---pavage?landing&steps&utm_campaign=jb",
+    "synonyms": [
+      "pavage asphalte",
+      "entrée en asphalte",
+      "pavé uni"
+    ],
+    "legacyDomains": [
+      "pavage-asphalte.ca",
+      "prix-pave-uni.ca"
+    ],
+    "sections": [],
+    "sources": []
+  },
+  {
+    "slug": "paysagement",
+    "name": "Paysagement",
+    "category": "Aménagement",
+    "summary": "Repères pour préparer un projet de paysagement au Québec et comparer des professionnels qualifiés.",
+    "partnerUrl": "https://soumissionrenovation.ca/fr/formulaire/service/amenagement-paysager-complet?slug=accueil&utm_campaign=jb#p-0",
+    "synonyms": [
+      "aménagement paysager",
+      "paysagiste"
+    ],
+    "legacyDomains": [
+      "experts-paysagement.ca"
+    ],
+    "sections": [],
+    "sources": []
+  },
+  {
+    "slug": "peinture",
+    "name": "Peinture",
+    "category": "Finition intérieure",
+    "summary": "Repères pour préparer un projet de peinture au Québec et comparer des professionnels qualifiés.",
+    "partnerUrl": "https://soumissionrenovation.ca/fr/formulaire/service/peinture-interior?utm_campaign=jb",
+    "synonyms": [
+      "peinture intérieure",
+      "peintre résidentiel"
+    ],
+    "legacyDomains": [
+      "prix-peinture.ca"
+    ],
+    "sections": [],
+    "sources": []
+  },
+  {
+    "slug": "piscine",
+    "name": "Piscine",
+    "category": "Aménagement",
+    "summary": "Repères pour préparer un projet de piscine au Québec et comparer des professionnels qualifiés.",
+    "partnerUrl": "https://soumissionrenovation.ca/fr/formulaire/service/amenagement-paysager-piscine?utm_campaign=jb",
+    "synonyms": [
+      "installation de piscine",
+      "piscine creusée"
+    ],
+    "legacyDomains": [
+      "expertpiscine.ca"
+    ],
+    "sections": [],
+    "sources": []
+  },
+  {
+    "slug": "plancher",
+    "name": "Plancher",
+    "category": "Finition intérieure",
+    "summary": "Repères pour préparer un projet de plancher au Québec et comparer des professionnels qualifiés.",
+    "partnerUrl": "https://soumissionrenovation.ca/fr/formulaire/service/plancher-installation?slug=accueil&utm_campaign=jb#p-0",
+    "synonyms": [
+      "pose de plancher",
+      "revêtement de sol"
+    ],
+    "legacyDomains": [
+      "soumission-plancher.ca"
+    ],
+    "sections": [],
+    "sources": []
+  },
+  {
+    "slug": "plomberie",
+    "name": "Plomberie",
+    "category": "Systèmes résidentiels",
+    "summary": "Repères pour préparer des travaux de plomberie au Québec et comparer des professionnels qualifiés.",
+    "partnerUrl": "https://soumissionrenovation.ca/fr/formulaire/service/plombier?slug=accueil&utm_campaign=jb#p-0",
+    "synonyms": [
+      "plombier",
+      "travaux de plomberie"
+    ],
+    "legacyDomains": [
+      "soumission-plombier.ca"
+    ],
+    "sections": [],
+    "sources": []
+  },
+  {
+    "slug": "porte-garage",
+    "name": "Porte de garage",
+    "category": "Enveloppe du bâtiment",
+    "summary": "Repères pour préparer un projet de porte de garage au Québec et comparer des professionnels qualifiés.",
+    "partnerUrl": "https://soumissionrenovation.ca/fr/formulaire/service/porte-de-garage?slug=accueil&utm_campaign=jb#p-0",
+    "synonyms": [
+      "installation porte de garage",
+      "ouvre-porte de garage"
+    ],
+    "legacyDomains": [
+      "soumission-porte-garage.ca"
+    ],
+    "sections": [],
+    "sources": []
+  },
+  {
+    "slug": "portes-fenetres",
+    "name": "Portes et fenêtres",
+    "category": "Enveloppe du bâtiment",
+    "summary": "Repères pour préparer un projet de portes et fenêtres au Québec et comparer des professionnels qualifiés.",
+    "partnerUrl": "https://soumissionrenovation.ca/fr/formulaire/service/portes-et-fenetres?slug=accueil&utm_campaign=jb#p-0",
+    "synonyms": [
+      "remplacement fenêtres",
+      "installation portes et fenêtres"
+    ],
+    "legacyDomains": [
+      "experts-fenetres.ca"
+    ],
+    "sections": [],
+    "sources": []
+  },
+  {
+    "slug": "revetement-exterieur",
+    "name": "Revêtement extérieur",
+    "category": "Enveloppe du bâtiment",
+    "summary": "Repères pour préparer un projet de revêtement extérieur au Québec et comparer des professionnels qualifiés.",
+    "partnerUrl": "https://soumissionrenovation.ca/fr/formulaire/service/revetement-exterieur?landing&steps&utm_campaign=jb",
+    "synonyms": [
+      "parement extérieur",
+      "revêtement de façade"
+    ],
+    "legacyDomains": [
+      "prix-revetement.ca"
+    ],
+    "sections": [],
+    "sources": []
+  },
+  {
+    "slug": "salle-de-bain",
+    "name": "Salle de bain",
+    "category": "Rénovation intérieure",
+    "summary": "Repères pour préparer une rénovation de salle de bain au Québec et comparer des professionnels qualifiés.",
+    "partnerUrl": "https://soumissionrenovation.ca/fr/formulaire/service/salle-de-bain?slug=accueil&utm_campaign=jb#p-0",
+    "synonyms": [
+      "rénovation salle de bain",
+      "rénovation douche",
+      "douche"
+    ],
+    "legacyDomains": [
+      "soumission-salledebain.ca",
+      "soumission-douche.ca"
+    ],
+    "sections": [],
+    "sources": []
+  },
+  {
+    "slug": "sous-sol",
+    "name": "Sous-sol",
+    "category": "Rénovation intérieure",
+    "summary": "Repères pour préparer une rénovation de sous-sol au Québec et comparer des professionnels qualifiés.",
+    "partnerUrl": "https://soumissionrenovation.ca/fr/formulaire/service/renovation-soussol-avec-electricite-p?slug=accueil&utm_campaign=jb#p-0",
+    "synonyms": [
+      "finition de sous-sol",
+      "rénovation sous-sol"
+    ],
+    "legacyDomains": [
+      "prix-soussol.ca"
+    ],
+    "sections": [],
+    "sources": []
+  },
+  {
+    "slug": "terrasse",
+    "name": "Terrasse",
+    "category": "Aménagement",
+    "summary": "Repères pour préparer un projet de terrasse au Québec et comparer des professionnels qualifiés.",
+    "partnerUrl": "https://soumissionrenovation.ca/fr/formulaire/service/patio?slug=accueil&utm_campaign=jb#p-0",
+    "synonyms": [
+      "patio",
+      "construction de terrasse"
+    ],
+    "legacyDomains": [
+      "prix-terrasse.ca"
+    ],
+    "sections": [],
+    "sources": []
+  },
+  {
+    "slug": "thermopompe",
+    "name": "Thermopompe",
+    "category": "Confort et énergie",
+    "summary": "Repères pour préparer un projet de thermopompe au Québec et comparer des professionnels qualifiés.",
+    "partnerUrl": "https://soumissionrenovation.ca/fr/formulaire/service/climatisation?landing&steps",
+    "synonyms": [
+      "climatisation",
+      "climatiseur",
+      "pompe à chaleur",
+      "thermopompe murale"
+    ],
+    "legacyDomains": [
+      "climatisation-thermopompe.ca",
+      "installation-thermopompe.ca"
+    ],
+    "sections": [],
+    "sources": []
+  },
+  {
+    "slug": "toiture",
+    "name": "Toiture",
+    "category": "Habitation",
+    "summary": "Repères pour préparer un projet de toiture au Québec et comparer des professionnels qualifiés.",
+    "partnerUrl": "https://soumissionrenovation.ca/fr/formulaire/service/toiture-nonmetallique-exbardeaux?landing&steps",
+    "synonyms": [
+      "toit",
+      "toit plat",
+      "toiture plate",
+      "bardeaux",
+      "couvreur"
+    ],
+    "legacyDomains": [
+      "soumission-toiture.ca",
+      "prix-couvreur.ca",
+      "experts-toiture-plate.ca"
+    ],
+    "sections": [],
+    "sources": []
   }
 ]

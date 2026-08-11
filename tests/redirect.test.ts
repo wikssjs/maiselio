@@ -36,6 +36,7 @@ describe('GET /soumission/[service]', () => {
 
       expect(response.status).toBe(302);
       expect(response.headers.get('Location')).toBe(buildPartnerUrl(service).toString());
+      expect(new URL(response.headers.get('Location')!).hostname).toBe('soumissionrenovation.ca');
     }
   });
 
