@@ -389,7 +389,8 @@
       "fissures de fondation"
     ],
     "legacyDomains": [
-      "reparation-fondation.ca"
+      "reparation-fondation.ca",
+      "prix-fissure.ca"
     ],
     "sections": [
       {
@@ -624,7 +625,8 @@
     "legacyDomains": [
       "pavage-asphalte.ca",
       "pavage-commercial.ca",
-      "prix-pave-uni.ca"
+      "prix-pave-uni.ca",
+      "prixpavage.ca"
     ],
     "sections": [
       {
@@ -653,7 +655,8 @@
       "paysagiste"
     ],
     "legacyDomains": [
-      "experts-paysagement.ca"
+      "experts-paysagement.ca",
+      "prix-paysagement.ca"
     ],
     "sections": [
       {
@@ -827,7 +830,8 @@
       "installation portes et fenêtres"
     ],
     "legacyDomains": [
-      "experts-fenetres.ca"
+      "experts-fenetres.ca",
+      "soumission-fenetres.ca"
     ],
     "sections": [
       {
@@ -979,7 +983,8 @@
       "climatisation-thermopompe.ca",
       "installation-thermopompe.ca",
       "thermopompe-reparation.ca",
-      "thermopompe-aerothermique.ca"
+      "thermopompe-aerothermique.ca",
+      "prix-thermopompe.ca"
     ],
     "sections": [
       {
@@ -1014,7 +1019,8 @@
       "soumission-toiture.ca",
       "prix-couvreur.ca",
       "experts-toiture-plate.ca",
-      "remplacement-bardeau.ca"
+      "remplacement-bardeau.ca",
+      "prix-toiture.ca"
     ],
     "sections": [
       {

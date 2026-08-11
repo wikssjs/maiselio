@@ -1,0 +1,111 @@
+{
+  "generatedAt": "2026-08-10T14:30:00.000Z",
+  "startDate": "2025-08-11",
+  "endDate": "2026-08-10",
+  "requestedDays": 365,
+  "partialDataWarning": "Offline fixture: this sample is intentionally limited.",
+  "fixtureOnly": true,
+  "sites": [
+    {
+      "domain": "prix-couvreur.ca",
+      "propertyUrl": "sc-domain:prix-couvreur.ca",
+      "group": "qc",
+      "fixtureLabel": "eligible roofing signals",
+      "rows": [
+        {
+          "query": "couvreur Montréal",
+          "page": "https://prix-couvreur.ca/services/montreal",
+          "clicks": 2,
+          "impressions": 40,
+          "ctr": 0.05,
+          "position": 4,
+          "country": "can"
+        },
+        {
+          "query": "couvreur Québec",
+          "page": "https://prix-couvreur.ca/services",
+          "clicks": 0,
+          "impressions": 25,
+          "ctr": 0,
+          "position": 10
+        },
+        {
+          "query": "couvreur Laval",
+          "page": "https://prix-couvreur.ca/services",
+          "clicks": 0,
+          "impressions": 24,
+          "ctr": 0,
+          "position": 8
+        },
+        {
+          "query": "couvreur Lavaltrie",
+          "page": "https://prix-couvreur.ca/services",
+          "clicks": 5,
+          "impressions": 50,
+          "ctr": 0.1,
+          "position": 3
+        }
+      ]
+    },
+    {
+      "domain": "soumission-plombier.ca",
+      "propertyUrl": "sc-domain:soumission-plombier.ca",
+      "group": "qc",
+      "rows": [
+        {
+          "query": "plombier urgence",
+          "page": "https://soumission-plombier.ca/villes/laval",
+          "clicks": 1,
+          "impressions": 10,
+          "ctr": 0.1,
+          "position": 3
+        }
+      ]
+    },
+    {
+      "domain": "prix-deneigement.ca",
+      "propertyUrl": "sc-domain:prix-deneigement.ca",
+      "group": "excluded",
+      "rows": [
+        {
+          "query": "déneigement Montréal",
+          "page": "https://prix-deneigement.ca/montreal",
+          "clicks": 10,
+          "impressions": 100,
+          "ctr": 0.1,
+          "position": 2
+        }
+      ]
+    },
+    {
+      "domain": "comparateur-demenageurs.ca",
+      "propertyUrl": "sc-domain:comparateur-demenageurs.ca",
+      "group": "excluded",
+      "rows": [
+        {
+          "query": "déménagement Laval",
+          "page": "https://comparateur-demenageurs.ca/laval",
+          "clicks": 8,
+          "impressions": 80,
+          "ctr": 0.1,
+          "position": 2
+        }
+      ]
+    },
+    {
+      "domain": "super-toiture.ca",
+      "propertyUrl": "sc-domain:super-toiture.ca",
+      "group": "unknown",
+      "rows": [
+        {
+          "query": "toiture Gatineau",
+          "page": "https://super-toiture.ca/gatineau",
+          "clicks": 12,
+          "impressions": 120,
+          "ctr": 0.1,
+          "position": 1
+        }
+      ]
+    }
+  ]
+}

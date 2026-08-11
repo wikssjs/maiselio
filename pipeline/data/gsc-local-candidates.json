@@ -1,0 +1,137 @@
+{
+  "generatedAt": "2026-08-10T14:30:00.000Z",
+  "exportEndDate": "2026-08-10",
+  "status": "review-only",
+  "reviewOnly": true,
+  "approvalRequired": true,
+  "localPagesCreated": false,
+  "eligibility": {
+    "minimumClicks": 1,
+    "minimumImpressions": 25,
+    "operator": "OR"
+  },
+  "candidateCount": 3,
+  "recommendedCount": 3,
+  "candidates": [
+    {
+      "query": "couvreur Montréal",
+      "page": "https://prix-couvreur.ca/services/montreal",
+      "clicks": 2,
+      "impressions": 40,
+      "ctr": 0.05,
+      "position": 4,
+      "domain": "prix-couvreur.ca",
+      "exportEndDate": "2026-08-10",
+      "citySlug": "montreal",
+      "evidence": "both",
+      "id": "toiture--montreal--c8892925dc51",
+      "serviceSlug": "toiture",
+      "rawMetrics": {
+        "clicks": 2,
+        "impressions": 40,
+        "ctr": 0.05,
+        "position": 4
+      },
+      "monthsActive": 3.055441478439425,
+      "baseScore": 262.5,
+      "monthlyScore": 85.91229838709677,
+      "recommended": true,
+      "globalRank": 1,
+      "serviceRank": 1
+    },
+    {
+      "query": "plombier urgence",
+      "page": "https://soumission-plombier.ca/villes/laval",
+      "clicks": 1,
+      "impressions": 10,
+      "ctr": 0.1,
+      "position": 3,
+      "domain": "soumission-plombier.ca",
+      "exportEndDate": "2026-08-10",
+      "citySlug": "laval",
+      "evidence": "page",
+      "id": "plomberie--laval--505a00564167",
+      "serviceSlug": "plomberie",
+      "rawMetrics": {
+        "clicks": 1,
+        "impressions": 10,
+        "ctr": 0.1,
+        "position": 3
+      },
+      "monthsActive": 4.6652977412731005,
+      "baseScore": 103.33333333333333,
+      "monthlyScore": 22.149354460093896,
+      "recommended": true,
+      "globalRank": 2,
+      "serviceRank": 1
+    },
+    {
+      "query": "couvreur Québec",
+      "page": "https://prix-couvreur.ca/services",
+      "clicks": 0,
+      "impressions": 25,
+      "ctr": 0,
+      "position": 10,
+      "domain": "prix-couvreur.ca",
+      "exportEndDate": "2026-08-10",
+      "citySlug": "quebec",
+      "evidence": "query",
+      "id": "toiture--quebec--4cc69358f7d7",
+      "serviceSlug": "toiture",
+      "rawMetrics": {
+        "clicks": 0,
+        "impressions": 25,
+        "ctr": 0,
+        "position": 10
+      },
+      "monthsActive": 3.055441478439425,
+      "baseScore": 2.5,
+      "monthlyScore": 0.8182123655913979,
+      "recommended": true,
+      "globalRank": 3,
+      "serviceRank": 2
+    }
+  ],
+  "byService": [
+    {
+      "serviceSlug": "plomberie",
+      "candidateIds": [
+        "plomberie--laval--505a00564167"
+      ]
+    },
+    {
+      "serviceSlug": "toiture",
+      "candidateIds": [
+        "toiture--montreal--c8892925dc51",
+        "toiture--quebec--4cc69358f7d7"
+      ]
+    }
+  ],
+  "globallyRankedCandidateIds": [
+    "toiture--montreal--c8892925dc51",
+    "plomberie--laval--505a00564167",
+    "toiture--quebec--4cc69358f7d7"
+  ],
+  "unmappedEligibleDomains": [
+    {
+      "domain": "comparateur-demenageurs.ca",
+      "rowCount": 1
+    },
+    {
+      "domain": "prix-deneigement.ca",
+      "rowCount": 1
+    },
+    {
+      "domain": "super-toiture.ca",
+      "rowCount": 1
+    }
+  ],
+  "source": {
+    "startDate": "2025-08-11",
+    "endDate": "2026-08-10",
+    "requestedDays": 365,
+    "partialDataWarning": "Offline fixture: this sample is intentionally limited.",
+    "siteCount": 5,
+    "rowCount": 8
+  }
+}
