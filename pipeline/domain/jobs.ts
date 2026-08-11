@@ -35,7 +35,12 @@ export function buildResearchJobs(config: unknown): ResearchJob[] {
   getConfig(config);
 
   return serviceRegistry
-    .map(({ slug }) => ({ id: `service:${slug}`, kind: 'service' as const, slug }))
+    .map(({ slug, researchPolicy }) => ({
+      id: `service:${slug}`,
+      kind: 'service' as const,
+      slug,
+      ...(researchPolicy === undefined ? {} : { researchPolicy }),
+    }))
     .map((job) => researchJobSchema.parse(job));
 }
 

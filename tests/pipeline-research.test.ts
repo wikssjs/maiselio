@@ -6,6 +6,9 @@ import { PerplexityClient } from '../pipeline/clients/perplexity';
 import { ManifestStore } from '../pipeline/domain/manifest';
 import { dossierSchema, type Dossier, type ResearchJob } from '../pipeline/domain/schema';
 import { buildResearchPrompt, RESEARCH_SYSTEM_PROMPT } from '../pipeline/prompts/research';
+import { buildResearchJobs } from '../pipeline/domain/jobs';
+import config from '../pipeline/config/generation.json';
+import { expectedResearchPolicies } from './fixtures/research-policies';
 import { runResearch, runResearchCli, type ResearchRoots } from '../pipeline/scripts/research';
 
 const temporaryDirectories: string[] = [];
@@ -568,6 +571,43 @@ describe('research prompts', () => {
     expect(prompt).toMatch(/programme d['’]aide.*admissibilité résidentielle.*travaux admissibles.*statut.*date.*directement.*source/is);
     expect(prompt).toMatch(/valeur de revente.*rendement.*source primaire.*service canonique/is);
     expect(prompt).toMatch(/règles différentes.*arrondissement.*statement.*scope.*arrondissement exact.*jamais.*Montréal/is);
+  });
+
+  it.each(Object.entries(expectedResearchPolicies))(
+    'renders the exact validated research policy without leaking another service policy for service:%s',
+    (slug, expectedPolicy) => {
+      const job = buildResearchJobs(config).find((candidate) => candidate.slug === slug)!;
+      const prompt = buildResearchPrompt(job);
+
+      expect(job.researchPolicy).toEqual(expectedPolicy);
+      expect(prompt).toContain('Politique de recherche propre à ce service');
+      expect(prompt).toMatch(/politique.*prime.*synonymes.*consigne générale/is);
+      for (const topic of expectedPolicy.allowedTopics) expect(prompt).toContain(topic);
+      for (const topic of expectedPolicy.excludedTopics) expect(prompt).toContain(topic);
+      expect(prompt).toContain(expectedPolicy.municipalScopePolicy);
+      expect(prompt).toContain(expectedPolicy.aidPolicy);
+      expect(prompt).toContain(expectedPolicy.currentCodePolicy);
+
+      for (const [otherSlug, otherPolicy] of Object.entries(expectedResearchPolicies)) {
+        if (otherSlug === slug) continue;
+        expect(prompt).not.toContain(otherPolicy.municipalScopePolicy);
+        expect(prompt).not.toContain(otherPolicy.aidPolicy);
+        expect(prompt).not.toContain(otherPolicy.currentCodePolicy);
+      }
+    },
+  );
+
+  it('does not add a job-specific policy block to unaffected service prompts', () => {
+    const job = buildResearchJobs(config).find(({ slug }) => slug === 'agrandissement')!;
+    const prompt = buildResearchPrompt(job);
+
+    expect(job).not.toHaveProperty('researchPolicy');
+    expect(prompt).not.toContain('Politique de recherche propre à ce service');
+    for (const policy of Object.values(expectedResearchPolicies)) {
+      expect(prompt).not.toContain(policy.municipalScopePolicy);
+      expect(prompt).not.toContain(policy.aidPolicy);
+      expect(prompt).not.toContain(policy.currentCodePolicy);
+    }
   });
 
 });

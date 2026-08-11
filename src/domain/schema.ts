@@ -1,5 +1,9 @@
 import { z } from 'zod';
-import { generatedPageSchema, type GeneratedPage } from '../../pipeline/domain/schema';
+import {
+  generatedPageSchema,
+  researchPolicySchema,
+  type GeneratedPage,
+} from '../../pipeline/domain/schema';
 
 const slugSchema = z.string().regex(/^[a-z0-9-]+$/);
 const httpsUrlSchema = z.url().refine((value) => new URL(value).protocol === 'https:', {
@@ -35,6 +39,7 @@ export const serviceSchema = z
     partnerUrl: httpsUrlSchema,
     synonyms: z.array(z.string().min(2)).min(1),
     legacyDomains: z.array(z.string().regex(/^[a-z0-9.-]+\.[a-z]{2,}$/)).min(1),
+    researchPolicy: researchPolicySchema.optional(),
     sections: z.array(sectionSchema).min(3),
     sources: z.array(sourceSchema).default([]),
   })

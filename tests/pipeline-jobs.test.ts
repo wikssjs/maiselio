@@ -2,12 +2,18 @@ import { describe, expect, it } from 'vitest';
 import { execFileSync } from 'node:child_process';
 import { buildResearchJobs, buildWritingJobs } from '../pipeline/domain/jobs';
 import config from '../pipeline/config/generation.json';
-import { calculateGeneratedPageWordCount, generatedPageSchema } from '../pipeline/domain/schema';
+import {
+  calculateGeneratedPageWordCount,
+  generatedPageSchema,
+  researchJobSchema,
+} from '../pipeline/domain/schema';
 import localPages from '../src/content/local-pages.json';
 import territories from '../pipeline/config/territories.json';
 import { territoriesConfigSchema } from '../pipeline/domain/territories';
 import { getMunicipalProfile } from '../pipeline/domain/municipal-data';
 import { getServices } from '../src/domain/content';
+import { serviceSchema } from '../src/domain/schema';
+import { expectedResearchPolicies } from './fixtures/research-policies';
 
 describe('pilot jobs', () => {
   it('loads pipeline jobs under Node and tsx without Vite transforms', () => {
@@ -85,6 +91,36 @@ describe('pilot jobs', () => {
     expect(new Set(jobs.map((job) => job.id)).size).toBe(35);
     expect(jobs.map((job) => job.slug)).toEqual(getServices().map((service) => service.slug));
     expect(jobs.every(({ kind }) => kind === 'service')).toBe(true);
+  });
+
+  it('propagates validated research policies to only the six rejected service jobs', () => {
+    const jobs = buildResearchJobs(config);
+    const jobsWithPolicy = jobs.filter((job) => job.researchPolicy !== undefined);
+
+    expect(jobsWithPolicy.map(({ slug }) => slug)).toEqual(Object.keys(expectedResearchPolicies));
+    for (const [slug, policy] of Object.entries(expectedResearchPolicies)) {
+      expect(jobs.find((job) => job.slug === slug)?.researchPolicy).toEqual(policy);
+      expect(getServices().find((service) => service.slug === slug)?.researchPolicy).toEqual(policy);
+    }
+    expect(jobs.filter((job) => job.researchPolicy === undefined)).toHaveLength(29);
+    expect(jobs.find((job) => job.slug === 'agrandissement')).not.toHaveProperty('researchPolicy');
+    expect(jobs.find((job) => job.slug === 'toiture')).not.toHaveProperty('researchPolicy');
+  });
+
+  it('strictly validates complete research policies at registry and job boundaries', () => {
+    const service = getServices().find(({ slug }) => slug === 'beton')!;
+    const job = buildResearchJobs(config).find(({ slug }) => slug === 'beton')!;
+    const { currentCodePolicy: _serviceCurrentCodePolicy, ...partialServicePolicy } = service.researchPolicy!;
+    const { currentCodePolicy: _jobCurrentCodePolicy, ...partialJobPolicy } = job.researchPolicy!;
+
+    expect(() => serviceSchema.parse({ ...service, researchPolicy: partialServicePolicy })).toThrow();
+    expect(() => researchJobSchema.parse({ ...job, researchPolicy: partialJobPolicy })).toThrow();
+    expect(() =>
+      researchJobSchema.parse({
+        ...job,
+        researchPolicy: { ...job.researchPolicy, unexpectedPolicyRule: 'not allowed' },
+      }),
+    ).toThrow();
   });
 
   it('keeps every region, city, and local writing job while adding all catalogue services', () => {

@@ -194,11 +194,22 @@ export const generationConfigSchema = z
   })
   .strict();
 
+export const researchPolicySchema = z
+  .object({
+    allowedTopics: z.array(z.string().min(10)).min(1),
+    excludedTopics: z.array(z.string().min(10)).min(1),
+    municipalScopePolicy: z.string().min(20),
+    aidPolicy: z.string().min(20),
+    currentCodePolicy: z.string().min(20),
+  })
+  .strict();
+
 export const researchJobSchema = z
   .object({
     id: z.string().min(2),
     kind: z.enum(['service', 'region', 'city']),
     slug: slugSchema,
+    researchPolicy: researchPolicySchema.optional(),
   })
   .strict();
 
@@ -250,6 +261,7 @@ export type GeneratedPageInput = z.input<typeof generatedPageSchema>;
 export type GeneratedPage = z.output<typeof generatedPageSchema>;
 export type Manifest = z.infer<typeof manifestSchema>;
 export type GenerationConfig = z.infer<typeof generationConfigSchema>;
+export type ResearchPolicy = z.infer<typeof researchPolicySchema>;
 export type ResearchJob = z.infer<typeof researchJobSchema>;
 export type WritingJob = z.infer<typeof writingJobSchema>;
 export type WritingContext = {

@@ -53,9 +53,22 @@ Règles de preuve :
 - Pour publishedAt, copie la date exacte visible de publication ou de mise à jour; sinon utilise null. N'invente jamais une date de référence.
 - Produis des faits atomiques : ne mêle jamais une donnée sourcée à une recommandation ou une inférence.`;
 
+  const policy = job.researchPolicy;
+  const policyBlock = policy
+    ? `Politique de recherche propre à ce service (obligatoire) :
+- Cette politique prime sur les synonymes du registre et sur toute consigne générale qui entrerait en conflit avec elle.
+- Sujets permis : ${policy.allowedTopics.map((topic) => `« ${topic} »`).join('; ')}.
+- Sujets exclus : ${policy.excludedTopics.map((topic) => `« ${topic} »`).join('; ')}.
+- Portée municipale : ${policy.municipalScopePolicy}
+- Aides et programmes : ${policy.aidPolicy}
+- Codes en vigueur : ${policy.currentCodePolicy}`
+    : '';
+
   const assignment = `Rôle : produire un dossier de service réutilisable sur « ${serviceMetadata.name} » (${serviceMetadata.category}). Utilise les synonymes uniquement pour trouver les sources pertinentes, sans les traiter comme des services distincts. Recherche la réglementation applicable, les prix et facteurs de coût, les effets du climat, les matériaux pertinents, les programmes d'aides et les conseils pratiques pour les propriétaires.
 Identité canonique du service (contexte seulement; ne pas ajouter ces champs au JSON) : ${JSON.stringify(serviceMetadata)}`;
 
   const metadata = JSON.stringify({ id: job.id, kind: job.kind, slug: job.slug });
-  return `${common}\n${assignment}\nMetadata à recopier exactement dans le JSON : ${metadata}`;
+  return [common, policyBlock, assignment, `Metadata à recopier exactement dans le JSON : ${metadata}`]
+    .filter(Boolean)
+    .join('\n');
 }
