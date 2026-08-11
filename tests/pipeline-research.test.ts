@@ -563,6 +563,11 @@ describe('research prompts', () => {
     expect(prompt).toMatch(/exclus.*sources.*France.*internationales.*contexte.*Québec/is);
     expect(prompt).toMatch(/proposition.*projet de loi.*règle proposée.*obligation en vigueur/is);
     expect(prompt).toMatch(/chaque fait.*directement utile.*propriétaire résidentiel.*Québec.*service canonique/is);
+    expect(prompt).toMatch(/marqueur.*citation visible.*\[1\].*\[2\].*\[n\].*statement/is);
+    expect(prompt).toMatch(/fait.*strictement.*service canonique courant.*autre service résidentiel.*synonymes.*autre service.*catégorie générique/is);
+    expect(prompt).toMatch(/programme d['’]aide.*admissibilité résidentielle.*travaux admissibles.*statut.*date.*directement.*source/is);
+    expect(prompt).toMatch(/valeur de revente.*rendement.*source primaire.*service canonique/is);
+    expect(prompt).toMatch(/règles différentes.*arrondissement.*statement.*scope.*arrondissement exact.*jamais.*Montréal/is);
   });
 
 });

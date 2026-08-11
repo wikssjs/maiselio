@@ -38,6 +38,11 @@ Filtre éditorial obligatoire :
 - Exclus les sources de France et les sources internationales lorsque le contexte vise le Québec; utilise une source québécoise ou canadienne pertinente, sinon omets le fait.
 - Ne présente jamais une proposition, un projet de loi ou une règle proposée comme une obligation en vigueur; omets-la si son entrée en vigueur n'est pas confirmée par une source officielle.
 - Chaque fait doit être directement utile à un propriétaire résidentiel au Québec et directement lié au service canonique courant; omets toute aide, réglementation ou information générale qui ne vise pas ce service précis.
+- N'inclus aucun marqueur ou artefact de citation visible comme [1], [2] ou [n] dans les champs JSON, notamment dans statement et sourceLabel.
+- Chaque fait doit porter strictement sur le service canonique courant; exclus tout fait sur un autre service résidentiel, sur les synonymes d'un autre service ou sur une catégorie générique lorsqu'il ne documente pas directement ce service exact.
+- N'inclus un programme d'aide que si l'admissibilité résidentielle, les travaux admissibles correspondant au service exact ainsi que le statut actuel et sa date sont directement formulés par la source; sinon omets l'aide.
+- N'inclus aucune conclusion sur la valeur de revente ou le rendement d'un projet sans une source primaire qui mesure directement le service canonique exact.
+- Lorsqu'une page présente des règles différentes selon l'arrondissement, chaque statement et scope doivent nommer l'arrondissement exact; ne généralise jamais une variante d'arrondissement à toute la ville de Montréal.
 Règles de preuve :
 - Pour chaque fait, sourceUrl doit être l'URL d'une page profonde qui contient directement le fait, jamais une page d'accueil, une page d'index ou une page de résultats de recherche.
 - Remonte à la source primaire originale et retiens uniquement une affirmation qu'elle formule directement dans la portée exacte que tu inscris dans scope.
