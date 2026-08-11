@@ -32,8 +32,13 @@ import BrandLogo from './BrandLogo.astro';
   }
 
   .brand {
+    min-width: 2.75rem;
+    min-height: 2.75rem;
     display: inline-flex;
+    align-items: center;
+    justify-content: center;
     flex: none;
+    color: var(--ink);
     text-decoration: none;
   }
 
@@ -83,6 +88,13 @@ import BrandLogo from './BrandLogo.astro';
   .brand:hover,
   .header-nav__link:focus-visible {
     color: var(--blue);
+  }
+
+  .brand:focus-visible {
+    color: var(--blue);
+    outline: 3px solid var(--blue);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 3px var(--white);
   }
 
   .header-nav__cta:focus-visible {

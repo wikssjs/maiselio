@@ -33,4 +33,20 @@ describe('brand shell', () => {
 
     expect(header).not.toContain('mailto:');
   });
+
+  it('lets the home link control its logo color and gives it an explicit focus treatment', () => {
+    const logo = source('../src/components/BrandLogo.astro');
+    const header = source('../src/components/SiteHeader.astro');
+
+    expect(logo).not.toContain('color: var(--ink)');
+    expect(header).toContain('.brand:hover');
+    expect(header).toContain('.brand:focus-visible');
+  });
+
+  it('keeps the compact home link at a 44 px minimum touch target', () => {
+    const header = source('../src/components/SiteHeader.astro');
+
+    expect(header).toContain('min-width: 2.75rem');
+    expect(header).toContain('min-height: 2.75rem');
+  });
 });
