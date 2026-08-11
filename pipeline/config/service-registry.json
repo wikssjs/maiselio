@@ -56,24 +56,10 @@
           "allowedClaims": [
             "Ajouter une entrée pour véhicules ou modifier la surface d’un espace existant nécessite un permis.",
             "Une unité de stationnement résidentielle doit mesurer au moins 2,5 m sur 5,5 m.",
-            "À Ahuntsic-Cartierville, un nouvel aménagement ou un remplacement doit être en pavé ou en béton avec un indice de réflectance solaire d’au moins 29; l’asphalte y est interdit dans ce cas."
+            "À Ahuntsic-Cartierville, le béton d’un nouvel aménagement ou d’un remplacement doit avoir un indice de réflectance solaire d’au moins 29."
           ],
           "limits": [
             "Ne pas généraliser la règle IRS 29 ni l’interdiction de l’asphalte aux autres arrondissements; la page demande de sélectionner l’arrondissement et de vérifier auprès du comptoir des permis."
-          ]
-        },
-        {
-          "url": "https://montreal.ca/demarches/obtenir-un-permis-pour-amenager-une-entree-charretiere",
-          "label": "Ville de Montréal — aménager une entrée charretière",
-          "scope": "Ville de Montréal, avec normes, tarifs et procédures propres à chaque arrondissement",
-          "publishedAt": "2026-06-11",
-          "allowedClaims": [
-            "Une entrée charretière est créée par l’abaissement du trottoir ou supprimée par sa reconstruction.",
-            "Avant de modifier l’entrée, il faut demander le permis associé au projet de stationnement, garage, passage ou quai de chargement.",
-            "La Ville effectue les travaux d’abaissement ou de reconstruction de trottoir de mai à octobre."
-          ],
-          "limits": [
-            "Les montants au mètre carré pour béton, caniveau, trottoir ou bordure sont propres à l’arrondissement affiché; ne pas en faire un prix résidentiel québécois ni un tarif montréalais uniforme."
           ]
         },
         {
@@ -83,7 +69,7 @@
           "publishedAt": null,
           "allowedClaims": [
             "Un certificat d’autorisation est requis pour aménager ou agrandir l’aire de stationnement.",
-            "Le béton, le pavé de béton ou de pierre et l’interbloc font partie des recouvrements autorisés.",
+            "Le béton et le pavé de béton font partie des recouvrements autorisés.",
             "Il est interdit au propriétaire de modifier une bordure de rue ou un trottoir pour accéder au stationnement; ces travaux doivent être faits par la Ville ou son représentant autorisé."
           ],
           "limits": [
@@ -96,7 +82,7 @@
           "scope": "Ville de Québec; habitation en rangée de 1 logement",
           "publishedAt": null,
           "allowedClaims": [
-            "Le béton, le pavé de béton ou de pierre et l’interbloc sont des recouvrements autorisés.",
+            "Le béton et le pavé de béton sont des recouvrements autorisés.",
             "Une case de stationnement doit mesurer au moins 2,6 m sur 5,5 m.",
             "Le recouvrement, la bordure ou la clôture doit être terminé dans les 18 mois suivant le début de l’occupation."
           ],

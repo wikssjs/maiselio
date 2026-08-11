@@ -107,9 +107,9 @@ describe('pilot jobs', () => {
     expect(jobs.find((job) => job.slug === 'toiture')).not.toHaveProperty('researchPolicy');
   });
 
-  it('loads the exact 39 approved source entries without duplicates inside a service allowlist', () => {
+  it('loads the exact 38 reviewed source entries without duplicates inside a service allowlist', () => {
     const jobs = buildResearchJobs(config);
-    const expectedCounts = { beton: 6, electricite: 8, excavation: 6, maconnerie: 7, 'revetement-exterieur': 6, terrasse: 6 };
+    const expectedCounts = { beton: 5, electricite: 8, excavation: 6, maconnerie: 7, 'revetement-exterieur': 6, terrasse: 6 };
     let total = 0;
 
     for (const [slug, expectedUrls] of Object.entries(expectedApprovedSourceUrls)) {
@@ -130,7 +130,7 @@ describe('pilot jobs', () => {
       total += sources.length;
     }
 
-    expect(total).toBe(39);
+    expect(total).toBe(38);
   });
 
   it('allows concrete paving claims without reopening asphalt and non-concrete paving drift', () => {
@@ -141,6 +141,26 @@ describe('pilot jobs', () => {
     expect(claims).toMatch(/pavé de béton|pavé ou en béton/i);
     expect(exclusions).toMatch(/asphaltage.*scellant d’asphalte.*pavage non-béton/is);
     expect(exclusions).not.toMatch(/(?:^|, )pavage et détails génériques/i);
+  });
+
+  it('keeps every concrete source on-topic and every concrete claim outside excluded subjects', () => {
+    const sources = buildResearchJobs(config).find(({ slug }) => slug === 'beton')!.researchPolicy!.approvedSources;
+    const excludedOverlapPatterns = [
+      /\bpatios?\b|\bterrasses?\b|\bbalcons?\b|contours? de piscine|escaliers? extérieurs?/i,
+      /\basphalte\b|\basphaltage\b|scellant d’asphalte|\binterbloc\b|\bpierre\b|pavé ou/i,
+      /\bfondations?\b|\bisolation\b|bris thermiques?|\bsous-sols?\b|\bpyrite\b/i,
+    ];
+    const overlappingClaims = sources.flatMap(({ allowedClaims }) =>
+      allowedClaims.filter((claim) => excludedOverlapPatterns.some((pattern) => pattern.test(claim))),
+    );
+    const sourcesWithoutConcreteClaim = sources
+      .filter(({ allowedClaims }) => !allowedClaims.some((claim) => /béton|silice cristalline/i.test(claim)))
+      .map(({ url }) => url);
+
+    expect({ overlappingClaims, sourcesWithoutConcreteClaim }).toEqual({
+      overlappingClaims: [],
+      sourcesWithoutConcreteClaim: [],
+    });
   });
 
   it('keeps the RBQ masonry print date out of publishedAt', () => {

@@ -107,7 +107,6 @@ export const expectedResearchPolicies = {
 export const expectedApprovedSourceUrls = {
   beton: [
     'https://montreal.ca/demarches/obtenir-un-permis-pour-amenager-ou-modifier-un-espace-de-stationnement',
-    'https://montreal.ca/demarches/obtenir-un-permis-pour-amenager-une-entree-charretiere',
     'https://www.ville.quebec.qc.ca/docs/reglementation/63_RCI_stationnement_isole.pdf',
     'https://www.ville.quebec.qc.ca/docs/reglementation/68_stationnement_maison_rangee.pdf',
     'https://www.gatineau.ca/portail/default.aspx?c=fr-CA&p=guichet_municipal%2Freglements_municipaux%2Fagrandissement_allee_stationnement',
