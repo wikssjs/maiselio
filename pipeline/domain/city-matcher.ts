@@ -49,8 +49,8 @@ function containsAlias(text: string, alias: string): boolean {
   return ` ${text} `.includes(` ${alias} `);
 }
 
-function queryWithoutProvincialQuebecPhrases(query: string): string {
-  return ` ${query} `
+function withoutProvincialQuebecPhrases(text: string): string {
+  return ` ${text} `
     .replace(/\b(?:partout\s+)?au\s+quebec\b/g, ' ')
     .replace(/\bdans\s+(?:la\s+)?province\s+de\s+quebec\b/g, ' ')
     .replace(/\bprovince\s+de\s+quebec\b/g, ' ')
@@ -73,8 +73,8 @@ export function matchCities(
     }
   }
 
-  const queryText = queryWithoutProvincialQuebecPhrases(normalizeText(query));
-  const pageText = normalizeText(pagePath(page));
+  const queryText = withoutProvincialQuebecPhrases(normalizeText(query));
+  const pageText = withoutProvincialQuebecPhrases(normalizeText(pagePath(page)));
   const evidenceBySlug = new Map<string, { query: boolean; page: boolean }>();
 
   for (const [alias, slugs] of aliases) {

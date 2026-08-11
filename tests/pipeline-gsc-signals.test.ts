@@ -137,6 +137,13 @@ describe('canonical city matching', () => {
     expect(matchCities('entrepreneur', 'https://montreal-example.ca/services', municipalProfiles)).toEqual([]);
     expect(matchCities('entrepreneur', 'https://montreal-example.ca/%ZZ', municipalProfiles)).toEqual([]);
   });
+
+  it('distinguishes a provincial Québec path from the Ville de Québec alias', () => {
+    expect(matchCities('entrepreneur', 'https://example.ca/services-partout-au-quebec', municipalProfiles)).toEqual([]);
+    expect(matchCities('entrepreneur', 'https://example.ca/ville-de-quebec', municipalProfiles)).toEqual([
+      { citySlug: 'quebec', evidence: 'page' },
+    ]);
+  });
 });
 
 function signal(overrides: Partial<LocalSignalRow> = {}): LocalSignalRow {
