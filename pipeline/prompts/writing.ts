@@ -16,6 +16,13 @@ Règles absolues :
 - La provenance des données municipales va uniquement dans dataProvenance, en texte, sans URL inventée.
 - N’ajoute pas de champ wordCount : ce total est calculé par le pipeline.`;
 
+const targetWordRanges = {
+  service: { min: 1650, max: 1870 },
+  region: { min: 1050, max: 1150 },
+  city: { min: 1050, max: 1150 },
+  local: { min: 1100, max: 1200 },
+} satisfies Record<WritingJob['kind'], { min: number; max: number }>;
+
 const generatedPageProperties = {
     id: { type: 'string' },
     kind: { type: 'string', enum: ['service', 'region', 'city', 'local'] },
@@ -93,8 +100,7 @@ export function buildWritingPrompt(
   job: WritingJob,
   context: WritingContext,
 ): string {
-  const targetWordMin = Math.ceil((job.wordRange.min * 110) / 100);
-  const targetWordMax = Math.floor((job.wordRange.max * 85) / 100);
+  const targetWordRange = targetWordRanges[job.kind];
   const authorizedInput = {
     job,
     ...(context.municipalProfile ? { municipalProfile: context.municipalProfile } : {}),
@@ -111,6 +117,6 @@ export function buildWritingPrompt(
   return `Rédige la page correspondant exactement à ce travail :
 ${JSON.stringify(authorizedInput, null, 2)}
 
-Cible impérative : ${targetWordMin} à ${targetWordMax} mots au total. Ce total doit rester dans cette cible et compte l’introduction, les titres et corps des sections, ainsi que toutes les questions et réponses de FAQ. Plage absolue de validation : ${job.wordRange.min} à ${job.wordRange.max} mots. Ne dépasse jamais ${job.wordRange.max} mots. Les champs id, kind, service et territory doivent reprendre exactement le travail ci-dessus.
+Cible impérative : ${targetWordRange.min} à ${targetWordRange.max} mots au total. Ce total doit rester dans cette cible et compte l’introduction, les titres et corps des sections, ainsi que toutes les questions et réponses de FAQ. Plage absolue de validation : ${job.wordRange.min} à ${job.wordRange.max} mots. Ne dépasse jamais ${job.wordRange.max} mots. Les champs id, kind, service et territory doivent reprendre exactement le travail ci-dessus.
 ${pageKindInstructions}`;
 }

@@ -3,6 +3,7 @@ dist/
 .astro/
 .wrangler/
 .worktrees/
+.generated-content-test-workspaces/
 .superpowers/
 .env
 .env.*

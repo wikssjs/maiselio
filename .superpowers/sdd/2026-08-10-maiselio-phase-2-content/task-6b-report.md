@@ -277,3 +277,39 @@ exit 0
 ```
 
 No API call or generated-file edit was performed.
+
+## Second Luna calibration — explicit per-kind targets
+
+The next paid calibration passed the service page, but returned 879 words for region against the 900 minimum and 1,777 words for local against the 1,600 maximum. The generic percentage formula was therefore replaced by the user-approved explicit targets, while every hard validation range remains unchanged.
+
+RED evidence covered only the three recalibrated kinds; service and the hard-range characterization remained green:
+
+```text
+npm.cmd test -- tests/pipeline-writing.test.ts tests/pipeline-jobs.test.ts
+Test Files  1 failed, 1 passed
+Tests       3 failed, 65 passed
+```
+
+The exhaustive prompt table now uses service 1,650–1,870, region 1,050–1,150, city 1,050–1,150 and local 1,100–1,200 words. The prompt still states the original hard bounds of service 1,500–2,200, region/city 900–1,300 and local 1,100–1,600, and the central validator was not modified.
+
+The untracked `.generated-content-test-workspaces/` residue was traced to an earlier Vitest process interrupted while its child Astro build was running. The helper already removes its isolated root in `finally` during normal completion, but no in-process cleanup can run after forced process termination. `.gitignore` now covers this test-only parent directory; `git check-ignore` verified the existing residue is matched. No residue was deleted.
+
+Final evidence:
+
+```text
+npm.cmd test -- tests/pipeline-writing.test.ts tests/pipeline-jobs.test.ts
+Test Files  2 passed (2)
+Tests       68 passed (68)
+
+npm.cmd test
+Test Files  16 passed (16)
+Tests       220 passed (220)
+
+npx.cmd tsc --noEmit
+exit 0
+
+git check-ignore -v .generated-content-test-workspaces/site-gzqs5x/astro.config.mjs
+.gitignore:6:.generated-content-test-workspaces/
+```
+
+No API call or generated-file edit was performed.
