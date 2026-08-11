@@ -130,6 +130,16 @@ describe('service search ranking', () => {
     ]);
     expect(searchServices(services, 'projet', 3)).toHaveLength(3);
   });
+
+  it('caps an explicit result limit above the public maximum at eight', () => {
+    const services = Array.from({ length: 12 }, (_, index) =>
+      service(`service-${String(index).padStart(2, '0')}`, `Guide ${String(index).padStart(2, '0')}`, {
+        synonyms: ['projet résidentiel'],
+      }),
+    );
+
+    expect(searchServices(services, 'projet', 20)).toHaveLength(8);
+  });
 });
 
 describe('public service search index', () => {

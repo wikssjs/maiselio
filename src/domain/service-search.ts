@@ -65,7 +65,7 @@ export function searchServices<T extends SearchableService>(
   limit = 8,
 ): T[] {
   const normalizedQuery = normalizeSearchText(query);
-  const safeLimit = Number.isFinite(limit) ? Math.max(0, Math.floor(limit)) : 0;
+  const safeLimit = Number.isFinite(limit) ? Math.min(8, Math.max(0, Math.floor(limit))) : 0;
   if (normalizedQuery.length < 2 || safeLimit === 0) return [];
 
   return services
