@@ -1,12 +1,50 @@
+---
+import BrandLogo from './BrandLogo.astro';
+---
+
 <footer class="site-footer">
   <div class="site-container footer-inner">
-    <p>© {new Date().getFullYear()} Maiselio</p>
-    <nav aria-label="Informations légales">
-      <a href="/a-propos/">À propos</a>
-      <a href="/confidentialite/">Confidentialité</a>
-      <a href="/conditions/">Conditions</a>
-      <a href="mailto:bonjour@maiselio.ca">Nous joindre</a>
-    </nav>
+    <div class="footer-grid">
+      <section class="footer-brand" aria-label="Maiselio">
+        <a class="footer-brand__link" href="/" aria-label="Maiselio, accueil">
+          <BrandLogo inverse />
+        </a>
+        <p>Guides résidentiels du Québec pour mieux préparer, comparer et décider.</p>
+      </section>
+
+      <nav class="footer-nav" aria-label="Services">
+        <h2>Services</h2>
+        <ul>
+          <li><a href="/services/toiture/">Toiture</a></li>
+          <li><a href="/services/thermopompe/">Thermopompe</a></li>
+          <li><a href="/services/fondations/">Fondations</a></li>
+          <li><a href="/services/inspection-batiment/">Inspection de bâtiment</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-nav" aria-label="Explorer">
+        <h2>Explorer</h2>
+        <ul>
+          <li><a href="/services/">Services</a></li>
+          <li><a href="/regions/">Régions</a></li>
+          <li><a href="/a-propos/">À propos</a></li>
+          <li><a href="mailto:bonjour@maiselio.ca">Nous joindre</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-nav" aria-label="Informations">
+        <h2>Informations</h2>
+        <ul>
+          <li><a href="/confidentialite/">Confidentialité</a></li>
+          <li><a href="/conditions/">Conditions</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© {new Date().getFullYear()} Maiselio</p>
+      <p>Guides résidentiels du Québec</p>
+    </div>
   </div>
 </footer>
 
@@ -18,27 +56,113 @@
   }
 
   .footer-inner {
-    min-height: 5rem;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem 1rem;
-    padding-block: 1rem;
-    font-size: 0.9375rem;
+    padding-block: clamp(2.75rem, 6vw, 4.5rem) 1.25rem;
   }
 
-  p {
+  .footer-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) repeat(3, minmax(0, 1fr));
+    gap: clamp(2rem, 5vw, 4rem);
+  }
+
+  .footer-brand p,
+  .footer-bottom {
+    color: rgb(255 255 255 / 72%);
+  }
+
+  .footer-brand p {
+    max-width: 29rem;
+    margin: 1rem 0 0;
+    font-size: 0.9375rem;
+    line-height: 1.65;
+  }
+
+  .footer-brand__link {
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    display: inline-flex;
+    align-items: center;
+    color: var(--white);
+    text-decoration: none;
+  }
+
+  .footer-nav h2 {
+    margin: 0;
+    color: var(--white);
+    font-size: 0.8125rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  ul {
+    display: grid;
+    gap: 0.125rem;
+    margin: 0.75rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .footer-nav a {
+    min-height: 2.75rem;
+    display: inline-flex;
+    align-items: center;
+    color: rgb(255 255 255 / 78%);
+    font-size: 0.9375rem;
+    line-height: 1.35;
+    text-decoration: none;
+    text-decoration-color: transparent;
+    text-underline-offset: 0.24em;
+    transition: color 160ms ease, text-decoration-color 160ms ease;
+  }
+
+  .footer-brand__link:hover,
+  .footer-nav a:hover {
+    color: var(--white);
+  }
+
+  .footer-nav a:hover {
+    text-decoration: underline;
+    text-decoration-color: currentColor;
+  }
+
+  .footer-brand__link:focus-visible,
+  .footer-nav a:focus-visible {
+    outline-color: var(--white);
+    box-shadow: 0 0 0 3px var(--ink);
+  }
+
+  .footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    margin-top: clamp(2.5rem, 6vw, 4.5rem);
+    padding-top: 1.25rem;
+    border-top: 1px solid rgb(255 255 255 / 18%);
+    font-size: 0.8125rem;
+    line-height: 1.5;
+  }
+
+  .footer-bottom p {
     margin: 0;
   }
 
-  nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem 1rem;
+  @media (max-width: 42rem) {
+    .footer-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2rem;
+    }
+
+    .footer-bottom {
+      display: grid;
+      justify-content: start;
+    }
   }
 
-  a {
-    color: var(--white);
+  @media (prefers-reduced-motion: reduce) {
+    .footer-nav a {
+      transition: none;
+    }
   }
 </style>

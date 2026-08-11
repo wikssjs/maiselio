@@ -49,4 +49,30 @@ describe('brand shell', () => {
     expect(header).toContain('min-width: 2.75rem');
     expect(header).toContain('min-height: 2.75rem');
   });
+
+  it('uses the inverse brand mark and keeps its Quebec residential guide promise in the footer', () => {
+    const footer = source('../src/components/SiteFooter.astro');
+
+    expect(footer).toContain("import BrandLogo from './BrandLogo.astro'");
+    expect(footer).toContain('<BrandLogo inverse');
+    expect(footer).toContain('Guides r\u00e9sidentiels du Qu\u00e9bec');
+  });
+
+  it('keeps the four service destinations in the footer', () => {
+    const footer = source('../src/components/SiteFooter.astro');
+
+    expect(footer).toContain('/services/toiture/');
+    expect(footer).toContain('/services/thermopompe/');
+    expect(footer).toContain('/services/fondations/');
+    expect(footer).toContain('/services/inspection-batiment/');
+  });
+
+  it('keeps the trusted information and contact destinations in the footer', () => {
+    const footer = source('../src/components/SiteFooter.astro');
+
+    expect(footer).toContain('/a-propos/');
+    expect(footer).toContain('/confidentialite/');
+    expect(footer).toContain('/conditions/');
+    expect(footer).toContain('mailto:bonjour@maiselio.ca');
+  });
 });
