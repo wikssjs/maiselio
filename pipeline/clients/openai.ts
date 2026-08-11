@@ -11,7 +11,7 @@ import { formatGeneratedPageValidationError, validateGeneratedPage } from '../do
 import { buildWritingPrompt, generatedPageJsonSchemaFor, WRITING_SYSTEM_PROMPT } from '../prompts/writing';
 
 const DEFAULT_ENDPOINT = 'https://api.openai.com/v1/responses';
-const DEFAULT_MODEL = 'gpt-5-mini';
+const DEFAULT_MODEL = 'gpt-5.6-luna';
 const DEFAULT_TIMEOUT_MS = 120_000;
 
 const responseSchema = z.looseObject({

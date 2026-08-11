@@ -375,16 +375,16 @@ describe('generated page validation', () => {
 });
 
 describe('OpenAI Responses writer', () => {
-  it('uses structured JSON output and validates the configured model response', async () => {
+  it('uses Luna by default with structured JSON output', async () => {
     const fetchImpl = vi.fn().mockResolvedValue(openAIResponse(makePage(serviceJob)));
-    const writer = new OpenAIWriter({ apiKey: 'test-key', model: 'gpt-5-mini', fetchImpl });
+    const writer = new OpenAIWriter({ apiKey: 'test-key', fetchImpl });
 
     const page = await writer.write(serviceJob, { dossiers: [makeDossier('service', 'toiture')] });
 
     expect(page.wordCount).toBeGreaterThanOrEqual(serviceJob.wordRange.min);
     const request = fetchImpl.mock.calls[0]?.[1] as RequestInit;
     const body = JSON.parse(String(request.body));
-    expect(body.model).toBe('gpt-5-mini');
+    expect(body.model).toBe('gpt-5.6-luna');
     expect(body.text.format.type).toBe('json_schema');
     expect(body.text.format.strict).toBe(true);
     expect(body.text.format.schema.properties.sources.items.additionalProperties).toBe(false);
@@ -754,6 +754,42 @@ describe('writing runner', () => {
 });
 
 describe('writing CLI', () => {
+  it('sends Luna when OPENAI_MODEL is absent', async () => {
+    const roots = await createRoots();
+    await writeDossier(roots, makeDossier('service', 'toiture'));
+    const fetchImpl = vi.fn().mockResolvedValue(openAIResponse(makePage(serviceJob)));
+
+    const exitCode = await runWritingCli({
+      env: { OPENAI_API_KEY: 'test-key' },
+      jobs: [serviceJob],
+      roots,
+      logger: { error: vi.fn(), info: vi.fn() },
+      clientFactory: (options) => new OpenAIWriter({ ...options, fetchImpl }),
+    });
+
+    expect(exitCode).toBe(0);
+    const request = fetchImpl.mock.calls[0]?.[1] as RequestInit;
+    expect(JSON.parse(String(request.body)).model).toBe('gpt-5.6-luna');
+  });
+
+  it('preserves an explicit OPENAI_MODEL override in the request', async () => {
+    const roots = await createRoots();
+    await writeDossier(roots, makeDossier('service', 'toiture'));
+    const fetchImpl = vi.fn().mockResolvedValue(openAIResponse(makePage(serviceJob)));
+
+    const exitCode = await runWritingCli({
+      env: { OPENAI_API_KEY: 'test-key', OPENAI_MODEL: 'custom-openai-model' },
+      jobs: [serviceJob],
+      roots,
+      logger: { error: vi.fn(), info: vi.fn() },
+      clientFactory: (options) => new OpenAIWriter({ ...options, fetchImpl }),
+    });
+
+    expect(exitCode).toBe(0);
+    const request = fetchImpl.mock.calls[0]?.[1] as RequestInit;
+    expect(JSON.parse(String(request.body)).model).toBe('custom-openai-model');
+  });
+
   it('supports targeted force and rejects unknown IDs before creating a client', async () => {
     const roots = await createRoots();
     const logger = { error: vi.fn(), info: vi.fn() };

@@ -12,7 +12,7 @@
 
 - Pilot scope is exactly 4 services, 5 regions, 6 cities and 16 service × territory pages.
 - Produce exactly 4 reusable Perplexity service dossiers and 31 distinct GPT documents from 11 versioned CSV profiles.
-- Perplexity concurrency defaults to 8; GPT concurrency defaults to 300; both are configurable.
+- Perplexity concurrency defaults to 8; GPT concurrency defaults to 300; both are configurable. OpenAI writing defaults to `gpt-5.6-luna`, with `OPENAI_MODEL` taking precedence when set.
 - No API request may occur during `astro check`, `astro build` or page rendering.
 - API keys come only from `PERPLEXITY_API_KEY` and `OPENAI_API_KEY`; they are never written to Git, JSON output or logs.
 - A missing fact must be omitted or phrased generally, never invented.
@@ -118,7 +118,7 @@ export const manifestEntrySchema = z.object({
 
 Define `GeneratedPage` with `id`, `kind`, `service`, nullable `territory`, `title`, `description`, `intro`, at least four `{ heading, body }` sections, at least three FAQ entries and at least two sources. Add `wordCount` as a computed validation input, not model-authored prose.
 
-Set `generation.json` to `perplexityConcurrency: 8`, `openaiConcurrency: 300`, model names read from environment overrides with non-secret config defaults, and exact word ranges from the spec. Put only the approved slugs into the two inventory JSON files.
+Set `generation.json` to `perplexityConcurrency: 8`, `openaiConcurrency: 300`, `gpt-5.6-luna` as the OpenAI default, model names read from environment overrides with non-secret config defaults, and exact word ranges from the spec. Put only the approved slugs into the two inventory JSON files.
 
 - [ ] **Step 4: Ignore transient pipeline state**
 

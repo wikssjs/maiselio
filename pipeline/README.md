@@ -34,10 +34,12 @@ Les modeles sont facultatifs :
 ```powershell
 $env:PERPLEXITY_MODEL = "sonar-deep-research"
 $env:PERPLEXITY_TIMEOUT_MS = "600000"
-$env:OPENAI_MODEL = "gpt-5-mini"
+$env:OPENAI_MODEL = "gpt-5.6-luna"
 ```
 
 `sonar-deep-research` est le modele Perplexity par defaut pour tous les dossiers factuels. Il coute plus cher qu'un modele Sonar standard et une recherche peut durer plusieurs minutes; le timeout par defaut est donc de 10 minutes. `PERPLEXITY_TIMEOUT_MS` doit etre un entier positif. La concurrence Perplexity reste configurable et vaut 8 workers par defaut.
+
+`gpt-5.6-luna` est le modele OpenAI par defaut pour toutes les redactions. `OPENAI_MODEL` permet de le remplacer explicitement sans modifier la configuration versionnee.
 
 ## Validation hors ligne
 

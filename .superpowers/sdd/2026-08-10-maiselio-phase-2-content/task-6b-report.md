@@ -211,3 +211,36 @@ exit 0
 ```
 
 No API call or generated-file edit was performed.
+
+## Post-gate model-default correction — GPT-5.6 Luna
+
+The approved OpenAI default is exactly `gpt-5.6-luna`. Both independent default paths had retained the obsolete `gpt-5-mini` value: the generation configuration used by the writing CLI and the fallback inside `OpenAIWriter` itself.
+
+Two request-level RED failures proved both regressions without making a network call:
+
+```text
+npm.cmd test -- tests/pipeline-writing.test.ts
+Test Files  1 failed (1)
+Tests       2 failed, 53 passed
+Received    gpt-5-mini
+Expected    gpt-5.6-luna
+```
+
+The tests now exercise the real CLI and writer through an injected network-boundary `fetch`: an absent `OPENAI_MODEL` sends `gpt-5.6-luna`, while an explicit override is preserved verbatim in the Responses API request. `pipeline/config/generation.json` and the client's internal fallback now agree. The pipeline README, active design and active implementation plan state the exact Luna default and environment precedence. A repository search found no stale Mini default outside historical reports and review diffs, which intentionally remain unchanged.
+
+Final evidence:
+
+```text
+npm.cmd test -- tests/pipeline-writing.test.ts tests/pipeline-all.test.ts
+Test Files  2 passed (2)
+Tests       59 passed (59)
+
+npm.cmd test
+Test Files  16 passed (16)
+Tests       215 passed (215)
+
+npx.cmd tsc --noEmit
+exit 0
+```
+
+No API call or generated-file edit was performed.

@@ -62,6 +62,8 @@ GPT ne doit pas compléter une donnée manquante par supposition. Il reste gén�
 
 La rédaction peut utiliser jusqu'à 300 workers GPT, avec une limite de concurrence configurable pour éviter de changer le code. Les sorties déjà terminées sont ignorées lors d'une relance.
 
+Toutes les rédactions utilisent `gpt-5.6-luna` par défaut. La variable `OPENAI_MODEL` conserve la priorité lorsqu'un autre modèle est explicitement requis.
+
 ## Longueur et structure des pages
 
 ### Service provincial
