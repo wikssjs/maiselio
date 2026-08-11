@@ -36,23 +36,7 @@
       "scope": "Québec (province)"
     },
     {
-      "statement": "SoumissionRenovation précise qu’au Québec en 2026, un critère courant pour qu’un appartement au sous-sol soit conforme est une hauteur sous plafond libre d’environ 1,95 m, inspirée du Code national du bâtiment et des règlements municipaux.",
-      "sourceLabel": "Appartement au sous-sol : exigences légales au Québec en 2026",
-      "sourceUrl": "https://soumissionrenovation.ca/fr/blogue/appartement-au-sous-sol-exigences-legales-au-quebec-en-2026",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Québec (province)"
-    },
-    {
       "statement": "Le même article de SoumissionRenovation indique qu’au Québec, chaque chambre à coucher située au sous-sol doit posséder au moins une fenêtre d’évacuation offrant une ouverture libre minimale d’environ 0,35 m², avec aucune dimension inférieure à 380 mm.",
-      "sourceLabel": "Appartement au sous-sol : exigences légales au Québec en 2026",
-      "sourceUrl": "https://soumissionrenovation.ca/fr/blogue/appartement-au-sous-sol-exigences-legales-au-quebec-en-2026",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Québec (province)"
-    },
-    {
-      "statement": "SoumissionRenovation rappelle qu’avant de commencer des travaux pour transformer un sous-sol en appartement au Québec, il faut obtenir un permis de transformation auprès de la ville (par exemple Montréal, Québec ou Gatineau).",
       "sourceLabel": "Appartement au sous-sol : exigences légales au Québec en 2026",
       "sourceUrl": "https://soumissionrenovation.ca/fr/blogue/appartement-au-sous-sol-exigences-legales-au-quebec-en-2026",
       "publishedAt": null,
@@ -124,14 +108,6 @@
       "scope": "Ville de Laval"
     },
     {
-      "statement": "La Ville de Québec précise qu’un délai d’environ 30 jours est à prévoir pour recevoir une première réponse à une demande de permis résidentiel, délai qui s’applique notamment aux projets d’aménagement de pièces au sous-sol.",
-      "sourceLabel": "Permis résidentiel - Ville de Québec",
-      "sourceUrl": "https://www.ville.quebec.qc.ca/permis",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Ville de Québec"
-    },
-    {
       "statement": "La CMMTQ rappelle que les pluies torrentielles peuvent causer un refoulement des égouts dans les sous-sols et que le meilleur moyen de protéger un bâtiment contre ces dégâts est d’installer un ou des clapets antiretour sur le réseau d’évacuation.",
       "sourceLabel": "Comment prévenir le refoulement des eaux usées?",
       "sourceUrl": "https://www.cmmtq.org/conseils-pratiques1/comment-prevenir-le-refoulement-des-eaux-usees--",
@@ -143,46 +119,6 @@
       "statement": "Selon la CMMTQ, l’installation de clapets antiretour au Québec doit obligatoirement être confiée à un entrepreneur en plomberie membre de la Corporation des maîtres mécaniciens en tuyauterie du Québec.",
       "sourceLabel": "Comment prévenir le refoulement des eaux usées?",
       "sourceUrl": "https://www.cmmtq.org/conseils-pratiques1/comment-prevenir-le-refoulement-des-eaux-usees--",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Québec (province)"
-    },
-    {
-      "statement": "Le programme Rénoclimat du gouvernement du Québec précise que les travaux d’isolation des murs de fondation doivent viser au moins 20 % de la superficie totale des murs de fondation pour donner droit à une aide financière.",
-      "sourceLabel": "Aide financière Rénoclimat pour améliorer l'isolation d'une habitation",
-      "sourceUrl": "https://www.quebec.ca/habitation-territoire/chauffage-consommation-energie/aide-financiere-renovation-ecoenergetique/renoclimat/aide-financiere/subvention-isolation",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Québec (province)"
-    },
-    {
-      "statement": "Le même tableau Rénoclimat indique que pour des fondations avec sous-sol, l’isolation des murs extérieurs du sous-sol peut donner droit à une aide financière variant de 250 $ à 2 500 $ selon l’ampleur de l’amélioration de la valeur isolante.",
-      "sourceLabel": "Aide financière Rénoclimat pour améliorer l'isolation d'une habitation",
-      "sourceUrl": "https://www.quebec.ca/habitation-territoire/chauffage-consommation-energie/aide-financiere-renovation-ecoenergetique/renoclimat/aide-financiere/subvention-isolation",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Québec (province)"
-    },
-    {
-      "statement": "Ecohabitation explique qu’un ventilateur récupérateur de chaleur (VRC) possède deux réseaux de conduits, l’un qui extrait l’air vicié vers l’extérieur et l’autre qui amène l’air neuf de l’extérieur, ces flux se croisant dans un noyau d’échange de chaleur pour préchauffer l’air entrant.",
-      "sourceLabel": "Le Ventilateur Récupérateur de Chaleur (VRC) - C'est Quoi?",
-      "sourceUrl": "https://www.ecohabitation.com/guides/2573/le-ventilateur-recuperateur-de-chaleur-vrc-une-solution-optimale/",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Québec (province)"
-    },
-    {
-      "statement": "Ecohabitation souligne que le principal avantage du VRC est son potentiel de récupération de chaleur, avec des modèles pouvant récupérer de 50 % à 90 % de la chaleur de l’air évacué, ce qui réduit les coûts de chauffage dans le climat québécois.",
-      "sourceLabel": "Le Ventilateur Récupérateur de Chaleur (VRC) - C'est Quoi?",
-      "sourceUrl": "https://www.ecohabitation.com/guides/2573/le-ventilateur-recuperateur-de-chaleur-vrc-une-solution-optimale/",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Québec (province)"
-    },
-    {
-      "statement": "Le même guide Ecohabitation indique que l’achat et l’installation d’un VRC au Québec peuvent coûter entre 4 000 $ et 9 000 $, selon le nombre de pièces de la résidence et le niveau de performance souhaité.",
-      "sourceLabel": "Le Ventilateur Récupérateur de Chaleur (VRC) - C'est Quoi?",
-      "sourceUrl": "https://www.ecohabitation.com/guides/2573/le-ventilateur-recuperateur-de-chaleur-vrc-une-solution-optimale/",
       "publishedAt": null,
       "consultedAt": "2026-08-11",
       "scope": "Québec (province)"

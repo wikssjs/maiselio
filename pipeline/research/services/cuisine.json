@@ -68,38 +68,6 @@
       "scope": "Général"
     },
     {
-      "statement": "JG Lessard indique que le programme provincial Rénoclimat peut accorder des subventions pouvant atteindre 3 750 $ pour des travaux d’amélioration de l’isolation d’une habitation au Québec.",
-      "sourceLabel": "JG Lessard - Subvention rénovation Québec : Guide complet en 2026",
-      "sourceUrl": "https://www.jglessard.com/blogue/admissibilite-subvention-renovation-maison/",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Québec (province)"
-    },
-    {
-      "statement": "Le même guide JG Lessard précise que dans le cadre du programme Rénoclimat, une aide de 150 $ par ouverture remplacée est offerte pour les portes et fenêtres écoénergétiques.",
-      "sourceLabel": "JG Lessard - Subvention rénovation Québec : Guide complet en 2026",
-      "sourceUrl": "https://www.jglessard.com/blogue/admissibilite-subvention-renovation-maison/",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Québec (province)"
-    },
-    {
-      "statement": "JG Lessard rappelle que le Prêt canadien pour des maisons plus vertes offre toujours en 2026 un financement sans intérêt pouvant atteindre 40 000 $, remboursable sur une période maximale de 10 ans.",
-      "sourceLabel": "JG Lessard - Subvention rénovation Québec : Guide complet en 2026",
-      "sourceUrl": "https://www.jglessard.com/blogue/admissibilite-subvention-renovation-maison/",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Canada"
-    },
-    {
-      "statement": "Selon le même article, le programme LogisVert d’Hydro-Québec accorde une aide de 50 $ par tranche de 1 000 BTU/h pour une thermopompe à air, jusqu’à un maximum de 6 700 $.",
-      "sourceLabel": "JG Lessard - Subvention rénovation Québec : Guide complet en 2026",
-      "sourceUrl": "https://www.jglessard.com/blogue/admissibilite-subvention-renovation-maison/",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Québec (province)"
-    },
-    {
       "statement": "L’Office de la protection du consommateur recommande de vérifier qu’un entrepreneur en rénovation détient une licence valide de la Régie du bâtiment du Québec avant de l’engager.",
       "sourceLabel": "Office de la protection du consommateur - Avant d’engager un entrepreneur en rénovation",
       "sourceUrl": "https://www.opc.gouv.qc.ca/consommateur/bien-service/habitation-renovation/renovation/conseils/entrepreneur",
@@ -164,30 +132,6 @@
       "scope": "Ville de Montréal"
     },
     {
-      "statement": "La Ville de Gatineau indique que les travaux effectués sur un bâtiment existant dont le coût de la main-d’œuvre et des matériaux est inférieur à 26 000 $ avant taxes ne requièrent pas de permis, sous réserve des exceptions mentionnées.",
-      "sourceLabel": "Ville de Gatineau - Ai-je besoin d’un permis de construire ou d’un certificat d’autorisation?",
-      "sourceUrl": "https://www.gatineau.ca/portail/default.aspx?p=guichet_municipal/permis_certificats_autorisation_urbanisme/ai_je_besoin_permis_construire_ou_certificat_autorisation",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Ville de Gatineau"
-    },
-    {
-      "statement": "La même page de la Ville de Gatineau précise qu’un permis est toujours requis, quel que soit le coût, pour des travaux concernant la fondation, la structure ou les murs intérieurs d’un bâtiment.",
-      "sourceLabel": "Ville de Gatineau - Ai-je besoin d’un permis de construire ou d’un certificat d’autorisation?",
-      "sourceUrl": "https://www.gatineau.ca/portail/default.aspx?p=guichet_municipal/permis_certificats_autorisation_urbanisme/ai_je_besoin_permis_construire_ou_certificat_autorisation",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Ville de Gatineau"
-    },
-    {
-      "statement": "La Ville de Gatineau mentionne qu’aucun permis n’est requis pour des travaux d’électricité, de plomberie ou de chauffage et climatisation effectués sur un bâtiment existant, lorsqu’ils ne touchent pas à des éléments assujettis à permis.",
-      "sourceLabel": "Ville de Gatineau - Ai-je besoin d’un permis de construire ou d’un certificat d’autorisation?",
-      "sourceUrl": "https://www.gatineau.ca/portail/default.aspx?p=guichet_municipal/permis_certificats_autorisation_urbanisme/ai_je_besoin_permis_construire_ou_certificat_autorisation",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Ville de Gatineau"
-    },
-    {
       "statement": "Kilowatt Électrik indique que pour les prises de comptoir de cuisine, on ne peut pas avoir plus de deux prises sur le même disjoncteur ou circuit, et qu’un minimum de deux circuits est requis s’il n’y a que deux prises.",
       "sourceLabel": "Kilowatt Électrik - Les prises de comptoir de cuisine",
       "sourceUrl": "https://kilowattelectrik.com/les-prises-de-comptoir-de-cuisine/",
@@ -199,22 +143,6 @@
       "statement": "Kilowatt Électrik précise que dans une cuisine, toute prise située à moins de 1,5 m de l’évier doit être de type DDFT ou GFCI pour protéger contre les risques de choc électrique liés à la proximité de l’eau.",
       "sourceLabel": "Kilowatt Électrik - Les prises de comptoir de cuisine",
       "sourceUrl": "https://kilowattelectrik.com/les-prises-de-comptoir-de-cuisine/",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Québec (province)"
-    },
-    {
-      "statement": "Hydro-Québec recommande de remplacer les ampoules halogènes ou à incandescence par des ampoules à DEL certifiées ENERGY STAR pour réduire la consommation d’électricité liée à l’éclairage.",
-      "sourceLabel": "Hydro-Québec - Conseils d’éclairage pour économiser",
-      "sourceUrl": "https://www.hydroquebec.com/residentiel/mieux-consommer/conseils/eclairage/conseils.html",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Québec (province)"
-    },
-    {
-      "statement": "Hydro-Québec conseille d’installer un nombre adéquat de luminaires pour assurer à la fois l’éclairage général d’une pièce et l’éclairage localisé des zones de travail.",
-      "sourceLabel": "Hydro-Québec - Conseils d’éclairage pour économiser",
-      "sourceUrl": "https://www.hydroquebec.com/residentiel/mieux-consommer/conseils/eclairage/conseils.html",
       "publishedAt": null,
       "consultedAt": "2026-08-11",
       "scope": "Québec (province)"

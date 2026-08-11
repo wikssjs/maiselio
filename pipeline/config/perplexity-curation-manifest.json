@@ -1,0 +1,1599 @@
+{
+  "version": 1,
+  "services": [
+    {
+      "slug": "agrandissement",
+      "sourceSha256": "e21547906cb90edc76005bc3a8e4ff93c6a26c461e84318de189bc1bbc05175b",
+      "approvedFactIds": [
+        1,
+        2,
+        3,
+        4,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "rejected": [
+        {
+          "factId": 0,
+          "reason": "Règle générique de construction/rénovation, sans lien direct à l’agrandissement."
+        },
+        {
+          "factId": 5,
+          "reason": "Délai générique de permis; l’inclusion des agrandissements est ajoutée sans ancrage direct."
+        },
+        {
+          "factId": 6,
+          "reason": "Délai générique; l’exemple d’agrandissement complexe est une inférence."
+        },
+        {
+          "factId": 13,
+          "reason": "Fait de fondations et d’isolation non rattaché à un agrandissement."
+        }
+      ],
+      "approvedSourceCount": 5,
+      "verdict": "PASS"
+    },
+    {
+      "slug": "calfeutrage",
+      "sourceSha256": "05c22a4f4e787499bd67f0e2c8cd970830efefc62ff2965fd56340284fd96768",
+      "approvedFactIds": [
+        0,
+        1,
+        2,
+        4,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28
+      ],
+      "rejected": [
+        {
+          "factId": 3,
+          "reason": "Mesure combinée isolation de toit et calfeutrage; elle inclut un service voisin."
+        },
+        {
+          "factId": 5,
+          "reason": "Admissibilité générale à LogisVert, non spécifique au calfeutrage et sourcée indirectement."
+        },
+        {
+          "factId": 6,
+          "reason": "Prix combiné isolation et calfeutrage, impossible à attribuer au seul service."
+        }
+      ],
+      "approvedSourceCount": 13,
+      "verdict": "PASS"
+    },
+    {
+      "slug": "ceramique",
+      "sourceSha256": "ee299010a7829c67fc48bfbccf2762e826e454e42c3cf4b8a23d1f9d62b21d80",
+      "approvedFactIds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        10,
+        11,
+        12,
+        13,
+        18,
+        19
+      ],
+      "rejected": [
+        {
+          "factId": 7,
+          "reason": "Superlatif subjectif « erreur la plus coûteuse » et attribution institutionnelle indirecte."
+        },
+        {
+          "factId": 8,
+          "reason": "Fait méta décrivant le contenu d’une fiche, sans règle substantielle."
+        },
+        {
+          "factId": 14,
+          "reason": "Critères génériques de plancher de salle de bain, non spécifiques à la céramique."
+        },
+        {
+          "factId": 15,
+          "reason": "Énumération de PVC et de bois; dérive vers des matériaux de plancher voisins."
+        },
+        {
+          "factId": 16,
+          "reason": "Allégation promotionnelle sur une collection commerciale de produits."
+        },
+        {
+          "factId": 17,
+          "reason": "Allégation de catalogue sur des produits et un système de chauffage voisin."
+        }
+      ],
+      "approvedSourceCount": 6,
+      "verdict": "PASS"
+    },
+    {
+      "slug": "chauffage",
+      "sourceSha256": "4351475a3f840f6bfa8420488a0120a2356792202aeb05e0a30ac21232b96729",
+      "approvedFactIds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        11,
+        12,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        30,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51
+      ],
+      "rejected": [
+        {
+          "factId": 10,
+          "reason": "Subvention conditionnée à l’ajout d’une thermopompe, service canonique voisin."
+        },
+        {
+          "factId": 13,
+          "reason": "Prix d’une thermopompe, service canonique voisin."
+        },
+        {
+          "factId": 20,
+          "reason": "Règle de dimensionnement propre aux thermopompes."
+        },
+        {
+          "factId": 21,
+          "reason": "Capacité recommandée d’une thermopompe, service canonique voisin."
+        },
+        {
+          "factId": 22,
+          "reason": "Capacité recommandée d’une thermopompe, service canonique voisin."
+        },
+        {
+          "factId": 23,
+          "reason": "Capacité recommandée d’une thermopompe, service canonique voisin."
+        },
+        {
+          "factId": 24,
+          "reason": "Aide financière propre aux thermopompes."
+        },
+        {
+          "factId": 25,
+          "reason": "Barème financier propre aux thermopompes."
+        },
+        {
+          "factId": 26,
+          "reason": "Bonification financière propre aux thermopompes."
+        },
+        {
+          "factId": 27,
+          "reason": "Délai de demande LogisVert présenté dans un bloc consacré aux thermopompes."
+        },
+        {
+          "factId": 28,
+          "reason": "Subvention et économie attribuées à une thermopompe géothermique."
+        },
+        {
+          "factId": 29,
+          "reason": "Règle générique pour de nombreux appareils énergétiques, non spécifique au chauffage."
+        },
+        {
+          "factId": 31,
+          "reason": "Obligation générique des fabricants et vendeurs, hors prestation de chauffage."
+        },
+        {
+          "factId": 32,
+          "reason": "Valeur d’isolation d’entretoit; service canonique voisin."
+        },
+        {
+          "factId": 33,
+          "reason": "Technique de pose d’isolant; service canonique voisin."
+        },
+        {
+          "factId": 34,
+          "reason": "Valeur d’isolation d’un mur de fondation; service canonique voisin."
+        },
+        {
+          "factId": 35,
+          "reason": "Choix d’isolant de fondation; service canonique voisin."
+        },
+        {
+          "factId": 36,
+          "reason": "Conseil isolation-ventilation sans fait propre au système de chauffage."
+        },
+        {
+          "factId": 37,
+          "reason": "Parcours Rénoclimat générique, sans travail de chauffage identifié."
+        },
+        {
+          "factId": 38,
+          "reason": "Description générique d’une évaluation énergétique, hors service chauffage."
+        },
+        {
+          "factId": 39,
+          "reason": "Liste multiservice Rénoclimat, incluant isolation, étanchéité et ouvertures."
+        },
+        {
+          "factId": 40,
+          "reason": "Résultat générique d’une évaluation Rénoclimat, sans fait de chauffage."
+        },
+        {
+          "factId": 41,
+          "reason": "Programme de conversion vers une thermopompe, service canonique voisin."
+        },
+        {
+          "factId": 42,
+          "reason": "Statut d’un programme consacré à la thermopompe, service voisin."
+        },
+        {
+          "factId": 43,
+          "reason": "Échéance d’un programme consacré à la thermopompe, service voisin."
+        },
+        {
+          "factId": 44,
+          "reason": "Portée territoriale d’un programme consacré à la thermopompe, service voisin."
+        },
+        {
+          "factId": 52,
+          "reason": "Fait méta sur l’accès gratuit à des normes, sans exigence technique substantielle."
+        },
+        {
+          "factId": 53,
+          "reason": "Motion politique historique, non règle actuelle ni fait opérationnel de chauffage."
+        }
+      ],
+      "approvedSourceCount": 7,
+      "verdict": "PASS"
+    },
+    {
+      "slug": "cloture",
+      "sourceSha256": "76bdaff0c17dc8bd423ee53c38637c8c7b85c95e0ab3656b051ba210ab64a2e6",
+      "approvedFactIds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37
+      ],
+      "rejected": [
+        {
+          "factId": 20,
+          "reason": "Certificat de mise aux normes d’une piscine, sans exigence propre à la clôture."
+        },
+        {
+          "factId": 21,
+          "reason": "Liste de pièces pour un permis de piscine, hors service clôture."
+        },
+        {
+          "factId": 22,
+          "reason": "Synthèse de hauteurs généralisée à l’échelle du Québec malgré des règles municipales distinctes."
+        }
+      ],
+      "approvedSourceCount": 11,
+      "verdict": "PASS"
+    },
+    {
+      "slug": "cuisine",
+      "sourceSha256": "516acd1da78942ff8228704496047e503e54fe821f702aa4f5a323425cf103ea",
+      "approvedFactIds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        23,
+        24,
+        27,
+        28
+      ],
+      "rejected": [
+        {
+          "factId": 8,
+          "reason": "Subvention d’isolation sans lien avec des travaux de cuisine."
+        },
+        {
+          "factId": 9,
+          "reason": "Aide aux portes et fenêtres, service canonique voisin."
+        },
+        {
+          "factId": 10,
+          "reason": "Prêt énergétique générique, non rattaché à une cuisine et sans statut officiel direct."
+        },
+        {
+          "factId": 11,
+          "reason": "Subvention de thermopompe sans lien avec le service cuisine."
+        },
+        {
+          "factId": 20,
+          "reason": "Seuil de permis générique pour bâtiment existant, sans rattachement à une cuisine."
+        },
+        {
+          "factId": 21,
+          "reason": "Règle générique sur structure et murs, sans rattachement direct à une cuisine."
+        },
+        {
+          "factId": 22,
+          "reason": "Règle multiservice électricité-plomberie-chauffage, non spécifique à la cuisine."
+        },
+        {
+          "factId": 25,
+          "reason": "Conseil générique de remplacement d’ampoules, sans contexte cuisine."
+        },
+        {
+          "factId": 26,
+          "reason": "Conseil générique d’éclairage de pièce, sans contexte cuisine."
+        }
+      ],
+      "approvedSourceCount": 7,
+      "verdict": "PASS"
+    },
+    {
+      "slug": "drain-francais",
+      "sourceSha256": "d67bf99039bfbd33c92602271084ab69a9c78ab91bae6ffa3c591b07ee61b45f",
+      "approvedFactIds": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34
+      ],
+      "rejected": [
+        {
+          "factId": 0,
+          "reason": "Obligation provinciale depuis 1955 généralisée depuis une source secondaire."
+        },
+        {
+          "factId": 1,
+          "reason": "Affirmation absolue sur toutes les résidences depuis 1955, sans source réglementaire directe."
+        },
+        {
+          "factId": 35,
+          "reason": "Subvention pour pompe de puisard, autre système de gestion de l’eau."
+        },
+        {
+          "factId": 36,
+          "reason": "Conditions d’une subvention pour pompe de puisard, non pour drain français."
+        }
+      ],
+      "approvedSourceCount": 12,
+      "verdict": "PASS"
+    },
+    {
+      "slug": "emondage",
+      "sourceSha256": "a232bd8a4a4071291f99fa6a402947ae416aaa0d2fa49c1954ae1eb0fa712ee8",
+      "approvedFactIds": [
+        0,
+        1,
+        2,
+        6,
+        7,
+        8,
+        9,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "rejected": [
+        {
+          "factId": 3,
+          "reason": "Traitement phytosanitaire contre l’agrile, non travail d’émondage."
+        },
+        {
+          "factId": 4,
+          "reason": "Programme de traitement antiparasitaire, hors émondage et sans URL directe du programme."
+        },
+        {
+          "factId": 5,
+          "reason": "Programme d’abattage et de remplacement d’arbre, service voisin."
+        },
+        {
+          "factId": 10,
+          "reason": "But général d’un règlement d’arbres, sans règle substantielle d’émondage."
+        }
+      ],
+      "approvedSourceCount": 5,
+      "verdict": "PASS"
+    },
+    {
+      "slug": "fosse-septique",
+      "sourceSha256": "555669cc4cd5afb30a6e8fb5468a6432f202105420991e8f400a82695d6ec495",
+      "approvedFactIds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33
+      ],
+      "rejected": [
+        {
+          "factId": 9,
+          "reason": "Crédit d’impôt présenté comme actuel sans période ni statut, depuis une source commerciale."
+        },
+        {
+          "factId": 10,
+          "reason": "Description d’un formulaire sans échéance ni confirmation du statut courant du crédit."
+        },
+        {
+          "factId": 18,
+          "reason": "Fourchette de permis municipaux généralisée à toute la province."
+        },
+        {
+          "factId": 34,
+          "reason": "Allégation promotionnelle sur les produits préassemblés d’un fournisseur."
+        }
+      ],
+      "approvedSourceCount": 11,
+      "verdict": "PASS"
+    },
+    {
+      "slug": "gouttieres",
+      "sourceSha256": "51b4f3277273b1efbcd873662dfeb02b875d6246c7ff91fc8ba559e3515d08d2",
+      "approvedFactIds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        29,
+        30,
+        31,
+        32,
+        33,
+        35,
+        38,
+        39
+      ],
+      "rejected": [
+        {
+          "factId": 12,
+          "reason": "Prix ponctuel d’un produit nommé chez un détaillant; fait de catalogue éphémère."
+        },
+        {
+          "factId": 13,
+          "reason": "Prix ponctuel affiché chez un détaillant; fait de catalogue éphémère."
+        },
+        {
+          "factId": 14,
+          "reason": "Disponibilité ponctuelle chez un détaillant; fait de catalogue éphémère."
+        },
+        {
+          "factId": 15,
+          "reason": "Prix ponctuel d’un produit nommé chez un détaillant; fait de catalogue éphémère."
+        },
+        {
+          "factId": 16,
+          "reason": "Prix ponctuel affiché chez un détaillant; fait de catalogue éphémère."
+        },
+        {
+          "factId": 28,
+          "reason": "Renvoi vague au règlement applicable, sans règle substantielle."
+        },
+        {
+          "factId": 34,
+          "reason": "Fait méta indiquant seulement qu’une marche à suivre est disponible."
+        },
+        {
+          "factId": 36,
+          "reason": "Allégation promotionnelle propre au protège-gouttière Alu-Rex."
+        },
+        {
+          "factId": 37,
+          "reason": "Conseil d’isolation de toiture, service canonique voisin."
+        },
+        {
+          "factId": 40,
+          "reason": "Diagnostic de gestion thermique tiré d’une source d’isolation d’entretoit."
+        },
+        {
+          "factId": 41,
+          "reason": "Explication d’isolation d’entretoit, hors prestation de gouttières."
+        },
+        {
+          "factId": 42,
+          "reason": "Solution d’isolation, d’étanchéité et de ventilation; services voisins."
+        },
+        {
+          "factId": 43,
+          "reason": "Travail d’étanchéité à l’air du grenier, service voisin."
+        }
+      ],
+      "approvedSourceCount": 6,
+      "verdict": "PASS"
+    },
+    {
+      "slug": "isolation",
+      "sourceSha256": "407f56ee7f51c8b6249144f6a7f102fee3ecbb488148671d790c39cd5ea02c4a",
+      "approvedFactIds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        20
+      ],
+      "rejected": [
+        {
+          "factId": 7,
+          "reason": "Mesure combinée isolation de toit et calfeutrage; elle inclut un service voisin."
+        },
+        {
+          "factId": 17,
+          "reason": "Aide Rénoclimat générique, sans travail d’isolation explicitement identifié."
+        },
+        {
+          "factId": 18,
+          "reason": "Subventions fédérales présentées comme actuelles sans période ni statut du programme."
+        },
+        {
+          "factId": 19,
+          "reason": "Montant de l’initiative Maisons plus vertes sans date ni statut courant."
+        }
+      ],
+      "approvedSourceCount": 7,
+      "verdict": "PASS"
+    },
+    {
+      "slug": "nettoyage-conduits",
+      "sourceSha256": "da98336df5018269cacb4858a6b76c40bedc713e4b68abaa09cf98876a2309b6",
+      "approvedFactIds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8,
+        9,
+        10,
+        11,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "rejected": [
+        {
+          "factId": 7,
+          "reason": "Porte sur la construction de systèmes CVAC, pas leur nettoyage."
+        },
+        {
+          "factId": 12,
+          "reason": "Tarif issu d’une page datée 2024 mais présenté sans date."
+        },
+        {
+          "factId": 13,
+          "reason": "Tarif issu d’une page datée 2024 mais présenté sans date."
+        },
+        {
+          "factId": 14,
+          "reason": "Tuyau de sécheuse voisin du service et tarif 2024 non daté."
+        },
+        {
+          "factId": 15,
+          "reason": "Nettoyage de fournaise voisin du service et tarif 2024 non daté."
+        },
+        {
+          "factId": 21,
+          "reason": "La portée Laval de l’étude n’est pas établie par la source fournie."
+        },
+        {
+          "factId": 22,
+          "reason": "La portée Laval de l’étude n’est pas établie par la source fournie."
+        },
+        {
+          "factId": 23,
+          "reason": "La portée Laval de l’étude n’est pas établie par la source fournie."
+        },
+        {
+          "factId": 24,
+          "reason": "La portée Laval de l’étude n’est pas établie par la source fournie."
+        },
+        {
+          "factId": 25,
+          "reason": "La portée Laval de l’étude n’est pas établie par la source fournie."
+        },
+        {
+          "factId": 26,
+          "reason": "Règle générale de salubrité sans lien direct avec le nettoyage de conduits."
+        },
+        {
+          "factId": 27,
+          "reason": "Exigence de ventilation de salle de bain, pas de nettoyage de conduits."
+        },
+        {
+          "factId": 28,
+          "reason": "Protection d’une ouverture de ventilation, pas de nettoyage de conduits."
+        },
+        {
+          "factId": 29,
+          "reason": "Matériau de fabrication des conduits, pas leur nettoyage."
+        },
+        {
+          "factId": 30,
+          "reason": "Claim limité aux bâtiments commerciaux et institutionnels."
+        },
+        {
+          "factId": 31,
+          "reason": "Claim limité aux bâtiments commerciaux, industriels et institutionnels."
+        },
+        {
+          "factId": 32,
+          "reason": "Méta-fait promotionnel sur les certifications et l’assurance du fournisseur."
+        }
+      ],
+      "approvedSourceCount": 6,
+      "verdict": "PASS"
+    },
+    {
+      "slug": "pavage",
+      "sourceSha256": "baa258b17876b86ee0592132035e2f6f99cf6b32f45ad74ed5e8044b6e141f60",
+      "approvedFactIds": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31
+      ],
+      "rejected": [
+        {
+          "factId": 1,
+          "reason": "Règle limitée à Ahuntsic-Cartierville généralisée à tout Montréal."
+        },
+        {
+          "factId": 2,
+          "reason": "Exception d’asphalte ventilée par arrondissement généralisée à tout Montréal."
+        },
+        {
+          "factId": 3,
+          "reason": "Dimension municipale présentée à l’échelle de Montréal sans arrondissement précis."
+        },
+        {
+          "factId": 4,
+          "reason": "Proportion municipale présentée à l’échelle de Montréal sans arrondissement précis."
+        },
+        {
+          "factId": 5,
+          "reason": "Distance municipale présentée à l’échelle de Montréal sans arrondissement précis."
+        },
+        {
+          "factId": 6,
+          "reason": "Calendrier tiré d’une démarche ventilée localement mais promu à tout Montréal."
+        },
+        {
+          "factId": 7,
+          "reason": "Tarif municipal sans date ni portée d’arrondissement établie."
+        }
+      ],
+      "approvedSourceCount": 10,
+      "verdict": "PASS"
+    },
+    {
+      "slug": "paysagement",
+      "sourceSha256": "70c538198dee545f9be5da84fa055efd391c0fe098e42c6854bbd1d38ad72598",
+      "approvedFactIds": [
+        12,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        34,
+        35,
+        36,
+        37,
+        43,
+        44,
+        47,
+        49,
+        50,
+        51
+      ],
+      "rejected": [
+        {
+          "factId": 1,
+          "reason": "Obligation de cour généralisée à Montréal sans arrondissement précis."
+        },
+        {
+          "factId": 2,
+          "reason": "Règle de permis généralisée à Montréal sans arrondissement précis."
+        },
+        {
+          "factId": 3,
+          "reason": "Obligation de végétalisation généralisée à Montréal sans arrondissement précis."
+        },
+        {
+          "factId": 4,
+          "reason": "Frais d’autorisation sans date ni arrondissement précis."
+        },
+        {
+          "factId": 5,
+          "reason": "Frais municipaux sans date ni arrondissement précis."
+        },
+        {
+          "factId": 6,
+          "reason": "Vision 2015-2025 présentée comme encore active en 2026."
+        },
+        {
+          "factId": 7,
+          "reason": "Programmes et subventions non nommés, sans statut ni admissibilité."
+        },
+        {
+          "factId": 8,
+          "reason": "Méta-fait générique sur l’existence du registre RBQ."
+        },
+        {
+          "factId": 9,
+          "reason": "Conseil de licence générique, non spécifique au paysagement."
+        },
+        {
+          "factId": 10,
+          "reason": "Garantie financière générique, non spécifique au paysagement."
+        },
+        {
+          "factId": 11,
+          "reason": "Terrassement et modification du terrain relèvent du service excavation."
+        },
+        {
+          "factId": 13,
+          "reason": "Énumère clôture, pavage et asphaltage, services voisins du catalogue."
+        },
+        {
+          "factId": 26,
+          "reason": "Tarif de pavé uni relevant du service pavage."
+        },
+        {
+          "factId": 27,
+          "reason": "Tarif de pose de pavé uni relevant du service pavage."
+        },
+        {
+          "factId": 28,
+          "reason": "Tarif de main-d’œuvre de pavage relevant du service pavage."
+        },
+        {
+          "factId": 29,
+          "reason": "Description climatique générique, pas un claim de paysagement."
+        },
+        {
+          "factId": 30,
+          "reason": "Profondeur hors-gel générique relevant de l’excavation/construction."
+        },
+        {
+          "factId": 31,
+          "reason": "Pente de surface pavée relevant du service pavage."
+        },
+        {
+          "factId": 32,
+          "reason": "Excavation de surface pavée relevant des services pavage/excavation."
+        },
+        {
+          "factId": 33,
+          "reason": "Épaisseur de pavés pour terrasse ou entrée, services voisins."
+        },
+        {
+          "factId": 38,
+          "reason": "Règle de clôture et muret relevant du service clôture."
+        },
+        {
+          "factId": 39,
+          "reason": "Règle de clôture et muret relevant du service clôture."
+        },
+        {
+          "factId": 40,
+          "reason": "Implantation de clôture et muret relevant du service clôture."
+        },
+        {
+          "factId": 41,
+          "reason": "Implantation de clôture et muret relevant du service clôture."
+        },
+        {
+          "factId": 42,
+          "reason": "Entretien de clôture et muret relevant du service clôture."
+        },
+        {
+          "factId": 45,
+          "reason": "Règle de terrasse, balcon et escalier relevant du service terrasse."
+        },
+        {
+          "factId": 46,
+          "reason": "Règle d’implantation relevant du service piscine."
+        },
+        {
+          "factId": 48,
+          "reason": "Seuil de permis généralisé à la plupart des arrondissements sans règle exacte."
+        }
+      ],
+      "approvedSourceCount": 8,
+      "verdict": "PASS"
+    },
+    {
+      "slug": "piscine",
+      "sourceSha256": "006dd8ef1812be4ecf296c2a6d7fa5f08a4307ff27053ea235720b6d2be604b7",
+      "approvedFactIds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        44
+      ],
+      "rejected": [
+        {
+          "factId": 17,
+          "reason": "Échéance 2026 incompatible avec les échéances officielles 2027 du même règlement."
+        },
+        {
+          "factId": 25,
+          "reason": "Prix tiré d’un article daté 2024 mais présenté sans date."
+        },
+        {
+          "factId": 26,
+          "reason": "Prix tiré d’un article daté 2024 mais présenté sans date."
+        },
+        {
+          "factId": 27,
+          "reason": "Coût annuel tiré d’un article daté 2024 mais présenté sans date."
+        },
+        {
+          "factId": 28,
+          "reason": "Prix tiré d’un article daté 2024 mais présenté sans date."
+        },
+        {
+          "factId": 29,
+          "reason": "Tarif de marché sans année ni date de publication."
+        },
+        {
+          "factId": 30,
+          "reason": "Tarif d’installation sans année ni date de publication."
+        },
+        {
+          "factId": 31,
+          "reason": "Tarif de marché sans année ni date de publication."
+        },
+        {
+          "factId": 32,
+          "reason": "Tarif de piscine sans année ni date de publication."
+        },
+        {
+          "factId": 33,
+          "reason": "Tarif de piscine sans année ni date de publication."
+        },
+        {
+          "factId": 43,
+          "reason": "Montant LogisVert présenté comme actuel sans date ni statut de programme."
+        },
+        {
+          "factId": 45,
+          "reason": "Délai d’aide volatile sans date ni version de programme."
+        }
+      ],
+      "approvedSourceCount": 10,
+      "verdict": "PASS"
+    },
+    {
+      "slug": "plancher",
+      "sourceSha256": "ae440751caf1a19b5db02f4455a140f8414b8d69114af34dc06cdc92ded47b8c",
+      "approvedFactIds": [
+        1,
+        2,
+        5,
+        6,
+        8,
+        9,
+        10,
+        11,
+        12,
+        14
+      ],
+      "rejected": [
+        {
+          "factId": 3,
+          "reason": "Prix de pose relevant du service céramique."
+        },
+        {
+          "factId": 4,
+          "reason": "Prix de matériau relevant du service céramique."
+        },
+        {
+          "factId": 7,
+          "reason": "Seuil municipal généralisé et contradictoire avec sous-sol fact 5."
+        },
+        {
+          "factId": 13,
+          "reason": "Aide pour l’isolation, service voisin, sans date ni statut de programme."
+        },
+        {
+          "factId": 15,
+          "reason": "Exigence de code généralisée au Canada sans édition ni juridiction d’adoption."
+        }
+      ],
+      "approvedSourceCount": 8,
+      "verdict": "PASS"
+    },
+    {
+      "slug": "plomberie",
+      "sourceSha256": "939c086932578be55314f6027fa6df0700d27f1925eb2a72c7c18092157185f0",
+      "approvedFactIds": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        13,
+        14,
+        16,
+        17,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28
+      ],
+      "rejected": [
+        {
+          "factId": 1,
+          "reason": "Code plomberie 2015 présenté comme nouveau malgré l’adoption 2020 visible ailleurs."
+        },
+        {
+          "factId": 12,
+          "reason": "Tarif autonome sans année; sa portée temporelle n’est pas capturée."
+        },
+        {
+          "factId": 15,
+          "reason": "Obligation généralisée à plusieurs municipalités sans les identifier."
+        },
+        {
+          "factId": 18,
+          "reason": "Aide municipale présentée comme actuelle sans date ni statut."
+        },
+        {
+          "factId": 19,
+          "reason": "Subvention municipale présentée comme actuelle sans date ni statut."
+        },
+        {
+          "factId": 20,
+          "reason": "Quota annuel de programme sans année ni statut actuel."
+        },
+        {
+          "factId": 21,
+          "reason": "Programme municipal présenté comme actuel sans date ni statut."
+        },
+        {
+          "factId": 22,
+          "reason": "Montant de subvention présenté comme actuel sans date ni statut."
+        },
+        {
+          "factId": 29,
+          "reason": "Programme général de rénovation sans statut daté ni focus plomberie strict."
+        },
+        {
+          "factId": 30,
+          "reason": "Critères d’un programme multiservice sans statut daté."
+        },
+        {
+          "factId": 31,
+          "reason": "Montant d’un programme multiservice sans statut daté."
+        },
+        {
+          "factId": 32,
+          "reason": "Condition d’un programme multiservice sans statut daté."
+        },
+        {
+          "factId": 33,
+          "reason": "Conversion de chauffage central relevant du service chauffage."
+        },
+        {
+          "factId": 34,
+          "reason": "Aide au chauffe-eau conditionnée à une conversion de chauffage voisine."
+        },
+        {
+          "factId": 35,
+          "reason": "Ancien barème Chauffez vert lié à la conversion de chauffage."
+        }
+      ],
+      "approvedSourceCount": 9,
+      "verdict": "PASS"
+    },
+    {
+      "slug": "porte-garage",
+      "sourceSha256": "3616265a61bd2eb8ae817d41de435f587ac08de6dcba376625aa3400f2e76b97",
+      "approvedFactIds": [
+        19,
+        20,
+        21,
+        22,
+        23,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        52
+      ],
+      "rejected": [
+        {
+          "factId": 1,
+          "reason": "Porte intérieure logement-garage, pas porte de garage."
+        },
+        {
+          "factId": 2,
+          "reason": "Porte intérieure logement-garage, pas porte de garage."
+        },
+        {
+          "factId": 3,
+          "reason": "Étanchéité de l’interface bâtiment-garage, pas porte de garage."
+        },
+        {
+          "factId": 4,
+          "reason": "Avertisseur de monoxyde de carbone, pas porte de garage."
+        },
+        {
+          "factId": 5,
+          "reason": "Polluants des garages attenants sans claim sur la porte."
+        },
+        {
+          "factId": 6,
+          "reason": "Fuites de l’interface garage-maison sans claim sur la porte."
+        },
+        {
+          "factId": 7,
+          "reason": "Qualité de l’air du garage sans claim sur la porte."
+        },
+        {
+          "factId": 8,
+          "reason": "Isolation générale des murs et plafonds du garage."
+        },
+        {
+          "factId": 9,
+          "reason": "Isolation d’un mur de sous-sol, service voisin."
+        },
+        {
+          "factId": 10,
+          "reason": "Porte intérieure sous-sol-garage, pas porte de garage."
+        },
+        {
+          "factId": 11,
+          "reason": "Isolation de plafond de garage ou cave froide, service voisin."
+        },
+        {
+          "factId": 12,
+          "reason": "Claim 2026 cité par une URL de guide 2025."
+        },
+        {
+          "factId": 13,
+          "reason": "Source étiquetée 2026 mais URL de guide 2025; date non fiable."
+        },
+        {
+          "factId": 14,
+          "reason": "Source étiquetée 2026 mais URL de guide 2025; date non fiable."
+        },
+        {
+          "factId": 15,
+          "reason": "Source étiquetée 2026 mais URL de guide 2025; date non fiable."
+        },
+        {
+          "factId": 16,
+          "reason": "Source étiquetée 2026 mais URL de guide 2025; date non fiable."
+        },
+        {
+          "factId": 17,
+          "reason": "Source étiquetée 2026 mais URL de guide 2025; date non fiable."
+        },
+        {
+          "factId": 18,
+          "reason": "Source étiquetée 2026 mais URL de guide 2025; date non fiable."
+        },
+        {
+          "factId": 24,
+          "reason": "Aide générique pour portes et fenêtres sans mention des portes de garage."
+        },
+        {
+          "factId": 25,
+          "reason": "Montant générique pour portes et fenêtres sans mention des portes de garage."
+        },
+        {
+          "factId": 26,
+          "reason": "Condition générique pour portes et fenêtres sans mention des portes de garage."
+        },
+        {
+          "factId": 27,
+          "reason": "Exclusion générique de composantes sans mention des portes de garage."
+        },
+        {
+          "factId": 28,
+          "reason": "Condition ÉnerGuide générique sans mention des portes de garage."
+        },
+        {
+          "factId": 29,
+          "reason": "Conseil municipal générique sur portes et fenêtres, pas porte de garage."
+        },
+        {
+          "factId": 40,
+          "reason": "Dimension d’entrée charretière relevant du stationnement/pavage."
+        },
+        {
+          "factId": 41,
+          "reason": "Permis d’espace de stationnement, pas installation de porte de garage."
+        },
+        {
+          "factId": 42,
+          "reason": "Règle d’aire de stationnement, pas porte de garage."
+        },
+        {
+          "factId": 43,
+          "reason": "Frais de permis de stationnement, pas porte de garage."
+        },
+        {
+          "factId": 51,
+          "reason": "Hauteur maximale inversée pour une commande censée être hors de portée."
+        }
+      ],
+      "approvedSourceCount": 7,
+      "verdict": "PASS"
+    },
+    {
+      "slug": "portes-fenetres",
+      "sourceSha256": "215f411403239f770c5016e9257729247ee9c41f88a982ca39ebc83362192c20",
+      "approvedFactIds": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39
+      ],
+      "rejected": [
+        {
+          "factId": 1,
+          "reason": "Code national promu à tout le Canada sans juridiction d’adoption."
+        },
+        {
+          "factId": 2,
+          "reason": "Exigence du Code national promue à tout le Canada sans juridiction."
+        },
+        {
+          "factId": 10,
+          "reason": "Sous-catégorie RBQ 15.1 incompatible avec la catégorie 8.0 citée ailleurs."
+        },
+        {
+          "factId": 11,
+          "reason": "Recommandation RBQ 15.1 incompatible avec la catégorie 8.0 citée ailleurs."
+        },
+        {
+          "factId": 12,
+          "reason": "Licence d’isolation, couverture et revêtement sans claim portes-fenêtres."
+        },
+        {
+          "factId": 13,
+          "reason": "Méta-fait promotionnel sur la conformité des produits du fournisseur."
+        },
+        {
+          "factId": 14,
+          "reason": "Méta-fait promotionnel sur la conformité des produits du fournisseur."
+        },
+        {
+          "factId": 22,
+          "reason": "Affirme une admissibilité LogisVert contredite dans le même dossier."
+        },
+        {
+          "factId": 23,
+          "reason": "Programme Rénoclimat décrit par une source secondaire sans date de statut."
+        },
+        {
+          "factId": 24,
+          "reason": "Montant Rénoclimat volatile sans date ni statut actuel."
+        },
+        {
+          "factId": 25,
+          "reason": "Conditions Rénoclimat volatiles sans date ni statut actuel."
+        },
+        {
+          "factId": 26,
+          "reason": "Admissibilité Rénoclimat sans date ni statut actuel."
+        },
+        {
+          "factId": 27,
+          "reason": "Frais Rénoclimat sans date ni statut actuel."
+        },
+        {
+          "factId": 28,
+          "reason": "Statut LogisVert fourni par une source secondaire non datée."
+        },
+        {
+          "factId": 29,
+          "reason": "Programme de rénovation suspendu mais non spécifique aux portes-fenêtres."
+        },
+        {
+          "factId": 30,
+          "reason": "Statut d’un prêt générique, non spécifique aux portes-fenêtres."
+        },
+        {
+          "factId": 31,
+          "reason": "Conditions d’un prêt générique, non spécifiques aux portes-fenêtres."
+        },
+        {
+          "factId": 32,
+          "reason": "Condition administrative d’un prêt fermé, non spécifique au service."
+        }
+      ],
+      "approvedSourceCount": 7,
+      "verdict": "PASS"
+    },
+    {
+      "slug": "salle-de-bain",
+      "sourceSha256": "9e9e8b402526c631e8407bc67b7d38dd18159a7b484d9abfbd9aa14b14e92a5a",
+      "approvedFactIds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30
+      ],
+      "rejected": [
+        {
+          "factId": 6,
+          "reason": "Historique générique du Code plomberie, non spécifique à la salle de bain."
+        },
+        {
+          "factId": 7,
+          "reason": "Exigence de ventilation de 2008 présentée comme actuelle sans vérification d’édition."
+        },
+        {
+          "factId": 8,
+          "reason": "Performance générale de VRC, service ventilation voisin."
+        },
+        {
+          "factId": 9,
+          "reason": "Champ d’application général des VRC, service ventilation voisin."
+        },
+        {
+          "factId": 10,
+          "reason": "Statut d’un programme de rénovation générique, non spécifique au service."
+        },
+        {
+          "factId": 11,
+          "reason": "Programme suspendu décrit au présent sans rappeler son indisponibilité."
+        },
+        {
+          "factId": 12,
+          "reason": "Montants d’un programme suspendu présentés comme disponibles."
+        },
+        {
+          "factId": 13,
+          "reason": "Admissibilité d’un programme suspendu présentée au présent."
+        },
+        {
+          "factId": 14,
+          "reason": "Délai de permis générique sans lien direct avec une salle de bain."
+        }
+      ],
+      "approvedSourceCount": 6,
+      "verdict": "PASS"
+    },
+    {
+      "slug": "sous-sol",
+      "sourceSha256": "87972326dd04230d4e4db929f7885bbba736b9b67d12df90d0fbb55a1d818ec2",
+      "approvedFactIds": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        17,
+        18,
+        24
+      ],
+      "rejected": [
+        {
+          "factId": 5,
+          "reason": "Seuil 1,95 m généralisé au Québec sans juridiction ni édition de code."
+        },
+        {
+          "factId": 7,
+          "reason": "Permis généralisé à toutes les villes sans règle municipale précise."
+        },
+        {
+          "factId": 16,
+          "reason": "Délai générique de permis sans source directe propre au sous-sol."
+        },
+        {
+          "factId": 19,
+          "reason": "Aide pour l’isolation, service voisin, sans date ni statut actuel."
+        },
+        {
+          "factId": 20,
+          "reason": "Montant d’aide pour l’isolation, service voisin, sans statut daté."
+        },
+        {
+          "factId": 21,
+          "reason": "Fonctionnement général d’un VRC sans lien direct avec le sous-sol."
+        },
+        {
+          "factId": 22,
+          "reason": "Rendement général d’un VRC sans lien direct avec le sous-sol."
+        },
+        {
+          "factId": 23,
+          "reason": "Prix général d’un VRC sans lien direct avec le sous-sol."
+        }
+      ],
+      "approvedSourceCount": 8,
+      "verdict": "PASS"
+    }
+  ]
+}

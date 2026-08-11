@@ -76,22 +76,6 @@
       "scope": "Québec (province)"
     },
     {
-      "statement": "Première Tech Aqua mentionne que le gouvernement du Québec offre une aide financière sous forme de crédit d’impôt remboursable pouvant aller jusqu’à 5 500 $ pour des travaux de mise aux normes d’installations d’assainissement des eaux usées résidentielles.",
-      "sourceLabel": "Première Tech Aqua – Guide pour les mises aux normes de fosse septique au Québec",
-      "sourceUrl": "https://www.premiertechaqua.com/fr-ca/blogue/mise-aux-normes-fosse-septique",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Québec (province)"
-    },
-    {
-      "statement": "Revenu Québec précise que le formulaire TP-1029.AE s’adresse à tout particulier ayant fait exécuter des travaux relatifs aux installations d’évacuation, de réception ou de traitement des eaux usées d’une habitation admissible et souhaitant demander le crédit d’impôt pour mise aux normes de ces installations.",
-      "sourceLabel": "Revenu Québec – Crédit d’impôt pour mise aux normes d’installations d’assainissement des eaux usées résidentielles (TP-1029.AE)",
-      "sourceUrl": "https://www.revenuquebec.ca/fr/services-en-ligne/formulaires-et-publications/details-courant/tp-1029-ae/",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Québec (province)"
-    },
-    {
       "statement": "Experts Septiques indique qu’au Québec, en 2026, le coût total d’une installation septique neuve de type classique (fosse septique et champ d’épuration) se situe généralement entre 14 000 $ et 32 000 $, tandis qu’un système secondaire avancé se situe entre 22 000 $ et 45 000 $.",
       "sourceLabel": "Experts Septiques – Prix fosse septique Québec : tableau 2026",
       "sourceUrl": "https://www.expertsseptiques.ca/services/fosse-septique/",
@@ -141,14 +125,6 @@
     },
     {
       "statement": "L’Éclaireur Progrès précise qu’un système de fosse septique conventionnelle coûte généralement entre 7 000 $ et 15 000 $, un système avec filtre biologique entre 15 000 $ et 25 000 $, et un système à traitement avancé entre 20 000 $ et 35 000 $.",
-      "sourceLabel": "L’Éclaireur Progrès – Les coûts à prévoir pour l’installation d’une fosse septique",
-      "sourceUrl": "https://www.leclaireurprogres.ca/publi-t/les-couts-a-prevoir-pour-linstallation-dune-fosse-septique/",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Québec (province)"
-    },
-    {
-      "statement": "L’Éclaireur Progrès mentionne que l’obtention d’un permis municipal pour l’installation d’une fosse septique peut coûter entre 500 $ et 2 000 $, selon la municipalité concernée.",
       "sourceLabel": "L’Éclaireur Progrès – Les coûts à prévoir pour l’installation d’une fosse septique",
       "sourceUrl": "https://www.leclaireurprogres.ca/publi-t/les-couts-a-prevoir-pour-linstallation-dune-fosse-septique/",
       "publishedAt": null,
@@ -269,14 +245,6 @@
     },
     {
       "statement": "MEi Assainissement décrit une fosse septique type comme comprenant un déflecteur à l’entrée, un muret séparant la fosse en deux compartiments dont le premier correspond aux deux tiers du volume effectif, un préfiltre à la sortie et au moins deux ouvertures de visite pour l’inspection et la vidange.",
-      "sourceLabel": "MEi Assainissement – Fosses septiques certifiées BNQ",
-      "sourceUrl": "https://meiassainissement.com/fosses-septiques",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Québec (province)"
-    },
-    {
-      "statement": "MEi Assainissement précise que ses fosses septiques préassemblées respectent toutes les caractéristiques dimensionnelles et physiques de la norme BNQ 3680-905, ce qui constitue un gage de qualité pour les clients.",
       "sourceLabel": "MEi Assainissement – Fosses septiques certifiées BNQ",
       "sourceUrl": "https://meiassainissement.com/fosses-septiques",
       "publishedAt": null,

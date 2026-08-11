@@ -4,22 +4,6 @@
   "slug": "drain-francais",
   "facts": [
     {
-      "statement": "Soumission Rénovation indique que l’installation d’un drain français est obligatoire pour les nouvelles constructions au Québec depuis l’année 1955.",
-      "sourceLabel": "Soumission Rénovation – Drain français prix : combien coûte votre projet en 2026",
-      "sourceUrl": "https://soumissionrenovation.ca/fr/blogue/pose-drain-impermeabilisation-fondations",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Québec (province)"
-    },
-    {
-      "statement": "Bisson Expert précise qu’au Québec toutes les résidences construites depuis 1955 doivent être équipées d’un drain français afin de protéger les fondations contre l’humidité et les infiltrations d’eau.",
-      "sourceLabel": "Bisson Expert – Tout savoir sur les drains français : guide complet pour protéger vos fondations",
-      "sourceUrl": "https://www.bissonexpert.com/blogue/tout-savoir-drains-francais/",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Québec (province)"
-    },
-    {
       "statement": "Soumission Rénovation décrit le drain français de fondation comme un système souterrain composé d’un tuyau perforé en plastique ou en PVC entouré de granulats de pierre et enveloppé d’une membrane géotextile, installé autour du périmètre de la maison.",
       "sourceLabel": "Soumission Rénovation – Comment installer un drain français?",
       "sourceUrl": "https://soumissionrenovation.ca/fr/blogue/comment-installer-drain-francais",
@@ -282,22 +266,6 @@
       "publishedAt": null,
       "consultedAt": "2026-08-11",
       "scope": "Ville de Montréal"
-    },
-    {
-      "statement": "La Ville de Québec mentionne qu’elle offre un programme de subvention couvrant 100 % des coûts admissibles jusqu’à un maximum de 3 000 $ par bâtiment pour l’installation d’un système de pompes de puisard dans les bâtiments situés sur son territoire ayant subi des dommages liés à un refoulement d’égouts, une infiltration d’eau ou une inondation.",
-      "sourceLabel": "Ville de Québec – Programme de subvention relatif à l'installation de systèmes de pompes de puisard",
-      "sourceUrl": "https://www.ville.quebec.qc.ca/apropos/programmes-subventions/habitation/installation_systemes_pompes_puisard.aspx",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Ville de Québec"
-    },
-    {
-      "statement": "La Ville de Québec précise que pour bénéficier de la subvention visant l’installation d’un système de pompes de puisard, la demande doit être déposée au plus tard six mois après la date de facturation des travaux et que ceux-ci doivent respecter le règlement R.V.Q. 2978 sur les branchements privés d’eau potable et d’égout et la gestion des eaux pluviales.",
-      "sourceLabel": "Ville de Québec – Programme de subvention relatif à l'installation de systèmes de pompes de puisard",
-      "sourceUrl": "https://www.ville.quebec.qc.ca/apropos/programmes-subventions/habitation/installation_systemes_pompes_puisard.aspx",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Ville de Québec"
     }
   ]
 }

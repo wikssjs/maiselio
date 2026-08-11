@@ -84,14 +84,6 @@
       "scope": "Québec (résidentiel admissible au programme LogisVert)"
     },
     {
-      "statement": "La même page précise que l’installation conjointe d’un système de chauffage central avec accumulateur de chaleur et d’une thermopompe centrale peut donner droit à un montant additionnel de 7 000 $, pour une aide totale atteignant jusqu’à 22 000 $.",
-      "sourceLabel": "Gouvernement du Québec – Chauffage au mazout résidentiel",
-      "sourceUrl": "https://www.quebec.ca/habitation-territoire/chauffage-consommation-energie/chauffage-mazout",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Québec (résidentiel admissible au programme LogisVert)"
-    },
-    {
       "statement": "Le gouvernement du Québec indique qu’il est interdit de remplacer un appareil de chauffage au mazout par un système utilisant un autre combustible fossile, comme le gaz naturel, même si ce dernier est d’origine renouvelable.",
       "sourceLabel": "Gouvernement du Québec – Chauffage au mazout résidentiel",
       "sourceUrl": "https://www.quebec.ca/habitation-territoire/chauffage-consommation-energie/chauffage-mazout",
@@ -106,14 +98,6 @@
       "publishedAt": null,
       "consultedAt": "2026-08-11",
       "scope": "Québec (installations de gaz combustible)"
-    },
-    {
-      "statement": "Un guide de Soumission Rénovation sur le prix des systèmes de chauffage indique que le coût d’une thermopompe, selon sa puissance et les caractéristiques d’installation, peut varier d’environ 1 000 $ à 20 000 $.",
-      "sourceLabel": "Soumission Rénovation – Prix de chauffage : combien coûte votre projet en 2026",
-      "sourceUrl": "https://soumissionrenovation.ca/fr/blogue/guide-prix-systeme-chauffage",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Québec (marché résidentiel du chauffage)"
     },
     {
       "statement": "Le même guide estime que le coût d’une fournaise électrique se situe généralement entre 2 000 $ et 5 000 $ pour une habitation résidentielle.",
@@ -164,204 +148,12 @@
       "scope": "Québec (choix de systèmes de chauffage résidentiels)"
     },
     {
-      "statement": "La page de Hydro-Québec sur le choix de la puissance d’une thermopompe mentionne qu’une règle courante consiste à prévoir une capacité d’environ 12 000 BTU/h par 750 pieds carrés de superficie à chauffer.",
-      "sourceLabel": "Hydro-Québec – Guide d’achat thermopompe : déterminer la puissance adéquate",
-      "sourceUrl": "https://www.hydroquebec.com/residentiel/mieux-consommer/conseils/fenetres-chauffage-climatisation/thermopompes/puissance-thermopompe.html",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Québec (dimensionnement de thermopompes résidentielles)"
-    },
-    {
-      "statement": "La même page recommande, pour une maison de plain-pied, une thermopompe d’une capacité généralement comprise entre 24 000 et 48 000 BTU/h.",
-      "sourceLabel": "Hydro-Québec – Guide d’achat thermopompe : déterminer la puissance adéquate",
-      "sourceUrl": "https://www.hydroquebec.com/residentiel/mieux-consommer/conseils/fenetres-chauffage-climatisation/thermopompes/puissance-thermopompe.html",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Québec (maisons de plain-pied résidentielles)"
-    },
-    {
-      "statement": "Hydro-Québec précise que les maisons à deux étages peuvent nécessiter une thermopompe d’une capacité pouvant atteindre 65 000 BTU/h.",
-      "sourceLabel": "Hydro-Québec – Guide d’achat thermopompe : déterminer la puissance adéquate",
-      "sourceUrl": "https://www.hydroquebec.com/residentiel/mieux-consommer/conseils/fenetres-chauffage-climatisation/thermopompes/puissance-thermopompe.html",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Québec (maisons à deux étages résidentielles)"
-    },
-    {
-      "statement": "Pour une copropriété de superficie restreinte, Hydro-Québec indique qu’une thermopompe de 12 000 à 24 000 BTU/h devrait couvrir les besoins de chauffage et de climatisation.",
-      "sourceLabel": "Hydro-Québec – Guide d’achat thermopompe : déterminer la puissance adéquate",
-      "sourceUrl": "https://www.hydroquebec.com/residentiel/mieux-consommer/conseils/fenetres-chauffage-climatisation/thermopompes/puissance-thermopompe.html",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Québec (copropriétés résidentielles)"
-    },
-    {
-      "statement": "Le programme LogisVert d’Hydro-Québec offre une aide financière pouvant atteindre 6 700 $ pour l’achat et l’installation d’une thermopompe à très haute efficacité admissible.",
-      "sourceLabel": "Hydro-Québec – Programme LogisVert : Subvention pour la clientèle résidentielle",
-      "sourceUrl": "https://www.hydroquebec.com/residentiel/mieux-consommer/aides-financieres/logisvert/residentiel.html",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Québec (thermopompes résidentielles admissibles)"
-    },
-    {
-      "statement": "Cette page indique que l’aide financière LogisVert pour une thermopompe à très haute efficacité est de 140 $ par 1 000 BTU/h à -8 °C.",
-      "sourceLabel": "Hydro-Québec – Programme LogisVert : Subvention pour la clientèle résidentielle",
-      "sourceUrl": "https://www.hydroquebec.com/residentiel/mieux-consommer/aides-financieres/logisvert/residentiel.html",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Québec (thermopompes à très haute efficacité)"
-    },
-    {
-      "statement": "Hydro-Québec précise que si l’immeuble est situé dans une zone répondant à certains critères de défavorisation et aux critères d’admissibilité, la subvention pour une thermopompe murale certifiée ENERGY STAR pour climat froid peut être bonifiée de 100 $ par 1 000 BTU/h à -8 °C, pour atteindre 220 $ par 1 000 BTU/h.",
-      "sourceLabel": "Hydro-Québec – Programme LogisVert : Subvention pour la clientèle résidentielle",
-      "sourceUrl": "https://www.hydroquebec.com/residentiel/mieux-consommer/aides-financieres/logisvert/residentiel.html",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Québec (immeubles résidentiels situés en zone de défavorisation admissible)"
-    },
-    {
-      "statement": "La documentation LogisVert indique que les propriétaires disposent de neuf mois suivant la date d’installation de l’équipement pour déposer une demande de subvention.",
-      "sourceLabel": "Hydro-Québec – Programme LogisVert : Subvention pour la clientèle résidentielle",
-      "sourceUrl": "https://www.hydroquebec.com/residentiel/mieux-consommer/aides-financieres/logisvert/residentiel.html",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Québec (participants au programme LogisVert)"
-    },
-    {
-      "statement": "Le programme LogisVert prévoit une subvention de 750 $ par 1 000 BTU/h pour l’achat et l’installation d’une thermopompe géothermique admissible, permettant d’économiser de 25 à 35 % sur les coûts de chauffage.",
-      "sourceLabel": "Hydro-Québec – Programme LogisVert : Subvention pour la clientèle résidentielle",
-      "sourceUrl": "https://www.hydroquebec.com/residentiel/mieux-consommer/aides-financieres/logisvert/residentiel.html",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Québec (thermopompes géothermiques résidentielles)"
-    },
-    {
-      "statement": "Le gouvernement du Québec indique que des normes d’efficacité énergétique et d’économie d’énergie sont en vigueur pour plusieurs types d’appareils commercialisés au Québec afin de garantir aux consommateurs l’accès à des appareils efficaces.",
-      "sourceLabel": "Gouvernement du Québec – Rendement énergétique des appareils",
-      "sourceUrl": "https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/energie/reussir-ses-projets-transition-energetique/rendement-energetique-appareils",
-      "publishedAt": "2025-04-29",
-      "consultedAt": "2026-08-11",
-      "scope": "Québec (appareils consommateurs d’énergie, dont le chauffage)"
-    },
-    {
       "statement": "La même page précise que la liste des appareils réglementés comprend notamment les appareils de chauffage de l’eau domestiques et les appareils de chauffage ou de conditionnement de l’air.",
       "sourceLabel": "Gouvernement du Québec – Rendement énergétique des appareils",
       "sourceUrl": "https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/energie/reussir-ses-projets-transition-energetique/rendement-energetique-appareils",
       "publishedAt": "2025-04-29",
       "consultedAt": "2026-08-11",
       "scope": "Québec (appareils de chauffage et de climatisation)"
-    },
-    {
-      "statement": "Ce document précise que les fabricants, distributeurs et vendeurs d’appareils visés doivent s’assurer que ceux-ci respectent les exigences de rendement énergétique et d’étiquetage, sous peine de sanctions légales.",
-      "sourceLabel": "Gouvernement du Québec – Rendement énergétique des appareils",
-      "sourceUrl": "https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/energie/reussir-ses-projets-transition-energetique/rendement-energetique-appareils",
-      "publishedAt": "2025-04-29",
-      "consultedAt": "2026-08-11",
-      "scope": "Québec (fabricants et commerçants d’appareils de chauffage et autres)"
-    },
-    {
-      "statement": "La page du gouvernement du Québec sur l’isolation résidentielle recommande, pour l’entretoit au Québec, d’atteindre une valeur d’isolation d’environ R-50 ou plus.",
-      "sourceLabel": "Gouvernement du Québec – Isolation",
-      "sourceUrl": "https://www.quebec.ca/habitation-territoire/chauffage-consommation-energie/conseils-consommation-energie-maison/isolation-etancheite-ventilation/isolation",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Québec (bâtiments résidentiels – entretoits)"
-    },
-    {
-      "statement": "Le même document insiste sur l’importance de poser l’isolant en continu de manière à recouvrir tous les joints et jonctions entre les composantes de l’enveloppe, telles que les transitions entre murs, plafonds et planchers en contact avec l’air extérieur, le sol ou un espace non chauffé.",
-      "sourceLabel": "Gouvernement du Québec – Isolation",
-      "sourceUrl": "https://www.quebec.ca/habitation-territoire/chauffage-consommation-energie/conseils-consommation-energie-maison/isolation-etancheite-ventilation/isolation",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Québec (isolation de l’enveloppe des bâtiments résidentiels)"
-    },
-    {
-      "statement": "Pour l’isolation d’un mur de fondation par l’intérieur, le gouvernement du Québec indique que la résistance thermique totale de l’assemblage devrait se situer autour de RSI 3,0, soit environ R-17.",
-      "sourceLabel": "Gouvernement du Québec – Isolation",
-      "sourceUrl": "https://www.quebec.ca/habitation-territoire/chauffage-consommation-energie/conseils-consommation-energie-maison/isolation-etancheite-ventilation/isolation",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Québec (murs de fondation résidentiels)"
-    },
-    {
-      "statement": "Le même texte mentionne que, pour l’isolation intérieure d’un mur de fondation, l’isolant rigide en polystyrène de type 3 ou 4 est le matériau le plus couramment utilisé, mais qu’il doit être recouvert d’un pare-feu puisqu’il s’agit d’un matériau combustible.",
-      "sourceLabel": "Gouvernement du Québec – Isolation",
-      "sourceUrl": "https://www.quebec.ca/habitation-territoire/chauffage-consommation-energie/conseils-consommation-energie-maison/isolation-etancheite-ventilation/isolation",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Québec (isolation intérieure des fondations résidentielles)"
-    },
-    {
-      "statement": "La page sur l’isolation rappelle qu’une bonne isolation doit être accompagnée d’une ventilation adéquate pour éviter les problèmes de condensation et assurer une bonne qualité de l’air intérieur.",
-      "sourceLabel": "Gouvernement du Québec – Isolation",
-      "sourceUrl": "https://www.quebec.ca/habitation-territoire/chauffage-consommation-energie/conseils-consommation-energie-maison/isolation-etancheite-ventilation/isolation",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Québec (bâtiments résidentiels isolés)"
-    },
-    {
-      "statement": "La présentation du programme Rénoclimat précise que, pour être admissible à l’aide financière, le propriétaire doit obtenir une évaluation énergétique de son habitation avant le début des travaux, effectuer les travaux, puis obtenir une évaluation énergétique après travaux, et que les travaux commencés avant la première évaluation ne sont pas admissibles.",
-      "sourceLabel": "Gouvernement du Québec – Aperçu du programme Rénoclimat",
-      "sourceUrl": "https://www.quebec.ca/habitation-territoire/chauffage-consommation-energie/aide-financiere-renovation-ecoenergetique/renoclimat/apercu-programme-renoclimat",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Québec (propriétaires participant à Rénoclimat)"
-    },
-    {
-      "statement": "Le programme Rénoclimat offre une évaluation énergétique à domicile effectuée par un conseiller en efficacité énergétique, qui comprend notamment un test d’infiltrométrie et l’établissement de la performance énergétique de l’habitation à l’aide de la cote ÉnerGuide.",
-      "sourceLabel": "Gouvernement du Québec – Aperçu du programme Rénoclimat",
-      "sourceUrl": "https://www.quebec.ca/habitation-territoire/chauffage-consommation-energie/aide-financiere-renovation-ecoenergetique/renoclimat/apercu-programme-renoclimat",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Québec (habitations évaluées dans le cadre de Rénoclimat)"
-    },
-    {
-      "statement": "La même page indique que des travaux d’isolation, d’étanchéité, de remplacement de portes et fenêtres et d’installation ou de remplacement de certains systèmes mécaniques peuvent donner droit à une aide financière s’ils améliorent la performance énergétique de l’habitation.",
-      "sourceLabel": "Gouvernement du Québec – Aperçu du programme Rénoclimat",
-      "sourceUrl": "https://www.quebec.ca/habitation-territoire/chauffage-consommation-energie/aide-financiere-renovation-ecoenergetique/renoclimat/apercu-programme-renoclimat",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Québec (travaux résidentiels admissibles à Rénoclimat)"
-    },
-    {
-      "statement": "Rénoclimat souligne qu’à la suite de l’évaluation énergétique, le propriétaire reçoit une liste personnalisée des travaux pertinents qui vont améliorer la performance énergétique de son habitation.",
-      "sourceLabel": "Gouvernement du Québec – Aperçu du programme Rénoclimat",
-      "sourceUrl": "https://www.quebec.ca/habitation-territoire/chauffage-consommation-energie/aide-financiere-renovation-ecoenergetique/renoclimat/apercu-programme-renoclimat",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Québec (propriétaires inscrits à Rénoclimat)"
-    },
-    {
-      "statement": "Ressources naturelles Canada indique que le programme pour la Conversion abordable du mazout à la thermopompe offre un paiement initial pouvant atteindre 10 000 $ pour aider les propriétaires à passer d’un chauffage au mazout à un système de thermopompe électrique admissible.",
-      "sourceLabel": "Ressources naturelles Canada – Programme pour la Conversion abordable du mazout à la thermopompe",
-      "sourceUrl": "https://ressources-naturelles.canada.ca/efficacite-energetique/efficacite-energetique-maison/initiative-canadienne-maisons-plus-vertes/programme-conversion-abordable-mazout-thermopompe",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Canada (provinces et territoires participants au programme CAMT)"
-    },
-    {
-      "statement": "La même page précise que le 31 juillet 2026 était la date limite pour soumettre une demande au programme pour la Conversion abordable du mazout à la thermopompe et que les candidatures sont maintenant fermées.",
-      "sourceLabel": "Ressources naturelles Canada – Programme pour la Conversion abordable du mazout à la thermopompe",
-      "sourceUrl": "https://ressources-naturelles.canada.ca/efficacite-energetique/efficacite-energetique-maison/initiative-canadienne-maisons-plus-vertes/programme-conversion-abordable-mazout-thermopompe",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Canada (programme CAMT – échéances de dépôt)"
-    },
-    {
-      "statement": "Cette documentation mentionne que le 31 janvier 2027 est la date limite pour téléverser tous les documents requis, et que tous les travaux doivent être terminés et payés avant cette date pour demeurer admissibles.",
-      "sourceLabel": "Ressources naturelles Canada – Programme pour la Conversion abordable du mazout à la thermopompe",
-      "sourceUrl": "https://ressources-naturelles.canada.ca/efficacite-energetique/efficacite-energetique-maison/initiative-canadienne-maisons-plus-vertes/programme-conversion-abordable-mazout-thermopompe",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Canada (programme CAMT – réalisation des travaux)"
-    },
-    {
-      "statement": "Le texte du programme CAMT indique que les renseignements fournis s’adressent aux demandeurs résidant notamment au Québec, ainsi qu’en Alberta, au Manitoba, en Saskatchewan et dans les Territoires du Nord-Ouest.",
-      "sourceLabel": "Ressources naturelles Canada – Programme pour la Conversion abordable du mazout à la thermopompe",
-      "sourceUrl": "https://ressources-naturelles.canada.ca/efficacite-energetique/efficacite-energetique-maison/initiative-canadienne-maisons-plus-vertes/programme-conversion-abordable-mazout-thermopompe",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Canada (provinces et territoires admissibles au programme CAMT)"
     },
     {
       "statement": "La page de Québec Chauffage souligne qu’au Québec, les hivers rigoureux peuvent s’étendre sur plusieurs mois avec des températures descendant sous les -25 °C, ce qui fait du système de chauffage le cœur du confort résidentiel.",
@@ -418,22 +210,6 @@
       "publishedAt": null,
       "consultedAt": "2026-08-11",
       "scope": "Québec (clients résidentiels ou commerciaux d’Énergir admissibles)"
-    },
-    {
-      "statement": "Le gouvernement du Québec précise que les normes de performance énergétique référencées dans le Règlement sur les normes d’efficacité énergétique et d’économie d’énergie de certains produits sont disponibles gratuitement via le Groupe CSA.",
-      "sourceLabel": "Gouvernement du Québec – Rendement énergétique des appareils",
-      "sourceUrl": "https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/energie/reussir-ses-projets-transition-energetique/rendement-energetique-appareils",
-      "publishedAt": "2025-04-29",
-      "consultedAt": "2026-08-11",
-      "scope": "Québec (consultation des normes de performance énergétique)"
-    },
-    {
-      "statement": "Un document déposé devant la Régie de l’énergie rapporte qu’en septembre 2018, Ensemble Montréal a présenté une motion demandant à la Ville de Montréal d’interdire immédiatement l’installation de systèmes de chauffage au mazout dans toutes les nouvelles constructions et les bâtiments faisant l’objet de rénovations majeures, et de bannir l’utilisation de ces systèmes dans tous les immeubles résidentiels, commerciaux et industriels à partir de 2028.",
-      "sourceLabel": "Ensemble Montréal – Interdiction du chauffage au mazout d’ici 2028 (mémoire à la Régie de l’énergie)",
-      "sourceUrl": "https://www.regie-energie.qc.ca/fr/participants/dossiers/R-4043-2018/doc/R-4043-2018-C-ROE%C3%89-0068-Audi-Argu-2019_04_03.pdf",
-      "publishedAt": "2018-09-06",
-      "consultedAt": "2026-08-11",
-      "scope": "Ville de Montréal (proposition politique concernant le chauffage au mazout)"
     }
   ]
 }

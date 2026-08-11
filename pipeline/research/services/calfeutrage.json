@@ -28,36 +28,12 @@
       "scope": "Québec (province, barème d’aide financière Rénoclimat pour l’étanchéité)"
     },
     {
-      "statement": "Hydro-Québec indique dans son programme LogisVert qu’une mesure combinée d’isolation de toit et de calfeutrage permet d’obtenir une subvention résidentielle de 1 500 $ pour réduire les fuites d’air et de ventilation.",
-      "sourceLabel": "Hydro-Québec – Programme LogisVert, clientèle résidentielle",
-      "sourceUrl": "https://www.hydroquebec.com/residentiel/mieux-consommer/aides-financieres/logisvert/residentiel.html",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Québec (province, clientèle résidentielle desservie par Hydro-Québec)"
-    },
-    {
       "statement": "Hydro-Québec précise que les fuites d’air et de ventilation peuvent représenter jusqu’à 25 % des pertes de chaleur d’une maison, ce qui justifie des travaux de calfeutrage dans le cadre du programme LogisVert.",
       "sourceLabel": "Hydro-Québec – Programme LogisVert, clientèle résidentielle",
       "sourceUrl": "https://www.hydroquebec.com/residentiel/mieux-consommer/aides-financieres/logisvert/residentiel.html",
       "publishedAt": null,
       "consultedAt": "2026-08-11",
       "scope": "Québec (province, efficacité énergétique résidentielle – LogisVert)"
-    },
-    {
-      "statement": "IsolationResidentielle.quebec décrit que, pour être admissible au programme LogisVert d’Hydro-Québec, une habitation doit notamment être située au Québec, être habitable toute l’année, être chauffée principalement à l’électricité et être alimentée par Hydro-Québec ou un réseau électrique reconnu.",
-      "sourceLabel": "IsolationResidentielle.quebec – Calfeutrage intérieur Québec | Jusqu’à 1 500 $ LogisVert",
-      "sourceUrl": "https://isolationresidentielle.quebec/calfeutrage-quebec",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Québec (province, conditions d’admissibilité au programme LogisVert)"
-    },
-    {
-      "statement": "IsolationResidentielle.quebec précise qu’en général, pour une maison de taille moyenne au Québec, le prix de travaux combinés d’isolation du toit et de calfeutrage se situe entre 1 000 $ et 3 000 $.",
-      "sourceLabel": "IsolationResidentielle.quebec – Calfeutrage intérieur Québec | Jusqu’à 1 500 $ LogisVert",
-      "sourceUrl": "https://isolationresidentielle.quebec/calfeutrage-quebec",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Québec (province, coûts indicatifs de calfeutrage intérieur et isolation de toit)"
     },
     {
       "statement": "Calfeutrage Apex indique que le prix moyen du recalfeutrage d’une maison oscille entre 3,50 $ et 6,00 $ par pied linéaire lorsque le coût est fourni au pied linéaire par les entreprises spécialisées.",

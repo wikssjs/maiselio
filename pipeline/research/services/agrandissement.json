@@ -4,14 +4,6 @@
   "slug": "agrandissement",
   "facts": [
     {
-      "statement": "La Régie du bâtiment du Québec indique qu’un propriétaire n’a pas à détenir de licence pour construire ou rénover sa maison unifamiliale ainsi que les installations qui s’y rattachent, sauf pour les travaux touchant l’électricité, la plomberie, le gaz ou les produits pétroliers qui doivent être réalisés par un entrepreneur détenant la licence appropriée.",
-      "sourceLabel": "Travaux que vous pouvez faire vous-même – RBQ",
-      "sourceUrl": "https://www.rbq.gouv.qc.ca/vous-etes/citoyen/travaux-de-renovation/travaux-que-vous-pouvez-faire-vous-meme/",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Québec (province)"
-    },
-    {
       "statement": "La Régie du bâtiment du Québec précise que, pour les bâtiments résidentiels tels que les maisons unifamiliales, duplex et triplex, la réglementation de construction relève des municipalités, qui choisissent l’édition du chapitre Bâtiment du Code de construction applicable sur leur territoire.",
       "sourceLabel": "Normes à respecter en construction et en rénovation – RBQ",
       "sourceUrl": "https://www.rbq.gouv.qc.ca/vous-etes/citoyen/travaux-de-renovation/normes-a-respecter-en-construction-et-en-renovation/",
@@ -42,22 +34,6 @@
       "publishedAt": null,
       "consultedAt": "2026-08-11",
       "scope": "Ville de Montréal"
-    },
-    {
-      "statement": "La Ville de Québec annonce qu’un délai d’environ 30 jours est à prévoir pour recevoir une première réponse à une demande de permis de travaux sur une propriété résidentielle, ce qui inclut les projets d’agrandissement de maison.",
-      "sourceLabel": "Permis résidentiel – Ville de Québec",
-      "sourceUrl": "https://www.ville.quebec.qc.ca/permis",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Ville de Québec"
-    },
-    {
-      "statement": "Pour certains projets présentant des particularités, la Ville de Québec mentionne qu’un délai supplémentaire d’analyse d’environ 30 à 60 jours peut s’ajouter avant la délivrance du permis de travaux résidentiels, par exemple pour un agrandissement plus complexe.",
-      "sourceLabel": "Permis résidentiel – Ville de Québec",
-      "sourceUrl": "https://www.ville.quebec.qc.ca/permis",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Ville de Québec"
     },
     {
       "statement": "Le programme provincial Rénoclimat précise que les travaux d’agrandissement d’une habitation résidentielle font partie des travaux non admissibles à l’aide financière offerte pour la rénovation écoénergétique.",
@@ -103,14 +79,6 @@
       "statement": "Le même guide de Centris précise que ces estimations de prix pour un agrandissement de maison peuvent varier selon la région, les matériaux choisis et la complexité des travaux, et recommande de consulter un entrepreneur pour obtenir une évaluation plus précise.",
       "sourceLabel": "Planifier son agrandissement de maison : options et étapes clés – Centris",
       "sourceUrl": "https://www.centris.ca/fr/blogue/astuces-et-deco/planifier-son-agrandissement-de-maison-options-et-etapes-cles",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Québec (province)"
-    },
-    {
-      "statement": "Écohabitation explique que, même dans les climats les plus froids du Québec, des fondations de type dalle sur sol protégée du gel peuvent être conformes au Code de construction et performantes, à condition de prévoir un niveau d’isolation adéquat dans la dalle.",
-      "sourceLabel": "Quelle fondation pour une maison ? – Écohabitation",
-      "sourceUrl": "https://www.ecohabitation.com/guides/3677/dalle-sur-le-sol-sous-sol-vide-sanitaire-pieux-quelles-fondations-pour-votre-maison/",
       "publishedAt": null,
       "consultedAt": "2026-08-11",
       "scope": "Québec (province)"

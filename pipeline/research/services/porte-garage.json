@@ -4,150 +4,6 @@
   "slug": "porte-garage",
   "facts": [
     {
-      "statement": "Selon Ecohabitation, le Code de construction du Québec exige qu’une porte séparant un logement d’un garage attenant ou incorporé soit munie d’une garniture pour former une barrière étanche aux vapeurs de carburant et aux gaz d’échappement et soit équipée d’un dispositif de fermeture automatique.",
-      "sourceLabel": "Ecohabitation – Porte de garage intérieure : exigences du code du bâtiment",
-      "sourceUrl": "https://www.ecohabitation.com/discussions/2662/porte-de-garage-interieure-exigences-du-code-du-batiment-pour-une-maison-unifamiliale/",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Québec"
-    },
-    {
-      "statement": "Ecohabitation précise, en citant le Code, qu’une porte donnant sur un garage attenant ou incorporé ne doit pas ouvrir directement sur une pièce où l’on dort dans un logement résidentiel.",
-      "sourceLabel": "Ecohabitation – Porte de garage intérieure : exigences du code du bâtiment",
-      "sourceUrl": "https://www.ecohabitation.com/discussions/2662/porte-de-garage-interieure-exigences-du-code-du-batiment-pour-une-maison-unifamiliale/",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Québec"
-    },
-    {
-      "statement": "L’article d’Ecohabitation indique qu’un garage de stationnement incorporé ou contigu à un bâtiment d’habitation doit être séparé du reste du bâtiment par un système d’étanchéité à l’air conforme à la sous-section 9.25.3 du Code, formant une barrière efficace contre les vapeurs de carburant et les gaz d’échappement.",
-      "sourceLabel": "Ecohabitation – Porte de garage intérieure : exigences du code du bâtiment",
-      "sourceUrl": "https://www.ecohabitation.com/discussions/2662/porte-de-garage-interieure-exigences-du-code-du-batiment-pour-une-maison-unifamiliale/",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Québec"
-    },
-    {
-      "statement": "Ecohabitation rappelle qu’à partir du 18 mars 2014, un avertisseur de monoxyde de carbone doit être installé dans un établissement qui comporte un appareil à combustion ou un accès direct entre la maison et un garage de stationnement intérieur.",
-      "sourceLabel": "Ecohabitation – Porte de garage intérieure : exigences du code du bâtiment",
-      "sourceUrl": "https://www.ecohabitation.com/discussions/2662/porte-de-garage-interieure-exigences-du-code-du-batiment-pour-une-maison-unifamiliale/",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Québec"
-    },
-    {
-      "statement": "La Société canadienne d’hypothèques et de logement souligne que les garages attenants sont une source importante de polluants automobiles pouvant se transférer vers l’air intérieur des maisons et compromettre la qualité de l’air intérieur.",
-      "sourceLabel": "SCHL – Garage Performance Testing – Research Highlight",
-      "sourceUrl": "https://publications.gc.ca/collections/collection_2014/schl-cmhc/NH18-22-104-108-eng.pdf",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Canada"
-    },
-    {
-      "statement": "Dans ses essais sur 67 maisons avec garage attenant, la SCHL a constaté que les fuites d’air au niveau de l’interface garage-maison représentent en moyenne entre 10 et 13 % de la surface totale de fuite d’air de la maison.",
-      "sourceLabel": "SCHL – Garage Performance Testing – Research Highlight",
-      "sourceUrl": "https://publications.gc.ca/collections/collection_2014/schl-cmhc/NH18-22-104-108-eng.pdf",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Canada"
-    },
-    {
-      "statement": "La SCHL rapporte que lorsque plus de 25 % des fuites d’air d’une maison se produisent par l’interface garage-maison, les émissions provenant du garage peuvent entraîner d’importants problèmes de qualité de l’air intérieur dans la maison.",
-      "sourceLabel": "SCHL – Garage Performance Testing – Research Highlight",
-      "sourceUrl": "https://publications.gc.ca/collections/collection_2014/schl-cmhc/NH18-22-104-108-eng.pdf",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Canada"
-    },
-    {
-      "statement": "Le document « Keeping the Heat In » de Ressources naturelles Canada indique que, pour un garage attenant non chauffé, les murs, le plafond et la porte jouxtant la maison doivent être isolés et étanchéifiés à l’air afin de réduire les pertes de chaleur et d’empêcher les fumées de garage de pénétrer dans la maison.",
-      "sourceLabel": "Ressources naturelles Canada – Keeping the Heat In",
-      "sourceUrl": "https://natural-resources.canada.ca/sites/www.nrcan.gc.ca/files/canmetenergy/pdf/housing/KeepingtheHeatIn.pdf",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Canada"
-    },
-    {
-      "statement": "Ressources naturelles Canada recommande, lorsque qu’une portion du mur de sous-sol donne sur un garage non chauffé, d’appliquer l’isolant du côté intérieur sur le mur séparant l’espace chauffé du garage, en le traitant comme un mur de fondation extérieur.",
-      "sourceLabel": "Ressources naturelles Canada – Keeping the Heat In",
-      "sourceUrl": "https://natural-resources.canada.ca/sites/www.nrcan.gc.ca/files/canmetenergy/pdf/housing/KeepingtheHeatIn.pdf",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Canada"
-    },
-    {
-      "statement": "Pour un sous-sol adjacent à un garage non chauffé, Ressources naturelles Canada préconise de poser un coupe-froid et d’isoler la porte qui donne accès du sous-sol au garage, afin de limiter les infiltrations d’air entre les deux espaces.",
-      "sourceLabel": "Ressources naturelles Canada – Keeping the Heat In",
-      "sourceUrl": "https://natural-resources.canada.ca/sites/www.nrcan.gc.ca/files/canmetenergy/pdf/housing/KeepingtheHeatIn.pdf",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Canada"
-    },
-    {
-      "statement": "Dans le même guide, Ressources naturelles Canada conseille aussi d’isoler le plafond du garage ou de la cave froide lorsque ceux-ci se trouvent sous un espace habité, pour réduire les pertes de chaleur et améliorer le confort du plancher au-dessus.",
-      "sourceLabel": "Ressources naturelles Canada – Keeping the Heat In",
-      "sourceUrl": "https://natural-resources.canada.ca/sites/www.nrcan.gc.ca/files/canmetenergy/pdf/housing/KeepingtheHeatIn.pdf",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Canada"
-    },
-    {
-      "statement": "SoumissionRenovation indique qu’au Canada en 2026, il faut prévoir entre 2 000 $ et 5 000 $ pour une porte de garage en acier simple, installation comprise.",
-      "sourceLabel": "SoumissionRenovation – Prix des portes de garage au Canada en 2026",
-      "sourceUrl": "https://soumissionrenovation.ca/fr/blogue/prix-des-portes-de-garage-au-canada-en-2025-guide-dachat-et-repartition-des-couts",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Canada"
-    },
-    {
-      "statement": "Selon le même guide de SoumissionRenovation, une porte de garage résidentielle simple en aluminium coûte généralement entre 2 000 $ et 6 000 $, installation comprise.",
-      "sourceLabel": "SoumissionRenovation – Prix des portes de garage au Canada en 2026",
-      "sourceUrl": "https://soumissionrenovation.ca/fr/blogue/prix-des-portes-de-garage-au-canada-en-2025-guide-dachat-et-repartition-des-couts",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Canada"
-    },
-    {
-      "statement": "SoumissionRenovation précise qu’une porte de garage simple en bois se situe habituellement entre 6 000 $ et 12 000 $, selon le modèle et l’isolation, installation comprise.",
-      "sourceLabel": "SoumissionRenovation – Prix des portes de garage au Canada en 2026",
-      "sourceUrl": "https://soumissionrenovation.ca/fr/blogue/prix-des-portes-de-garage-au-canada-en-2025-guide-dachat-et-repartition-des-couts",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Canada"
-    },
-    {
-      "statement": "Le même article sur le prix des portes de garage indique que le remplacement d’une porte de garage résidentielle coûte généralement entre 2 000 $ et 12 000 $, selon le type de porte, le niveau d’isolation et la région.",
-      "sourceLabel": "SoumissionRenovation – Prix des portes de garage au Canada en 2026",
-      "sourceUrl": "https://soumissionrenovation.ca/fr/blogue/prix-des-portes-de-garage-au-canada-en-2025-guide-dachat-et-repartition-des-couts",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Canada"
-    },
-    {
-      "statement": "SoumissionRenovation évalue le coût de la main-d’œuvre pour l’installation d’une porte de garage simple entre 250 $ et 300 $ dans un contexte résidentiel.",
-      "sourceLabel": "SoumissionRenovation – Prix des portes de garage au Canada en 2026",
-      "sourceUrl": "https://soumissionrenovation.ca/fr/blogue/prix-des-portes-de-garage-au-canada-en-2025-guide-dachat-et-repartition-des-couts",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Canada"
-    },
-    {
-      "statement": "Le même guide de coûts mentionne que la main-d’œuvre pour l’installation d’une porte de garage double se situe généralement entre 400 $ et 500 $.",
-      "sourceLabel": "SoumissionRenovation – Prix des portes de garage au Canada en 2026",
-      "sourceUrl": "https://soumissionrenovation.ca/fr/blogue/prix-des-portes-de-garage-au-canada-en-2025-guide-dachat-et-repartition-des-couts",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Canada"
-    },
-    {
-      "statement": "SoumissionRenovation indique qu’un moteur d’ouvre-porte de garage résidentiel coûte habituellement entre 350 $ et 500 $, sans inclure la porte elle-même.",
-      "sourceLabel": "SoumissionRenovation – Prix des portes de garage au Canada en 2026",
-      "sourceUrl": "https://soumissionrenovation.ca/fr/blogue/prix-des-portes-de-garage-au-canada-en-2025-guide-dachat-et-repartition-des-couts",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Canada"
-    },
-    {
       "statement": "Home Depot Canada mentionne qu’en moyenne une porte de garage simple avec son installation coûte environ 1 300 $, pour une fourchette globale allant de 785 $ à 3 700 $.",
       "sourceLabel": "Home Depot – Combien coûte l’installation d’une porte de garage?",
       "sourceUrl": "https://www.homedepot.ca/fr/accueil/idees-instructions/portes-et-fenetres/combien-coute-l-installation-d-une-porte-de-garage.html",
@@ -186,54 +42,6 @@
       "publishedAt": null,
       "consultedAt": "2026-08-11",
       "scope": "Canada"
-    },
-    {
-      "statement": "Le programme Rénoclimat du gouvernement du Québec offre une aide financière pour des travaux de remplacement de portes et de fenêtres existantes par des modèles homologués ENERGY STAR.",
-      "sourceLabel": "Gouvernement du Québec – Aide financière Rénoclimat pour remplacer des portes et des fenêtres",
-      "sourceUrl": "https://www.quebec.ca/habitation-territoire/chauffage-consommation-energie/aide-financiere-renovation-ecoenergetique/renoclimat/aide-financiere/subvention-porte-fenetres",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Québec"
-    },
-    {
-      "statement": "La page Rénoclimat précise qu’un montant fixe de 150 $ est accordé pour le remplacement d’une porte ou d’une fenêtre existante par un modèle homologué ENERGY STAR, ce montant étant calculé par ouverture brute.",
-      "sourceLabel": "Gouvernement du Québec – Aide financière Rénoclimat pour remplacer des portes et des fenêtres",
-      "sourceUrl": "https://www.quebec.ca/habitation-territoire/chauffage-consommation-energie/aide-financiere-renovation-ecoenergetique/renoclimat/aide-financiere/subvention-porte-fenetres",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Québec"
-    },
-    {
-      "statement": "Rénoclimat exige que les portes et fenêtres admissibles à la subvention soient installées dans une ouverture brute déjà existante dans un mur ou sur le toit, et non dans une nouvelle ouverture créée.",
-      "sourceLabel": "Gouvernement du Québec – Aide financière Rénoclimat pour remplacer des portes et des fenêtres",
-      "sourceUrl": "https://www.quebec.ca/habitation-territoire/chauffage-consommation-energie/aide-financiere-renovation-ecoenergetique/renoclimat/aide-financiere/subvention-porte-fenetres",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Québec"
-    },
-    {
-      "statement": "La documentation Rénoclimat précise que le simple remplacement d’une vitre, d’un châssis ou d’une porte sans son cadre n’est pas admissible à l’aide financière de 150 $ accordée par ouverture brute.",
-      "sourceLabel": "Gouvernement du Québec – Aide financière Rénoclimat pour remplacer des portes et des fenêtres",
-      "sourceUrl": "https://www.quebec.ca/habitation-territoire/chauffage-consommation-energie/aide-financiere-renovation-ecoenergetique/renoclimat/aide-financiere/subvention-porte-fenetres",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Québec"
-    },
-    {
-      "statement": "La page Rénoclimat mentionne que pour obtenir l’aide financière pour portes et fenêtres, la cote ÉnerGuide de l’habitation doit s’être améliorée après l’exécution des travaux.",
-      "sourceLabel": "Gouvernement du Québec – Aide financière Rénoclimat pour remplacer des portes et des fenêtres",
-      "sourceUrl": "https://www.quebec.ca/habitation-territoire/chauffage-consommation-energie/aide-financiere-renovation-ecoenergetique/renoclimat/aide-financiere/subvention-porte-fenetres",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Québec"
-    },
-    {
-      "statement": "La Régie du bâtiment du Québec indique que, pour connaître les normes de construction visant notamment les portes et fenêtres lors de travaux de rénovation, les citoyens doivent communiquer avec leur municipalité.",
-      "sourceLabel": "RBQ – Normes à respecter en construction et en rénovation",
-      "sourceUrl": "https://www.rbq.gouv.qc.ca/vous-etes/citoyen/travaux-de-renovation/normes-a-respecter-en-construction-et-en-renovation/",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Québec"
     },
     {
       "statement": "SoumissionRenovation explique que la valeur isolante d’une porte de garage, exprimée par le facteur R, se situe généralement entre R‑4 et R‑18 selon les modèles.",
@@ -316,38 +124,6 @@
       "scope": "Montréal"
     },
     {
-      "statement": "La Ville de Montréal précise que pour l’accès à un garage, l’entrée charretière doit être de la même largeur que la porte du garage, avec une largeur minimale de 3 m.",
-      "sourceLabel": "Ville de Montréal – Obtenir un permis pour aménager ou modifier un espace de stationnement",
-      "sourceUrl": "https://montreal.ca/demarches/obtenir-un-permis-pour-amenager-ou-modifier-un-espace-de-stationnement",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Montréal"
-    },
-    {
-      "statement": "La même page de la Ville de Montréal indique qu’une personne propriétaire doit obtenir un certificat d’autorisation ou un permis pour aménager, modifier ou retirer un espace de stationnement, un espace de chargement ou une voie d’accès, y compris vers un garage.",
-      "sourceLabel": "Ville de Montréal – Obtenir un permis pour aménager ou modifier un espace de stationnement",
-      "sourceUrl": "https://montreal.ca/demarches/obtenir-un-permis-pour-amenager-ou-modifier-un-espace-de-stationnement",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Montréal"
-    },
-    {
-      "statement": "Pour un bâtiment unifamilial à Montréal, la Ville précise que l’espace de stationnement n’est pas autorisé en façade, sauf s’il s’agit d’un garage, et que la largeur autorisée de l’aire de stationnement ne doit pas dépasser 6 m.",
-      "sourceLabel": "Ville de Montréal – Obtenir un permis pour aménager ou modifier un espace de stationnement",
-      "sourceUrl": "https://montreal.ca/demarches/obtenir-un-permis-pour-amenager-ou-modifier-un-espace-de-stationnement",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Montréal"
-    },
-    {
-      "statement": "La Ville de Montréal indique également que des frais d’analyse sont exigés pour l’étude d’une demande de permis de stationnement, avec un tarif minimal de 168 $ pour trois unités de stationnement résidentiel ou moins.",
-      "sourceLabel": "Ville de Montréal – Obtenir un permis pour aménager ou modifier un espace de stationnement",
-      "sourceUrl": "https://montreal.ca/demarches/obtenir-un-permis-pour-amenager-ou-modifier-un-espace-de-stationnement",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Montréal"
-    },
-    {
       "statement": "Garaga rappelle que depuis 1996, tous les ouvre-portes de garage électriques résidentiels sont munis de deux mécanismes de sécurité, soit un système de cellules photoélectriques et un système de marche arrière automatique en cas de résistance.",
       "sourceLabel": "Garaga – Votre ouvre-porte de garage électrique est-il sécuritaire?",
       "sourceUrl": "https://www.garaga.com/fr-ca/a-propos-de-nous/histoires/ouvre-porte-s%C3%A9curitaire",
@@ -397,14 +173,6 @@
     },
     {
       "statement": "Portes de garage A.R. rappelle que les ouvre-portes fabriqués après 1996 sont dotés de deux systèmes de marche arrière, l’un mécanique et l’autre photoélectrique, alors que les modèles plus anciens ne disposent que du système mécanique.",
-      "sourceLabel": "Portes de garage A.R. – Votre ouvre-porte de garage est-il vraiment sécuritaire?",
-      "sourceUrl": "https://www.portesdegaragear.com/fr-ca/blogue/ouvre-porte-de-garage-vraiment-securitaire",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Québec"
-    },
-    {
-      "statement": "Le même article conseille d’installer le panneau de commande mural de l’ouvre-porte de garage à une hauteur maximale d’environ 1,5 m du sol pour éviter que les enfants y aient facilement accès.",
       "sourceLabel": "Portes de garage A.R. – Votre ouvre-porte de garage est-il vraiment sécuritaire?",
       "sourceUrl": "https://www.portesdegaragear.com/fr-ca/blogue/ouvre-porte-de-garage-vraiment-securitaire",
       "publishedAt": null,

@@ -4,14 +4,6 @@
   "slug": "plomberie",
   "facts": [
     {
-      "statement": "Le nouveau chapitre III, Plomberie, du Code de construction du Québec ainsi qu’une version modifiée du Code national de la plomberie – Canada 2015 ont été publiés par le Conseil national de recherches du Canada et sont consultables gratuitement en version numérique.",
-      "sourceLabel": "Régie du bâtiment du Québec – Plomberie : le nouveau chapitre III du Code de construction du Québec est publié",
-      "sourceUrl": "https://www.rbq.gouv.qc.ca/salle-de-presse/les-nouvelles/nouvelles-detail/item/2021-10-20-plomberie-le-nouveau-chapitre-iii-du-code-de-construction-du-quebec-est-publie/",
-      "publishedAt": "2021-10-20",
-      "consultedAt": "2026-08-11",
-      "scope": "Québec (province, réglementation de la plomberie)"
-    },
-    {
       "statement": "Une directive technique de la Régie du bâtiment du Québec sur l’accessibilité des composants d’une installation de plomberie se fonde sur l’article 2.1.3.2.1 du chapitre III, Plomberie, du Code de construction du Québec.",
       "sourceLabel": "RBQ – L’accessibilité des composants d’une installation de plomberie",
       "sourceUrl": "https://www.rbq.gouv.qc.ca/domaines-dintervention/plomberie/interpretations-et-directives-techniques/laccessibilite-des-composants-dune-installation-de-plomberie/",
@@ -92,14 +84,6 @@
       "scope": "Région de Montréal (tarifs de services de plomberie résidentielle)"
     },
     {
-      "statement": "La même source indique qu’en moyenne les frais de déplacement d’un plombier dans la région de Montréal sont de l’ordre de 50 $.",
-      "sourceLabel": "Plomberie Urgence Montréal – Quel est le prix d’un plombier dans la région de Montréal?",
-      "sourceUrl": "https://plomberieurgencemontreal.com/blogue/prix-plombier-montreal/",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Région de Montréal (frais de déplacement en plomberie)"
-    },
-    {
       "statement": "Un guide de prix pour le remplacement de chauffe-eau mentionne que, dans le Grand Montréal, les prix publics observés en 2026 pour certains remplacements de chauffe-eau de 40 gallons se situent souvent autour de 900 $ à 1 500 $ avant taxes.",
       "sourceLabel": "SOS Plombiers – Installation, réparation, remplacement chauffe-eau Grand Montréal",
       "sourceUrl": "https://sos-plombiers.com/plomberie/installation-reparation-remplacement-chauffe-eau/",
@@ -116,14 +100,6 @@
       "scope": "Québec (province, coûts d’installation de clapets anti-retour)"
     },
     {
-      "statement": "La même source précise que, dans plusieurs municipalités du Grand Montréal, l’installation d’un clapet anti-retour est exigée par la réglementation locale, notamment lors de rénovations majeures, de constructions neuves ou lors d’un raccordement au réseau d’égouts municipal.",
-      "sourceLabel": "SOS Plombiers – Clapet anti-retour Grand Montréal : installation et prix 2026",
-      "sourceUrl": "https://sos-plombiers.com/plomberie/installation-clapets-anti-retour/",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Grand Montréal (exigences réglementaires relatives aux clapets anti-retour)"
-    },
-    {
       "statement": "La Ville de Laval recommande qu’en cas de problème de refoulement d’égout, la première étape pour le citoyen soit d’appeler un plombier détenteur d’une licence RBQ et membre de la CMMTQ.",
       "sourceLabel": "Ville de Laval – Accumulations d’eau, infiltrations et refoulements d’égout",
       "sourceUrl": "https://www.laval.ca/environnement/eau/accumulation-eau-infiltration-refoulement-egout/",
@@ -138,46 +114,6 @@
       "publishedAt": null,
       "consultedAt": "2026-08-11",
       "scope": "Laval (ville, dispositifs de protection contre les refoulements d’égout)"
-    },
-    {
-      "statement": "La Ville de Montréal-Est offre une aide financière de 50 $ par année à tout occupant d’un logement admissible pour l’achat d’un système de filtration d’eau afin de lutter contre la présence de plomb dans l’eau potable.",
-      "sourceLabel": "Ville de Montréal-Est – Programme de lutte contre le plomb dans l’eau potable pour le secteur résidentiel",
-      "sourceUrl": "https://ville.montreal-est.qc.ca/services-citoyens/programmes-aide/plomb/",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Montréal-Est (ville, programme d’aide pour la filtration d’eau potable)"
-    },
-    {
-      "statement": "Dans le même programme, la Ville de Montréal-Est permet à tout propriétaire d’un immeuble résidentiel admissible d’obtenir une aide de 2 500 $ pour le chemisage ou le remplacement d’un branchement privé en plomb reliant son immeuble au réseau d’aqueduc municipal.",
-      "sourceLabel": "Ville de Montréal-Est – Programme de lutte contre le plomb dans l’eau potable pour le secteur résidentiel",
-      "sourceUrl": "https://ville.montreal-est.qc.ca/services-citoyens/programmes-aide/plomb/",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Montréal-Est (ville, subvention pour remplacement de branchements privés en plomb)"
-    },
-    {
-      "statement": "La Ville de Montréal-Est limite annuellement à un maximum de 50 le nombre de chemisages ou remplacements de branchements privés en plomb subventionnés dans le cadre de son programme de lutte contre le plomb.",
-      "sourceLabel": "Ville de Montréal-Est – Programme de lutte contre le plomb dans l’eau potable pour le secteur résidentiel",
-      "sourceUrl": "https://ville.montreal-est.qc.ca/services-citoyens/programmes-aide/plomb/",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Montréal-Est (ville, modalités du programme de remplacement des branchements en plomb)"
-    },
-    {
-      "statement": "La Ville de Québec dispose d’un programme visant à subventionner le remplacement des branchements privés d’eau potable en plomb sur son territoire afin de réduire l’exposition de la population au plomb dans l’eau.",
-      "sourceLabel": "Ville de Québec – Remplacement des branchements privés d’eau potable en plomb",
-      "sourceUrl": "https://www.ville.quebec.qc.ca/apropos/programmes-subventions/habitation/remplacement-branchements-prives-eau-potable.aspx",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Ville de Québec (programme de remplacement des branchements privés en plomb)"
-    },
-    {
-      "statement": "Ce programme de la Ville de Québec prévoit que la subvention correspond à 100 % des coûts admissibles jusqu’à un montant maximal de 2 500 $ par branchement privé d’eau potable.",
-      "sourceLabel": "Ville de Québec – Remplacement des branchements privés d’eau potable en plomb",
-      "sourceUrl": "https://www.ville.quebec.qc.ca/apropos/programmes-subventions/habitation/remplacement-branchements-prives-eau-potable.aspx",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Ville de Québec (aide financière pour remplacement de branchements privés en plomb)"
     },
     {
       "statement": "La Ville de Montréal indique que, lorsque des travaux de remplacement des entrées d’eau en plomb sont planifiés sur le domaine public, elle remplace aussi la partie privée en plomb ou non conforme, aux frais des propriétaires, conformément au règlement 20-030.",
@@ -226,62 +162,6 @@
       "publishedAt": null,
       "consultedAt": "2026-08-11",
       "scope": "Montréal (ville, délais de correction des demandes liées aux branchements et eaux pluviales)"
-    },
-    {
-      "statement": "Le programme RénoRégion du gouvernement du Québec aide financièrement les propriétaires-occupants à faible revenu vivant en milieu rural pour des travaux visant à corriger des défectuosités majeures, notamment en plomberie.",
-      "sourceLabel": "Gouvernement du Québec – Programme RénoRégion",
-      "sourceUrl": "https://www.quebec.ca/habitation-territoire/construction-renovation/renovation-residentielle/programme-renoregion",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Québec (province, territoires admissibles au programme RénoRégion)"
-    },
-    {
-      "statement": "Le programme RénoRégion prévoit que les travaux admissibles doivent représenter au moins 3 500 $ et peuvent porter sur des éléments tels que la plomberie, le chauffage, l’électricité ou la structure de la résidence.",
-      "sourceLabel": "Gouvernement du Québec – Programme RénoRégion",
-      "sourceUrl": "https://www.quebec.ca/habitation-territoire/construction-renovation/renovation-residentielle/programme-renoregion",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Québec (province, critères financiers des travaux admissibles RénoRégion)"
-    },
-    {
-      "statement": "La subvention RénoRégion peut atteindre 95 % du coût reconnu pour la réalisation des travaux admissibles, jusqu’à concurrence de 20 000 $, montant bonifiable jusqu’à 25 000 $ pour les ménages dont le revenu est inférieur ou égal au NRA.",
-      "sourceLabel": "Gouvernement du Québec – Programme RénoRégion",
-      "sourceUrl": "https://www.quebec.ca/habitation-territoire/construction-renovation/renovation-residentielle/programme-renoregion",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Québec (province, montants de subvention RénoRégion pour travaux de plomberie et autres)"
-    },
-    {
-      "statement": "Le gouvernement du Québec précise que les travaux admissibles au programme RénoRégion doivent être réalisés par un entrepreneur détenant une licence appropriée de la Régie du bâtiment du Québec et commencer seulement après la réception d’un certificat d’admissibilité délivré par la municipalité ou la MRC.",
-      "sourceLabel": "Gouvernement du Québec – Programme RénoRégion",
-      "sourceUrl": "https://www.quebec.ca/habitation-territoire/construction-renovation/renovation-residentielle/programme-renoregion",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Québec (province, conditions de réalisation des travaux subventionnés RénoRégion)"
-    },
-    {
-      "statement": "Le programme Chauffez vert du gouvernement du Québec accordait une aide financière de 1 275 $ pour une maison individuelle lors du remplacement d’un système de chauffage central fonctionnant au mazout ou au propane par un système neuf utilisant l’électricité ou une autre source d’énergie renouvelable.",
-      "sourceLabel": "Gouvernement du Québec – Montant de l’aide financière du programme Chauffez vert",
-      "sourceUrl": "https://www.quebec.ca/habitation-territoire/chauffage-consommation-energie/aide-financiere-renovation-ecoenergetique/chauffez-vert-mazout-propane/montant-subvention",
-      "publishedAt": "2026-03-30",
-      "consultedAt": "2026-08-11",
-      "scope": "Québec (province, montants d’aide Chauffez vert pour conversion de chauffage)"
-    },
-    {
-      "statement": "La même page précise que la conversion d’un chauffe-eau au mazout ou au propane était admissible à une aide financière si elle était effectuée en même temps que la conversion du système de chauffage central.",
-      "sourceLabel": "Gouvernement du Québec – Montant de l’aide financière du programme Chauffez vert",
-      "sourceUrl": "https://www.quebec.ca/habitation-territoire/chauffage-consommation-energie/aide-financiere-renovation-ecoenergetique/chauffez-vert-mazout-propane/montant-subvention",
-      "publishedAt": "2026-03-30",
-      "consultedAt": "2026-08-11",
-      "scope": "Québec (province, admissibilité des chauffe-eau au programme Chauffez vert)"
-    },
-    {
-      "statement": "Pour la conversion d’un chauffe-eau au mazout ou au propane dans une maison individuelle, le programme Chauffez vert prévoyait un montant d’aide financière de 250 $ par logement admissible dans l’un des barèmes présentés.",
-      "sourceLabel": "Gouvernement du Québec – Montant de l’aide financière du programme Chauffez vert",
-      "sourceUrl": "https://www.quebec.ca/habitation-territoire/chauffage-consommation-energie/aide-financiere-renovation-ecoenergetique/chauffez-vert-mazout-propane/montant-subvention",
-      "publishedAt": "2026-03-30",
-      "consultedAt": "2026-08-11",
-      "scope": "Québec (province, montants d’aide Chauffez vert pour conversion de chauffe-eau)"
     }
   ]
 }

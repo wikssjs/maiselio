@@ -132,14 +132,6 @@
       "scope": "Ville de Montréal-Est"
     },
     {
-      "statement": "La même page de Montréal-Est précise que les propriétaires ont jusqu’au 30 septembre 2026 pour mettre aux normes leurs installations de piscine conformément au Règlement sur la sécurité des piscines résidentielles.",
-      "sourceLabel": "Règlementation – piscine résidentielle – Ville de Montréal-Est",
-      "sourceUrl": "https://ville.montreal-est.qc.ca/reglementation-piscine-residentielle/",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Ville de Montréal-Est"
-    },
-    {
       "statement": "La Ville de Montréal-Est mentionne que le permis de piscine est gratuit et qu’il suffit de contacter l’équipe municipale au 514 905-2000, option 1, pour l’obtenir.",
       "sourceLabel": "Règlementation – piscine résidentielle – Ville de Montréal-Est",
       "sourceUrl": "https://ville.montreal-est.qc.ca/reglementation-piscine-residentielle/",
@@ -194,78 +186,6 @@
       "publishedAt": null,
       "consultedAt": "2026-08-11",
       "scope": "Ville de Laval"
-    },
-    {
-      "statement": "Un article du média 24 heures indique qu’il faut prévoir un montant autour de 33 000 $ pour une piscine creusée de 12 pieds par 24 pieds au Québec, incluant la piscine, l’excavation, l’installation, le trottoir de béton et les accessoires de base.",
-      "sourceLabel": "Combien ça coûte une piscine creusée au Québec? – 24 heures",
-      "sourceUrl": "https://www.24heures.ca/2024/05/20/combien-ca-coute-une-piscine-creusee-au-quebec",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Québec (marché résidentiel)"
-    },
-    {
-      "statement": "Le même article de 24 heures estime qu’il faut ajouter un montant variant entre 5 000 $ et 8 000 $ pour la clôture entourant une piscine résidentielle.",
-      "sourceLabel": "Combien ça coûte une piscine creusée au Québec? – 24 heures",
-      "sourceUrl": "https://www.24heures.ca/2024/05/20/combien-ca-coute-une-piscine-creusee-au-quebec",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Québec (marché résidentiel)"
-    },
-    {
-      "statement": "Cet article précise aussi qu’il faut prévoir autour de 250 $ à 300 $ de produits chimiques par année pour l’entretien de l’eau d’une piscine creusée.",
-      "sourceLabel": "Combien ça coûte une piscine creusée au Québec? – 24 heures",
-      "sourceUrl": "https://www.24heures.ca/2024/05/20/combien-ca-coute-une-piscine-creusee-au-quebec",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Québec (marché résidentiel)"
-    },
-    {
-      "statement": "La même source médiatique indique qu’une piscine hors terre permet de réduire considérablement le budget, avec un coût avoisinant généralement les 6 000 $ à 6 500 $.",
-      "sourceLabel": "Combien ça coûte une piscine creusée au Québec? – 24 heures",
-      "sourceUrl": "https://www.24heures.ca/2024/05/20/combien-ca-coute-une-piscine-creusee-au-quebec",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Québec (marché résidentiel)"
-    },
-    {
-      "statement": "Le guide de Noovo Moi sur le coût d’une piscine indique qu’une piscine hors terre standard de 12 à 27 pieds coûte entre 4 000 $ et 12 000 $.",
-      "sourceLabel": "Combien coûte installer une piscine en 2024 : le guide complet",
-      "sourceUrl": "https://www.noovomoi.ca/style-et-maison/maison/article.voici-le-guide-complet-sur-les-couts-l-installation-et-l-entreti.1.12866778.html",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Québec (marché résidentiel)"
-    },
-    {
-      "statement": "Ce même guide mentionne que si l’installation n’est pas comprise dans le prix de vente, le propriétaire pourrait avoir à débourser environ 1 200 $ pour l’installation d’une piscine hors terre.",
-      "sourceLabel": "Combien coûte installer une piscine en 2024 : le guide complet",
-      "sourceUrl": "https://www.noovomoi.ca/style-et-maison/maison/article.voici-le-guide-complet-sur-les-couts-l-installation-et-l-entreti.1.12866778.html",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Québec (marché résidentiel)"
-    },
-    {
-      "statement": "Noovo Moi précise également que le prix d’un modèle de piscine creusée rectangulaire d’environ 12 x 24 pieds, incluant l’installation et le coffrage, est d’environ 30 000 $.",
-      "sourceLabel": "Combien coûte installer une piscine en 2024 : le guide complet",
-      "sourceUrl": "https://www.noovomoi.ca/style-et-maison/maison/article.voici-le-guide-complet-sur-les-couts-l-installation-et-l-entreti.1.12866778.html",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Québec (marché résidentiel)"
-    },
-    {
-      "statement": "Le site SoumissionRenovation.ca indique que le prix d’une piscine creusée en béton varie généralement entre 50 000 $ et 100 000 $ selon les spécifications choisies.",
-      "sourceLabel": "Piscine creusée : fibre de verre vs béton, quel type choisir?",
-      "sourceUrl": "https://soumissionrenovation.ca/fr/blogue/piscine-creusee-fibre-verre-beton",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Québec (marché résidentiel)"
-    },
-    {
-      "statement": "Le même article estime que l’achat et l’installation d’une piscine creusée en fibre de verre coûtent habituellement entre 30 000 $ et 60 000 $.",
-      "sourceLabel": "Piscine creusée : fibre de verre vs béton, quel type choisir?",
-      "sourceUrl": "https://soumissionrenovation.ca/fr/blogue/piscine-creusee-fibre-verre-beton",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Québec (marché résidentiel)"
     },
     {
       "statement": "SoumissionRenovation.ca précise que les matériaux composant la coquille d’une piscine en béton arrivent souvent en fin de vie utile après environ 25 ans.",
@@ -340,23 +260,7 @@
       "scope": "Québec (pratiques d’hivernisation)"
     },
     {
-      "statement": "Hydro-Québec indique que le programme LogisVert offre jusqu’à 300 $ de subvention pour l’achat d’une pompe efficace pour piscine.",
-      "sourceLabel": "Programme LogisVert – Subvention pour la clientèle résidentielle",
-      "sourceUrl": "https://www.hydroquebec.com/residentiel/mieux-consommer/aides-financieres/logisvert/residentiel.html",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Québec – clientèle résidentielle d’Hydro-Québec"
-    },
-    {
       "statement": "La même page précise que les pompes efficaces pour piscine permettent des économies sur les coûts de filtration de l’eau pouvant atteindre 80 % comparativement à une pompe à une vitesse.",
-      "sourceLabel": "Programme LogisVert – Subvention pour la clientèle résidentielle",
-      "sourceUrl": "https://www.hydroquebec.com/residentiel/mieux-consommer/aides-financieres/logisvert/residentiel.html",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Québec – clientèle résidentielle d’Hydro-Québec"
-    },
-    {
-      "statement": "Hydro-Québec mentionne que le client dispose de neuf mois suivant la date d’installation de l’équipement admissible pour déposer une demande de subvention dans le cadre du programme LogisVert.",
       "sourceLabel": "Programme LogisVert – Subvention pour la clientèle résidentielle",
       "sourceUrl": "https://www.hydroquebec.com/residentiel/mieux-consommer/aides-financieres/logisvert/residentiel.html",
       "publishedAt": null,

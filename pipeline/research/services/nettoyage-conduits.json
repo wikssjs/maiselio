@@ -52,14 +52,6 @@
       "scope": "Québec (province)"
     },
     {
-      "statement": "La page de la RBQ sur la sous-catégorie 15.8 indique que cette licence autorise les travaux de construction touchant les systèmes de circulation ou de distribution de l’air liés à la ventilation, à l’évacuation, à la compensation d’air et à la climatisation.",
-      "sourceLabel": "15.8 - Liste des sous-catégories - Régie du bâtiment du Québec",
-      "sourceUrl": "https://www.rbq.gouv.qc.ca/services-en-ligne/licence/determiner-la-licence-requise/liste-des-sous-categories/?tx_gdlr_pi1[external]=1&tx_gdlr_pi1[subcat]=46&cHash=2eb682c0e802e301978f646f918b0ca9",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Québec (province)"
-    },
-    {
       "statement": "CAA-Québec recommande de faire nettoyer les conduits de ventilation des systèmes de chauffage, de thermopompe et de climatiseur tous les cinq à dix ans par un professionnel.",
       "sourceLabel": "Qualité de l'air à la maison: conseils pratiques",
       "sourceUrl": "https://www.caaquebec.com/fr/conseils/entretenir-une-residence/la-qualite-de-l-air-dans-votre-maison-7-conseils",
@@ -90,38 +82,6 @@
       "publishedAt": null,
       "consultedAt": "2026-08-11",
       "scope": "Québec (province)"
-    },
-    {
-      "statement": "Les Entreprises Pro-Clean indiquent que dans la région de Québec, le nettoyage d’une unité murale de ventilation est offert à partir de 199 dollars avant taxes.",
-      "sourceLabel": "Prix pour le nettoyage de conduits de ventilation: à quoi s'attendre?",
-      "sourceUrl": "https://entreprisesproclean.com/2024/05/23/prix-pour-le-nettoyage-de-conduits-de-ventilation-a-quoi-sattendre/",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Ville de Québec"
-    },
-    {
-      "statement": "La même page de Pro-Clean précise que le nettoyage d’un échangeur d’air, incluant le nettoyage de six trappes, est tarifé à partir de 299 dollars avant taxes, avec un coût supplémentaire de 10 dollars par trappe excédentaire.",
-      "sourceLabel": "Prix pour le nettoyage de conduits de ventilation: à quoi s'attendre?",
-      "sourceUrl": "https://entreprisesproclean.com/2024/05/23/prix-pour-le-nettoyage-de-conduits-de-ventilation-a-quoi-sattendre/",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Ville de Québec"
-    },
-    {
-      "statement": "Pro-Clean mentionne que le nettoyage du tuyau de la sécheuse est facturé 50 dollars avant taxes lorsqu’il est offert en complément à l’achat d’un nettoyage d’échangeur d’air ou d’unité murale.",
-      "sourceLabel": "Prix pour le nettoyage de conduits de ventilation: à quoi s'attendre?",
-      "sourceUrl": "https://entreprisesproclean.com/2024/05/23/prix-pour-le-nettoyage-de-conduits-de-ventilation-a-quoi-sattendre/",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Ville de Québec"
-    },
-    {
-      "statement": "Cette entreprise précise aussi que le nettoyage d’une fournaise, incluant le nettoyage de quinze trappes, est offert à partir de 480 dollars avant taxes.",
-      "sourceLabel": "Prix pour le nettoyage de conduits de ventilation: à quoi s'attendre?",
-      "sourceUrl": "https://entreprisesproclean.com/2024/05/23/prix-pour-le-nettoyage-de-conduits-de-ventilation-a-quoi-sattendre/",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Ville de Québec"
     },
     {
       "statement": "1Clean Air indique qu’au Québec, un service de nettoyage de conduits de ventilation peut coûter de 200 dollars à plus de 600 dollars selon le type de résidence, la taille du système et le niveau de saleté accumulé.",
@@ -159,102 +119,6 @@
       "statement": "La même page explique que des outils de nettoyage spécialisés, notamment des aspirateurs puissants et des brosses pour conduits, sont utilisés par le technicien pour déloger et extraire les débris des conduits et des évents.",
       "sourceLabel": "Comment se fait le nettoyage des conduits de ventilation?",
       "sourceUrl": "https://1cleanair.ca/fr/nettoyage-conduit-ventilation/comment-faire/",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Québec (province)"
-    },
-    {
-      "statement": "Une étude présentée par la Corporation des maîtres mécaniciens en tuyauterie du Québec rapporte que dans 95 % des systèmes évalués, la consommation énergétique est restée la même après le nettoyage des conduits de ventilation.",
-      "sourceLabel": "La loi sur le tabac et la ventilation",
-      "sourceUrl": "https://www.cmmtq.org/bibliotheque?open=484&doc=410",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Laval (Québec)"
-    },
-    {
-      "statement": "Cette étude indique que dans 60 % des maisons étudiées, les concentrations de poussières dans l’air ont augmenté ou sont restées les mêmes après le nettoyage des conduits.",
-      "sourceLabel": "La loi sur le tabac et la ventilation",
-      "sourceUrl": "https://www.cmmtq.org/bibliotheque?open=484&doc=410",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Laval (Québec)"
-    },
-    {
-      "statement": "Le document de la CMMTQ mentionne que 50 % des conduits étudiés présentaient plus de 1 mg de poussière par 25 cm² à leur surface après le nettoyage, ce qui excède la recommandation du standard NADCA.",
-      "sourceLabel": "La loi sur le tabac et la ventilation",
-      "sourceUrl": "https://www.cmmtq.org/bibliotheque?open=484&doc=410",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Laval (Québec)"
-    },
-    {
-      "statement": "La même étude conclut que si l’on choisit une firme de nettoyage de conduits de ventilation au hasard, les chances d’obtenir une amélioration significative de l’état des conduits sont à peu près nulles.",
-      "sourceLabel": "La loi sur le tabac et la ventilation",
-      "sourceUrl": "https://www.cmmtq.org/bibliotheque?open=484&doc=410",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Laval (Québec)"
-    },
-    {
-      "statement": "Le document de la CMMTQ recommande un nettoyage des parties visibles du système de ventilation, incluant les grilles de retour et les registres d’alimentation, une fois par an, et un nettoyage de la partie intérieure des conduits à des intervalles de trois à cinq ans basé sur l’accumulation visible de poussières.",
-      "sourceLabel": "La loi sur le tabac et la ventilation",
-      "sourceUrl": "https://www.cmmtq.org/bibliotheque?open=484&doc=410",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Laval (Québec)"
-    },
-    {
-      "statement": "Le règlement R.V.Q. 773 de la Ville de Québec exige qu’un bâtiment destiné à l’habitation soit en tout temps maintenu dans un bon état de salubrité et que les travaux d’entretien nécessaires soient effectués pour le conserver dans cet état.",
-      "sourceLabel": "Règlement sur la salubrité et l’entretien des bâtiments d’habitation",
-      "sourceUrl": "https://reglements.ville.quebec.qc.ca/fr/ShowPdf/an/R.V.Q.773.pdf",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Ville de Québec"
-    },
-    {
-      "statement": "Ce règlement municipal précise qu’une salle de bain ou de toilette qui n’est pas ventilée par une fenêtre doit être munie d’une installation de ventilation mécanique expulsant l’air à l’extérieur et assurant un changement régulier.",
-      "sourceLabel": "Règlement sur la salubrité et l’entretien des bâtiments d’habitation",
-      "sourceUrl": "https://reglements.ville.quebec.qc.ca/fr/ShowPdf/an/R.V.Q.773.pdf",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Ville de Québec"
-    },
-    {
-      "statement": "Le même règlement de la Ville de Québec stipule qu’une ouverture de ventilation, autre qu’une fenêtre, doit être protégée contre les intempéries ainsi que contre les insectes et les rongeurs.",
-      "sourceLabel": "Règlement sur la salubrité et l’entretien des bâtiments d’habitation",
-      "sourceUrl": "https://reglements.ville.quebec.qc.ca/fr/ShowPdf/an/R.V.Q.773.pdf",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Ville de Québec"
-    },
-    {
-      "statement": "Un article technique de SSAlloy-Steel indique que la tôle galvanisée est le matériau de prédilection pour les systèmes de conduits de chauffage, notamment en raison de sa résistance à la corrosion et de sa durée de vie prolongée.",
-      "sourceLabel": "Prix ​​de la tôle galvanisée 4x8 : Comprendre les coûts et les avantages",
-      "sourceUrl": "https://ssalloy-steel.com/fr/blog/galvanized-sheet-metal-4x8-price/",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Canada (général)"
-    },
-    {
-      "statement": "La page d’Air Ventilation explique qu’au Québec, les normes et réglementations concernant le nettoyage des conduits de ventilation des bâtiments commerciaux et institutionnels sont strictes et visent à garantir la sécurité, la santé et l’efficacité énergétique des installations.",
-      "sourceLabel": "Normes et Réglementations en Matière de Nettoyage des Conduits de Ventilation au Québec",
-      "sourceUrl": "https://airventilation.ca/normes-et-reglementations-en-matiere-de-nettoyage-des-conduits-de-ventilation-au-quebec/",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Québec (province)"
-    },
-    {
-      "statement": "Cette même source rappelle que le Code national du bâtiment du Canada, adopté par le Québec, établit des exigences claires en matière de sécurité et d’hygiène des systèmes de ventilation dans les bâtiments commerciaux, industriels et institutionnels.",
-      "sourceLabel": "Normes et Réglementations en Matière de Nettoyage des Conduits de Ventilation au Québec",
-      "sourceUrl": "https://airventilation.ca/normes-et-reglementations-en-matiere-de-nettoyage-des-conduits-de-ventilation-au-quebec/",
-      "publishedAt": null,
-      "consultedAt": "2026-08-11",
-      "scope": "Québec (province)"
-    },
-    {
-      "statement": "La même page indique que le nettoyage de la ventilation est un domaine non réglementé et que l’entreprise met de l’avant ses certifications NADCA et RBQ 15.8 ainsi qu’une assurance responsabilité pour intervenir en présence de contaminants comme l’amiante ou la moisissure.",
-      "sourceLabel": "Normes et Réglementations en Matière de Nettoyage des Conduits de Ventilation au Québec",
-      "sourceUrl": "https://airventilation.ca/normes-et-reglementations-en-matiere-de-nettoyage-des-conduits-de-ventilation-au-quebec/",
       "publishedAt": null,
       "consultedAt": "2026-08-11",
       "scope": "Québec (province)"
