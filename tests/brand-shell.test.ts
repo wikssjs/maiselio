@@ -50,6 +50,16 @@ describe('brand shell', () => {
     expect(header).toContain('min-height: 2.75rem');
   });
 
+  it('keeps the Maiselio wordmark in the compact logo DOM and visible mobile header', () => {
+    const logo = source('../src/components/BrandLogo.astro');
+    const header = source('../src/components/SiteHeader.astro');
+
+    expect(logo).toContain('<span class="brand-logo__wordmark">Maiselio</span>');
+    expect(logo).not.toContain('{!compact &&');
+    expect(logo).not.toContain('display: none');
+    expect(header).toContain('<BrandLogo compact />');
+  });
+
   it('uses the inverse brand mark and keeps its Quebec residential guide promise in the footer', () => {
     const footer = source('../src/components/SiteFooter.astro');
 

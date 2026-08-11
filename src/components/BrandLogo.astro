@@ -17,7 +17,7 @@ const { inverse = false, compact = false } = Astro.props;
     <path class="logo-house" d="M5 31V17l17-9 17 9v14" />
     <path class="logo-check" d="M13 27l6 6 13-14" />
   </svg>
-  {!compact && <span class="brand-logo__wordmark">Maiselio</span>}
+  <span class="brand-logo__wordmark">Maiselio</span>
 </span>
 
 <style>
@@ -29,6 +29,10 @@ const { inverse = false, compact = false } = Astro.props;
 
   .brand-logo--inverse {
     color: var(--white);
+  }
+
+  .brand-logo--compact {
+    gap: 0.25rem;
   }
 
   .brand-logo__symbol {
@@ -60,6 +64,11 @@ const { inverse = false, compact = false } = Astro.props;
     font-weight: 800;
     letter-spacing: -0.055em;
     line-height: 1;
+  }
+
+  .brand-logo--compact .brand-logo__wordmark {
+    font-size: 0.9375rem;
+    letter-spacing: -0.045em;
   }
 
   @media (max-width: 42rem) {
