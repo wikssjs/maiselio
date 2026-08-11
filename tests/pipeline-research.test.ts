@@ -472,9 +472,6 @@ describe('research prompts', () => {
     expect(prompt).toMatch(/propriétaires/i);
     expect(prompt).toMatch(role);
     expect(prompt).toMatch(/toiture/i);
-    expect(prompt).toMatch(/thermopompe/i);
-    expect(prompt).toMatch(/fondations/i);
-    expect(prompt).toMatch(/inspection de bâtiment/i);
     expect(prompt).toMatch(/ne traite jamais.*emploi.*carrières.*offres d['’]emploi/is);
     expect(prompt).not.toMatch(/\bjob\b/i);
     required.forEach((pattern) => expect(prompt).toMatch(pattern));
@@ -500,6 +497,23 @@ describe('research prompts', () => {
     expect(prompt).toContain('"name":"Calfeutrage"');
     expect(prompt).toContain('"category":"Enveloppe du bâtiment"');
     expect(prompt).toContain('"synonyms":["scellant fenêtres","joints extérieurs"]');
+  });
+
+  it('scopes a new service prompt to its canonical subject without pilot-service bias', () => {
+    const prompt = buildResearchPrompt({
+      id: 'service:agrandissement',
+      kind: 'service',
+      slug: 'agrandissement',
+    });
+    const normalizedPrompt = prompt.toLocaleLowerCase('fr-CA');
+
+    expect(prompt).toContain('"name":"Agrandissement"');
+    expect(prompt).toContain('"category":"Habitation"');
+    expect(prompt).toContain('"synonyms":["extension de maison","ajout de pièce","agrandir maison"]');
+    expect(normalizedPrompt).not.toContain('toiture');
+    expect(normalizedPrompt).not.toContain('thermopompe');
+    expect(normalizedPrompt).not.toContain('fondations');
+    expect(normalizedPrompt).not.toContain('inspection de bâtiment');
   });
 
   it('requires exact visible publication dates and atomic facts', () => {
