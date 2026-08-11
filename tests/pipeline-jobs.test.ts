@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { execFileSync } from 'node:child_process';
 import { buildResearchJobs, buildWritingJobs } from '../pipeline/domain/jobs';
 import config from '../pipeline/config/generation.json';
 import { calculateGeneratedPageWordCount, generatedPageSchema } from '../pipeline/domain/schema';
@@ -9,6 +10,24 @@ import { getMunicipalProfile } from '../pipeline/domain/municipal-data';
 import { getServices } from '../src/domain/content';
 
 describe('pilot jobs', () => {
+  it('loads pipeline jobs under Node and tsx without Vite transforms', () => {
+    const output = execFileSync(
+      process.execPath,
+      [
+        '--require',
+        './scripts/tsx-windows-user-shim.cjs',
+        '--import',
+        'tsx',
+        '--input-type=module',
+        '--eval',
+        "import { buildResearchJobs } from './pipeline/domain/jobs.ts'; console.log(typeof buildResearchJobs);",
+      ],
+      { cwd: process.cwd(), encoding: 'utf8' },
+    );
+
+    expect(output.trim()).toBe('function');
+  });
+
   it('keeps the approved hard validation ranges for every page kind', () => {
     expect(config.wordRanges).toEqual({
       service: { min: 1500, max: 2200 },

@@ -1,5 +1,5 @@
 import territories from '../config/territories.json';
-import { getServices } from '../../src/domain/content';
+import { serviceRegistry } from './service-registry';
 import {
   generationConfigSchema,
   researchJobSchema,
@@ -14,7 +14,7 @@ type LocalPageInput = {
   territory: string;
 };
 
-const approvedServices = new Set(getServices().map(({ slug }) => slug));
+const approvedServices = new Set(serviceRegistry.map(({ slug }) => slug));
 const approvedTerritories = new Set([...territories.regions, ...territories.cities].map(({ slug }) => slug));
 
 function getConfig(config: unknown): GenerationConfig {
@@ -34,7 +34,7 @@ function validateLocalPageInventory({ service, territory }: LocalPageInput): voi
 export function buildResearchJobs(config: unknown): ResearchJob[] {
   getConfig(config);
 
-  return getServices()
+  return serviceRegistry
     .map(({ slug }) => ({ id: `service:${slug}`, kind: 'service' as const, slug }))
     .map((job) => researchJobSchema.parse(job));
 }
@@ -44,7 +44,7 @@ export function buildWritingJobs(config: unknown, localPages: readonly LocalPage
   localPages.forEach(validateLocalPageInventory);
 
   return [
-    ...getServices().map(({ slug: service }) => ({
+    ...serviceRegistry.map(({ slug: service }) => ({
       id: `service:${service}`,
       kind: 'service' as const,
       service,

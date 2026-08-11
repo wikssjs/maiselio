@@ -13,7 +13,20 @@
     "legacyDomains": [
       "soumission-agrandissement.ca"
     ],
-    "sections": [],
+    "sections": [
+      {
+        "heading": "Définir le projet",
+        "body": "Décrivez les travaux souhaités, l’état actuel, les contraintes d’accès et les priorités afin de comparer des propositions adaptées à votre propriété et à votre échéancier."
+      },
+      {
+        "heading": "Comparer les soumissions",
+        "body": "Demandez des soumissions détaillées qui précisent la portée des travaux, les matériaux, les exclusions, les garanties et le calendrier avant de choisir un professionnel."
+      },
+      {
+        "heading": "Planifier les travaux",
+        "body": "Confirmez les permis requis, les protections du chantier et les étapes de communication avec l’entrepreneur pour préparer une intervention claire et bien coordonnée."
+      }
+    ],
     "sources": []
   },
   {
@@ -29,7 +42,20 @@
     "legacyDomains": [
       "prix-beton.ca"
     ],
-    "sections": [],
+    "sections": [
+      {
+        "heading": "Définir le projet",
+        "body": "Décrivez les travaux souhaités, l’état actuel, les contraintes d’accès et les priorités afin de comparer des propositions adaptées à votre propriété et à votre échéancier."
+      },
+      {
+        "heading": "Comparer les soumissions",
+        "body": "Demandez des soumissions détaillées qui précisent la portée des travaux, les matériaux, les exclusions, les garanties et le calendrier avant de choisir un professionnel."
+      },
+      {
+        "heading": "Planifier les travaux",
+        "body": "Confirmez les permis requis, les protections du chantier et les étapes de communication avec l’entrepreneur pour préparer une intervention claire et bien coordonnée."
+      }
+    ],
     "sources": []
   },
   {
@@ -45,7 +71,20 @@
     "legacyDomains": [
       "expertcalfeutrage.ca"
     ],
-    "sections": [],
+    "sections": [
+      {
+        "heading": "Définir le projet",
+        "body": "Décrivez les travaux souhaités, l’état actuel, les contraintes d’accès et les priorités afin de comparer des propositions adaptées à votre propriété et à votre échéancier."
+      },
+      {
+        "heading": "Comparer les soumissions",
+        "body": "Demandez des soumissions détaillées qui précisent la portée des travaux, les matériaux, les exclusions, les garanties et le calendrier avant de choisir un professionnel."
+      },
+      {
+        "heading": "Planifier les travaux",
+        "body": "Confirmez les permis requis, les protections du chantier et les étapes de communication avec l’entrepreneur pour préparer une intervention claire et bien coordonnée."
+      }
+    ],
     "sources": []
   },
   {
@@ -61,7 +100,20 @@
     "legacyDomains": [
       "prix-ceramique.ca"
     ],
-    "sections": [],
+    "sections": [
+      {
+        "heading": "Définir le projet",
+        "body": "Décrivez les travaux souhaités, l’état actuel, les contraintes d’accès et les priorités afin de comparer des propositions adaptées à votre propriété et à votre échéancier."
+      },
+      {
+        "heading": "Comparer les soumissions",
+        "body": "Demandez des soumissions détaillées qui précisent la portée des travaux, les matériaux, les exclusions, les garanties et le calendrier avant de choisir un professionnel."
+      },
+      {
+        "heading": "Planifier les travaux",
+        "body": "Confirmez les permis requis, les protections du chantier et les étapes de communication avec l’entrepreneur pour préparer une intervention claire et bien coordonnée."
+      }
+    ],
     "sources": []
   },
   {
@@ -77,7 +129,20 @@
     "legacyDomains": [
       "experts-chauffage.ca"
     ],
-    "sections": [],
+    "sections": [
+      {
+        "heading": "Définir le projet",
+        "body": "Décrivez les travaux souhaités, l’état actuel, les contraintes d’accès et les priorités afin de comparer des propositions adaptées à votre propriété et à votre échéancier."
+      },
+      {
+        "heading": "Comparer les soumissions",
+        "body": "Demandez des soumissions détaillées qui précisent la portée des travaux, les matériaux, les exclusions, les garanties et le calendrier avant de choisir un professionnel."
+      },
+      {
+        "heading": "Planifier les travaux",
+        "body": "Confirmez les permis requis, les protections du chantier et les étapes de communication avec l’entrepreneur pour préparer une intervention claire et bien coordonnée."
+      }
+    ],
     "sources": []
   },
   {
@@ -93,7 +158,20 @@
     "legacyDomains": [
       "soumission-cloture.ca"
     ],
-    "sections": [],
+    "sections": [
+      {
+        "heading": "Définir le projet",
+        "body": "Décrivez les travaux souhaités, l’état actuel, les contraintes d’accès et les priorités afin de comparer des propositions adaptées à votre propriété et à votre échéancier."
+      },
+      {
+        "heading": "Comparer les soumissions",
+        "body": "Demandez des soumissions détaillées qui précisent la portée des travaux, les matériaux, les exclusions, les garanties et le calendrier avant de choisir un professionnel."
+      },
+      {
+        "heading": "Planifier les travaux",
+        "body": "Confirmez les permis requis, les protections du chantier et les étapes de communication avec l’entrepreneur pour préparer une intervention claire et bien coordonnée."
+      }
+    ],
     "sources": []
   },
   {
@@ -109,7 +187,20 @@
     "legacyDomains": [
       "prix-cuisine.ca"
     ],
-    "sections": [],
+    "sections": [
+      {
+        "heading": "Définir le projet",
+        "body": "Décrivez les travaux souhaités, l’état actuel, les contraintes d’accès et les priorités afin de comparer des propositions adaptées à votre propriété et à votre échéancier."
+      },
+      {
+        "heading": "Comparer les soumissions",
+        "body": "Demandez des soumissions détaillées qui précisent la portée des travaux, les matériaux, les exclusions, les garanties et le calendrier avant de choisir un professionnel."
+      },
+      {
+        "heading": "Planifier les travaux",
+        "body": "Confirmez les permis requis, les protections du chantier et les étapes de communication avec l’entrepreneur pour préparer une intervention claire et bien coordonnée."
+      }
+    ],
     "sources": []
   },
   {
@@ -125,7 +216,20 @@
     "legacyDomains": [
       "experts-decontamination.ca"
     ],
-    "sections": [],
+    "sections": [
+      {
+        "heading": "Définir le projet",
+        "body": "Décrivez les travaux souhaités, l’état actuel, les contraintes d’accès et les priorités afin de comparer des propositions adaptées à votre propriété et à votre échéancier."
+      },
+      {
+        "heading": "Comparer les soumissions",
+        "body": "Demandez des soumissions détaillées qui précisent la portée des travaux, les matériaux, les exclusions, les garanties et le calendrier avant de choisir un professionnel."
+      },
+      {
+        "heading": "Planifier les travaux",
+        "body": "Confirmez les permis requis, les protections du chantier et les étapes de communication avec l’entrepreneur pour préparer une intervention claire et bien coordonnée."
+      }
+    ],
     "sources": []
   },
   {
@@ -141,7 +245,20 @@
     "legacyDomains": [
       "prix-drain.ca"
     ],
-    "sections": [],
+    "sections": [
+      {
+        "heading": "Définir le projet",
+        "body": "Décrivez les travaux souhaités, l’état actuel, les contraintes d’accès et les priorités afin de comparer des propositions adaptées à votre propriété et à votre échéancier."
+      },
+      {
+        "heading": "Comparer les soumissions",
+        "body": "Demandez des soumissions détaillées qui précisent la portée des travaux, les matériaux, les exclusions, les garanties et le calendrier avant de choisir un professionnel."
+      },
+      {
+        "heading": "Planifier les travaux",
+        "body": "Confirmez les permis requis, les protections du chantier et les étapes de communication avec l’entrepreneur pour préparer une intervention claire et bien coordonnée."
+      }
+    ],
     "sources": []
   },
   {
@@ -157,7 +274,20 @@
     "legacyDomains": [
       "prix-electricien.ca"
     ],
-    "sections": [],
+    "sections": [
+      {
+        "heading": "Définir le projet",
+        "body": "Décrivez les travaux souhaités, l’état actuel, les contraintes d’accès et les priorités afin de comparer des propositions adaptées à votre propriété et à votre échéancier."
+      },
+      {
+        "heading": "Comparer les soumissions",
+        "body": "Demandez des soumissions détaillées qui précisent la portée des travaux, les matériaux, les exclusions, les garanties et le calendrier avant de choisir un professionnel."
+      },
+      {
+        "heading": "Planifier les travaux",
+        "body": "Confirmez les permis requis, les protections du chantier et les étapes de communication avec l’entrepreneur pour préparer une intervention claire et bien coordonnée."
+      }
+    ],
     "sources": []
   },
   {
@@ -173,7 +303,20 @@
     "legacyDomains": [
       "prix-emondage.ca"
     ],
-    "sections": [],
+    "sections": [
+      {
+        "heading": "Définir le projet",
+        "body": "Décrivez les travaux souhaités, l’état actuel, les contraintes d’accès et les priorités afin de comparer des propositions adaptées à votre propriété et à votre échéancier."
+      },
+      {
+        "heading": "Comparer les soumissions",
+        "body": "Demandez des soumissions détaillées qui précisent la portée des travaux, les matériaux, les exclusions, les garanties et le calendrier avant de choisir un professionnel."
+      },
+      {
+        "heading": "Planifier les travaux",
+        "body": "Confirmez les permis requis, les protections du chantier et les étapes de communication avec l’entrepreneur pour préparer une intervention claire et bien coordonnée."
+      }
+    ],
     "sources": []
   },
   {
@@ -189,7 +332,20 @@
     "legacyDomains": [
       "experts-excavation.ca"
     ],
-    "sections": [],
+    "sections": [
+      {
+        "heading": "Définir le projet",
+        "body": "Décrivez les travaux souhaités, l’état actuel, les contraintes d’accès et les priorités afin de comparer des propositions adaptées à votre propriété et à votre échéancier."
+      },
+      {
+        "heading": "Comparer les soumissions",
+        "body": "Demandez des soumissions détaillées qui précisent la portée des travaux, les matériaux, les exclusions, les garanties et le calendrier avant de choisir un professionnel."
+      },
+      {
+        "heading": "Planifier les travaux",
+        "body": "Confirmez les permis requis, les protections du chantier et les étapes de communication avec l’entrepreneur pour préparer une intervention claire et bien coordonnée."
+      }
+    ],
     "sources": []
   },
   {
@@ -205,7 +361,20 @@
     "legacyDomains": [
       "prixextermination.ca"
     ],
-    "sections": [],
+    "sections": [
+      {
+        "heading": "Définir le projet",
+        "body": "Décrivez les travaux souhaités, l’état actuel, les contraintes d’accès et les priorités afin de comparer des propositions adaptées à votre propriété et à votre échéancier."
+      },
+      {
+        "heading": "Comparer les soumissions",
+        "body": "Demandez des soumissions détaillées qui précisent la portée des travaux, les matériaux, les exclusions, les garanties et le calendrier avant de choisir un professionnel."
+      },
+      {
+        "heading": "Planifier les travaux",
+        "body": "Confirmez les permis requis, les protections du chantier et les étapes de communication avec l’entrepreneur pour préparer une intervention claire et bien coordonnée."
+      }
+    ],
     "sources": []
   },
   {
@@ -222,7 +391,20 @@
     "legacyDomains": [
       "reparation-fondation.ca"
     ],
-    "sections": [],
+    "sections": [
+      {
+        "heading": "Définir le projet",
+        "body": "Décrivez les travaux souhaités, l’état actuel, les contraintes d’accès et les priorités afin de comparer des propositions adaptées à votre propriété et à votre échéancier."
+      },
+      {
+        "heading": "Comparer les soumissions",
+        "body": "Demandez des soumissions détaillées qui précisent la portée des travaux, les matériaux, les exclusions, les garanties et le calendrier avant de choisir un professionnel."
+      },
+      {
+        "heading": "Planifier les travaux",
+        "body": "Confirmez les permis requis, les protections du chantier et les étapes de communication avec l’entrepreneur pour préparer une intervention claire et bien coordonnée."
+      }
+    ],
     "sources": []
   },
   {
@@ -238,7 +420,20 @@
     "legacyDomains": [
       "experts-fosseseptique.ca"
     ],
-    "sections": [],
+    "sections": [
+      {
+        "heading": "Définir le projet",
+        "body": "Décrivez les travaux souhaités, l’état actuel, les contraintes d’accès et les priorités afin de comparer des propositions adaptées à votre propriété et à votre échéancier."
+      },
+      {
+        "heading": "Comparer les soumissions",
+        "body": "Demandez des soumissions détaillées qui précisent la portée des travaux, les matériaux, les exclusions, les garanties et le calendrier avant de choisir un professionnel."
+      },
+      {
+        "heading": "Planifier les travaux",
+        "body": "Confirmez les permis requis, les protections du chantier et les étapes de communication avec l’entrepreneur pour préparer une intervention claire et bien coordonnée."
+      }
+    ],
     "sources": []
   },
   {
@@ -254,7 +449,20 @@
     "legacyDomains": [
       "prix-foyer.ca"
     ],
-    "sections": [],
+    "sections": [
+      {
+        "heading": "Définir le projet",
+        "body": "Décrivez les travaux souhaités, l’état actuel, les contraintes d’accès et les priorités afin de comparer des propositions adaptées à votre propriété et à votre échéancier."
+      },
+      {
+        "heading": "Comparer les soumissions",
+        "body": "Demandez des soumissions détaillées qui précisent la portée des travaux, les matériaux, les exclusions, les garanties et le calendrier avant de choisir un professionnel."
+      },
+      {
+        "heading": "Planifier les travaux",
+        "body": "Confirmez les permis requis, les protections du chantier et les étapes de communication avec l’entrepreneur pour préparer une intervention claire et bien coordonnée."
+      }
+    ],
     "sources": []
   },
   {
@@ -270,7 +478,20 @@
     "legacyDomains": [
       "prix-gouttieres.ca"
     ],
-    "sections": [],
+    "sections": [
+      {
+        "heading": "Définir le projet",
+        "body": "Décrivez les travaux souhaités, l’état actuel, les contraintes d’accès et les priorités afin de comparer des propositions adaptées à votre propriété et à votre échéancier."
+      },
+      {
+        "heading": "Comparer les soumissions",
+        "body": "Demandez des soumissions détaillées qui précisent la portée des travaux, les matériaux, les exclusions, les garanties et le calendrier avant de choisir un professionnel."
+      },
+      {
+        "heading": "Planifier les travaux",
+        "body": "Confirmez les permis requis, les protections du chantier et les étapes de communication avec l’entrepreneur pour préparer une intervention claire et bien coordonnée."
+      }
+    ],
     "sources": []
   },
   {
@@ -286,7 +507,20 @@
     "legacyDomains": [
       "inspectoquebec.ca"
     ],
-    "sections": [],
+    "sections": [
+      {
+        "heading": "Définir le projet",
+        "body": "Décrivez les travaux souhaités, l’état actuel, les contraintes d’accès et les priorités afin de comparer des propositions adaptées à votre propriété et à votre échéancier."
+      },
+      {
+        "heading": "Comparer les soumissions",
+        "body": "Demandez des soumissions détaillées qui précisent la portée des travaux, les matériaux, les exclusions, les garanties et le calendrier avant de choisir un professionnel."
+      },
+      {
+        "heading": "Planifier les travaux",
+        "body": "Confirmez les permis requis, les protections du chantier et les étapes de communication avec l’entrepreneur pour préparer une intervention claire et bien coordonnée."
+      }
+    ],
     "sources": []
   },
   {
@@ -302,7 +536,20 @@
     "legacyDomains": [
       "prix-isolation.ca"
     ],
-    "sections": [],
+    "sections": [
+      {
+        "heading": "Définir le projet",
+        "body": "Décrivez les travaux souhaités, l’état actuel, les contraintes d’accès et les priorités afin de comparer des propositions adaptées à votre propriété et à votre échéancier."
+      },
+      {
+        "heading": "Comparer les soumissions",
+        "body": "Demandez des soumissions détaillées qui précisent la portée des travaux, les matériaux, les exclusions, les garanties et le calendrier avant de choisir un professionnel."
+      },
+      {
+        "heading": "Planifier les travaux",
+        "body": "Confirmez les permis requis, les protections du chantier et les étapes de communication avec l’entrepreneur pour préparer une intervention claire et bien coordonnée."
+      }
+    ],
     "sources": []
   },
   {
@@ -318,7 +565,20 @@
     "legacyDomains": [
       "experts-maconnerie.ca"
     ],
-    "sections": [],
+    "sections": [
+      {
+        "heading": "Définir le projet",
+        "body": "Décrivez les travaux souhaités, l’état actuel, les contraintes d’accès et les priorités afin de comparer des propositions adaptées à votre propriété et à votre échéancier."
+      },
+      {
+        "heading": "Comparer les soumissions",
+        "body": "Demandez des soumissions détaillées qui précisent la portée des travaux, les matériaux, les exclusions, les garanties et le calendrier avant de choisir un professionnel."
+      },
+      {
+        "heading": "Planifier les travaux",
+        "body": "Confirmez les permis requis, les protections du chantier et les étapes de communication avec l’entrepreneur pour préparer une intervention claire et bien coordonnée."
+      }
+    ],
     "sources": []
   },
   {
@@ -334,7 +594,20 @@
     "legacyDomains": [
       "experts-conduits.ca"
     ],
-    "sections": [],
+    "sections": [
+      {
+        "heading": "Définir le projet",
+        "body": "Décrivez les travaux souhaités, l’état actuel, les contraintes d’accès et les priorités afin de comparer des propositions adaptées à votre propriété et à votre échéancier."
+      },
+      {
+        "heading": "Comparer les soumissions",
+        "body": "Demandez des soumissions détaillées qui précisent la portée des travaux, les matériaux, les exclusions, les garanties et le calendrier avant de choisir un professionnel."
+      },
+      {
+        "heading": "Planifier les travaux",
+        "body": "Confirmez les permis requis, les protections du chantier et les étapes de communication avec l’entrepreneur pour préparer une intervention claire et bien coordonnée."
+      }
+    ],
     "sources": []
   },
   {
@@ -350,9 +623,23 @@
     ],
     "legacyDomains": [
       "pavage-asphalte.ca",
+      "pavage-commercial.ca",
       "prix-pave-uni.ca"
     ],
-    "sections": [],
+    "sections": [
+      {
+        "heading": "Définir le projet",
+        "body": "Décrivez les travaux souhaités, l’état actuel, les contraintes d’accès et les priorités afin de comparer des propositions adaptées à votre propriété et à votre échéancier."
+      },
+      {
+        "heading": "Comparer les soumissions",
+        "body": "Demandez des soumissions détaillées qui précisent la portée des travaux, les matériaux, les exclusions, les garanties et le calendrier avant de choisir un professionnel."
+      },
+      {
+        "heading": "Planifier les travaux",
+        "body": "Confirmez les permis requis, les protections du chantier et les étapes de communication avec l’entrepreneur pour préparer une intervention claire et bien coordonnée."
+      }
+    ],
     "sources": []
   },
   {
@@ -368,7 +655,20 @@
     "legacyDomains": [
       "experts-paysagement.ca"
     ],
-    "sections": [],
+    "sections": [
+      {
+        "heading": "Définir le projet",
+        "body": "Décrivez les travaux souhaités, l’état actuel, les contraintes d’accès et les priorités afin de comparer des propositions adaptées à votre propriété et à votre échéancier."
+      },
+      {
+        "heading": "Comparer les soumissions",
+        "body": "Demandez des soumissions détaillées qui précisent la portée des travaux, les matériaux, les exclusions, les garanties et le calendrier avant de choisir un professionnel."
+      },
+      {
+        "heading": "Planifier les travaux",
+        "body": "Confirmez les permis requis, les protections du chantier et les étapes de communication avec l’entrepreneur pour préparer une intervention claire et bien coordonnée."
+      }
+    ],
     "sources": []
   },
   {
@@ -384,7 +684,20 @@
     "legacyDomains": [
       "prix-peinture.ca"
     ],
-    "sections": [],
+    "sections": [
+      {
+        "heading": "Définir le projet",
+        "body": "Décrivez les travaux souhaités, l’état actuel, les contraintes d’accès et les priorités afin de comparer des propositions adaptées à votre propriété et à votre échéancier."
+      },
+      {
+        "heading": "Comparer les soumissions",
+        "body": "Demandez des soumissions détaillées qui précisent la portée des travaux, les matériaux, les exclusions, les garanties et le calendrier avant de choisir un professionnel."
+      },
+      {
+        "heading": "Planifier les travaux",
+        "body": "Confirmez les permis requis, les protections du chantier et les étapes de communication avec l’entrepreneur pour préparer une intervention claire et bien coordonnée."
+      }
+    ],
     "sources": []
   },
   {
@@ -400,7 +713,20 @@
     "legacyDomains": [
       "expertpiscine.ca"
     ],
-    "sections": [],
+    "sections": [
+      {
+        "heading": "Définir le projet",
+        "body": "Décrivez les travaux souhaités, l’état actuel, les contraintes d’accès et les priorités afin de comparer des propositions adaptées à votre propriété et à votre échéancier."
+      },
+      {
+        "heading": "Comparer les soumissions",
+        "body": "Demandez des soumissions détaillées qui précisent la portée des travaux, les matériaux, les exclusions, les garanties et le calendrier avant de choisir un professionnel."
+      },
+      {
+        "heading": "Planifier les travaux",
+        "body": "Confirmez les permis requis, les protections du chantier et les étapes de communication avec l’entrepreneur pour préparer une intervention claire et bien coordonnée."
+      }
+    ],
     "sources": []
   },
   {
@@ -416,7 +742,20 @@
     "legacyDomains": [
       "soumission-plancher.ca"
     ],
-    "sections": [],
+    "sections": [
+      {
+        "heading": "Définir le projet",
+        "body": "Décrivez les travaux souhaités, l’état actuel, les contraintes d’accès et les priorités afin de comparer des propositions adaptées à votre propriété et à votre échéancier."
+      },
+      {
+        "heading": "Comparer les soumissions",
+        "body": "Demandez des soumissions détaillées qui précisent la portée des travaux, les matériaux, les exclusions, les garanties et le calendrier avant de choisir un professionnel."
+      },
+      {
+        "heading": "Planifier les travaux",
+        "body": "Confirmez les permis requis, les protections du chantier et les étapes de communication avec l’entrepreneur pour préparer une intervention claire et bien coordonnée."
+      }
+    ],
     "sources": []
   },
   {
@@ -432,7 +771,20 @@
     "legacyDomains": [
       "soumission-plombier.ca"
     ],
-    "sections": [],
+    "sections": [
+      {
+        "heading": "Définir le projet",
+        "body": "Décrivez les travaux souhaités, l’état actuel, les contraintes d’accès et les priorités afin de comparer des propositions adaptées à votre propriété et à votre échéancier."
+      },
+      {
+        "heading": "Comparer les soumissions",
+        "body": "Demandez des soumissions détaillées qui précisent la portée des travaux, les matériaux, les exclusions, les garanties et le calendrier avant de choisir un professionnel."
+      },
+      {
+        "heading": "Planifier les travaux",
+        "body": "Confirmez les permis requis, les protections du chantier et les étapes de communication avec l’entrepreneur pour préparer une intervention claire et bien coordonnée."
+      }
+    ],
     "sources": []
   },
   {
@@ -448,7 +800,20 @@
     "legacyDomains": [
       "soumission-porte-garage.ca"
     ],
-    "sections": [],
+    "sections": [
+      {
+        "heading": "Définir le projet",
+        "body": "Décrivez les travaux souhaités, l’état actuel, les contraintes d’accès et les priorités afin de comparer des propositions adaptées à votre propriété et à votre échéancier."
+      },
+      {
+        "heading": "Comparer les soumissions",
+        "body": "Demandez des soumissions détaillées qui précisent la portée des travaux, les matériaux, les exclusions, les garanties et le calendrier avant de choisir un professionnel."
+      },
+      {
+        "heading": "Planifier les travaux",
+        "body": "Confirmez les permis requis, les protections du chantier et les étapes de communication avec l’entrepreneur pour préparer une intervention claire et bien coordonnée."
+      }
+    ],
     "sources": []
   },
   {
@@ -464,7 +829,20 @@
     "legacyDomains": [
       "experts-fenetres.ca"
     ],
-    "sections": [],
+    "sections": [
+      {
+        "heading": "Définir le projet",
+        "body": "Décrivez les travaux souhaités, l’état actuel, les contraintes d’accès et les priorités afin de comparer des propositions adaptées à votre propriété et à votre échéancier."
+      },
+      {
+        "heading": "Comparer les soumissions",
+        "body": "Demandez des soumissions détaillées qui précisent la portée des travaux, les matériaux, les exclusions, les garanties et le calendrier avant de choisir un professionnel."
+      },
+      {
+        "heading": "Planifier les travaux",
+        "body": "Confirmez les permis requis, les protections du chantier et les étapes de communication avec l’entrepreneur pour préparer une intervention claire et bien coordonnée."
+      }
+    ],
     "sources": []
   },
   {
@@ -480,7 +858,20 @@
     "legacyDomains": [
       "prix-revetement.ca"
     ],
-    "sections": [],
+    "sections": [
+      {
+        "heading": "Définir le projet",
+        "body": "Décrivez les travaux souhaités, l’état actuel, les contraintes d’accès et les priorités afin de comparer des propositions adaptées à votre propriété et à votre échéancier."
+      },
+      {
+        "heading": "Comparer les soumissions",
+        "body": "Demandez des soumissions détaillées qui précisent la portée des travaux, les matériaux, les exclusions, les garanties et le calendrier avant de choisir un professionnel."
+      },
+      {
+        "heading": "Planifier les travaux",
+        "body": "Confirmez les permis requis, les protections du chantier et les étapes de communication avec l’entrepreneur pour préparer une intervention claire et bien coordonnée."
+      }
+    ],
     "sources": []
   },
   {
@@ -498,7 +889,20 @@
       "soumission-salledebain.ca",
       "soumission-douche.ca"
     ],
-    "sections": [],
+    "sections": [
+      {
+        "heading": "Définir le projet",
+        "body": "Décrivez les travaux souhaités, l’état actuel, les contraintes d’accès et les priorités afin de comparer des propositions adaptées à votre propriété et à votre échéancier."
+      },
+      {
+        "heading": "Comparer les soumissions",
+        "body": "Demandez des soumissions détaillées qui précisent la portée des travaux, les matériaux, les exclusions, les garanties et le calendrier avant de choisir un professionnel."
+      },
+      {
+        "heading": "Planifier les travaux",
+        "body": "Confirmez les permis requis, les protections du chantier et les étapes de communication avec l’entrepreneur pour préparer une intervention claire et bien coordonnée."
+      }
+    ],
     "sources": []
   },
   {
@@ -514,7 +918,20 @@
     "legacyDomains": [
       "prix-soussol.ca"
     ],
-    "sections": [],
+    "sections": [
+      {
+        "heading": "Définir le projet",
+        "body": "Décrivez les travaux souhaités, l’état actuel, les contraintes d’accès et les priorités afin de comparer des propositions adaptées à votre propriété et à votre échéancier."
+      },
+      {
+        "heading": "Comparer les soumissions",
+        "body": "Demandez des soumissions détaillées qui précisent la portée des travaux, les matériaux, les exclusions, les garanties et le calendrier avant de choisir un professionnel."
+      },
+      {
+        "heading": "Planifier les travaux",
+        "body": "Confirmez les permis requis, les protections du chantier et les étapes de communication avec l’entrepreneur pour préparer une intervention claire et bien coordonnée."
+      }
+    ],
     "sources": []
   },
   {
@@ -530,7 +947,20 @@
     "legacyDomains": [
       "prix-terrasse.ca"
     ],
-    "sections": [],
+    "sections": [
+      {
+        "heading": "Définir le projet",
+        "body": "Décrivez les travaux souhaités, l’état actuel, les contraintes d’accès et les priorités afin de comparer des propositions adaptées à votre propriété et à votre échéancier."
+      },
+      {
+        "heading": "Comparer les soumissions",
+        "body": "Demandez des soumissions détaillées qui précisent la portée des travaux, les matériaux, les exclusions, les garanties et le calendrier avant de choisir un professionnel."
+      },
+      {
+        "heading": "Planifier les travaux",
+        "body": "Confirmez les permis requis, les protections du chantier et les étapes de communication avec l’entrepreneur pour préparer une intervention claire et bien coordonnée."
+      }
+    ],
     "sources": []
   },
   {
@@ -547,9 +977,24 @@
     ],
     "legacyDomains": [
       "climatisation-thermopompe.ca",
-      "installation-thermopompe.ca"
+      "installation-thermopompe.ca",
+      "thermopompe-reparation.ca",
+      "thermopompe-aerothermique.ca"
     ],
-    "sections": [],
+    "sections": [
+      {
+        "heading": "Définir le projet",
+        "body": "Décrivez les travaux souhaités, l’état actuel, les contraintes d’accès et les priorités afin de comparer des propositions adaptées à votre propriété et à votre échéancier."
+      },
+      {
+        "heading": "Comparer les soumissions",
+        "body": "Demandez des soumissions détaillées qui précisent la portée des travaux, les matériaux, les exclusions, les garanties et le calendrier avant de choisir un professionnel."
+      },
+      {
+        "heading": "Planifier les travaux",
+        "body": "Confirmez les permis requis, les protections du chantier et les étapes de communication avec l’entrepreneur pour préparer une intervention claire et bien coordonnée."
+      }
+    ],
     "sources": []
   },
   {
@@ -568,9 +1013,23 @@
     "legacyDomains": [
       "soumission-toiture.ca",
       "prix-couvreur.ca",
-      "experts-toiture-plate.ca"
+      "experts-toiture-plate.ca",
+      "remplacement-bardeau.ca"
     ],
-    "sections": [],
+    "sections": [
+      {
+        "heading": "Définir le projet",
+        "body": "Décrivez les travaux souhaités, l’état actuel, les contraintes d’accès et les priorités afin de comparer des propositions adaptées à votre propriété et à votre échéancier."
+      },
+      {
+        "heading": "Comparer les soumissions",
+        "body": "Demandez des soumissions détaillées qui précisent la portée des travaux, les matériaux, les exclusions, les garanties et le calendrier avant de choisir un professionnel."
+      },
+      {
+        "heading": "Planifier les travaux",
+        "body": "Confirmez les permis requis, les protections du chantier et les étapes de communication avec l’entrepreneur pour préparer une intervention claire et bien coordonnée."
+      }
+    ],
     "sources": []
   }
 ]

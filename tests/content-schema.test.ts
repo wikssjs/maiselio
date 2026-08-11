@@ -62,6 +62,19 @@ describe('content contracts', () => {
     expect(pipelineServiceSlugs).toEqual(serviceRegistryData.map(({ slug }) => slug));
   });
 
+  it('validates the canonical registry directly, including every registered legacy domain', () => {
+    expect(() => serviceSchema.array().parse(serviceRegistryData)).not.toThrow();
+    expect(getService('pavage')?.legacyDomains).toEqual(
+      expect.arrayContaining(['pavage-commercial.ca']),
+    );
+    expect(getService('thermopompe')?.legacyDomains).toEqual(
+      expect.arrayContaining(['thermopompe-reparation.ca', 'thermopompe-aerothermique.ca']),
+    );
+    expect(getService('toiture')?.legacyDomains).toEqual(
+      expect.arrayContaining(['remplacement-bardeau.ca']),
+    );
+  });
+
   it('loads the pilot territories and resolves them by unique slug', () => {
     expect(getTerritories()).toHaveLength(11);
     expect(getTerritory('montreal-region')?.kind).toBe('region');

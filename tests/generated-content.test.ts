@@ -207,6 +207,10 @@ describe('generated content repository', () => {
         join(projectRoot, 'pipeline/domain/schema.ts'),
         join(simulatedProject, 'pipeline/domain/schema.ts'),
       );
+      cpSync(
+        join(projectRoot, 'pipeline/domain/service-registry.ts'),
+        join(simulatedProject, 'pipeline/domain/service-registry.ts'),
+      );
       mkdirSync(join(simulatedProject, 'pipeline/config'), { recursive: true });
       cpSync(
         join(projectRoot, 'pipeline/config/service-registry.json'),

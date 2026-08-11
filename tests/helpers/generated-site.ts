@@ -39,7 +39,9 @@ function copyFixtureProject(sourceRoot: string, fixtureRoot: string): void {
   cpSync(join(sourceRoot, 'src'), join(fixtureRoot, 'src'), { recursive: true });
   mkdirSync(join(fixtureRoot, 'pipeline/domain'), { recursive: true });
   mkdirSync(join(fixtureRoot, 'pipeline/config'), { recursive: true });
-  cpSync(join(sourceRoot, 'pipeline/domain/schema.ts'), join(fixtureRoot, 'pipeline/domain/schema.ts'));
+  for (const file of ['schema.ts', 'service-registry.ts']) {
+    cpSync(join(sourceRoot, `pipeline/domain/${file}`), join(fixtureRoot, `pipeline/domain/${file}`));
+  }
   cpSync(
     join(sourceRoot, 'pipeline/config/service-registry.json'),
     join(fixtureRoot, 'pipeline/config/service-registry.json'),
