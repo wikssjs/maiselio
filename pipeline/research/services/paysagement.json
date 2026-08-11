@@ -1,0 +1,415 @@
+{
+  "id": "service:paysagement",
+  "kind": "service",
+  "slug": "paysagement",
+  "facts": [
+    {
+      "statement": "La Ville de Montréal précise que, pour les bâtiments résidentiels, toute la cour avant jusqu’au trottoir doit être recouverte de végétaux tels que gazon, couvre-sol, arbustes ou arbres.",
+      "sourceLabel": "Créer ou modifier un aménagement paysager dans une cour – Ville de Montréal",
+      "sourceUrl": "https://montreal.ca/demarches/creer-ou-modifier-un-amenagement-paysager-dans-une-cour",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Montréal (ville)"
+    },
+    {
+      "statement": "Sur la page consacrée à l’aménagement paysager des cours, la Ville de Montréal indique qu’aucun permis n’est nécessaire mais que la végétalisation des cours avant des bâtiments résidentiels est obligatoire.",
+      "sourceLabel": "Créer ou modifier un aménagement paysager dans une cour – Ville de Montréal",
+      "sourceUrl": "https://montreal.ca/demarches/creer-ou-modifier-un-amenagement-paysager-dans-une-cour",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Montréal (ville)"
+    },
+    {
+      "statement": "La Ville de Montréal mentionne que, quels que soient les travaux paysagers prévus, les propriétaires ont l’obligation de planter du gazon ou des végétaux dans les cours avant, latérale et arrière.",
+      "sourceLabel": "Créer ou modifier un aménagement paysager dans une cour – Ville de Montréal",
+      "sourceUrl": "https://montreal.ca/demarches/creer-ou-modifier-un-amenagement-paysager-dans-une-cour",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Montréal (ville)"
+    },
+    {
+      "statement": "La Ville de Montréal indique que la délivrance d’un certificat d’autorisation lié à un aménagement paysager dans une cour entraîne des frais fixes de 50 dollars.",
+      "sourceLabel": "Créer ou modifier un aménagement paysager dans une cour – Ville de Montréal",
+      "sourceUrl": "https://montreal.ca/demarches/creer-ou-modifier-un-amenagement-paysager-dans-une-cour",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Montréal (ville)"
+    },
+    {
+      "statement": "La Ville de Montréal précise que certains dossiers d’aménagement paysager comportent des frais de 265 dollars pour une propriété de 1 à 5 logements et de 1595 dollars pour toute autre propriété, frais non remboursables.",
+      "sourceLabel": "Créer ou modifier un aménagement paysager dans une cour – Ville de Montréal",
+      "sourceUrl": "https://montreal.ca/demarches/creer-ou-modifier-un-amenagement-paysager-dans-une-cour",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Montréal (ville)"
+    },
+    {
+      "statement": "La Ville de Québec indique que ses projets de verdissement visent à augmenter et diversifier la forêt urbaine et s’inscrivent dans la Vision de l’arbre 2015-2025.",
+      "sourceLabel": "Verdissement et déminéralisation – Ville de Québec",
+      "sourceUrl": "https://www.ville.quebec.qc.ca/citoyens/environnement/arbres-plantes/verdissement/index.aspx",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Québec"
+    },
+    {
+      "statement": "La Ville de Québec précise qu’elle offre divers programmes et subventions pour soutenir des projets de verdissement réalisés sur des terrains non municipaux.",
+      "sourceLabel": "Verdissement et déminéralisation – Ville de Québec",
+      "sourceUrl": "https://www.ville.quebec.qc.ca/citoyens/environnement/arbres-plantes/verdissement/index.aspx",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Québec"
+    },
+    {
+      "statement": "La Régie du bâtiment du Québec met à la disposition du public un Registre des détenteurs de licence permettant de vérifier si un entrepreneur détient la licence appropriée.",
+      "sourceLabel": "Vérifier la licence d’un entrepreneur – RBQ",
+      "sourceUrl": "https://www.rbq.gouv.qc.ca/vous-etes/citoyen/verifier-la-licence-dun-entrepreneur/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "La RBQ recommande aux citoyens de vérifier dans le Registre des détenteurs de licence qu’un entrepreneur possède une licence valide avant de l’embaucher pour des travaux de rénovation ou de construction.",
+      "sourceLabel": "Vérifier la licence d’un entrepreneur – RBQ",
+      "sourceUrl": "https://www.rbq.gouv.qc.ca/vous-etes/citoyen/verifier-la-licence-dun-entrepreneur/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "La Régie du bâtiment du Québec indique que le fait d’embaucher un entrepreneur détenant une licence RBQ donne accès à une garantie financière en cas de litige.",
+      "sourceLabel": "Vérifier la licence d’un entrepreneur – RBQ",
+      "sourceUrl": "https://www.rbq.gouv.qc.ca/vous-etes/citoyen/verifier-la-licence-dun-entrepreneur/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Le guide de la RBQ sur les besoins de licence précise qu’aucune licence n’est nécessaire pour les travaux de terrassement qui modifient le profil du terrain.",
+      "sourceLabel": "Guide pour déterminer le besoin d’une licence et la sous-catégorie pertinente – RBQ",
+      "sourceUrl": "https://www.rbq.gouv.qc.ca/services-en-ligne/licence/determiner-la-licence-requise/guide-pour-determiner-le-besoin-dune-licence-et-la-sous-categorie-pertinente/etape-1/re1-e/etape-2/e2q2-e/e2q3-e/e2q4-e/e2q5-e/re2-e/etape-3/re3-e-spec/etape-finale/?tx_gdlr_pi1[groups]=14&tx_gdlr_pi1[subcat]=6&cHash=159f46ec6909188aa353c2a649d02263",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Le même guide de la RBQ précise qu’aucune licence n’est nécessaire pour la construction de murets de soutènement en bois, en pierres ou en blocs.",
+      "sourceLabel": "Guide pour déterminer le besoin d’une licence et la sous-catégorie pertinente – RBQ",
+      "sourceUrl": "https://www.rbq.gouv.qc.ca/services-en-ligne/licence/determiner-la-licence-requise/guide-pour-determiner-le-besoin-dune-licence-et-la-sous-categorie-pertinente/etape-1/re1-e/etape-2/e2q2-e/e2q3-e/e2q4-e/e2q5-e/re2-e/etape-3/re3-e-spec/etape-finale/?tx_gdlr_pi1[groups]=14&tx_gdlr_pi1[subcat]=6&cHash=159f46ec6909188aa353c2a649d02263",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "La liste des sous-catégories de licence de la RBQ décrit une sous-catégorie qui autorise les travaux de préparation et de finition d’emplacements, incluant l’alignement, le nivellement, les clôtures, le pavage, l’asphaltage et le pavé imbriqué.",
+      "sourceLabel": "Liste des sous-catégories – RBQ",
+      "sourceUrl": "https://www.rbq.gouv.qc.ca/services-en-ligne/licence/determiner-la-licence-requise/liste-des-sous-categories/?tx_gdlr_pi1[external]=1&tx_gdlr_pi1[subcat]=62&cHash=07f109e8db622572cb8f875eb2be8376",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Le site Soumissions Québec indique qu’en 2026 au Québec un petit projet d’aménagement paysager coûte généralement entre 2 000 et 5 000 dollars.",
+      "sourceLabel": "Combien coûte un Paysagiste au Québec en 2026 – Soumissions Québec",
+      "sourceUrl": "https://soumissionsquebec.ca/combien-coute-paysagiste-quebec/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Soumissions Québec précise qu’un projet standard d’aménagement paysager se situe entre 5 000 et 10 000 dollars au Québec en 2026.",
+      "sourceLabel": "Combien coûte un Paysagiste au Québec en 2026 – Soumissions Québec",
+      "sourceUrl": "https://soumissionsquebec.ca/combien-coute-paysagiste-quebec/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Sur la même page, Soumissions Québec indique qu’un projet clé en main d’aménagement paysager coûte entre 15 000 et 25 000 dollars.",
+      "sourceLabel": "Combien coûte un Paysagiste au Québec en 2026 – Soumissions Québec",
+      "sourceUrl": "https://soumissionsquebec.ca/combien-coute-paysagiste-quebec/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Soumissions Québec mentionne qu’un aménagement paysager complet peut coûter entre 25 000 et 40 000 dollars voire davantage.",
+      "sourceLabel": "Combien coûte un Paysagiste au Québec en 2026 – Soumissions Québec",
+      "sourceUrl": "https://soumissionsquebec.ca/combien-coute-paysagiste-quebec/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Soumissions Québec donne un exemple où la pose de tourbe est estimée entre 1,25 et 2,80 dollars par pied carré pour un terrain résidentiel.",
+      "sourceLabel": "Combien coûte un Paysagiste au Québec en 2026 – Soumissions Québec",
+      "sourceUrl": "https://soumissionsquebec.ca/combien-coute-paysagiste-quebec/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "La même source indique que l’ensemencement de pelouse coûte généralement entre 0,25 et 0,45 dollar par pied carré au Québec.",
+      "sourceLabel": "Combien coûte un Paysagiste au Québec en 2026 – Soumissions Québec",
+      "sourceUrl": "https://soumissionsquebec.ca/combien-coute-paysagiste-quebec/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Soumissions Québec présente un tableau où un aménagement paysager haut de gamme pour une cour arrière est indiqué à 40 000 dollars et plus.",
+      "sourceLabel": "Combien coûte un Paysagiste au Québec en 2026 – Soumissions Québec",
+      "sourceUrl": "https://soumissionsquebec.ca/combien-coute-paysagiste-quebec/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Soumissions Paysagistes indique qu’un plan simple d’aménagement paysager pour une petite propriété résidentielle, comme une cour arrière, coûte entre 500 et 1 500 dollars.",
+      "sourceLabel": "Quel prix pour engager un paysagiste? – Soumissions Paysagistes",
+      "sourceUrl": "https://soumissionspaysagistes.com/prix-et-tarifs-paysagistes/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Soumissions Paysagistes présente des estimations où un aménagement de façade économique est indiqué à 15 000 dollars et moins, et un aménagement de façade haut de gamme entre 25 000 et 40 000 dollars.",
+      "sourceLabel": "Quel prix pour engager un paysagiste? – Soumissions Paysagistes",
+      "sourceUrl": "https://soumissionspaysagistes.com/prix-et-tarifs-paysagistes/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Le même site indique qu’un aménagement de cour arrière économique est estimé à 20 000 dollars et moins, avec un aménagement haut de gamme pouvant atteindre 40 000 dollars et plus.",
+      "sourceLabel": "Quel prix pour engager un paysagiste? – Soumissions Paysagistes",
+      "sourceUrl": "https://soumissionspaysagistes.com/prix-et-tarifs-paysagistes/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Paysage Lambert souligne que le prix d’un projet d’aménagement paysager varie notamment selon la grandeur du terrain, les dénivelés, les éléments existants, le choix des matériaux et le niveau d’entretien souhaité.",
+      "sourceLabel": "Combien coûte un projet d’aménagement paysager? – Paysage Lambert",
+      "sourceUrl": "https://www.paysagelambert.com/blogue/cout-projet-amenagement-paysager/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Paysage Lambert indique que l’investissement habituel pour l’extérieur d’une propriété au Québec se situe entre 10 et 20 pour cent de la valeur de la propriété.",
+      "sourceLabel": "Combien coûte un projet d’aménagement paysager? – Paysage Lambert",
+      "sourceUrl": "https://www.paysagelambert.com/blogue/cout-projet-amenagement-paysager/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Le guide sur le pavé uni au Québec indique qu’en 2026 le pavé uni coûte entre 3 et 10 dollars par pied carré selon le type et la complexité du projet.",
+      "sourceLabel": "Prix du Pavé Uni au Québec – Guide de tarifs 2026",
+      "sourceUrl": "https://soumissionspaysagistes.com/prix-pave-uni-quebec/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "La même source précise qu’en 2026 l’installation de pavé uni ajoute entre 6 et 10 dollars par pied carré au coût des matériaux.",
+      "sourceLabel": "Prix du Pavé Uni au Québec – Guide de tarifs 2026",
+      "sourceUrl": "https://soumissionspaysagistes.com/prix-pave-uni-quebec/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Le guide sur le pavé uni note qu’en 2026 la main-d’œuvre pour la pose se situe généralement entre 6 et 10 dollars par pied carré selon le type de pavé, la superficie et le niveau de difficulté.",
+      "sourceLabel": "Prix du Pavé Uni au Québec – Guide de tarifs 2026",
+      "sourceUrl": "https://soumissionspaysagistes.com/prix-pave-uni-quebec/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "L’article Construction Rénovation Québec décrit le climat continental québécois comme marqué par des hivers rigoureux, des cycles de gel-dégel répétés et des étés parfois torrides.",
+      "sourceLabel": "Aménagement extérieur au Québec : climat, végétaux et matériaux",
+      "sourceUrl": "https://www.constructionrenovationquebec.com/amenagement-exterieur/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Le même article indique qu’au Québec la profondeur hors-gel varie généralement entre 1,2 et 1,8 mètre selon les régions.",
+      "sourceLabel": "Aménagement extérieur au Québec : climat, végétaux et matériaux",
+      "sourceUrl": "https://www.constructionrenovationquebec.com/amenagement-exterieur/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Construction Rénovation Québec recommande une inclinaison minimale de 2 pour cent pour toute surface pavée afin d’assurer un drainage efficace.",
+      "sourceLabel": "Aménagement extérieur au Québec : climat, végétaux et matériaux",
+      "sourceUrl": "https://www.constructionrenovationquebec.com/amenagement-exterieur/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "L’article précise qu’une excavation de 30 à 45 centimètres est généralement requise pour l’installation de surfaces pavées, avec un lit de pose d’environ 2,5 centimètres de sable concassé ou de poussière de pierre.",
+      "sourceLabel": "Aménagement extérieur au Québec : climat, végétaux et matériaux",
+      "sourceUrl": "https://www.constructionrenovationquebec.com/amenagement-exterieur/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Construction Rénovation Québec indique qu’une épaisseur de pavés de 6 centimètres suffit pour une terrasse ou une allée piétonne, alors qu’une entrée carrossable exige des pavés d’au moins 8 centimètres.",
+      "sourceLabel": "Aménagement extérieur au Québec : climat, végétaux et matériaux",
+      "sourceUrl": "https://www.constructionrenovationquebec.com/amenagement-exterieur/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Le même article souligne que la majorité des centres urbains québécois se situent dans les zones de rusticité 4a à 5b selon la carte de rusticité des plantes utilisée au Canada.",
+      "sourceLabel": "Aménagement extérieur au Québec : climat, végétaux et matériaux",
+      "sourceUrl": "https://www.constructionrenovationquebec.com/amenagement-exterieur/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Construction Rénovation Québec indique qu’un paillis de 15 à 20 centimètres de feuilles déchiquetées ou de paille protège les racines des plantes vivaces contre les rigueurs de l’hiver.",
+      "sourceLabel": "Aménagement extérieur au Québec : climat, végétaux et matériaux",
+      "sourceUrl": "https://www.constructionrenovationquebec.com/amenagement-exterieur/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Le site Enracinés conseille d’utiliser des plantes adaptées au climat du Québec pour concevoir un jardin écologique durable.",
+      "sourceLabel": "Design de jardin écologique : conseils pratiques pour un aménagement durable au Québec – Enracinés",
+      "sourceUrl": "https://enracines.ca/blogs/des-conseils/design-de-jardin-ecologique-conseils-pratiques-pour-un-amenagement-durable-au-quebec",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Enracinés recommande de favoriser les espèces indigènes dans l’aménagement paysager afin de réduire les besoins en arrosage et en intrants chimiques.",
+      "sourceLabel": "Design de jardin écologique : conseils pratiques pour un aménagement durable au Québec – Enracinés",
+      "sourceUrl": "https://enracines.ca/blogs/des-conseils/design-de-jardin-ecologique-conseils-pratiques-pour-un-amenagement-durable-au-quebec",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Le règlement de Charlemagne sur les clôtures et murets indique qu’à l’intérieur de la cour avant la clôture, la haie ou le muret ne doit pas excéder 1,2 mètre de hauteur.",
+      "sourceLabel": "Réglementation – Clôture et muret – Ville de Charlemagne",
+      "sourceUrl": "https://citoyen.charlemagne.ca/reglementation-cloture-et-muret",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Charlemagne (ville)"
+    },
+    {
+      "statement": "Le même règlement précise que dans les cours latérales, la cour arrière et la cour avant secondaire, la hauteur maximale autorisée pour une clôture est de 2 mètres et de 1,2 mètre pour un muret.",
+      "sourceLabel": "Réglementation – Clôture et muret – Ville de Charlemagne",
+      "sourceUrl": "https://citoyen.charlemagne.ca/reglementation-cloture-et-muret",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Charlemagne (ville)"
+    },
+    {
+      "statement": "Charlemagne exige qu’aucune clôture, haie ou muret ne soit implanté à moins de 1 mètre de l’emprise de la voie publique.",
+      "sourceLabel": "Réglementation – Clôture et muret – Ville de Charlemagne",
+      "sourceUrl": "https://citoyen.charlemagne.ca/reglementation-cloture-et-muret",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Charlemagne (ville)"
+    },
+    {
+      "statement": "Le règlement de Charlemagne indique qu’aucune clôture, haie ou muret ne peut être implanté à moins de 2,5 mètres d’une borne-fontaine.",
+      "sourceLabel": "Réglementation – Clôture et muret – Ville de Charlemagne",
+      "sourceUrl": "https://citoyen.charlemagne.ca/reglementation-cloture-et-muret",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Charlemagne (ville)"
+    },
+    {
+      "statement": "La Ville de Charlemagne impose que les clôtures, haies et murets soient maintenus en bon état en tout temps.",
+      "sourceLabel": "Réglementation – Clôture et muret – Ville de Charlemagne",
+      "sourceUrl": "https://citoyen.charlemagne.ca/reglementation-cloture-et-muret",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Charlemagne (ville)"
+    },
+    {
+      "statement": "Le règlement R.V.Q. 80 de la Ville de Québec précise que dans une marge de recul avant, un talus, une haie, une plantation, un aménagement paysager, une clôture et un muret sont autorisés.",
+      "sourceLabel": "R.V.Q. 80 – Règlement modifiant le Règlement VQZ-3",
+      "sourceUrl": "https://reglements.ville.quebec.qc.ca/fr/showdoc/an/R.V.Q.80/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Québec"
+    },
+    {
+      "statement": "Le même règlement indique que dans une marge de recul arrière, un talus, une haie, une plantation, un aménagement paysager, une clôture, un muret, une allée et un accès sont autorisés.",
+      "sourceLabel": "R.V.Q. 80 – Règlement modifiant le Règlement VQZ-3",
+      "sourceUrl": "https://reglements.ville.quebec.qc.ca/fr/showdoc/an/R.V.Q.80/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Québec"
+    },
+    {
+      "statement": "Le règlement R.V.Q. 80 précise que l’empiétement d’une terrasse de plus de 0,60 mètre de hauteur, d’un balcon, d’un perron ou d’un escalier extérieur en marge de recul latérale ou arrière est limité à 1,5 mètre.",
+      "sourceLabel": "R.V.Q. 80 – Règlement modifiant le Règlement VQZ-3",
+      "sourceUrl": "https://reglements.ville.quebec.qc.ca/fr/showdoc/an/R.V.Q.80/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Québec"
+    },
+    {
+      "statement": "Le même règlement indique qu’une piscine doit être implantée dans une cour arrière ou latérale du lot, sauf exceptions prévues pour la cour avant secondaire.",
+      "sourceLabel": "R.V.Q. 80 – Règlement modifiant le Règlement VQZ-3",
+      "sourceUrl": "https://reglements.ville.quebec.qc.ca/fr/showdoc/an/R.V.Q.80/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Québec"
+    },
+    {
+      "statement": "Le guide des murs de soutènement au Québec indique qu’un système de drainage, évalué à 15 à 30 dollars par pied linéaire, est requis pour tous les murs de soutènement.",
+      "sourceLabel": "Guide des murs de soutènement : types, coûts et exigences – Montréal Paysagement Pro",
+      "sourceUrl": "https://www.montrealpaysagementpro.com/fr/blog/guide-murs-soutenement-quebec",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Ce même guide précise que dans la plupart des arrondissements de Montréal, les murs de soutènement de plus de 1 mètre de hauteur exposée nécessitent un permis de construction.",
+      "sourceLabel": "Guide des murs de soutènement : types, coûts et exigences – Montréal Paysagement Pro",
+      "sourceUrl": "https://www.montrealpaysagementpro.com/fr/blog/guide-murs-soutenement-quebec",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Montréal (ville)"
+    },
+    {
+      "statement": "Le guide Montréal Paysagement Pro indique qu’à Montréal la profondeur de gel est d’environ 1,5 mètre, ce qui influence la conception des semelles de murs de soutènement.",
+      "sourceLabel": "Guide des murs de soutènement : types, coûts et exigences – Montréal Paysagement Pro",
+      "sourceUrl": "https://www.montrealpaysagementpro.com/fr/blog/guide-murs-soutenement-quebec",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Montréal (ville)"
+    },
+    {
+      "statement": "Selon ce guide, un mur de soutènement standard de 2 pieds de hauteur en blocs de béton imbriqués coûte généralement entre 70 et 100 dollars par pied linéaire installé.",
+      "sourceLabel": "Guide des murs de soutènement : types, coûts et exigences – Montréal Paysagement Pro",
+      "sourceUrl": "https://www.montrealpaysagementpro.com/fr/blog/guide-murs-soutenement-quebec",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Le guide Montréal Paysagement Pro précise qu’un mur de soutènement de 4 pieds de hauteur peut coûter entre 140 et 250 dollars par pied linéaire installé.",
+      "sourceLabel": "Guide des murs de soutènement : types, coûts et exigences – Montréal Paysagement Pro",
+      "sourceUrl": "https://www.montrealpaysagementpro.com/fr/blog/guide-murs-soutenement-quebec",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    }
+  ]
+}

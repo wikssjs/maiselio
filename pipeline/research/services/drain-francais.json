@@ -1,0 +1,303 @@
+{
+  "id": "service:drain-francais",
+  "kind": "service",
+  "slug": "drain-francais",
+  "facts": [
+    {
+      "statement": "Soumission Rénovation indique que l’installation d’un drain français est obligatoire pour les nouvelles constructions au Québec depuis l’année 1955.",
+      "sourceLabel": "Soumission Rénovation – Drain français prix : combien coûte votre projet en 2026",
+      "sourceUrl": "https://soumissionrenovation.ca/fr/blogue/pose-drain-impermeabilisation-fondations",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Bisson Expert précise qu’au Québec toutes les résidences construites depuis 1955 doivent être équipées d’un drain français afin de protéger les fondations contre l’humidité et les infiltrations d’eau.",
+      "sourceLabel": "Bisson Expert – Tout savoir sur les drains français : guide complet pour protéger vos fondations",
+      "sourceUrl": "https://www.bissonexpert.com/blogue/tout-savoir-drains-francais/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Soumission Rénovation décrit le drain français de fondation comme un système souterrain composé d’un tuyau perforé en plastique ou en PVC entouré de granulats de pierre et enveloppé d’une membrane géotextile, installé autour du périmètre de la maison.",
+      "sourceLabel": "Soumission Rénovation – Comment installer un drain français?",
+      "sourceUrl": "https://soumissionrenovation.ca/fr/blogue/comment-installer-drain-francais",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Bisson Expert indique qu’un drain français résidentiel typique est constitué d’un tuyau rigide perforé en PVC posé sous terre autour de la maison, entouré d’au moins douze pouces de pierre concassée recouverte d’une membrane géotextile pour bloquer la terre et les sédiments.",
+      "sourceLabel": "Bisson Expert – Tout savoir sur les drains français : guide complet pour protéger vos fondations",
+      "sourceUrl": "https://www.bissonexpert.com/blogue/tout-savoir-drains-francais/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Soumission Rénovation mentionne qu’au Québec le prix estimatif de la pose d’un drain français de fondation pour une maison se situe habituellement entre 15 000 $ et 25 000 $, avec une forte variabilité selon l’entrepreneur et les caractéristiques du bâtiment.",
+      "sourceLabel": "Soumission Rénovation – Drain français prix : combien coûte votre projet en 2026",
+      "sourceUrl": "https://soumissionrenovation.ca/fr/blogue/pose-drain-impermeabilisation-fondations",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Oolong Media présente pour le Québec un coût moyen de remplacement d’un drain français résidentiel compris entre 15 000 $ et 25 000 $, ce montant incluant l’excavation, les matériaux de drainage et la machinerie utilisée.",
+      "sourceLabel": "Oolong Media – Combien coûte le remplacement d'un drain français au Québec en 2026",
+      "sourceUrl": "https://oolongmedia.ca/prix-drain-francais/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Soumission Rénovation rapporte qu’une tranche de prix courante au pied linéaire pour un drain français avec imperméabilisation se situe entre 120 $ et 150 $, à laquelle il faut ajouter les coûts d’excavation nécessaires à l’installation.",
+      "sourceLabel": "Soumission Rénovation – Drain français prix : combien coûte votre projet en 2026",
+      "sourceUrl": "https://soumissionrenovation.ca/fr/blogue/pose-drain-impermeabilisation-fondations",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Oolong Media détaille qu’au Québec le remplacement d’un drain français peut coûter entre 150 $ et 250 $ par pied linéaire, sans compter les frais additionnels liés à l’imperméabilisation des fondations.",
+      "sourceLabel": "Oolong Media – Combien coûte le remplacement d'un drain français au Québec en 2026",
+      "sourceUrl": "https://oolongmedia.ca/prix-drain-francais/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Soumission Rénovation précise que l’installation des systèmes de drainage de fondation au Québec doit respecter le Code de construction du Québec ainsi que les exigences de la Régie du bâtiment du Québec, notamment pour le diamètre minimal du drain et la présence d’un lit de pose en pierre concassée.",
+      "sourceLabel": "Soumission Rénovation – Quelle est la pente minimale d'un drain français au Québec",
+      "sourceUrl": "https://soumissionrenovation.ca/fr/blogue/pente-minimale-dun-drain-francais-au-quebec",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Soumission Rénovation résume que la pente minimale recommandée pour un drain français de fondation au Québec est de 1 %, ce qui correspond à une dénivellation de 1 cm par mètre linéaire pour permettre l’évacuation gravitaire de l’eau et limiter l’accumulation de sédiments.",
+      "sourceLabel": "Soumission Rénovation – Quelle est la pente minimale d'un drain français au Québec",
+      "sourceUrl": "https://soumissionrenovation.ca/fr/blogue/pente-minimale-dun-drain-francais-au-quebec",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Soumission Rénovation indique qu’un drain français de fondation bien conçu et correctement installé possède une durée de vie utile moyenne d’environ 20 à 30 ans, durée influencée par la qualité des matériaux, l’entretien et les conditions environnementales.",
+      "sourceLabel": "Soumission Rénovation – Drain français : quand faut-il le remplacer?",
+      "sourceUrl": "https://soumissionrenovation.ca/fr/blogue/quand-remplacer-drain-francais",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Bisson Expert précise que de manière générale un drain français résidentiel au Québec a une durée de vie située entre 30 et 40 ans, cette durée variant selon le matériau utilisé et la qualité de l’installation.",
+      "sourceLabel": "Bisson Expert – Tout savoir sur les drains français : guide complet pour protéger vos fondations",
+      "sourceUrl": "https://www.bissonexpert.com/blogue/tout-savoir-drains-francais/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Bisson Expert décrit que le drainage extérieur consiste à excaver le sol près de la fondation pour y installer un drain français sous le niveau du sol, recouvert de pierre granulaire, alors que le drainage intérieur se fait en insérant un drain sous la dalle de béton existante du sous-sol.",
+      "sourceLabel": "Bisson Expert – Système de drain intérieur ou extérieur?",
+      "sourceUrl": "https://www.bissonexpert.com/blogue/systeme-de-drain-interieur-ou-exterieur/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Bisson Expert souligne qu’au Québec le système de drain extérieur est historiquement le plus répandu et que son installation est impossible lorsque le sol est gelé, ce qui limite les travaux aux saisons où le sol n’est pas gelé, soit le printemps, l’été et l’automne.",
+      "sourceLabel": "Bisson Expert – Système de drain intérieur ou extérieur?",
+      "sourceUrl": "https://www.bissonexpert.com/blogue/systeme-de-drain-interieur-ou-exterieur/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Soumission Rénovation recommande, dans les secteurs à risque au Québec, un entretien préventif du drain français par nettoyage sous pression aux trois à cinq ans pour éviter un colmatage irréversible qui pourrait rendre nécessaire le remplacement complet du drain.",
+      "sourceLabel": "Soumission Rénovation – Nettoyage de drain français sous pression au Québec",
+      "sourceUrl": "https://soumissionrenovation.ca/fr/blogue/nettoyage-de-drain-francais-sous-pression-au-quebec-guide-complet-pour-proteger-vos-fondations",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Soumission Rénovation indique que le nettoyage sous pression d’un drain français avec inspection par caméra incluse coûte généralement entre 600 $ et 1 500 $ au Québec, tandis qu’une inspection par caméra seule se situe entre 300 $ et 500 $.",
+      "sourceLabel": "Soumission Rénovation – Nettoyage de drain français sous pression au Québec",
+      "sourceUrl": "https://soumissionrenovation.ca/fr/blogue/nettoyage-de-drain-francais-sous-pression-au-quebec-guide-complet-pour-proteger-vos-fondations",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Soumission Rénovation précise qu’au Québec l’installation d’une cheminée d’accès pour permettre l’inspection et le nettoyage d’un drain français peut entraîner un coût supplémentaire de 500 $ à 1 200 $ par unité, incluant une excavation légère.",
+      "sourceLabel": "Soumission Rénovation – Nettoyage de drain français sous pression au Québec",
+      "sourceUrl": "https://soumissionrenovation.ca/fr/blogue/nettoyage-de-drain-francais-sous-pression-au-quebec-guide-complet-pour-proteger-vos-fondations",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Soumission Rénovation rappelle qu’au Québec tout entrepreneur réalisant des travaux sur les systèmes de drainage et d’imperméabilisation des fondations doit obligatoirement posséder une licence valide de la Régie du bâtiment du Québec.",
+      "sourceLabel": "Soumission Rénovation – Nettoyage de drain français sous pression au Québec",
+      "sourceUrl": "https://soumissionrenovation.ca/fr/blogue/nettoyage-de-drain-francais-sous-pression-au-quebec-guide-complet-pour-proteger-vos-fondations",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Allo Inspecteur explique que les drains de fondation, aussi appelés drains français, servent au Québec à collecter, extraire et évacuer les eaux souterraines et de surface autour des semelles, tant à l’intérieur qu’à l’extérieur des bâtiments.",
+      "sourceLabel": "Allo Inspecteur – Tout savoir sur l'inspection de drain par caméra au Québec",
+      "sourceUrl": "https://www.alloinspecteur.com/tout-savoir-sur-linspection-de-drain-par-camera-au-quebec/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Allo Inspecteur rapporte qu’au Québec la plupart des habitations construites après 1955 sont dotées d’un drain de fondation, aussi appelé drain français.",
+      "sourceLabel": "Allo Inspecteur – Tout savoir sur l'inspection de drain par caméra au Québec",
+      "sourceUrl": "https://www.alloinspecteur.com/tout-savoir-sur-linspection-de-drain-par-camera-au-quebec/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Allo Inspecteur indique que le prix d’une inspection de drain par caméra, lorsque le drain dispose de cheminées d’accès ou de regards de nettoyage, varie généralement entre 110 $ et 220 $ par drain au Québec.",
+      "sourceLabel": "Allo Inspecteur – Tout savoir sur l'inspection de drain par caméra au Québec",
+      "sourceUrl": "https://www.alloinspecteur.com/tout-savoir-sur-linspection-de-drain-par-camera-au-quebec/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Allo Inspecteur mentionne qu’au Québec aucune licence ni permis spécifique n’est exigé pour offrir des services d’inspection de drain par caméra et que cette activité n’est pas réservée aux plombiers.",
+      "sourceLabel": "Allo Inspecteur – Tout savoir sur l'inspection de drain par caméra au Québec",
+      "sourceUrl": "https://www.alloinspecteur.com/tout-savoir-sur-linspection-de-drain-par-camera-au-quebec/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Lambert Avocats indique qu’un problème de drain français causant des infiltrations d’eau importantes, de la moisissure ou des dommages structurels peut être considéré comme un vice caché au Québec s’il est grave, caché, antérieur à la vente et inconnu de l’acheteur selon l’article 1726 du Code civil.",
+      "sourceLabel": "Lambert Avocats – Vice caché drain français et infiltrations d'eau",
+      "sourceUrl": "https://lambertavocats.ca/avocat-vices-caches/infiltration/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Lambert Avocats souligne qu’une infiltration d’eau légère liée au drainage ne satisfait pas au critère de gravité requis pour qualifier un vice caché au sens du Code civil du Québec, comme l’illustre la décision Provencher c. Perreault.",
+      "sourceLabel": "Lambert Avocats – Vice caché drain français et infiltrations d'eau",
+      "sourceUrl": "https://lambertavocats.ca/avocat-vices-caches/infiltration/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Lambert Avocats précise qu’un acheteur qui découvre après la vente un drain français mal installé causant des infiltrations d’eau, de la moisissure ou des fissures majeures dans les murs de fondation peut intenter un recours pour vices cachés et réclamer notamment les coûts de remplacement du drain ainsi que les travaux d’excavation nécessaires.",
+      "sourceLabel": "Lambert Avocats – Vice caché drain français et infiltrations d'eau",
+      "sourceUrl": "https://lambertavocats.ca/avocat-vices-caches/infiltration/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "VOPAA décrit l’ocre ferreuse comme une boue pouvant se former dans les drains français, résultant soit d’une réaction chimique entre le fer présent dans le sol, l’eau et l’air produisant une masse d’hydroxyde de fer, soit d’un processus biologique impliquant des ferrobactéries, ou des deux à la fois.",
+      "sourceLabel": "VOPAA – Le drain français BNQ : La solution contre l'ocre ferreuse",
+      "sourceUrl": "https://vopaa.com/drain-francais/ocre-ferreuse/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "VOPAA indique que la présence d’ocre ferreuse s’est répandue dans différentes régions du Québec, notamment dans certains secteurs de Gatineau et de la rive nord de Montréal, où elle peut compromettre l’efficacité des systèmes de drains français.",
+      "sourceLabel": "VOPAA – Le drain français BNQ : La solution contre l'ocre ferreuse",
+      "sourceUrl": "https://vopaa.com/drain-francais/ocre-ferreuse/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Gatineau et Rive-Nord de Montréal"
+    },
+    {
+      "statement": "VOPAA précise que le dépôt ferreux lié à l’ocre ferreuse peut rapidement obstruer un drain français jusqu’à le bloquer complètement, ce qui augmente la pression hydrostatique autour de la fondation et le risque d’infiltration d’eau et de fissures.",
+      "sourceLabel": "VOPAA – Le drain français BNQ : La solution contre l'ocre ferreuse",
+      "sourceUrl": "https://vopaa.com/drain-francais/ocre-ferreuse/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "VOPAA recommande, pour les sols touchés par l’ocre ferreuse au Québec, de nettoyer fréquemment le drain français, avec une périodicité pouvant aller de plusieurs fois par année à une fois tous les trois ans selon l’agressivité de la boue ferreuse.",
+      "sourceLabel": "VOPAA – Le drain français BNQ : La solution contre l'ocre ferreuse",
+      "sourceUrl": "https://vopaa.com/drain-francais/ocre-ferreuse/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Soumission Rénovation explique que le drain agricole en PVC flexible est destiné aux terres agricoles et ne convient pas aux habitations, alors que le drain français en PVC blanc est utilisé pour le drainage des fondations de maisons.",
+      "sourceLabel": "Soumission Rénovation – Comment installer un drain français?",
+      "sourceUrl": "https://soumissionrenovation.ca/fr/blogue/comment-installer-drain-francais",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Soumission Rénovation décrit qu’autour d’une maison au Québec, l’installation d’un drain français implique d’excaver une tranchée, de poser le tuyau perforé au niveau des semelles, de le relier à un puisard ou à l’égout, de le recouvrir d’environ six pouces de gravier concassé puis de remblayer avec une terre perméable.",
+      "sourceLabel": "Soumission Rénovation – Comment installer un drain français?",
+      "sourceUrl": "https://soumissionrenovation.ca/fr/blogue/comment-installer-drain-francais",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Soumission Rénovation souligne qu’une pente d’écoulement d’environ six pouces pour chaque tranche de quinze mètres est recommandée pour assurer le drainage adéquat d’un drain français vers son point d’égouttement autour d’une maison.",
+      "sourceLabel": "Soumission Rénovation – Comment installer un drain français?",
+      "sourceUrl": "https://soumissionrenovation.ca/fr/blogue/comment-installer-drain-francais",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Bisson Expert rappelle que les principaux signes d’un drain français défectueux sont une humidité constante au sous-sol, des infiltrations après la pluie, de la moisissure, de l’efflorescence ou un puisard qui fonctionne de manière anormale.",
+      "sourceLabel": "Bisson Expert – Tout savoir sur les drains français : guide complet pour protéger vos fondations",
+      "sourceUrl": "https://www.bissonexpert.com/blogue/tout-savoir-drains-francais/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "La Ville de Montréal précise que dans le cadre du programme RénoPlex, les travaux d’installation ou de remplacement d’un drain de fondation, intérieur ou extérieur, sont subventionnés à raison de 60 $ par mètre linéaire pour les immeubles admissibles.",
+      "sourceLabel": "Ville de Montréal – RénoPlex : déterminer les montants accordés par type de travaux",
+      "sourceUrl": "https://montreal.ca/articles/renoplex-determiner-les-montants-accordes-par-type-de-travaux-11573",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Montréal"
+    },
+    {
+      "statement": "La Ville de Montréal indique que le programme RénoPlex fixe des montants maximaux de subvention de 26 000 $ pour une maison unifamiliale et de 52 000 $ pour un immeuble de deux à cinq logements, montants qui s’appliquent à l’ensemble des travaux admissibles incluant les drains de fondation.",
+      "sourceLabel": "Ville de Montréal – RénoPlex : déterminer les montants accordés par type de travaux",
+      "sourceUrl": "https://montreal.ca/articles/renoplex-determiner-les-montants-accordes-par-type-de-travaux-11573",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Montréal"
+    },
+    {
+      "statement": "La Ville de Québec mentionne qu’elle offre un programme de subvention couvrant 100 % des coûts admissibles jusqu’à un maximum de 3 000 $ par bâtiment pour l’installation d’un système de pompes de puisard dans les bâtiments situés sur son territoire ayant subi des dommages liés à un refoulement d’égouts, une infiltration d’eau ou une inondation.",
+      "sourceLabel": "Ville de Québec – Programme de subvention relatif à l'installation de systèmes de pompes de puisard",
+      "sourceUrl": "https://www.ville.quebec.qc.ca/apropos/programmes-subventions/habitation/installation_systemes_pompes_puisard.aspx",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Québec"
+    },
+    {
+      "statement": "La Ville de Québec précise que pour bénéficier de la subvention visant l’installation d’un système de pompes de puisard, la demande doit être déposée au plus tard six mois après la date de facturation des travaux et que ceux-ci doivent respecter le règlement R.V.Q. 2978 sur les branchements privés d’eau potable et d’égout et la gestion des eaux pluviales.",
+      "sourceLabel": "Ville de Québec – Programme de subvention relatif à l'installation de systèmes de pompes de puisard",
+      "sourceUrl": "https://www.ville.quebec.qc.ca/apropos/programmes-subventions/habitation/installation_systemes_pompes_puisard.aspx",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Québec"
+    }
+  ]
+}

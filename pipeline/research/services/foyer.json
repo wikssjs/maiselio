@@ -1,0 +1,335 @@
+{
+  "id": "service:foyer",
+  "kind": "service",
+  "slug": "foyer",
+  "facts": [
+    {
+      "statement": "Au Québec, le ministère de l’Environnement indique que le chauffage au bois est la principale cause des jours de mauvaise qualité de l’air en hiver.",
+      "sourceLabel": "Ministère de l’Environnement du Québec – Le chauffage au bois",
+      "sourceUrl": "https://www.environnement.gouv.qc.ca/air/chauf-bois/index.htm",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Province de Québec"
+    },
+    {
+      "statement": "Le ministère de l’Environnement du Québec précise que la combustion du bois dans un poêle à bois, un foyer ou un feu de camp émet notamment du monoxyde de carbone, des composés organiques volatils, des particules fines PM2,5, du carbone noir, des oxydes d’azote et des hydrocarbures aromatiques polycycliques.",
+      "sourceLabel": "Ministère de l’Environnement du Québec – Le chauffage au bois",
+      "sourceUrl": "https://www.environnement.gouv.qc.ca/air/chauf-bois/index.htm",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Province de Québec"
+    },
+    {
+      "statement": "Le chauffage au bois résidentiel est responsable de 14,0 % des émissions de particules fines PM2,5 provenant des activités humaines au Québec et en constitue la principale source en hiver.",
+      "sourceLabel": "Ministère de l’Environnement du Québec – Le chauffage au bois",
+      "sourceUrl": "https://www.environnement.gouv.qc.ca/air/chauf-bois/index.htm",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Province de Québec"
+    },
+    {
+      "statement": "Le Règlement québécois sur les appareils de chauffage au bois, en vigueur depuis 2009, vise à interdire la fabrication, la vente et la distribution au Québec d’appareils de chauffage au bois non conformes aux normes environnementales de l’Association canadienne de normalisation ou de la United States Environmental Protection Agency.",
+      "sourceLabel": "Ministère de l’Environnement du Québec – Le chauffage au bois",
+      "sourceUrl": "https://www.environnement.gouv.qc.ca/air/chauf-bois/index.htm",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Province de Québec"
+    },
+    {
+      "statement": "La Ville de Montréal indique que la combustion du bois est l’une des principales causes du smog hivernal sur son territoire, avec un impact important sur l’environnement et la santé de la population.",
+      "sourceLabel": "Ville de Montréal – Chauffage au bois : un règlement qui améliore la qualité de l’air",
+      "sourceUrl": "https://montreal.ca/articles/chauffage-au-bois-un-reglement-qui-ameliore-la-qualite-de-lair-14544",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Montréal"
+    },
+    {
+      "statement": "Le règlement montréalais sur le chauffage au bois interdit d’utiliser un appareil ou un foyer au bois durant les avertissements de smog, et interdit en tout temps l’utilisation d’un foyer non conforme.",
+      "sourceLabel": "Ville de Montréal – Chauffage au bois : un règlement qui améliore la qualité de l’air",
+      "sourceUrl": "https://montreal.ca/articles/chauffage-au-bois-un-reglement-qui-ameliore-la-qualite-de-lair-14544",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Montréal"
+    },
+    {
+      "statement": "La Ville de Montréal rapporte qu’on comptait 27 jours de smog hivernal en 2008 contre seulement 2 jours en 2018, dans le cadre du suivi des impacts de son règlement sur le chauffage au bois.",
+      "sourceLabel": "Ville de Montréal – Chauffage au bois : un règlement qui améliore la qualité de l’air",
+      "sourceUrl": "https://montreal.ca/articles/chauffage-au-bois-un-reglement-qui-ameliore-la-qualite-de-lair-14544",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Montréal"
+    },
+    {
+      "statement": "La Ville de Québec encadre l’installation et l’utilisation des appareils à combustible solide à l’intérieur des bâtiments, car ces appareils sont l’une des principales sources de smog durant l’hiver et l’objectif est de préserver la qualité de l’air et la santé de la population.",
+      "sourceLabel": "Ville de Québec – Foyers et poêles intérieurs",
+      "sourceUrl": "https://www.ville.quebec.qc.ca/citoyens/propriete/poele-foyer.aspx",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Québec"
+    },
+    {
+      "statement": "À Québec, à partir du 1er septembre 2026, seuls les appareils de chauffage au bois certifiés CSA B415.1 ou EPA pourront être utilisés, tandis que les foyers d’ambiance pourront continuer d’être utilisés jusqu’au 1er septembre 2030.",
+      "sourceLabel": "Ville de Québec – Foyers et poêles intérieurs",
+      "sourceUrl": "https://www.ville.quebec.qc.ca/citoyens/propriete/poele-foyer.aspx",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Québec"
+    },
+    {
+      "statement": "La Ville de Québec exige que tous les appareils à combustible solide situés à l’intérieur d’un bâtiment, y compris ceux qui ne sont plus utilisés, rarement utilisés ou condamnés, fassent l’objet d’une déclaration obligatoire.",
+      "sourceLabel": "Ville de Québec – Déclaration obligatoire des appareils à combustible solide",
+      "sourceUrl": "https://www.ville.quebec.qc.ca/citoyens/propriete/declaration-obligatoire.aspx",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Québec"
+    },
+    {
+      "statement": "À Québec, tout propriétaire doit déclarer à la Ville l’ajout ou le retrait d’un appareil à combustible solide dans un délai de 90 jours.",
+      "sourceLabel": "Ville de Québec – Déclaration obligatoire des appareils à combustible solide",
+      "sourceUrl": "https://www.ville.quebec.qc.ca/citoyens/propriete/declaration-obligatoire.aspx",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Québec"
+    },
+    {
+      "statement": "La Ville de Québec précise que pour installer un nouvel appareil à combustible solide, celui-ci doit être certifié et émettre 2,5 grammes de particules fines par heure ou moins, et que l’installation d’un appareil non certifié est interdite sauf exception prévue au règlement.",
+      "sourceLabel": "Ville de Québec – Déclaration obligatoire des appareils à combustible solide",
+      "sourceUrl": "https://www.ville.quebec.qc.ca/citoyens/propriete/declaration-obligatoire.aspx",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Québec"
+    },
+    {
+      "statement": "Un programme de subvention de la Ville de Québec vise le retrait ou le remplacement des appareils à combustible solide les plus polluants, soit les appareils non certifiés et les appareils certifiés EPA ou CSA B415.1 avant 2015.",
+      "sourceLabel": "Ville de Québec – Déclaration obligatoire des appareils à combustible solide",
+      "sourceUrl": "https://www.ville.quebec.qc.ca/citoyens/propriete/declaration-obligatoire.aspx",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Québec"
+    },
+    {
+      "statement": "La Ville de Québec autorise l’utilisation d’un appareil à combustible solide, même non certifié, lors d’une panne d’électricité de plus de trois heures, à condition que l’appareil ait été déclaré.",
+      "sourceLabel": "Ville de Québec – Foyers et poêles intérieurs",
+      "sourceUrl": "https://www.ville.quebec.qc.ca/citoyens/propriete/poele-foyer.aspx",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Québec"
+    },
+    {
+      "statement": "Le règlement de la Ville de Québec interdit de brûler dans un appareil à combustible solide des matières comme les huiles usées, la peinture, les solvants, les matières résiduelles, le bois humide ou traité, le caoutchouc, le charbon, le papier glacé ou coloré, le plastique et les panneaux de particules.",
+      "sourceLabel": "Ville de Québec – Foyers et poêles intérieurs",
+      "sourceUrl": "https://www.ville.quebec.qc.ca/citoyens/propriete/poele-foyer.aspx",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Québec"
+    },
+    {
+      "statement": "La Ville de Québec recommande d’utiliser du bois sec, des bûches écologiques ou des granules de bois dans les appareils à combustible solide, car ces combustibles produisent moins de fumée et de contaminants que les combustibles interdits.",
+      "sourceLabel": "Ville de Québec – Foyers et poêles intérieurs",
+      "sourceUrl": "https://www.ville.quebec.qc.ca/citoyens/propriete/poele-foyer.aspx",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Québec"
+    },
+    {
+      "statement": "La définition municipale de la Ville de Québec considère comme appareil à combustible solide tout appareil conçu pour brûler un combustible solide tel que le bois, les granules de bois, le charbon ou tout autre combustible autre que ceux sous forme gazeuse ou liquide.",
+      "sourceLabel": "Ville de Québec – Foyers et poêles intérieurs",
+      "sourceUrl": "https://www.ville.quebec.qc.ca/citoyens/propriete/poele-foyer.aspx",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Québec"
+    },
+    {
+      "statement": "La Ville de Québec précise que le règlement sur les appareils à combustible solide ne s’applique pas aux barbecues au charbon ni aux foyers extérieurs.",
+      "sourceLabel": "Ville de Québec – Foyers et poêles intérieurs",
+      "sourceUrl": "https://www.ville.quebec.qc.ca/citoyens/propriete/poele-foyer.aspx",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Québec"
+    },
+    {
+      "statement": "La Ville de Québec indique que les appareils de chauffage non certifiés et les foyers décoratifs ou d’ambiance existants pourront, au-delà de 2030, être maintenus en place et utilisés en cas de panne d’électricité prolongée.",
+      "sourceLabel": "Ville de Québec – Foyers et poêles intérieurs",
+      "sourceUrl": "https://www.ville.quebec.qc.ca/citoyens/propriete/poele-foyer.aspx",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Québec"
+    },
+    {
+      "statement": "La Corporation des maîtres mécaniciens en tuyauterie du Québec rappelle que l’installation des poêles, cuisinières et appareils à combustibles solides doit être conforme à la norme CAN/CSA B365-M, Code d’installation des appareils à combustibles solides et du matériel connexe.",
+      "sourceLabel": "CBMQ – Chauffage – réglementation",
+      "sourceUrl": "https://www.cbmq.com/fr/chauffage_reglementation.php",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Province de Québec"
+    },
+    {
+      "statement": "La CBMQ définit le dégagement en chauffage comme la distance entre une source de chaleur et un matériau combustible, qui ne doit pas être trop faible pour éviter le dessèchement et le risque d’inflammation du matériau.",
+      "sourceLabel": "CBMQ – Chauffage – dégagements",
+      "sourceUrl": "https://www.cbmq.com/fr/chauffage_degagements.php",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Province de Québec"
+    },
+    {
+      "statement": "Pour un appareil au bois homologué, la CBMQ indique qu’il faut utiliser les instructions du fabricant et la norme CAN/CSA B365-M pour déterminer les dégagements à respecter lors de l’installation.",
+      "sourceLabel": "CBMQ – Chauffage – dégagements",
+      "sourceUrl": "https://www.cbmq.com/fr/chauffage_degagements.php",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Province de Québec"
+    },
+    {
+      "statement": "La Ville de Laval offre une aide financière pouvant atteindre 1000 $ pour le remplacement d’un foyer intérieur ou appareil de chauffage au bois non conforme par un nouvel appareil électrique ou certifié par l’EPA ou la norme CSA/B415, avec un remboursement couvrant 50 % des frais d’achat et d’installation.",
+      "sourceLabel": "Ville de Laval – Subvention pour le remplacement d’un foyer intérieur ou appareil de chauffage au bois",
+      "sourceUrl": "https://www.laval.ca/aides-subventions/programmes-subventions/remplacement-foyer-interieur-appareil-chauffage-bois/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Laval"
+    },
+    {
+      "statement": "Le même programme de la Ville de Laval peut rembourser jusqu’à 150 $ pour le retrait d’un foyer ou appareil de chauffage au bois non conforme, sans projet de le remplacer.",
+      "sourceLabel": "Ville de Laval – Subvention pour le remplacement d’un foyer intérieur ou appareil de chauffage au bois",
+      "sourceUrl": "https://www.laval.ca/aides-subventions/programmes-subventions/remplacement-foyer-interieur-appareil-chauffage-bois/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Laval"
+    },
+    {
+      "statement": "À Laval, il sera interdit à compter du 1er octobre 2026 d’utiliser des appareils de chauffage au bois émettant plus de 7,5 g/h et non certifiés par l’EPA ou la norme CSA/B415.",
+      "sourceLabel": "Ville de Laval – Subvention pour le remplacement d’un foyer intérieur ou appareil de chauffage au bois",
+      "sourceUrl": "https://www.laval.ca/aides-subventions/programmes-subventions/remplacement-foyer-interieur-appareil-chauffage-bois/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Laval"
+    },
+    {
+      "statement": "Pour être admissible à la subvention de remplacement à Laval, le foyer ou appareil de chauffage au bois non certifié doit être remplacé entre le 1er janvier 2024 et le 30 septembre 2026, et la demande complète peut être déposée jusqu’au 31 décembre 2026.",
+      "sourceLabel": "Ville de Laval – Subvention pour le remplacement d’un foyer intérieur ou appareil de chauffage au bois",
+      "sourceUrl": "https://www.laval.ca/aides-subventions/programmes-subventions/remplacement-foyer-interieur-appareil-chauffage-bois/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Laval"
+    },
+    {
+      "statement": "Hydro-Québec recommande de fermer les portes et le registre de la cheminée dès que le feu d’un foyer s’éteint afin d’éviter que l’air chaud s’échappe de la maison.",
+      "sourceLabel": "Hydro-Québec – Conseils pour le chauffage",
+      "sourceUrl": "https://www.hydroquebec.com/residentiel/mieux-consommer/conseils/fenetres-chauffage-climatisation/conseils-chauffage.html",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Province de Québec"
+    },
+    {
+      "statement": "Hydro-Québec conseille de colmater les fissures autour de la lisse basse, des fenêtres, des portes et du foyer pour garder la chaleur à l’intérieur et réduire les fuites d’air qui augmentent la consommation de chauffage.",
+      "sourceLabel": "Hydro-Québec – Conseils pour le chauffage",
+      "sourceUrl": "https://www.hydroquebec.com/residentiel/mieux-consommer/conseils/fenetres-chauffage-climatisation/conseils-chauffage.html",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Province de Québec"
+    },
+    {
+      "statement": "OpenHouseQC indique qu’à Montréal, tout remplacement de foyer ou installation neuve exige un permis de l’arrondissement concerné, avec des plans signés et une certification CSA ou EPA de l’appareil installé.",
+      "sourceLabel": "OpenHouseQC – Spécialiste en foyers à Montréal — coûts, valeur et experts vérifiés",
+      "sourceUrl": "https://www.openhouseqc.com/services/specialiste-en-foyers/montreal",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Montréal"
+    },
+    {
+      "statement": "Selon OpenHouseQC, une installation de foyer avec finition complète à Montréal coûte typiquement entre 6 000 $ et 14 000 $ pour une réalisation soignée.",
+      "sourceLabel": "OpenHouseQC – Spécialiste en foyers à Montréal — coûts, valeur et experts vérifiés",
+      "sourceUrl": "https://www.openhouseqc.com/services/specialiste-en-foyers/montreal",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Montréal"
+    },
+    {
+      "statement": "OpenHouseQC mentionne que les modèles de foyers encastrés ou suspendus offrent un rendement de l’ordre de 70 à 85 % dans les projets résidentiels à Montréal.",
+      "sourceLabel": "OpenHouseQC – Spécialiste en foyers à Montréal — coûts, valeur et experts vérifiés",
+      "sourceUrl": "https://www.openhouseqc.com/services/specialiste-en-foyers/montreal",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Montréal"
+    },
+    {
+      "statement": "OpenHouseQC souligne que certains modèles modernes de foyers au bois atteignent une efficacité de 75 à 80 % avec des émissions inférieures à 2,5 g/h, ce qui répond aux exigences de plusieurs municipalités.",
+      "sourceLabel": "OpenHouseQC – Spécialiste en foyers à Montréal — coûts, valeur et experts vérifiés",
+      "sourceUrl": "https://www.openhouseqc.com/services/specialiste-en-foyers/montreal",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Montréal"
+    },
+    {
+      "statement": "Combustion Confort indique que le prix d’un foyer intérieur au bois d’entrée de gamme se situe généralement entre 1 500 $ et 3 000 $.",
+      "sourceLabel": "Combustion Confort – Combien coûte un foyer au bois?",
+      "sourceUrl": "https://combustionconfort.ca/combien-coute-un-foyer-au-bois/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Marché résidentiel desservi par Combustion Confort au Québec"
+    },
+    {
+      "statement": "Selon Combustion Confort, un foyer intérieur au bois de gamme intermédiaire coûte entre 3 000 $ et 6 000 $, tandis qu’un modèle haut de gamme coûte 6 000 $ et plus.",
+      "sourceLabel": "Combustion Confort – Combien coûte un foyer au bois?",
+      "sourceUrl": "https://combustionconfort.ca/combien-coute-un-foyer-au-bois/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Marché résidentiel desservi par Combustion Confort au Québec"
+    },
+    {
+      "statement": "Combustion Confort précise que le prix d’un foyer intérieur au bois varie principalement selon le type d’appareil, sa puissance et la complexité de l’installation.",
+      "sourceLabel": "Combustion Confort – Combien coûte un foyer au bois?",
+      "sourceUrl": "https://combustionconfort.ca/combien-coute-un-foyer-au-bois/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Marché résidentiel desservi par Combustion Confort au Québec"
+    },
+    {
+      "statement": "Combustion Confort souligne que le prix total d’un foyer intérieur au bois installé peut atteindre plusieurs milliers de dollars une fois ajoutés les frais d’installation, les matériaux connexes et la main-d’œuvre.",
+      "sourceLabel": "Combustion Confort – Combien coûte un foyer au bois?",
+      "sourceUrl": "https://combustionconfort.ca/combien-coute-un-foyer-au-bois/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Marché résidentiel desservi par Combustion Confort au Québec"
+    },
+    {
+      "statement": "Radio-Canada rapporte que depuis 2021, la Ville de Québec finance le retrait ou le remplacement des appareils à combustible solide non certifiés ou certifiés de première génération afin de réduire les particules fines émises par les anciens modèles de poêles, fournaises et chaudières.",
+      "sourceLabel": "Radio-Canada – Subventionner le remplacement des poêles à bois en vaut-il la peine?",
+      "sourceUrl": "https://ici.radio-canada.ca/nouvelle/2136896/programme-remplacement-appareil-chauffage-bois-quebec",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Québec"
+    },
+    {
+      "statement": "Selon Radio-Canada, les propriétaires qui optent pour le remplacement d’un appareil à combustible solide non certifié à Québec peuvent obtenir un montant allant jusqu’à 1000 $ pour l’achat d’un appareil portant la certification EPA ou CSA-B415.1.",
+      "sourceLabel": "Radio-Canada – Subventionner le remplacement des poêles à bois en vaut-il la peine?",
+      "sourceUrl": "https://ici.radio-canada.ca/nouvelle/2136896/programme-remplacement-appareil-chauffage-bois-quebec",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Québec"
+    },
+    {
+      "statement": "Radio-Canada indique qu’en date de décembre 2024, la Ville de Québec avait contribué au retrait ou remplacement de 1314 appareils à combustible solide pour un coût total de 1,2 million de dollars dans le cadre de son programme.",
+      "sourceLabel": "Radio-Canada – Subventionner le remplacement des poêles à bois en vaut-il la peine?",
+      "sourceUrl": "https://ici.radio-canada.ca/nouvelle/2136896/programme-remplacement-appareil-chauffage-bois-quebec",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Québec"
+    },
+    {
+      "statement": "Un communiqué d’Équiterre de 2011 présente le programme Feu vert, qui offrait un incitatif financier pouvant atteindre 900 $ aux résidents de l’île de Montréal pour remplacer leur vieux poêle ou foyer au bois non conforme par un appareil électrique, à granules, au gaz ou au propane moins polluant.",
+      "sourceLabel": "Équiterre – Retrait et remplacement des vieux poêles et foyers au bois sur l’île de Montréal",
+      "sourceUrl": "https://www.equiterre.org/fr/articles/communique-retrait-et-remplacement-des-vieux-poeles-et-foyers-au-bois-sur-lile-de-montreal-le-progr",
+      "publishedAt": "2011-11-21",
+      "consultedAt": "2026-08-11",
+      "scope": "Île de Montréal"
+    },
+    {
+      "statement": "Ce même communiqué d’Équiterre précise que les résidents de l’île de Montréal avaient jusqu’au 31 décembre 2012 pour se départir de leurs vieux poêles et foyers au bois et faire parvenir leur demande au programme Feu vert.",
+      "sourceLabel": "Équiterre – Retrait et remplacement des vieux poêles et foyers au bois sur l’île de Montréal",
+      "sourceUrl": "https://www.equiterre.org/fr/articles/communique-retrait-et-remplacement-des-vieux-poeles-et-foyers-au-bois-sur-lile-de-montreal-le-progr",
+      "publishedAt": "2011-11-21",
+      "consultedAt": "2026-08-11",
+      "scope": "Île de Montréal"
+    }
+  ]
+}

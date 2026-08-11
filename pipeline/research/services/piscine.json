@@ -1,0 +1,367 @@
+{
+  "id": "service:piscine",
+  "kind": "service",
+  "slug": "piscine",
+  "facts": [
+    {
+      "statement": "Le guide d’application du Règlement sur la sécurité des piscines résidentielles indique que ce règlement est entré en vigueur en juillet 2010 et qu’il vise essentiellement à contrôler l’accès des jeunes enfants aux piscines résidentielles.",
+      "sourceLabel": "Règlement sur la sécurité des piscines résidentielles – Guide d’application",
+      "sourceUrl": "https://cdn-contenu.quebec.ca/cdn-contenu/adm/min/affaires-municipales/publications/ministere/securite_piscines_residentielles/GUI_InspecteurPiscineResidentielle.pdf",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Selon ce même guide provincial, un permis municipal est requis pour les travaux relatifs à la construction d’une piscine résidentielle et de ses installations, notamment la terrasse, la plateforme et l’enceinte.",
+      "sourceLabel": "Règlement sur la sécurité des piscines résidentielles – Guide d’application",
+      "sourceUrl": "https://cdn-contenu.quebec.ca/cdn-contenu/adm/min/affaires-municipales/publications/ministere/securite_piscines_residentielles/GUI_InspecteurPiscineResidentielle.pdf",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Le guide précise que toute piscine creusée ou semi-creusée doit être pourvue d’une échelle ou d’un escalier permettant d’entrer dans l’eau et d’en sortir, exigence qui ne s’applique pas aux piscines hors terre et démontables.",
+      "sourceLabel": "Règlement sur la sécurité des piscines résidentielles – Guide d’application",
+      "sourceUrl": "https://cdn-contenu.quebec.ca/cdn-contenu/adm/min/affaires-municipales/publications/ministere/securite_piscines_residentielles/GUI_InspecteurPiscineResidentielle.pdf",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Le document provincial indique que les bains à remous et les cuves thermales de plus de 2 000 litres d’eau doivent être considérés comme des piscines hors terre aux fins de l’application du Règlement sur la sécurité des piscines résidentielles.",
+      "sourceLabel": "Règlement sur la sécurité des piscines résidentielles – Guide d’application",
+      "sourceUrl": "https://cdn-contenu.quebec.ca/cdn-contenu/adm/min/affaires-municipales/publications/ministere/securite_piscines_residentielles/GUI_InspecteurPiscineResidentielle.pdf",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Le même guide précise que les plans d’eau naturels comme les lacs, étangs et rivières ne sont pas visés par le Règlement sur la sécurité des piscines résidentielles.",
+      "sourceLabel": "Règlement sur la sécurité des piscines résidentielles – Guide d’application",
+      "sourceUrl": "https://cdn-contenu.quebec.ca/cdn-contenu/adm/min/affaires-municipales/publications/ministere/securite_piscines_residentielles/GUI_InspecteurPiscineResidentielle.pdf",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Pour les clôtures en mailles de chaîne, le guide exige l’ajout de lattes lorsque les mailles ont une largeur de plus de 30 mm, de façon à ne pas permettre le passage d’un objet sphérique de plus de 30 mm de diamètre.",
+      "sourceLabel": "Règlement sur la sécurité des piscines résidentielles – Guide d’application",
+      "sourceUrl": "https://cdn-contenu.quebec.ca/cdn-contenu/adm/min/affaires-municipales/publications/ministere/securite_piscines_residentielles/GUI_InspecteurPiscineResidentielle.pdf",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Le guide d’application précise que les appareils liés au fonctionnement de la piscine doivent être situés à plus d’un mètre de la piscine lorsqu’il s’agit d’une piscine qui n’est pas entourée d’une enceinte.",
+      "sourceLabel": "Règlement sur la sécurité des piscines résidentielles – Guide d’application",
+      "sourceUrl": "https://cdn-contenu.quebec.ca/cdn-contenu/adm/min/affaires-municipales/publications/ministere/securite_piscines_residentielles/GUI_InspecteurPiscineResidentielle.pdf",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Le même document provincial stipule qu’une piscine munie d’un plongeoir doit être installée conformément à la norme BNQ 9461-100 en vigueur au moment de l’installation.",
+      "sourceLabel": "Règlement sur la sécurité des piscines résidentielles – Guide d’application",
+      "sourceUrl": "https://cdn-contenu.quebec.ca/cdn-contenu/adm/min/affaires-municipales/publications/ministere/securite_piscines_residentielles/GUI_InspecteurPiscineResidentielle.pdf",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Le guide d’application souligne qu’une installation de piscine doit être conforme au Règlement sur la sécurité des piscines résidentielles en tout temps, et non uniquement lors de sa construction.",
+      "sourceLabel": "Règlement sur la sécurité des piscines résidentielles – Guide d’application",
+      "sourceUrl": "https://cdn-contenu.quebec.ca/cdn-contenu/adm/min/affaires-municipales/publications/ministere/securite_piscines_residentielles/GUI_InspecteurPiscineResidentielle.pdf",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Selon ce même document, lorsqu’une piscine est remplacée, l’ensemble de l’installation doit être rendu conforme à toutes les dispositions du Règlement sur la sécurité des piscines résidentielles, sans exception.",
+      "sourceLabel": "Règlement sur la sécurité des piscines résidentielles – Guide d’application",
+      "sourceUrl": "https://cdn-contenu.quebec.ca/cdn-contenu/adm/min/affaires-municipales/publications/ministere/securite_piscines_residentielles/GUI_InspecteurPiscineResidentielle.pdf",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Le site gouvernemental consacré à l’accompagnement des propriétaires précise que les propriétaires de piscines installées avant le 1er novembre 2010 ont désormais jusqu’au 30 septembre 2027 pour assurer la conformité de leurs installations au Règlement sur la sécurité des piscines résidentielles.",
+      "sourceLabel": "Accompagner les propriétaires d’une piscine résidentielle",
+      "sourceUrl": "https://www.quebec.ca/habitation-territoire/piscines-et-spas/securite-piscines-residentielles/accompagner-proprietaires-piscine",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "La même page gouvernementale indique que le Règlement sur la sécurité des piscines résidentielles demeure applicable à toutes les piscines installées à partir du 1er novembre 2010.",
+      "sourceLabel": "Accompagner les propriétaires d’une piscine résidentielle",
+      "sourceUrl": "https://www.quebec.ca/habitation-territoire/piscines-et-spas/securite-piscines-residentielles/accompagner-proprietaires-piscine",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "La Ville de Québec précise qu’un permis est obligatoire pour l’installation d’une piscine ou d’un spa sur son territoire résidentiel.",
+      "sourceLabel": "Installation de piscine et spa – Ville de Québec",
+      "sourceUrl": "https://www.ville.quebec.qc.ca/citoyens/reglements_permis/installation-piscine.aspx",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Québec"
+    },
+    {
+      "statement": "Sur la même page, la Ville de Québec mentionne que toute infraction à la réglementation sur les piscines est passible d’une amende de 1 000 $, et que tout maintien de non-conformité constitue une infraction distincte pour laquelle une amende est applicable chaque jour.",
+      "sourceLabel": "Installation de piscine et spa – Ville de Québec",
+      "sourceUrl": "https://www.ville.quebec.qc.ca/citoyens/reglements_permis/installation-piscine.aspx",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Québec"
+    },
+    {
+      "statement": "La fiche d’information de la Ville de Québec indique que l’enceinte d’une piscine doit empêcher le passage de tout objet sphérique de 10 centimètres de diamètre et plus et être dépourvue d’éléments facilitant l’escalade.",
+      "sourceLabel": "Installation de piscine et spa – Ville de Québec",
+      "sourceUrl": "https://www.ville.quebec.qc.ca/citoyens/reglements_permis/installation-piscine.aspx",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Québec"
+    },
+    {
+      "statement": "La Ville de Montréal-Est indique que le Règlement sur la sécurité des piscines résidentielles s’applique à toutes les piscines résidentielles extérieures pouvant contenir 60 cm d’eau ou plus, qu’elles soient hors terre, creusées ou démontables.",
+      "sourceLabel": "Règlementation – piscine résidentielle – Ville de Montréal-Est",
+      "sourceUrl": "https://ville.montreal-est.qc.ca/reglementation-piscine-residentielle/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Montréal-Est"
+    },
+    {
+      "statement": "La même page de Montréal-Est précise que les propriétaires ont jusqu’au 30 septembre 2026 pour mettre aux normes leurs installations de piscine conformément au Règlement sur la sécurité des piscines résidentielles.",
+      "sourceLabel": "Règlementation – piscine résidentielle – Ville de Montréal-Est",
+      "sourceUrl": "https://ville.montreal-est.qc.ca/reglementation-piscine-residentielle/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Montréal-Est"
+    },
+    {
+      "statement": "La Ville de Montréal-Est mentionne que le permis de piscine est gratuit et qu’il suffit de contacter l’équipe municipale au 514 905-2000, option 1, pour l’obtenir.",
+      "sourceLabel": "Règlementation – piscine résidentielle – Ville de Montréal-Est",
+      "sourceUrl": "https://ville.montreal-est.qc.ca/reglementation-piscine-residentielle/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Montréal-Est"
+    },
+    {
+      "statement": "Cette même municipalité précise que si des travaux de piscine sont effectués sans permis, le propriétaire pourrait recevoir une contravention de 200 $, plus les frais administratifs applicables.",
+      "sourceLabel": "Règlementation – piscine résidentielle – Ville de Montréal-Est",
+      "sourceUrl": "https://ville.montreal-est.qc.ca/reglementation-piscine-residentielle/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Montréal-Est"
+    },
+    {
+      "statement": "La Ville de Laval indique que le permis pour la mise aux normes d’une enceinte de piscine résidentielle coûte 84 $ et qu’un délai de 20 jours est requis pour son traitement.",
+      "sourceLabel": "Permis pour la mise aux normes d’une piscine (enceinte) – Ville de Laval",
+      "sourceUrl": "https://www.laval.ca/reglements-permis/trouver-mon-permis/mise-norme-cloture-piscine/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Laval"
+    },
+    {
+      "statement": "La même page de Laval souligne que les nouvelles normes s’appliquent à toutes les piscines, y compris celles installées avant 2010, et que les installations doivent être aux normes d’ici le 30 septembre 2027.",
+      "sourceLabel": "Permis pour la mise aux normes d’une piscine (enceinte) – Ville de Laval",
+      "sourceUrl": "https://www.laval.ca/reglements-permis/trouver-mon-permis/mise-norme-cloture-piscine/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Laval"
+    },
+    {
+      "statement": "Le règlement lavallois précise que l’accès à toute piscine ou bain à remous de plus de 2 000 litres doit être protégé, par exemple par un couvercle rigide pour les spas ou par une enceinte pour les piscines creusées et semi-creusées.",
+      "sourceLabel": "Permis pour la mise aux normes d’une piscine (enceinte) – Ville de Laval",
+      "sourceUrl": "https://www.laval.ca/reglements-permis/trouver-mon-permis/mise-norme-cloture-piscine/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Laval"
+    },
+    {
+      "statement": "La Ville de Laval exige que toute porte d’une enceinte de piscine soit munie d’un dispositif de sécurité passif lui permettant de se refermer et de se verrouiller automatiquement.",
+      "sourceLabel": "Permis pour la mise aux normes d’une piscine (enceinte) – Ville de Laval",
+      "sourceUrl": "https://www.laval.ca/reglements-permis/trouver-mon-permis/mise-norme-cloture-piscine/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Laval"
+    },
+    {
+      "statement": "Le même règlement lavallois prévoit que lorsque le loquet de la porte d’enceinte est installé du côté extérieur, il doit être fixé à une hauteur de 1,5 mètre ou plus.",
+      "sourceLabel": "Permis pour la mise aux normes d’une piscine (enceinte) – Ville de Laval",
+      "sourceUrl": "https://www.laval.ca/reglements-permis/trouver-mon-permis/mise-norme-cloture-piscine/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Laval"
+    },
+    {
+      "statement": "Un article du média 24 heures indique qu’il faut prévoir un montant autour de 33 000 $ pour une piscine creusée de 12 pieds par 24 pieds au Québec, incluant la piscine, l’excavation, l’installation, le trottoir de béton et les accessoires de base.",
+      "sourceLabel": "Combien ça coûte une piscine creusée au Québec? – 24 heures",
+      "sourceUrl": "https://www.24heures.ca/2024/05/20/combien-ca-coute-une-piscine-creusee-au-quebec",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (marché résidentiel)"
+    },
+    {
+      "statement": "Le même article de 24 heures estime qu’il faut ajouter un montant variant entre 5 000 $ et 8 000 $ pour la clôture entourant une piscine résidentielle.",
+      "sourceLabel": "Combien ça coûte une piscine creusée au Québec? – 24 heures",
+      "sourceUrl": "https://www.24heures.ca/2024/05/20/combien-ca-coute-une-piscine-creusee-au-quebec",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (marché résidentiel)"
+    },
+    {
+      "statement": "Cet article précise aussi qu’il faut prévoir autour de 250 $ à 300 $ de produits chimiques par année pour l’entretien de l’eau d’une piscine creusée.",
+      "sourceLabel": "Combien ça coûte une piscine creusée au Québec? – 24 heures",
+      "sourceUrl": "https://www.24heures.ca/2024/05/20/combien-ca-coute-une-piscine-creusee-au-quebec",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (marché résidentiel)"
+    },
+    {
+      "statement": "La même source médiatique indique qu’une piscine hors terre permet de réduire considérablement le budget, avec un coût avoisinant généralement les 6 000 $ à 6 500 $.",
+      "sourceLabel": "Combien ça coûte une piscine creusée au Québec? – 24 heures",
+      "sourceUrl": "https://www.24heures.ca/2024/05/20/combien-ca-coute-une-piscine-creusee-au-quebec",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (marché résidentiel)"
+    },
+    {
+      "statement": "Le guide de Noovo Moi sur le coût d’une piscine indique qu’une piscine hors terre standard de 12 à 27 pieds coûte entre 4 000 $ et 12 000 $.",
+      "sourceLabel": "Combien coûte installer une piscine en 2024 : le guide complet",
+      "sourceUrl": "https://www.noovomoi.ca/style-et-maison/maison/article.voici-le-guide-complet-sur-les-couts-l-installation-et-l-entreti.1.12866778.html",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (marché résidentiel)"
+    },
+    {
+      "statement": "Ce même guide mentionne que si l’installation n’est pas comprise dans le prix de vente, le propriétaire pourrait avoir à débourser environ 1 200 $ pour l’installation d’une piscine hors terre.",
+      "sourceLabel": "Combien coûte installer une piscine en 2024 : le guide complet",
+      "sourceUrl": "https://www.noovomoi.ca/style-et-maison/maison/article.voici-le-guide-complet-sur-les-couts-l-installation-et-l-entreti.1.12866778.html",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (marché résidentiel)"
+    },
+    {
+      "statement": "Noovo Moi précise également que le prix d’un modèle de piscine creusée rectangulaire d’environ 12 x 24 pieds, incluant l’installation et le coffrage, est d’environ 30 000 $.",
+      "sourceLabel": "Combien coûte installer une piscine en 2024 : le guide complet",
+      "sourceUrl": "https://www.noovomoi.ca/style-et-maison/maison/article.voici-le-guide-complet-sur-les-couts-l-installation-et-l-entreti.1.12866778.html",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (marché résidentiel)"
+    },
+    {
+      "statement": "Le site SoumissionRenovation.ca indique que le prix d’une piscine creusée en béton varie généralement entre 50 000 $ et 100 000 $ selon les spécifications choisies.",
+      "sourceLabel": "Piscine creusée : fibre de verre vs béton, quel type choisir?",
+      "sourceUrl": "https://soumissionrenovation.ca/fr/blogue/piscine-creusee-fibre-verre-beton",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (marché résidentiel)"
+    },
+    {
+      "statement": "Le même article estime que l’achat et l’installation d’une piscine creusée en fibre de verre coûtent habituellement entre 30 000 $ et 60 000 $.",
+      "sourceLabel": "Piscine creusée : fibre de verre vs béton, quel type choisir?",
+      "sourceUrl": "https://soumissionrenovation.ca/fr/blogue/piscine-creusee-fibre-verre-beton",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (marché résidentiel)"
+    },
+    {
+      "statement": "SoumissionRenovation.ca précise que les matériaux composant la coquille d’une piscine en béton arrivent souvent en fin de vie utile après environ 25 ans.",
+      "sourceLabel": "Piscine creusée : fibre de verre vs béton, quel type choisir?",
+      "sourceUrl": "https://soumissionrenovation.ca/fr/blogue/piscine-creusee-fibre-verre-beton",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (marché résidentiel)"
+    },
+    {
+      "statement": "Le même texte indique qu’une toile de piscine en vinyle bien entretenue doit généralement être remplacée après 12 à 15 ans.",
+      "sourceLabel": "Piscine creusée : fibre de verre vs béton, quel type choisir?",
+      "sourceUrl": "https://soumissionrenovation.ca/fr/blogue/piscine-creusee-fibre-verre-beton",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (marché résidentiel)"
+    },
+    {
+      "statement": "Cet article fournit aussi des durées de vie indicatives pour l’équipement, soit 8 à 10 ans pour la pompe et le moteur de piscine, environ 10 ans pour le filtreur et 8 à 10 ans pour le chauffe-eau.",
+      "sourceLabel": "Piscine creusée : fibre de verre vs béton, quel type choisir?",
+      "sourceUrl": "https://soumissionrenovation.ca/fr/blogue/piscine-creusee-fibre-verre-beton",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (marché résidentiel)"
+    },
+    {
+      "statement": "Le blogue d’Azoria explique qu’une piscine creusée avec toile de vinyle peut subir des problèmes comme la déchirure de la toile en raison des températures hivernales très froides de notre climat.",
+      "sourceLabel": "La fibre de verre : le meilleur choix pour notre dur climat",
+      "sourceUrl": "https://www.azoria.ca/blogue/avantages-covatec/fibre-de-verre-meilleur-choix-pour-notre-dur-climat/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (climat et matériaux)"
+    },
+    {
+      "statement": "Proprio360 souligne que l’entretien d’une piscine au Québec est particulier en raison des variations rapides de température et des orages, qui rendent le déséquilibre chimique de l’eau plus fréquent.",
+      "sourceLabel": "Entretien piscine Québec : calendrier complet mois par mois",
+      "sourceUrl": "https://proprio360.ca/blog/entretien-piscine-quebec-calendrier-complet-mois-par-mois",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (climat et entretien)"
+    },
+    {
+      "statement": "Le guide de fermeture de Trévi recommande de fermer la piscine creusée ou semi-creusée le plus tard possible dans la saison.",
+      "sourceLabel": "Guide de fermeture pour piscine creusée ou semi-creusée – Trévi",
+      "sourceUrl": "https://trevi.com/blogs/guides/guide-de-fermeture-pour-piscine-creusee-ou-semi-creusee",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (pratiques d’hivernisation)"
+    },
+    {
+      "statement": "Ce même guide Trévi indique qu’il faut abaisser le niveau d’eau de la piscine à 2 pouces en dessous des retours d’eau avant la fermeture pour l’hiver.",
+      "sourceLabel": "Guide de fermeture pour piscine creusée ou semi-creusée – Trévi",
+      "sourceUrl": "https://trevi.com/blogs/guides/guide-de-fermeture-pour-piscine-creusee-ou-semi-creusee",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (pratiques d’hivernisation)"
+    },
+    {
+      "statement": "Le guide Trévi recommande d’ajouter à l’eau un kit d’hivernage approprié au système d’assainissement de la piscine lors de la fermeture.",
+      "sourceLabel": "Guide de fermeture pour piscine creusée ou semi-creusee – Trévi",
+      "sourceUrl": "https://trevi.com/blogs/guides/guide-de-fermeture-pour-piscine-creusee-ou-semi-creusee",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (pratiques d’hivernisation)"
+    },
+    {
+      "statement": "Ce document de Trévi décrit que, pour une piscine semi-creusée, la pompe doit être vidangée en retirant les bouchons de vidange puis rangée à l’intérieur pour la saison hivernale.",
+      "sourceLabel": "Guide de fermeture pour piscine creusée ou semi-creusee – Trévi",
+      "sourceUrl": "https://trevi.com/blogs/guides/guide-de-fermeture-pour-piscine-creusee-ou-semi-creusee",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (pratiques d’hivernisation)"
+    },
+    {
+      "statement": "Hydro-Québec indique que le programme LogisVert offre jusqu’à 300 $ de subvention pour l’achat d’une pompe efficace pour piscine.",
+      "sourceLabel": "Programme LogisVert – Subvention pour la clientèle résidentielle",
+      "sourceUrl": "https://www.hydroquebec.com/residentiel/mieux-consommer/aides-financieres/logisvert/residentiel.html",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec – clientèle résidentielle d’Hydro-Québec"
+    },
+    {
+      "statement": "La même page précise que les pompes efficaces pour piscine permettent des économies sur les coûts de filtration de l’eau pouvant atteindre 80 % comparativement à une pompe à une vitesse.",
+      "sourceLabel": "Programme LogisVert – Subvention pour la clientèle résidentielle",
+      "sourceUrl": "https://www.hydroquebec.com/residentiel/mieux-consommer/aides-financieres/logisvert/residentiel.html",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec – clientèle résidentielle d’Hydro-Québec"
+    },
+    {
+      "statement": "Hydro-Québec mentionne que le client dispose de neuf mois suivant la date d’installation de l’équipement admissible pour déposer une demande de subvention dans le cadre du programme LogisVert.",
+      "sourceLabel": "Programme LogisVert – Subvention pour la clientèle résidentielle",
+      "sourceUrl": "https://www.hydroquebec.com/residentiel/mieux-consommer/aides-financieres/logisvert/residentiel.html",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec – clientèle résidentielle d’Hydro-Québec"
+    }
+  ]
+}

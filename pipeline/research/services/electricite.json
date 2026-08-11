@@ -1,0 +1,199 @@
+{
+  "id": "service:electricite",
+  "kind": "service",
+  "slug": "electricite",
+  "facts": [
+    {
+      "statement": "Il faut faire appel à un maître électricien pour réparer une installation électrique et pour les travaux touchant l’électricité.",
+      "sourceLabel": "Gouvernement du Québec — prévenir les risques d’incendie liés à l’électricité",
+      "sourceUrl": "https://www.quebec.ca/securite-situations-urgence/securite-incendie/prevenir-incendie/electricite",
+      "publishedAt": "2025-10-10",
+      "consultedAt": "2026-08-11",
+      "scope": "Sécurité électrique résidentielle au Québec"
+    },
+    {
+      "statement": "Tout accessoire électrique vendu au Québec doit être approuvé ou certifié par un organisme accrédité.",
+      "sourceLabel": "Gouvernement du Québec — prévenir les risques d’incendie liés à l’électricité",
+      "sourceUrl": "https://www.quebec.ca/securite-situations-urgence/securite-incendie/prevenir-incendie/electricite",
+      "publishedAt": "2025-10-10",
+      "consultedAt": "2026-08-11",
+      "scope": "Sécurité électrique résidentielle au Québec"
+    },
+    {
+      "statement": "Les prises de salle de bain et extérieures doivent avoir un disjoncteur intégré, et les prises extérieures doivent aussi avoir un couvercle protecteur.",
+      "sourceLabel": "Gouvernement du Québec — prévenir les risques d’incendie liés à l’électricité",
+      "sourceUrl": "https://www.quebec.ca/securite-situations-urgence/securite-incendie/prevenir-incendie/electricite",
+      "publishedAt": "2025-10-10",
+      "consultedAt": "2026-08-11",
+      "scope": "Sécurité électrique résidentielle au Québec"
+    },
+    {
+      "statement": "Le Code de construction exige que les travaux d’électricité soient réalisés par un entrepreneur électricien titulaire d’une licence RBQ.",
+      "sourceLabel": "Gouvernement du Québec — installation d’une borne de recharge à domicile",
+      "sourceUrl": "https://www.quebec.ca/transport-electrique/aide-financiere-recharge/borne-domicile/travaux-installation-borne",
+      "publishedAt": "2026-03-19",
+      "consultedAt": "2026-08-11",
+      "scope": "Borne de recharge à domicile au Québec, sur mur extérieur, dans un garage ou sur piédestal"
+    },
+    {
+      "statement": "Une borne de 240 V installée par un maître électricien est comparée à l’installation d’une prise de cuisinière, de sécheuse ou de soudeuse.",
+      "sourceLabel": "Gouvernement du Québec — installation d’une borne de recharge à domicile",
+      "sourceUrl": "https://www.quebec.ca/transport-electrique/aide-financiere-recharge/borne-domicile/travaux-installation-borne",
+      "publishedAt": "2026-03-19",
+      "consultedAt": "2026-08-11",
+      "scope": "Borne de recharge à domicile au Québec, sur mur extérieur, dans un garage ou sur piédestal"
+    },
+    {
+      "statement": "Un panneau de distribution à remplacer ou du câblage à enfouir augmente les coûts d’installation.",
+      "sourceLabel": "Gouvernement du Québec — installation d’une borne de recharge à domicile",
+      "sourceUrl": "https://www.quebec.ca/transport-electrique/aide-financiere-recharge/borne-domicile/travaux-installation-borne",
+      "publishedAt": "2026-03-19",
+      "consultedAt": "2026-08-11",
+      "scope": "Borne de recharge à domicile au Québec, sur mur extérieur, dans un garage ou sur piédestal"
+    },
+    {
+      "statement": "La première étape d’un projet de raccordement ou de modification de l’installation est de communiquer avec un entrepreneur en électricité.",
+      "sourceLabel": "Hydro-Québec — demandes de travaux, clientèle résidentielle",
+      "sourceUrl": "https://www.hydroquebec.com/residentiel/espace-clients/demande-de-travaux/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Clientèle résidentielle d’Hydro-Québec; projets de raccordement ou de modification nécessitant un entrepreneur en électricité ou une intervention sur son réseau"
+    },
+    {
+      "statement": "L’entrepreneur mandaté doit être membre de la Corporation des maîtres électriciens du Québec.",
+      "sourceLabel": "Hydro-Québec — demandes de travaux, clientèle résidentielle",
+      "sourceUrl": "https://www.hydroquebec.com/residentiel/espace-clients/demande-de-travaux/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Clientèle résidentielle d’Hydro-Québec; projets de raccordement ou de modification nécessitant un entrepreneur en électricité ou une intervention sur son réseau"
+    },
+    {
+      "statement": "Seul un membre de la CMEQ peut exécuter ou faire exécuter les travaux liés à une installation électrique et transmettre une déclaration de travaux à Hydro-Québec.",
+      "sourceLabel": "Hydro-Québec — demandes de travaux, clientèle résidentielle",
+      "sourceUrl": "https://www.hydroquebec.com/residentiel/espace-clients/demande-de-travaux/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Clientèle résidentielle d’Hydro-Québec; projets de raccordement ou de modification nécessitant un entrepreneur en électricité ou une intervention sur son réseau"
+    },
+    {
+      "statement": "Une génératrice doit être placée à l’extérieur, à bonne distance de la maison, selon la distance minimale du fabricant.",
+      "sourceLabel": "Hydro-Québec — sécurité pendant une panne d’électricité",
+      "sourceUrl": "https://www.hydroquebec.com/securite/panne-electricite-regles-securite.html",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Sécurité des résidences et occupants pendant une panne dans le contexte Hydro-Québec"
+    },
+    {
+      "statement": "Il ne faut pas tenter d’atteindre un panneau électrique en marchant dans l’eau.",
+      "sourceLabel": "Hydro-Québec — sécurité pendant une panne d’électricité",
+      "sourceUrl": "https://www.hydroquebec.com/securite/panne-electricite-regles-securite.html",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Sécurité des résidences et occupants pendant une panne dans le contexte Hydro-Québec"
+    },
+    {
+      "statement": "Les appareils peuvent être endommagés par une surtension au retour du courant, et la page conseille de les débrancher dès le début de la panne.",
+      "sourceLabel": "Hydro-Québec — sécurité pendant une panne d’électricité",
+      "sourceUrl": "https://www.hydroquebec.com/securite/panne-electricite-regles-securite.html",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Sécurité des résidences et occupants pendant une panne dans le contexte Hydro-Québec"
+    },
+    {
+      "statement": "Il ne faut jamais brancher soi-même un équipement d’autoproduction.",
+      "sourceLabel": "Hydro-Québec — autoproduction raccordée au réseau",
+      "sourceUrl": "https://pannes.hydroquebec.com/autoproduction/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Projets d’autoproduction raccordés au réseau d’Hydro-Québec; clientèles résidentielle et affaires distinguées"
+    },
+    {
+      "statement": "Pour la clientèle résidentielle, le client doit exploiter et posséder les équipements ainsi que l’endroit où ils seront installés.",
+      "sourceLabel": "Hydro-Québec — autoproduction raccordée au réseau",
+      "sourceUrl": "https://pannes.hydroquebec.com/autoproduction/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Projets d’autoproduction raccordés au réseau d’Hydro-Québec; clientèles résidentielle et affaires distinguées"
+    },
+    {
+      "statement": "Le raccordement au réseau doit obligatoirement être confié à un entrepreneur en électricité membre de la CMEQ, qui soumet la demande à Hydro-Québec.",
+      "sourceLabel": "Hydro-Québec — autoproduction raccordée au réseau",
+      "sourceUrl": "https://pannes.hydroquebec.com/autoproduction/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Projets d’autoproduction raccordés au réseau d’Hydro-Québec; clientèles résidentielle et affaires distinguées"
+    },
+    {
+      "statement": "Le démantèlement de circuits, le déplacement de composants sous tension et le branchement d’un luminaire peuvent mettre un travailleur en contact avec l’électricité.",
+      "sourceLabel": "CNESST — travail sur des installations électriques",
+      "sourceUrl": "https://www.cnesst.gouv.qc.ca/fr/prevention-securite/identifier-corriger-risques/liste-informations-prevention/travail-sur-installations-electriques",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Travaux et chantiers au Québec; responsabilités des employeurs, maîtres d’œuvre et travailleurs"
+    },
+    {
+      "statement": "L’employeur doit contrôler l’énergie électrique et les travailleurs doivent appliquer les mesures et travailler hors tension lorsque possible.",
+      "sourceLabel": "CNESST — travail sur des installations électriques",
+      "sourceUrl": "https://www.cnesst.gouv.qc.ca/fr/prevention-securite/identifier-corriger-risques/liste-informations-prevention/travail-sur-installations-electriques",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Travaux et chantiers au Québec; responsabilités des employeurs, maîtres d’œuvre et travailleurs"
+    },
+    {
+      "statement": "En construction ou rénovation d’une installation, le maître d’œuvre doit faire mettre hors tension toutes les pièces accessibles et appliquer une méthode de contrôle comme le cadenassage.",
+      "sourceLabel": "CNESST — travail sur des installations électriques",
+      "sourceUrl": "https://www.cnesst.gouv.qc.ca/fr/prevention-securite/identifier-corriger-risques/liste-informations-prevention/travail-sur-installations-electriques",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Travaux et chantiers au Québec; responsabilités des employeurs, maîtres d’œuvre et travailleurs"
+    },
+    {
+      "statement": "Les prises 15 A et 20 A qui alimentent un bâtiment ou ouvrage en construction ou démolition doivent être protégées par un DDFT de classe A.",
+      "sourceLabel": "RBQ — DDFT obligatoire sur les chantiers",
+      "sourceUrl": "https://www.rbq.gouv.qc.ca/domaines-dintervention/electricite/interpretations-techniques/disjoncteur-differentiel-de-fuite-a-la-terre-obligatoire-sur-les-chantiers-ddft/",
+      "publishedAt": "2007-11-01",
+      "consultedAt": "2026-08-11",
+      "scope": "Bâtiments et ouvrages en cours de construction ou de démolition au Québec; entrepreneurs généraux et spécialisés en électricité"
+    },
+    {
+      "statement": "Le DDFT coupe le circuit lors d’une fuite qui pourrait être fatale.",
+      "sourceLabel": "RBQ — DDFT obligatoire sur les chantiers",
+      "sourceUrl": "https://www.rbq.gouv.qc.ca/domaines-dintervention/electricite/interpretations-techniques/disjoncteur-differentiel-de-fuite-a-la-terre-obligatoire-sur-les-chantiers-ddft/",
+      "publishedAt": "2007-11-01",
+      "consultedAt": "2026-08-11",
+      "scope": "Bâtiments et ouvrages en cours de construction ou de démolition au Québec; entrepreneurs généraux et spécialisés en électricité"
+    },
+    {
+      "statement": "Le fonctionnement du DDFT doit être vérifié régulièrement au moyen des boutons d’essai et de réarmement.",
+      "sourceLabel": "RBQ — DDFT obligatoire sur les chantiers",
+      "sourceUrl": "https://www.rbq.gouv.qc.ca/domaines-dintervention/electricite/interpretations-techniques/disjoncteur-differentiel-de-fuite-a-la-terre-obligatoire-sur-les-chantiers-ddft/",
+      "publishedAt": "2007-11-01",
+      "consultedAt": "2026-08-11",
+      "scope": "Bâtiments et ouvrages en cours de construction ou de démolition au Québec; entrepreneurs généraux et spécialisés en électricité"
+    },
+    {
+      "statement": "La Ville ne délivre plus de permis municipal pour des travaux strictement d’électricité.",
+      "sourceLabel": "Ville de Montréal — rénover l’intérieur d’un bâtiment",
+      "sourceUrl": "https://montreal.ca/demarches/renover-linterieur-dun-batiment",
+      "publishedAt": "2026-02-02",
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Montréal; renseignements regroupés par arrondissement et couvrant notamment les logements"
+    },
+    {
+      "statement": "Les travaux strictement d’électricité doivent néanmoins respecter la réglementation provinciale.",
+      "sourceLabel": "Ville de Montréal — rénover l’intérieur d’un bâtiment",
+      "sourceUrl": "https://montreal.ca/demarches/renover-linterieur-dun-batiment",
+      "publishedAt": "2026-02-02",
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Montréal; renseignements regroupés par arrondissement et couvrant notamment les logements"
+    },
+    {
+      "statement": "La RBQ est l’autorité vers laquelle la page renvoie pour les questions d’électricité.",
+      "sourceLabel": "Ville de Montréal — rénover l’intérieur d’un bâtiment",
+      "sourceUrl": "https://montreal.ca/demarches/renover-linterieur-dun-batiment",
+      "publishedAt": "2026-02-02",
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Montréal; renseignements regroupés par arrondissement et couvrant notamment les logements"
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "id": "service:excavation",
+  "kind": "service",
+  "slug": "excavation",
+  "facts": [
+    {
+      "statement": "Pour un propriétaire résidentiel, une demande de localisation confirme la présence d’infrastructures de télécommunications, d’électricité, de gaz ou autres dans le sol.",
+      "sourceLabel": "Info-Excavation — placer une demande de localisation",
+      "sourceUrl": "https://www.info-ex.com/demande/demande-de-localisation/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Service Info-Excavation au Québec; sections distinctes pour propriétaires résidentiels, entreprises et municipalités"
+    },
+    {
+      "statement": "La demande d’une entreprise indique l’emplacement des infrastructures des membres d’Info-Excavation sur le site des travaux.",
+      "sourceLabel": "Info-Excavation — placer une demande de localisation",
+      "sourceUrl": "https://www.info-ex.com/demande/demande-de-localisation/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Service Info-Excavation au Québec; sections distinctes pour propriétaires résidentiels, entreprises et municipalités"
+    },
+    {
+      "statement": "Le croquis placé sur la carte détermine les entreprises membres qui seront avisées.",
+      "sourceLabel": "Info-Excavation — placer une demande de localisation",
+      "sourceUrl": "https://www.info-ex.com/demande/demande-de-localisation/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Service Info-Excavation au Québec; sections distinctes pour propriétaires résidentiels, entreprises et municipalités"
+    },
+    {
+      "statement": "La zone tampon est généralement d’un mètre de part et d’autre de l’infrastructure.",
+      "sourceLabel": "Info-Excavation — zone tampon et distance de dégagement",
+      "sourceUrl": "https://www.info-ex.com/des-distances-qui-font-la-difference/",
+      "publishedAt": "2020-06-02",
+      "consultedAt": "2026-08-11",
+      "scope": "Directives de travail d’Info-Excavation à proximité d’infrastructures souterraines au Québec"
+    },
+    {
+      "statement": "La zone tampon doit être creusée avec des précautions particulières, par exemple excavation douce ou puits d’exploration, afin d’établir l’emplacement de l’infrastructure.",
+      "sourceLabel": "Info-Excavation — zone tampon et distance de dégagement",
+      "sourceUrl": "https://www.info-ex.com/des-distances-qui-font-la-difference/",
+      "publishedAt": "2020-06-02",
+      "consultedAt": "2026-08-11",
+      "scope": "Directives de travail d’Info-Excavation à proximité d’infrastructures souterraines au Québec"
+    },
+    {
+      "statement": "Pour les pipelines, la zone indiquée est de 30 m de chaque côté, tandis que la distance de dégagement peut varier selon le propriétaire de l’infrastructure.",
+      "sourceLabel": "Info-Excavation — zone tampon et distance de dégagement",
+      "sourceUrl": "https://www.info-ex.com/des-distances-qui-font-la-difference/",
+      "publishedAt": "2020-06-02",
+      "consultedAt": "2026-08-11",
+      "scope": "Directives de travail d’Info-Excavation à proximité d’infrastructures souterraines au Québec"
+    },
+    {
+      "statement": "L’étançonnement est le moyen privilégié pour prévenir l’effondrement; la page énumère quatre situations précises où il n’est pas obligatoire.",
+      "sourceLabel": "CNESST — tranchées et excavations sans étançon",
+      "sourceUrl": "https://www.cnesst.gouv.qc.ca/fr/prevention-securite/identifier-corriger-risques/liste-informations-prevention/tranchees-excavations-sans-etancon",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Chantiers et milieux de travail au Québec; obligations de l’employeur pour la sécurité des travailleurs"
+    },
+    {
+      "statement": "Les matériaux doivent être déposés à plus de 1,2 m du sommet des parois.",
+      "sourceLabel": "CNESST — tranchées et excavations sans étançon",
+      "sourceUrl": "https://www.cnesst.gouv.qc.ca/fr/prevention-securite/identifier-corriger-risques/liste-informations-prevention/tranchees-excavations-sans-etancon",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Chantiers et milieux de travail au Québec; obligations de l’employeur pour la sécurité des travailleurs"
+    },
+    {
+      "statement": "Les véhicules et machines doivent rester à plus de 3 m du sommet, sauf si un étançonnement renforcé a été prévu.",
+      "sourceLabel": "CNESST — tranchées et excavations sans étançon",
+      "sourceUrl": "https://www.cnesst.gouv.qc.ca/fr/prevention-securite/identifier-corriger-risques/liste-informations-prevention/tranchees-excavations-sans-etancon",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Chantiers et milieux de travail au Québec; obligations de l’employeur pour la sécurité des travailleurs"
+    },
+    {
+      "statement": "La demande doit inclure un plan à l’échelle montrant notamment topographie, niveaux projetés, talus, accès et proximité d’un cours d’eau ou lac.",
+      "sourceLabel": "Ville de Québec — documents pour une demande de certificat de déblai, remblai ou excavation",
+      "sourceUrl": "https://reglements.ville.quebec.qc.ca/fr/document/rc/R.R.V.Q.%20chapitre%20A-2/20070308",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Québec; contenu d’une demande de certificat d’autorisation pour déblai, remblai ou excavation du sol"
+    },
+    {
+      "statement": "La demande doit inclure un plan de drainage des eaux de surface et, pour un remblai, une description des matériaux.",
+      "sourceLabel": "Ville de Québec — documents pour une demande de certificat de déblai, remblai ou excavation",
+      "sourceUrl": "https://reglements.ville.quebec.qc.ca/fr/document/rc/R.R.V.Q.%20chapitre%20A-2/20070308",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Québec; contenu d’une demande de certificat d’autorisation pour déblai, remblai ou excavation du sol"
+    },
+    {
+      "statement": "La demande doit préciser les mesures de protection environnementale, la durée des travaux et l’utilisation prévue du terrain après les travaux.",
+      "sourceLabel": "Ville de Québec — documents pour une demande de certificat de déblai, remblai ou excavation",
+      "sourceUrl": "https://reglements.ville.quebec.qc.ca/fr/document/rc/R.R.V.Q.%20chapitre%20A-2/20070308",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Québec; contenu d’une demande de certificat d’autorisation pour déblai, remblai ou excavation du sol"
+    },
+    {
+      "statement": "L’article 495 interdit remblai ou déblai dans les cas énumérés, notamment certaines fortes pentes, certains milieux hydriques ou humides, une zone de conservation naturelle et un terrain boisé avant délivrance du permis d’abattage.",
+      "sourceLabel": "Ville de Québec — règlement d’harmonisation, talus, remblai et déblai",
+      "sourceUrl": "https://reglements.ville.quebec.qc.ca/fr/document/rc/R.V.Q.%201400?langcont=fr",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Québec, sous réserve du zonage, des milieux hydriques ou humides et des autres renvois du règlement"
+    },
+    {
+      "statement": "Un remblai d’au moins 1 m avec talus est limité à une pente de 50 % et sa surface doit être ensemencée dans les périodes prescrites.",
+      "sourceLabel": "Ville de Québec — règlement d’harmonisation, talus, remblai et déblai",
+      "sourceUrl": "https://reglements.ville.quebec.qc.ca/fr/document/rc/R.V.Q.%201400?langcont=fr",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Québec, sous réserve du zonage, des milieux hydriques ou humides et des autres renvois du règlement"
+    },
+    {
+      "statement": "Un matériau de remblai ne peut pas être un déchet, rebut, résidu de construction ou démolition, produit dangereux, bois ou sol contaminé; le résidu de brique ou béton n’est admis que déferraillé, concassé et sous 0,30 m de diamètre.",
+      "sourceLabel": "Ville de Québec — règlement d’harmonisation, talus, remblai et déblai",
+      "sourceUrl": "https://reglements.ville.quebec.qc.ca/fr/document/rc/R.V.Q.%201400?langcont=fr",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Québec, sous réserve du zonage, des milieux hydriques ou humides et des autres renvois du règlement"
+    },
+    {
+      "statement": "Dans l’emprise, modifier l’élévation du sol par creusement ou ajout de matériau est interdit sans le régime d’autorisation décrit.",
+      "sourceLabel": "Hydro-Québec — travaux dans l’emprise d’une ligne de transport",
+      "sourceUrl": "https://www.hydroquebec.com/securite/lignes-electriques/permis-interdit.html",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Emprise d’une ligne de transport d’Hydro-Québec, soit le corridor dégagé sous la ligne; ne vise pas tout terrain résidentiel ni toute ligne de distribution"
+    },
+    {
+      "statement": "Avec une autorisation écrite d’Hydro-Québec, certains usages peuvent être permis, notamment modifier l’élévation du sol ou réaliser certains aménagements.",
+      "sourceLabel": "Hydro-Québec — travaux dans l’emprise d’une ligne de transport",
+      "sourceUrl": "https://www.hydroquebec.com/securite/lignes-electriques/permis-interdit.html",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Emprise d’une ligne de transport d’Hydro-Québec, soit le corridor dégagé sous la ligne; ne vise pas tout terrain résidentiel ni toute ligne de distribution"
+    },
+    {
+      "statement": "La liste des usages pouvant être permis est partielle et Hydro-Québec exige toujours une autorisation d’utilisation pour les travaux ou aménagements dans l’emprise.",
+      "sourceLabel": "Hydro-Québec — travaux dans l’emprise d’une ligne de transport",
+      "sourceUrl": "https://www.hydroquebec.com/securite/lignes-electriques/permis-interdit.html",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Emprise d’une ligne de transport d’Hydro-Québec, soit le corridor dégagé sous la ligne; ne vise pas tout terrain résidentiel ni toute ligne de distribution"
+    }
+  ]
+}

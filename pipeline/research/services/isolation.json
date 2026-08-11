@@ -1,0 +1,175 @@
+{
+  "id": "service:isolation",
+  "kind": "service",
+  "slug": "isolation",
+  "facts": [
+    {
+      "statement": "Le gouvernement du Québec recommande qu’un mur de fondation isolé par l’intérieur atteigne une résistance thermique totale d’environ RSI 3,0 (équivalente à R‑17) pour l’assemblage complet.",
+      "sourceLabel": "Isolation | Gouvernement du Québec",
+      "sourceUrl": "https://www.quebec.ca/habitation-territoire/chauffage-consommation-energie/conseils-consommation-energie-maison/isolation-etancheite-ventilation/isolation",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Le gouvernement du Québec indique qu’isoler une habitation de la cave au grenier permet d’éliminer les planchers froids, de réduire la condensation et les moisissures, tout en contribuant à diminuer les coûts de chauffage.",
+      "sourceLabel": "Isolation | Gouvernement du Québec",
+      "sourceUrl": "https://www.quebec.ca/habitation-territoire/chauffage-consommation-energie/conseils-consommation-energie-maison/isolation-etancheite-ventilation/isolation",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Le gouvernement du Québec précise que l’isolation doit être posée en continu de manière à recouvrir les éléments de charpente ainsi que les joints et jonctions entre murs, plafonds et planchers en contact avec l’air extérieur, le sol ou un espace non chauffé.",
+      "sourceLabel": "Isolation | Gouvernement du Québec",
+      "sourceUrl": "https://www.quebec.ca/habitation-territoire/chauffage-consommation-energie/conseils-consommation-energie-maison/isolation-etancheite-ventilation/isolation",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Le gouvernement du Québec rappelle qu’une bonne isolation doit toujours être accompagnée d’une ventilation adéquate afin d’éviter les problèmes de condensation et d’assurer une bonne qualité de l’air intérieur.",
+      "sourceLabel": "Isolation | Gouvernement du Québec",
+      "sourceUrl": "https://www.quebec.ca/habitation-territoire/chauffage-consommation-energie/conseils-consommation-energie-maison/isolation-etancheite-ventilation/isolation",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "La page Isolation du gouvernement du Québec indique qu’une valeur R peut être convertie en valeur RSI en la divisant par 5,678, et qu’une valeur RSI se convertit en valeur R en la multipliant par 5,678.",
+      "sourceLabel": "Isolation | Gouvernement du Québec",
+      "sourceUrl": "https://www.quebec.ca/habitation-territoire/chauffage-consommation-energie/conseils-consommation-energie-maison/isolation-etancheite-ventilation/isolation",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Le site CombienÇaCoûte indique que le prix moyen de l’isolation à la cellulose soufflée est d’environ 1 $ par pied carré pour des travaux d’isolation au Québec.",
+      "sourceLabel": "Prix isolation 2026 | Combien coûte chaque type d'isolant au QC ?",
+      "sourceUrl": "https://combiencacoute.ca/prix-services-isolation/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "CombienÇaCoûte présente un récapitulatif où la laine minérale utilisée pour l’isolation est évaluée à un coût approximatif d’environ 1 $ par pied carré.",
+      "sourceLabel": "Prix isolation 2026 | Combien coûte chaque type d'isolant au QC ?",
+      "sourceUrl": "https://combiencacoute.ca/prix-services-isolation/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Hydro‑Québec offre, par l’entremise du programme LogisVert résidentiel, une subvention de 1 500 $ pour des travaux d’isolation de toit et de calfeutrage lorsque toutes les exigences du programme sont respectées.",
+      "sourceLabel": "Programme LogisVert – Subvention pour la clientèle résidentielle",
+      "sourceUrl": "https://www.hydroquebec.com/residentiel/mieux-consommer/aides-financieres/logisvert/residentiel.html",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "La Régie du bâtiment du Québec précise qu’une mise à jour du chapitre I.1 Efficacité énergétique du bâtiment du Code de construction est entrée en vigueur le 13 juillet 2024 en adoptant l’édition 2020 du Code national de l’énergie pour les bâtiments.",
+      "sourceLabel": "Efficacité énergétique des bâtiments autres que les petits bâtiments résidentiels",
+      "sourceUrl": "https://www.rbq.gouv.qc.ca/domaines-dintervention/efficacite-energetique/la-reglementation/autres-batiments/survol-de-la-reglementation/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "La Régie du bâtiment du Québec indique que les petits bâtiments résidentiels d’au plus trois étages et d’au plus 600 m², n’abritant que des logements, demeurent assujettis à la partie 11 du Code de construction du Québec, Chapitre I – Bâtiment, pour les exigences d’efficacité énergétique.",
+      "sourceLabel": "Efficacité énergétique des bâtiments autres que les petits bâtiments résidentiels",
+      "sourceUrl": "https://www.rbq.gouv.qc.ca/domaines-dintervention/efficacite-energetique/la-reglementation/autres-batiments/survol-de-la-reglementation/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Hydro‑Québec estime que les parois de l’enveloppe d’une habitation, incluant les toits, murs, planchers sur sol et fenêtres, sont responsables d’environ 75 % des pertes de chaleur, tandis que les fuites d’air et la ventilation représentent les 25 % restants.",
+      "sourceLabel": "Réduction des fuites d'air et isolation thermique",
+      "sourceUrl": "https://www.hydroquebec.com/residentiel/mieux-consommer/conseils/construire-renover/isolation.html",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Hydro‑Québec recommande de faire réaliser une évaluation énergétique par un conseiller dûment accrédité afin de déterminer l’étanchéité globale de l’habitation et d’attribuer une cote d’efficacité énergétique.",
+      "sourceLabel": "Réduction des fuites d'air et isolation thermique",
+      "sourceUrl": "https://www.hydroquebec.com/residentiel/mieux-consommer/conseils/construire-renover/isolation.html",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Hydro‑Québec indique que la fibre de verre possède une résistance thermique indicative de RSI 0,62, soit R‑3,5, par 25,4 millimètres d’épaisseur lorsqu’elle est utilisée comme matériau isolant.",
+      "sourceLabel": "Réduction des fuites d'air et isolation thermique",
+      "sourceUrl": "https://www.hydroquebec.com/residentiel/mieux-consommer/conseils/construire-renover/isolation.html",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Hydro‑Québec présente la fibre minérale avec une résistance thermique indicative de RSI 0,62, soit R‑3,5, par 25,4 millimètres d’épaisseur lorsqu’elle est utilisée comme isolant dans les parois.",
+      "sourceLabel": "Réduction des fuites d'air et isolation thermique",
+      "sourceUrl": "https://www.hydroquebec.com/residentiel/mieux-consommer/conseils/construire-renover/isolation.html",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Ecohabitation explique qu’un isolant thermique doit emprisonner de l’air ou un autre gaz et ne pas se remplir d’eau ou d’humidité pour remplir efficacement sa fonction énergétique.",
+      "sourceLabel": "Isolation de la maison : matériaux, principes et conseils pratiques",
+      "sourceUrl": "https://www.ecohabitation.com/guides/2514/isolation-de-la-maison-materiaux-principes-et-conseils-pratiques/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Ecohabitation souligne que l’isolation et l’étanchéité, assurée notamment par les pare‑air et pare‑vapeur, sont complémentaires et que c’est leur combinaison qui garantit la performance énergétique du logement.",
+      "sourceLabel": "Isolation de la maison : matériaux, principes et conseils pratiques",
+      "sourceUrl": "https://www.ecohabitation.com/guides/2514/isolation-de-la-maison-materiaux-principes-et-conseils-pratiques/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Ecohabitation décrit la membrane de polyéthylène utilisée à l’intérieur des murs au Québec comme un pare‑vapeur qui peut aussi servir de pare‑air principal lorsque sa pose est bien réalisée.",
+      "sourceLabel": "L'Isolation et Insonorisation des Murs, Le Guide Complet",
+      "sourceUrl": "https://www.ecohabitation.com/guides/2378/survol-des-materiaux-isolants-les-plus-communs/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "La page Rénoclimat du gouvernement du Québec précise que les propriétaires peuvent obtenir une aide financière pour des travaux qui améliorent la performance énergétique de leur habitation, à condition de réaliser une évaluation énergétique avant et après les travaux.",
+      "sourceLabel": "Aide financière Rénoclimat pour améliorer la performance énergétique de votre habitation",
+      "sourceUrl": "https://www.quebec.ca/habitation-territoire/chauffage-consommation-energie/aide-financiere-renovation-ecoenergetique/renoclimat",
+      "publishedAt": "2025-10-02",
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Ressources naturelles Canada indique que les subventions fédérales pour l’isolation des maisons peuvent varier de 210 $ à 5 000 $, selon le type de travaux admissibles réalisés sur des toits, murs, planchers exposés, sous‑sols ou vides sanitaires.",
+      "sourceLabel": "Rénovations admissibles et montants des subventions – Isolation des maisons",
+      "sourceUrl": "https://ressources-naturelles.canada.ca/efficacite-energetique/efficacite-energetique-maison/initiative-canadienne-maisons-plus-vertes/renovations-admissibles-montants-subventions",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Canada (federal)"
+    },
+    {
+      "statement": "Ressources naturelles Canada précise que pour un grenier non isolé, l’atteinte d’un niveau d’isolation de RSI 8,81, soit R‑50, permet d’obtenir la subvention maximale de 1 800 $ pour l’isolation des combles dans le cadre de l’initiative Maisons plus vertes.",
+      "sourceLabel": "Rénovations admissibles et montants des subventions – Isolation des maisons",
+      "sourceUrl": "https://ressources-naturelles.canada.ca/efficacite-energetique/efficacite-energetique-maison/initiative-canadienne-maisons-plus-vertes/renovations-admissibles-montants-subventions",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Canada (federal)"
+    },
+    {
+      "statement": "Ressources naturelles Canada recommande, pour l’isolation extérieure des murs de fondation, de poser un isolant offrant une valeur minimale de RSI 2,1, soit R‑12, sauf si les codes du bâtiment locaux exigent une valeur supérieure.",
+      "sourceLabel": "L'isolation des sous-sols : le sol, les murs et les vides sanitaires",
+      "sourceUrl": "https://ressources-naturelles.canada.ca/efficacite-energetique/efficacite-energetique-maison/emprisonnons-chaleur-section-6-isolation-sous-sols-sol-murs-vides-sanitaires",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Canada (federal)"
+    }
+  ]
+}

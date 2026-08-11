@@ -1,0 +1,151 @@
+{
+  "id": "service:terrasse",
+  "kind": "service",
+  "slug": "terrasse",
+  "facts": [
+    {
+      "statement": "À Ville-Marie, une terrasse de moins de 60 cm est dispensée de permis seulement si elle est détachée du bâtiment et sans piscine extérieure.",
+      "sourceLabel": "Ville de Montréal — terrasse, balcon, galerie ou perron à Ville-Marie",
+      "sourceUrl": "https://montreal.ca/demarches/construire-ou-remplacer-une-terrasse-un-balcon-une-galerie-ou-un-perron?arrondissement=VM",
+      "publishedAt": "2026-02-11",
+      "consultedAt": "2026-08-11",
+      "scope": "Arrondissement de Ville-Marie seulement"
+    },
+    {
+      "statement": "À Ville-Marie, une terrasse de plus de 60 cm exige un permis.",
+      "sourceLabel": "Ville de Montréal — terrasse, balcon, galerie ou perron à Ville-Marie",
+      "sourceUrl": "https://montreal.ca/demarches/construire-ou-remplacer-une-terrasse-un-balcon-une-galerie-ou-un-perron?arrondissement=VM",
+      "publishedAt": "2026-02-11",
+      "consultedAt": "2026-08-11",
+      "scope": "Arrondissement de Ville-Marie seulement"
+    },
+    {
+      "statement": "À Ville-Marie, l’entretien ou une réparation mineure d’une terrasse n’exige pas de permis.",
+      "sourceLabel": "Ville de Montréal — terrasse, balcon, galerie ou perron à Ville-Marie",
+      "sourceUrl": "https://montreal.ca/demarches/construire-ou-remplacer-une-terrasse-un-balcon-une-galerie-ou-un-perron?arrondissement=VM",
+      "publishedAt": "2026-02-11",
+      "consultedAt": "2026-08-11",
+      "scope": "Arrondissement de Ville-Marie seulement"
+    },
+    {
+      "statement": "Dans Le Sud-Ouest, un permis est requis pour réparer, construire ou remplacer une terrasse résidentielle.",
+      "sourceLabel": "Ville de Montréal — terrasse, balcon, galerie ou perron dans Le Sud-Ouest",
+      "sourceUrl": "https://montreal.ca/demarches/construire-ou-remplacer-une-terrasse-un-balcon-une-galerie-ou-un-perron?arrondissement=SO",
+      "publishedAt": "2026-02-11",
+      "consultedAt": "2026-08-11",
+      "scope": "Arrondissement du Sud-Ouest seulement"
+    },
+    {
+      "statement": "Dans Le Sud-Ouest, un changement de dimensions ou de matériaux d’une terrasse est assujetti à un PIIA.",
+      "sourceLabel": "Ville de Montréal — terrasse, balcon, galerie ou perron dans Le Sud-Ouest",
+      "sourceUrl": "https://montreal.ca/demarches/construire-ou-remplacer-une-terrasse-un-balcon-une-galerie-ou-un-perron?arrondissement=SO",
+      "publishedAt": "2026-02-11",
+      "consultedAt": "2026-08-11",
+      "scope": "Arrondissement du Sud-Ouest seulement"
+    },
+    {
+      "statement": "Dans Le Sud-Ouest, une terrasse au sol d’un bâtiment de cinq logements ou plus bénéficie de l’exception indiquée par la page.",
+      "sourceLabel": "Ville de Montréal — terrasse, balcon, galerie ou perron dans Le Sud-Ouest",
+      "sourceUrl": "https://montreal.ca/demarches/construire-ou-remplacer-une-terrasse-un-balcon-une-galerie-ou-un-perron?arrondissement=SO",
+      "publishedAt": "2026-02-11",
+      "consultedAt": "2026-08-11",
+      "scope": "Arrondissement du Sud-Ouest seulement"
+    },
+    {
+      "statement": "Un permis est requis pour aménager une terrasse sur le toit dans la Ville de Québec.",
+      "sourceLabel": "Ville de Québec — terrasse sur le toit, fiche 104",
+      "sourceUrl": "https://www.ville.quebec.qc.ca/docs/reglementation/104_amenagement_terrasse_toit.pdf",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Terrasses sur toit dans la Ville de Québec seulement"
+    },
+    {
+      "statement": "Un garde-corps d’au moins 1,07 m est requis pour une terrasse sur le toit dans la Ville de Québec.",
+      "sourceLabel": "Ville de Québec — terrasse sur le toit, fiche 104",
+      "sourceUrl": "https://www.ville.quebec.qc.ca/docs/reglementation/104_amenagement_terrasse_toit.pdf",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Terrasses sur toit dans la Ville de Québec seulement"
+    },
+    {
+      "statement": "Une terrasse sans mur n’entre pas dans le calcul de la hauteur, tandis qu’une structure rigide permanente ou un mur y entre.",
+      "sourceLabel": "Ville de Québec — terrasse sur le toit, fiche 104",
+      "sourceUrl": "https://www.ville.quebec.qc.ca/docs/reglementation/104_amenagement_terrasse_toit.pdf",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Terrasses sur toit dans la Ville de Québec seulement"
+    },
+    {
+      "statement": "À Trois-Rivières, les patios et galeries doivent respecter les règles de matériaux, de marges de recul et d’écrans d’intimité.",
+      "sourceLabel": "Ville de Trois-Rivières — permis de construction, section Patio et galerie",
+      "sourceUrl": "https://www.v3r.net/services-a-la-population/permis-et-certificats/permis-de-construction",
+      "publishedAt": "2026-06-04",
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Trois-Rivières; section Patio et galerie"
+    },
+    {
+      "statement": "Le dossier demande un plan complet à l’échelle, un plan d’implantation et le certificat de localisation.",
+      "sourceLabel": "Ville de Trois-Rivières — permis de construction, section Patio et galerie",
+      "sourceUrl": "https://www.v3r.net/services-a-la-population/permis-et-certificats/permis-de-construction",
+      "publishedAt": "2026-06-04",
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Trois-Rivières; section Patio et galerie"
+    },
+    {
+      "statement": "Un permis de construction autorise seulement les travaux décrits.",
+      "sourceLabel": "Ville de Trois-Rivières — permis de construction, section Patio et galerie",
+      "sourceUrl": "https://www.v3r.net/services-a-la-population/permis-et-certificats/permis-de-construction",
+      "publishedAt": "2026-06-04",
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Trois-Rivières; section Patio et galerie"
+    },
+    {
+      "statement": "Pour une habitation isolée à Gatineau, la terrasse doit normalement être à au moins 1 m d’une ligne de terrain.",
+      "sourceLabel": "Ville de Gatineau — terrasse adjacente à l’habitation",
+      "sourceUrl": "https://www.gatineau.ca/portail/default.aspx?c=fr-CA&p=guichet_municipal%2Freglements_municipaux%2Fterrasses_perrons_balcons_galeries_adjacents_habitation",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Gatineau; terrasse adjacente à une habitation isolée, avec règles différentes pour les autres types d’habitations"
+    },
+    {
+      "statement": "Pour un seul logement à Gatineau, le garde-corps minimal est de 0,9 m lorsque le plancher dépasse 0,6 m sans atteindre 1,8 m, puis 1,07 m au-delà de 1,8 m.",
+      "sourceLabel": "Ville de Gatineau — terrasse adjacente à l’habitation",
+      "sourceUrl": "https://www.gatineau.ca/portail/default.aspx?c=fr-CA&p=guichet_municipal%2Freglements_municipaux%2Fterrasses_perrons_balcons_galeries_adjacents_habitation",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Gatineau; terrasse adjacente à une habitation isolée, avec règles différentes pour les autres types d’habitations"
+    },
+    {
+      "statement": "À Gatineau, un permis n’est requis que si le projet est assujetti à un PIIA ou à un règlement de citation patrimoniale.",
+      "sourceLabel": "Ville de Gatineau — terrasse adjacente à l’habitation",
+      "sourceUrl": "https://www.gatineau.ca/portail/default.aspx?c=fr-CA&p=guichet_municipal%2Freglements_municipaux%2Fterrasses_perrons_balcons_galeries_adjacents_habitation",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Gatineau; terrasse adjacente à une habitation isolée, avec règles différentes pour les autres types d’habitations"
+    },
+    {
+      "statement": "Le formulaire couvre la construction, l’agrandissement ou la rénovation d’une construction accessoire attachée comprenant balcon ou terrasse.",
+      "sourceLabel": "Ville de Blainville — formulaire de demande de permis pour construction ou équipement accessoire",
+      "sourceUrl": "https://blainville.ca/storage/app/media/Landing%20page/Formulaires%20et%20depliants%20d-urbanisme/Formulaires/Form_DemPermisBatEqConsAccessoire.pdf",
+      "publishedAt": "2024-11-04",
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Blainville; construction, agrandissement ou rénovation d’une construction accessoire attachée comprenant balcon ou terrasse"
+    },
+    {
+      "statement": "Le formulaire demande le certificat de localisation, le plan d’implantation et deux copies des plans ou un croquis.",
+      "sourceLabel": "Ville de Blainville — formulaire de demande de permis pour construction ou équipement accessoire",
+      "sourceUrl": "https://blainville.ca/storage/app/media/Landing%20page/Formulaires%20et%20depliants%20d-urbanisme/Formulaires/Form_DemPermisBatEqConsAccessoire.pdf",
+      "publishedAt": "2024-11-04",
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Blainville; construction, agrandissement ou rénovation d’une construction accessoire attachée comprenant balcon ou terrasse"
+    },
+    {
+      "statement": "Le tarif indiqué dans le formulaire est de 50 $.",
+      "sourceLabel": "Ville de Blainville — formulaire de demande de permis pour construction ou équipement accessoire",
+      "sourceUrl": "https://blainville.ca/storage/app/media/Landing%20page/Formulaires%20et%20depliants%20d-urbanisme/Formulaires/Form_DemPermisBatEqConsAccessoire.pdf",
+      "publishedAt": "2024-11-04",
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Blainville; construction, agrandissement ou rénovation d’une construction accessoire attachée comprenant balcon ou terrasse"
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "id": "service:peinture",
+  "kind": "service",
+  "slug": "peinture",
+  "facts": [
+    {
+      "statement": "La Régie du bâtiment du Québec précise qu’au Québec, quiconque exécute ou fait exécuter des travaux de construction doit détenir une licence RBQ, à moins d’y être expressément exempté par la loi.",
+      "sourceLabel": "Régie du bâtiment du Québec – Travaux nécessitant une licence",
+      "sourceUrl": "https://www.rbq.gouv.qc.ca/licence/savoir-si-une-licence-est-requise/travaux-necessitant-une-licence/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec"
+    },
+    {
+      "statement": "Le Règlement sur la qualification professionnelle des entrepreneurs en construction et des constructeurs-propriétaires définit la sous‑catégorie 9.0 comme autorisant les travaux de construction qui concernent la peinture intérieure et extérieure, les surfaces intérieures telles que les revêtements de sols, de murs et de plafonds, ainsi que leur finition.",
+      "sourceLabel": "CanLII – RLRQ c B-1.1, r 9, Règlement sur la qualification professionnelle",
+      "sourceUrl": "https://www.canlii.org/fr/qc/legis/regl/rlrq-c-b-1.1-r-9/derniere/rlrq-c-b-1.1-r-9.html",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec"
+    },
+    {
+      "statement": "Le guide Formation Construction précise qu’aucune licence RBQ n’est requise pour des travaux de peinture dite artistique sur une surface préalablement préparée, comme les fresques, trompe‑l’œil, faux‑marbre ou faux‑bois.",
+      "sourceLabel": "Formation Construction – 9. Travaux de finition",
+      "sourceUrl": "https://formationconstruction.com/non-classifiee/9-travaux-de-finition/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec"
+    },
+    {
+      "statement": "Le guide SoumissionRenovation pour la Ville de Montréal indique que la peinture intérieure et les finis non structuraux font partie des travaux souvent exemptés de permis de rénovation, sous réserve d’une vérification au cas par cas et d’une attention particulière aux secteurs patrimoniaux.",
+      "sourceLabel": "SoumissionRenovation – Ville de Montréal : permis de rénovation",
+      "sourceUrl": "https://soumissionrenovation.ca/fr/blogue/permis-de-renovation-a-montreal-comment-lobtenir",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Montréal"
+    },
+    {
+      "statement": "SoumissionRenovation présente pour le Québec en 2026 un prix moyen situé entre 200$ et 500$ pour des travaux de peinture intérieure d’une pièce de 200 pieds carrés avec une seule couleur.",
+      "sourceLabel": "SoumissionRenovation – Coût de peinture de maison : quels sont les prix en 2026",
+      "sourceUrl": "https://soumissionrenovation.ca/fr/blogue/prix-moyen-travaux-peinture",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec"
+    },
+    {
+      "statement": "La même analyse tarifaire indique qu’un peintre en bâtiment professionnel facture généralement au minimum 25$ de l’heure et peut aller jusqu’à 80$/h pour la main‑d’œuvre en travaux de peinture résidentielle.",
+      "sourceLabel": "SoumissionRenovation – Coût de peinture de maison : quels sont les prix en 2026",
+      "sourceUrl": "https://soumissionrenovation.ca/fr/blogue/prix-moyen-travaux-peinture",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec"
+    },
+    {
+      "statement": "SoumissionRenovation précise qu’une peinture standard couvre environ 350 à 400 pieds carrés par gallon, ce qui sert de base pour calculer le nombre de pots nécessaires lors d’un projet de peinture intérieure.",
+      "sourceLabel": "SoumissionRenovation – Coût de peinture de maison : quels sont les prix en 2026",
+      "sourceUrl": "https://soumissionrenovation.ca/fr/blogue/prix-moyen-travaux-peinture",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec"
+    },
+    {
+      "statement": "L’entreprise Déco Romax recommande d’utiliser une peinture d’intérieur 100% acrylique, peu importe la marque, pour les travaux de peinture intérieure dans les logements au Québec.",
+      "sourceLabel": "EntrepreneurPeintre.com – Peinture intérieure Québec, quels facteur pour obtenir un prix",
+      "sourceUrl": "https://www.entrepreneurpeintre.com/peinture-interieure-quebec/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec"
+    },
+    {
+      "statement": "Décor de Mortagne indique qu’appliquer un apprêt ou une peinture sur une surface encore humide augmente le risque de cloquage, d’où l’importance de laisser sécher complètement les murs avant de peindre.",
+      "sourceLabel": "Décor de Mortagne – Comment préparer les murs d’intérieur avant de peindre – Guide 2026",
+      "sourceUrl": "https://www.decordemortagne.com/fr/trucs-conseils/32-comment-preparer-les-murs-dinterieur-avant-de-peindre-guide-2026.html",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec"
+    },
+    {
+      "statement": "Colibri Peinture recommande de réaliser les travaux de peinture intérieure dans une pièce tempérée entre 8°C et 20°C afin d’éviter les problèmes d’application et de séchage liés aux températures trop élevées ou trop basses.",
+      "sourceLabel": "Colibri Peinture – Température et taux d’humidité idéal pour les travaux de peinture",
+      "sourceUrl": "https://www.colibripeinture.com/blogs/conseils-decoration-renovation/temperature-optimale-humidite-travaux-peinture",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec"
+    },
+    {
+      "statement": "Colibri Peinture précise que le taux d’humidité idéal de l’air pour des travaux de peinture intérieure est inférieur à 70%, car une humidité trop élevée ralentit fortement ou empêche le séchage de la peinture en phase aqueuse.",
+      "sourceLabel": "Colibri Peinture – Température et taux d’humidité idéal pour les travaux de peinture",
+      "sourceUrl": "https://www.colibripeinture.com/blogs/conseils-decoration-renovation/temperature-optimale-humidite-travaux-peinture",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec"
+    },
+    {
+      "statement": "Le gouvernement du Québec mentionne que certains problèmes de qualité de l’air intérieur sont liés aux composés organiques volatils, notamment le formaldéhyde, provenant de produits domestiques comme les peintures et les vernis.",
+      "sourceLabel": "Gouvernement du Québec – Problèmes de santé causés par les moisissures",
+      "sourceUrl": "https://www.quebec.ca/sante/problemes-de-sante/a-z/problemes-de-sante-causes-par-les-moisissures",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec"
+    },
+    {
+      "statement": "Santé Canada recommande, lors de projets importants tels que la peinture ou des rénovations, d’ouvrir les fenêtres et de s’assurer d’une ventilation suffisante afin de réduire les contaminants et améliorer la qualité de l’air intérieur.",
+      "sourceLabel": "Santé Canada – Améliorer la qualité de l’air intérieur de votre domicile",
+      "sourceUrl": "https://www.canada.ca/fr/sante-canada/services/qualite-air/ameliorer-qualite-air-interieur-de-votre-domicile.html",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Canada"
+    }
+  ]
+}

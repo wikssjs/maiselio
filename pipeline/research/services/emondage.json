@@ -1,0 +1,159 @@
+{
+  "id": "service:emondage",
+  "kind": "service",
+  "slug": "emondage",
+  "facts": [
+    {
+      "statement": "À Montréal, un propriétaire n’a pas besoin d’autorisation pour élaguer un arbre sur son terrain, sauf si l’élagage touche plus de 50 % de la cime, ce qui impose d’obtenir un permis d’abattage auprès de son arrondissement.",
+      "sourceLabel": "Arbres | Ville de Montréal",
+      "sourceUrl": "https://montreal.ca/sujets/arbres",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Montréal"
+    },
+    {
+      "statement": "À Montréal, les arbres situés sur un terrain privé sont sous la responsabilité du propriétaire, qui doit respecter la réglementation municipale pour leurs travaux d’entretien, dont l’élagage et l’émondage.",
+      "sourceLabel": "Arbres | Ville de Montréal",
+      "sourceUrl": "https://montreal.ca/sujets/arbres",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Montréal"
+    },
+    {
+      "statement": "À Montréal, il est interdit aux citoyens de tailler ou d’abattre un arbre du domaine public, ces arbres relevant de la responsabilité de la Ville et les problèmes devant être signalés en composant le 311.",
+      "sourceLabel": "Arbres | Ville de Montréal",
+      "sourceUrl": "https://montreal.ca/sujets/arbres",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Montréal"
+    },
+    {
+      "statement": "À Montréal, lorsqu’un arbre privé est un frêne sain, le propriétaire doit le faire traiter tous les deux ans contre l’agrile du frêne conformément aux exigences municipales.",
+      "sourceLabel": "Arbres | Ville de Montréal",
+      "sourceUrl": "https://montreal.ca/sujets/arbres",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Montréal"
+    },
+    {
+      "statement": "À Montréal, un programme de subvention permet aux propriétaires de faire traiter gratuitement leur frêne sain contre l’agrile du frêne.",
+      "sourceLabel": "Arbres | Ville de Montréal",
+      "sourceUrl": "https://montreal.ca/sujets/arbres",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Montréal"
+    },
+    {
+      "statement": "À Montréal, un programme municipal rembourse une partie des frais d’abattage d’un frêne atteint par l’agrile du frêne, à condition que le propriétaire remplace l’arbre après l’abattage.",
+      "sourceLabel": "Arbres | Ville de Montréal",
+      "sourceUrl": "https://montreal.ca/sujets/arbres",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Montréal"
+    },
+    {
+      "statement": "À Trois-Rivières, la Ville effectue chaque année l’entretien et l’émondage des arbres de parc et de rue dans l’un des cinq secteurs d’élagage, de sorte que chaque secteur est desservi sur un cycle de cinq ans.",
+      "sourceLabel": "Arbres | Ville de Trois-Rivières",
+      "sourceUrl": "https://www.v3r.net/services-a-la-population/environnement/arbres",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Trois-Rivières"
+    },
+    {
+      "statement": "À Trois-Rivières, l’élagage d’un arbre doit maintenir l’arbre dans une condition sécuritaire tout en respectant sa croissance et son port naturel, et ne doit en aucun cas compromettre sa viabilité.",
+      "sourceLabel": "Arbres | Ville de Trois-Rivières",
+      "sourceUrl": "https://www.v3r.net/services-a-la-population/environnement/arbres",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Trois-Rivières"
+    },
+    {
+      "statement": "À Trois-Rivières, l’utilisation de grimpettes ou de griffes d’élagage est interdite pour les opérations d’élagage d’arbres, selon le règlement sur les arbres municipaux.",
+      "sourceLabel": "Arbres | Ville de Trois-Rivières",
+      "sourceUrl": "https://www.v3r.net/services-a-la-population/environnement/arbres",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Trois-Rivières"
+    },
+    {
+      "statement": "À Trois-Rivières, des pratiques comme l’étêtage, le rehaussement excessif et le surélagage sont interdites et considérées comme un abattage plutôt que comme un élagage par la réglementation municipale.",
+      "sourceLabel": "Arbres | Ville de Trois-Rivières",
+      "sourceUrl": "https://www.v3r.net/services-a-la-population/environnement/arbres",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Trois-Rivières"
+    },
+    {
+      "statement": "À Gatineau, le règlement sur les arbres vise à protéger et à mettre en valeur les arbres du territoire en encadrant la plantation, l’entretien, l’abattage et le remplacement des arbres en milieu urbain.",
+      "sourceLabel": "Abattage d’arbres | Ville de Gatineau",
+      "sourceUrl": "https://www.gatineau.ca/portail/default.aspx?p=guichet_municipal/permis_certificats_autorisation_urbanisme/certificats_autorisation/abattage_arbre",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Gatineau"
+    },
+    {
+      "statement": "Au Québec, seule Hydro-Québec ou un élagueur professionnel autorisé par Hydro-Québec peut effectuer des travaux d’élagage ou d’abattage lorsqu’une personne, une partie de l’arbre ou un outil peut se trouver à moins de trois mètres d’un fil de moyenne tension.",
+      "sourceLabel": "Élagage et autres travaux – Hydro-Québec",
+      "sourceUrl": "https://www.hydroquebec.com/affaires/espace-clients/demandes-travaux/elagage-travaux-pres-ligne-electrique.html",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Réseau de distribution moyenne tension d’Hydro-Québec au Québec"
+    },
+    {
+      "statement": "Selon Enracinés, pour la majorité des feuillus au Québec, la période idéale pour tailler les arbres est la fin de l’hiver ou le début du printemps, en mars-avril, lorsque les arbres sont en dormance.",
+      "sourceLabel": "Les bonnes techniques de taille des arbres au Québec – Enracinés",
+      "sourceUrl": "https://enracines.ca/blogs/des-conseils/les-bonnes-techniques-de-taille-des-arbres-au-quebec-%F0%9F%8C%B3%E2%9C%82%EF%B8%8F",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Province de Québec (conseils de taille des arbres)"
+    },
+    {
+      "statement": "Selon Enracinés, il est recommandé d’éviter de tailler plus de 20 % de la ramure d’un arbre au cours d’une seule saison afin de limiter le stress et les risques de dépérissement.",
+      "sourceLabel": "Les bonnes techniques de taille des arbres au Québec – Enracinés",
+      "sourceUrl": "https://enracines.ca/blogs/des-conseils/les-bonnes-techniques-de-taille-des-arbres-au-quebec-%F0%9F%8C%B3%E2%9C%82%EF%B8%8F",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Province de Québec (conseils de taille des arbres)"
+    },
+    {
+      "statement": "Selon Enracinés, pour des essences à forte production de sève comme les érables, les bouleaux et les noyers, il est préférable d’attendre le mois de juin pour réaliser la taille afin de limiter l’écoulement de sève.",
+      "sourceLabel": "Les bonnes techniques de taille des arbres au Québec – Enracinés",
+      "sourceUrl": "https://enracines.ca/blogs/des-conseils/les-bonnes-techniques-de-taille-des-arbres-au-quebec-%F0%9F%8C%B3%E2%9C%82%EF%B8%8F",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Province de Québec (conseils de taille des arbres)"
+    },
+    {
+      "statement": "Selon Enracinés, la coupe en trois étapes des grosses branches, avec une entaille sous la branche, une deuxième coupe par-dessus puis une coupe finale au niveau du collet, permet d’éviter les arrachements d’écorce et les plaies trop larges.",
+      "sourceLabel": "Les bonnes techniques de taille des arbres au Québec – Enracinés",
+      "sourceUrl": "https://enracines.ca/blogs/des-conseils/les-bonnes-techniques-de-taille-des-arbres-au-quebec-%F0%9F%8C%B3%E2%9C%82%EF%B8%8F",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Province de Québec (conseils de taille des arbres)"
+    },
+    {
+      "statement": "Selon Enracinés, il faut utiliser des outils de taille bien affûtés et les nettoyer ou désinfecter, par exemple avec de l’alcool à 70 %, pour réduire les risques de propagation de maladies lors de l’émondage.",
+      "sourceLabel": "Les bonnes techniques de taille des arbres au Québec – Enracinés",
+      "sourceUrl": "https://enracines.ca/blogs/des-conseils/les-bonnes-techniques-de-taille-des-arbres-au-quebec-%F0%9F%8C%B3%E2%9C%82%EF%B8%8F",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Province de Québec (conseils de taille des arbres)"
+    },
+    {
+      "statement": "Québec Arboricole indique que le tarif horaire d’une équipe d’élagueurs se situe entre 150 $ et 250 $ selon les régions où le service est offert.",
+      "sourceLabel": "COÛTS | Québec Arboricole",
+      "sourceUrl": "https://www.quebecarboricole.com/services-4",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Régions desservies par Québec Arboricole au Québec"
+    },
+    {
+      "statement": "Québec Arboricole précise que ce tarif horaire comprend un camion dompeur, une déchiqueteuse ainsi que deux à trois travailleurs dont un grimpeur, avec leurs équipements de sécurité personnelle.",
+      "sourceLabel": "COÛTS | Québec Arboricole",
+      "sourceUrl": "https://www.quebecarboricole.com/services-4",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Régions desservies par Québec Arboricole au Québec"
+    }
+  ]
+}

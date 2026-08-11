@@ -1,0 +1,359 @@
+{
+  "id": "service:gouttieres",
+  "kind": "service",
+  "slug": "gouttieres",
+  "facts": [
+    {
+      "statement": "Au Québec en 2026, le coût d’installation moyen de gouttières résidentielles se situe entre 3 $ et 12 $ par pied linéaire selon CombienÇaCoûte.",
+      "sourceLabel": "Quels sont les Prix des Gouttières au Québec en 2026 ?",
+      "sourceUrl": "https://combiencacoute.ca/prix-gouttieres/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Pour une installation de gouttières en vinyle au Québec, CombienÇaCoûte indique un prix moyen de 3 $ à 9 $ par pied linéaire matériaux et main-d’œuvre inclus.",
+      "sourceLabel": "Quels sont les Prix des Gouttières au Québec en 2026 ?",
+      "sourceUrl": "https://combiencacoute.ca/prix-gouttieres/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "CombienÇaCoûte précise qu’une installation de gouttières en aluminium au Québec coûte en moyenne entre 5 $ et 12 $ par pied linéaire, incluant matériaux et main-d’œuvre.",
+      "sourceLabel": "Quels sont les Prix des Gouttières au Québec en 2026 ?",
+      "sourceUrl": "https://combiencacoute.ca/prix-gouttieres/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Pour des gouttières en acier galvanisé au Québec, le tableau de CombienÇaCoûte donne un prix moyen de 5 $ à 10 $ par pied linéaire pour l’installation.",
+      "sourceLabel": "Quels sont les Prix des Gouttières au Québec en 2026 ?",
+      "sourceUrl": "https://combiencacoute.ca/prix-gouttieres/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "CombienÇaCoûte rapporte qu’une installation de gouttières en aluminium sur 189 pieds linéaires à Sainte-Catherine-de-la-Jacques-Cartier a été facturée 7,51 $ par pied linéaire, pour un total de 1 632,65 $ taxes incluses.",
+      "sourceLabel": "Quels sont les Prix des Gouttières au Québec en 2026 ?",
+      "sourceUrl": "https://combiencacoute.ca/prix-gouttieres/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Sainte-Catherine-de-la-Jacques-Cartier (municipalité)"
+    },
+    {
+      "statement": "L’article de CombienÇaCoûte indique que plusieurs entrepreneurs en gouttières au Québec imposent des frais minimum pour de petits mandats, variant typiquement entre 150 $ et 400 $.",
+      "sourceLabel": "Quels sont les Prix des Gouttières au Québec en 2026 ?",
+      "sourceUrl": "https://combiencacoute.ca/prix-gouttieres/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Selon CombienÇaCoûte, une réparation de base de gouttière au Québec coûte généralement entre 103 $ et 309 $.",
+      "sourceLabel": "Quels sont les Prix des Gouttières au Québec en 2026 ?",
+      "sourceUrl": "https://combiencacoute.ca/prix-gouttieres/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "CombienÇaCoûte mentionne que le remplacement d’une section de gouttière en vinyle au Québec est facturé à partir de 3 $ par pied linéaire.",
+      "sourceLabel": "Quels sont les Prix des Gouttières au Québec en 2026 ?",
+      "sourceUrl": "https://combiencacoute.ca/prix-gouttieres/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Pour le remplacement d’une section de gouttière en aluminium au Québec, CombienÇaCoûte indique un prix à partir de 5 $ par pied linéaire.",
+      "sourceLabel": "Quels sont les Prix des Gouttières au Québec en 2026 ?",
+      "sourceUrl": "https://combiencacoute.ca/prix-gouttieres/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Le tableau des accessoires de CombienÇaCoûte donne pour les tuyaux de descente de gouttières un prix de 15 $ à 26 $ par unité en quincaillerie au Québec.",
+      "sourceLabel": "Quels sont les Prix des Gouttières au Québec en 2026 ?",
+      "sourceUrl": "https://combiencacoute.ca/prix-gouttieres/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "CombienÇaCoûte indique que les coudes de descente de gouttières coûtent entre 5 $ et 21 $ par unité dans les quincailleries québécoises.",
+      "sourceLabel": "Quels sont les Prix des Gouttières au Québec en 2026 ?",
+      "sourceUrl": "https://combiencacoute.ca/prix-gouttieres/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Selon CombienÇaCoûte, les rallonges de descentes de gouttières se vendent entre 10 $ et 21 $ par unité en quincaillerie au Québec.",
+      "sourceLabel": "Quels sont les Prix des Gouttières au Québec en 2026 ?",
+      "sourceUrl": "https://combiencacoute.ca/prix-gouttieres/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "CombienÇaCoûte rapporte qu’une gouttière Kaycan en aluminium de 10 pieds par 5 pouces se vend 28 $ chez Rona au Québec.",
+      "sourceLabel": "Quels sont les Prix des Gouttières au Québec en 2026 ?",
+      "sourceUrl": "https://combiencacoute.ca/prix-gouttieres/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Le même article indique qu’une gouttière en vinyle de 10 pieds par 4 pouces est affichée à 10 $ chez BMR au Québec.",
+      "sourceLabel": "Quels sont les Prix des Gouttières au Québec en 2026 ?",
+      "sourceUrl": "https://combiencacoute.ca/prix-gouttieres/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "CombienÇaCoûte mentionne qu’une gouttière en aluminium de 9,84 pieds est offerte à 15 $ chez Canac au Québec.",
+      "sourceLabel": "Quels sont les Prix des Gouttières au Québec en 2026 ?",
+      "sourceUrl": "https://combiencacoute.ca/prix-gouttieres/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Selon CombienÇaCoûte, une gouttière Peak Gutters en aluminium de 10 pieds par 5 pouces coûte 26 $ chez Home Depot au Québec.",
+      "sourceLabel": "Quels sont les Prix des Gouttières au Québec en 2026 ?",
+      "sourceUrl": "https://combiencacoute.ca/prix-gouttieres/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "L’article précise qu’une gouttière en vinyle de 10 pieds par 4 pouces est vendue 7 $ chez Patrick Morin au Québec.",
+      "sourceLabel": "Quels sont les Prix des Gouttières au Québec en 2026 ?",
+      "sourceUrl": "https://combiencacoute.ca/prix-gouttieres/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "SOS Contractor indique qu’à Montréal une installation de gouttières en aluminium coûte en moyenne entre 7 $ et 15 $ par pied linéaire.",
+      "sourceLabel": "Coût de l'installation et de la réparation des gouttières à Montréal",
+      "sourceUrl": "https://www.soscontractor.com/fr/post/quel-est-le-co%C3%BBt-de-l-installation-et-de-la-r%C3%A9paration-des-goutti%C3%A8res-%C3%A0-montr%C3%A9al",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Montréal (municipalité)"
+    },
+    {
+      "statement": "Sur la même page, SOS Contractor mentionne qu’une installation de gouttières en vinyle à Montréal est estimée entre 5 $ et 10 $ par pied linéaire.",
+      "sourceLabel": "Coût de l'installation et de la réparation des gouttières à Montréal",
+      "sourceUrl": "https://www.soscontractor.com/fr/post/quel-est-le-co%C3%BBt-de-l-installation-et-de-la-r%C3%A9paration-des-goutti%C3%A8res-%C3%A0-montr%C3%A9al",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Montréal (municipalité)"
+    },
+    {
+      "statement": "SOS Contractor précise que des gouttières en acier à Montréal sont généralement facturées entre 9 $ et 20 $ par pied linéaire pour l’installation.",
+      "sourceLabel": "Coût de l'installation et de la réparation des gouttières à Montréal",
+      "sourceUrl": "https://www.soscontractor.com/fr/post/quel-est-le-co%C3%BBt-de-l-installation-et-de-la-r%C3%A9paration-des-goutti%C3%A8res-%C3%A0-montr%C3%A9al",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Montréal (municipalité)"
+    },
+    {
+      "statement": "Selon SOS Contractor, l’installation de gouttières en cuivre à Montréal se situe entre 25 $ et 40 $ par pied linéaire.",
+      "sourceLabel": "Coût de l'installation et de la réparation des gouttières à Montréal",
+      "sourceUrl": "https://www.soscontractor.com/fr/post/quel-est-le-co%C3%BBt-de-l-installation-et-de-la-r%C3%A9paration-des-goutti%C3%A8res-%C3%A0-montr%C3%A9al",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Montréal (municipalité)"
+    },
+    {
+      "statement": "SOS Contractor indique qu’en plus des matériaux, la main-d’œuvre pour un installateur de gouttières à Montréal coûte généralement entre 4 $ et 8 $ par pied linéaire pour une installation standard.",
+      "sourceLabel": "Coût de l'installation et de la réparation des gouttières à Montréal",
+      "sourceUrl": "https://www.soscontractor.com/fr/post/quel-est-le-co%C3%BBt-de-l-installation-et-de-la-r%C3%A9paration-des-goutti%C3%A8res-%C3%A0-montr%C3%A9al",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Montréal (municipalité)"
+    },
+    {
+      "statement": "La même source précise que l’installation de gardes-gouttières à Montréal coûte généralement entre 4 $ et 10 $ par pied linéaire.",
+      "sourceLabel": "Coût de l'installation et de la réparation des gouttières à Montréal",
+      "sourceUrl": "https://www.soscontractor.com/fr/post/quel-est-le-co%C3%BBt-de-l-installation-et-de-la-r%C3%A9paration-des-goutti%C3%A8res-%C3%A0-montr%C3%A9al",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Montréal (municipalité)"
+    },
+    {
+      "statement": "SOS Contractor donne pour la réparation de fuites de gouttières à Montréal une fourchette de coût de 150 $ à 400 $.",
+      "sourceLabel": "Coût de l'installation et de la réparation des gouttières à Montréal",
+      "sourceUrl": "https://www.soscontractor.com/fr/post/quel-est-le-co%C3%BBt-de-l-installation-et-de-la-r%C3%A9paration-des-goutti%C3%A8res-%C3%A0-montr%C3%A9al",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Montréal (municipalité)"
+    },
+    {
+      "statement": "Sur cette page, SOS Contractor estime les réparations d’affaissement de gouttières à Montréal entre 100 $ et 300 $.",
+      "sourceLabel": "Coût de l'installation et de la réparation des gouttières à Montréal",
+      "sourceUrl": "https://www.soscontractor.com/fr/post/quel-est-le-co%C3%BBt-de-l-installation-et-de-la-r%C3%A9paration-des-goutti%C3%A8res-%C3%A0-montr%C3%A9al",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Montréal (municipalité)"
+    },
+    {
+      "statement": "SOS Contractor indique que le service de nettoyage de gouttières obstruées à Montréal est facturé entre 75 $ et 250 $.",
+      "sourceLabel": "Coût de l'installation et de la réparation des gouttières à Montréal",
+      "sourceUrl": "https://www.soscontractor.com/fr/post/quel-est-le-co%C3%BBt-de-l-installation-et-de-la-r%C3%A9paration-des-goutti%C3%A8res-%C3%A0-montr%C3%A9al",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Montréal (municipalité)"
+    },
+    {
+      "statement": "Selon SOS Contractor, les réparations des descentes pluviales associées aux gouttières à Montréal coûtent généralement entre 100 $ et 350 $.",
+      "sourceLabel": "Coût de l'installation et de la réparation des gouttières à Montréal",
+      "sourceUrl": "https://www.soscontractor.com/fr/post/quel-est-le-co%C3%BBt-de-l-installation-et-de-la-r%C3%A9paration-des-goutti%C3%A8res-%C3%A0-montr%C3%A9al",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Montréal (municipalité)"
+    },
+    {
+      "statement": "SOS Contractor mentionne qu’une installation de gouttières réalisée en mode bricolage à Montréal revient entre 2 $ et 5 $ par pied linéaire.",
+      "sourceLabel": "Coût de l'installation et de la réparation des gouttières à Montréal",
+      "sourceUrl": "https://www.soscontractor.com/fr/post/quel-est-le-co%C3%BBt-de-l-installation-et-de-la-r%C3%A9paration-des-goutti%C3%A8res-%C3%A0-montr%C3%A9al",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Montréal (municipalité)"
+    },
+    {
+      "statement": "La Ville de Québec rappelle que les citoyens doivent s’assurer que leurs gouttières respectent le règlement municipal applicable sur l’évacuation des eaux de pluie.",
+      "sourceLabel": "Gouttières - Ville de Québec",
+      "sourceUrl": "https://www.ville.quebec.qc.ca/citoyens/propriete/eau/eau-pluviale/gouttieres.aspx",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (municipalité)"
+    },
+    {
+      "statement": "La Ville de Laval indique qu’il est de la responsabilité du propriétaire de s’assurer que les gouttières déversent l’eau de pluie sur une surface perméable comme la pelouse.",
+      "sourceLabel": "Accumulations d'eau, infiltrations et refoulements d'égout",
+      "sourceUrl": "https://www.laval.ca/environnement/eau/accumulation-eau-infiltration-refoulement-egout/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Laval (municipalité)"
+    },
+    {
+      "statement": "Sur la même page, Laval précise que les eaux de pluie rejetées par les gouttières doivent l’être à au moins un mètre du bâtiment pour ne pas endommager les fondations.",
+      "sourceLabel": "Accumulations d'eau, infiltrations et refoulements d'égout",
+      "sourceUrl": "https://www.laval.ca/environnement/eau/accumulation-eau-infiltration-refoulement-egout/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Laval (municipalité)"
+    },
+    {
+      "statement": "La Ville de Montréal recommande d’acheminer l’eau des gouttières ou le trop-plein d’un baril récupérateur vers une surface perméable comme une plate-bande ou la pelouse à au moins 1,5 mètre des fondations.",
+      "sourceLabel": "Gouttières extérieures : la bonne façon de les installer",
+      "sourceUrl": "https://montreal.ca/articles/gouttieres-exterieures-la-bonne-facon-de-les-installer-12923",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Montréal (municipalité)"
+    },
+    {
+      "statement": "Montréal précise que le fait d’acheminer l’eau des gouttières vers une surface perméable à 1,5 mètre des fondations diminue les risques d’infiltration d’eau dans le bâtiment.",
+      "sourceLabel": "Gouttières extérieures : la bonne façon de les installer",
+      "sourceUrl": "https://montreal.ca/articles/gouttieres-exterieures-la-bonne-facon-de-les-installer-12923",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Montréal (municipalité)"
+    },
+    {
+      "statement": "La même page de la Ville de Montréal indique qu’il est interdit de raccorder une gouttière au drain de fondation, de l’orienter vers une surface imperméable ou vers la rue.",
+      "sourceLabel": "Gouttières extérieures : la bonne façon de les installer",
+      "sourceUrl": "https://montreal.ca/articles/gouttieres-exterieures-la-bonne-facon-de-les-installer-12923",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Montréal (municipalité)"
+    },
+    {
+      "statement": "La Ville de Sherbrooke indique qu’elle met à disposition une marche à suivre pour procéder au débranchement des gouttières de la résidence.",
+      "sourceLabel": "Eaux pluviales | Ville de Sherbrooke",
+      "sourceUrl": "https://www.sherbrooke.ca/fr/services-a-la-population/eau-potable-et-eaux-usees/eaux-pluviales",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Sherbrooke (municipalité)"
+    },
+    {
+      "statement": "Sur sa page sur les eaux pluviales, Sherbrooke recommande d’installer un baril d’eau de pluie comme pratique liée au débranchement des gouttières résidentielles.",
+      "sourceLabel": "Eaux pluviales | Ville de Sherbrooke",
+      "sourceUrl": "https://www.sherbrooke.ca/fr/services-a-la-population/eau-potable-et-eaux-usees/eaux-pluviales",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Sherbrooke (municipalité)"
+    },
+    {
+      "statement": "Gouttières Polaire explique qu’en hiver il est normal qu’un peu de glace se forme sur le dessus du protège-gouttières Alu-Rex, cette glace empêchant la gouttière de glacer à l’intérieur et permettant son bon fonctionnement lors des redoux.",
+      "sourceLabel": "Foire Aux Questions sur les Gouttières",
+      "sourceUrl": "https://gouttieres-polaire.com/faq/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "La même FAQ souligne qu’il est primordial de s’assurer que la toiture est bien isolée pour éviter une fonte de neige anormale qui entraîne ensuite la formation de glace et de barrages dans les gouttières.",
+      "sourceLabel": "Foire Aux Questions sur les Gouttières",
+      "sourceUrl": "https://gouttieres-polaire.com/faq/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Gouttières Polaire mentionne qu’en cas de force majeure il est possible d’enlever manuellement l’accumulation de glace dans les gouttières à l’aide d’une masse de bois afin de réduire l’épaisseur et le poids de la glace.",
+      "sourceLabel": "Foire Aux Questions sur les Gouttières",
+      "sourceUrl": "https://gouttieres-polaire.com/faq/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "La FAQ de Gouttières Polaire recommande, pour éviter d’abîmer les descentes de gouttières l’hiver, de déconnecter la descente du drain pour la saison hivernale ou de prendre des mesures pour empêcher le gel du drain.",
+      "sourceLabel": "Foire Aux Questions sur les Gouttières",
+      "sourceUrl": "https://gouttieres-polaire.com/faq/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Québec Chauffage explique que les barrages de glace qui déforment les gouttières ne constituent pas un problème de toiture mais le symptôme d’une mauvaise gestion thermique de la maison.",
+      "sourceLabel": "Isolation de l'entretoit : comment prévenir les barrages de glace destructeurs",
+      "sourceUrl": "https://www.quebecchauffage.com/isolation-de-l-entretoit-comment-prevenir-les-barrages-de-glace-destructeurs/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Le même article précise que la cause profonde des barrages de glace dans les gouttières est l’air chaud et humide qui s’échappe des pièces de vie vers l’entretoit, faisant fondre la neige par dessous.",
+      "sourceLabel": "Isolation de l'entretoit : comment prévenir les barrages de glace destructeurs",
+      "sourceUrl": "https://www.quebecchauffage.com/isolation-de-l-entretoit-comment-prevenir-les-barrages-de-glace-destructeurs/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Québec Chauffage indique que la solution durable contre les barrages de glace est de considérer le trio isolation, étanchéité et ventilation comme le système respiratoire de la maison, en assurant une ventilation efficace du soffite au faîtage.",
+      "sourceLabel": "Isolation de l'entretoit : comment prévenir les barrages de glace destructeurs",
+      "sourceUrl": "https://www.quebecchauffage.com/isolation-de-l-entretoit-comment-prevenir-les-barrages-de-glace-destructeurs/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Dans ce texte, Québec Chauffage souligne que la première étape de toute intervention efficace consiste à sceller méticuleusement toutes les perforations entre l’espace de vie et le grenier pour limiter les fuites d’air chaud responsables des barrages de glace dans les gouttières.",
+      "sourceLabel": "Isolation de l'entretoit : comment prévenir les barrages de glace destructeurs",
+      "sourceUrl": "https://www.quebecchauffage.com/isolation-de-l-entretoit-comment-prevenir-les-barrages-de-glace-destructeurs/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    }
+  ]
+}

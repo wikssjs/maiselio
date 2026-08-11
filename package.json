@@ -15,6 +15,7 @@
     "content:gsc-import": "node --require ./scripts/tsx-windows-user-shim.cjs --import tsx pipeline/scripts/import-gsc-signals.ts",
     "content:local-candidates": "node --require ./scripts/tsx-windows-user-shim.cjs --import tsx pipeline/scripts/build-local-candidates.ts",
     "content:research": "node --require ./scripts/tsx-windows-user-shim.cjs --import tsx pipeline/scripts/research.ts",
+    "content:compile-approved-research": "node --require ./scripts/tsx-windows-user-shim.cjs --import tsx pipeline/scripts/compile-approved-research.ts",
     "content:write": "node --require ./scripts/tsx-windows-user-shim.cjs --import tsx pipeline/scripts/write-content.ts",
     "content:all": "node --require ./scripts/tsx-windows-user-shim.cjs --import tsx pipeline/scripts/generate-all.ts",
     "content:dry-run": "node --require ./scripts/tsx-windows-user-shim.cjs --import tsx pipeline/scripts/generate-all.ts --dry-run",

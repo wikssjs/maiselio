@@ -1,0 +1,247 @@
+{
+  "id": "service:salle-de-bain",
+  "kind": "service",
+  "slug": "salle-de-bain",
+  "facts": [
+    {
+      "statement": "SoumissionRenovation indique qu'au Québec, pour une rénovation complète de salle de bain, le budget moyen se situe généralement entre 15 000 $ et 50 000 $, selon la taille de la pièce, les matériaux choisis et les équipements sélectionnés.",
+      "sourceLabel": "SoumissionRenovation – Prix d'une rénovation de salle de bain en 2026",
+      "sourceUrl": "https://soumissionrenovation.ca/fr/blogue/cout-dune-renovation-de-salle-de-bain",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "SoumissionRenovation précise qu'en général, pour une rénovation complète de salle de bain, il faut prévoir un budget compris entre 10 000 $ et 50 000 $, en fonction de la superficie de la pièce, des matériaux sélectionnés et du choix des équipements.",
+      "sourceLabel": "SoumissionRenovation – Rénover une salle de bain : guide de prix 2026",
+      "sourceUrl": "https://soumissionrenovation.ca/fr/blogue/prix-salle-de-bain",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "SoumissionRenovation détaille que, pour les toilettes de salle de bain, les modèles d'entrée de gamme coûtent environ 100 à 150 $, les modèles standards 250 à 350 $ et les modèles haut de gamme 400 à 700 $.",
+      "sourceLabel": "SoumissionRenovation – Prix d'une rénovation de salle de bain en 2026",
+      "sourceUrl": "https://soumissionrenovation.ca/fr/blogue/cout-dune-renovation-de-salle-de-bain",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "SoumissionRenovation estime que l'installation d'un ventilateur de salle de bain coûte entre 300 $ et 500 $ au Québec.",
+      "sourceLabel": "SoumissionRenovation – Prix d'une rénovation de salle de bain en 2026",
+      "sourceUrl": "https://soumissionrenovation.ca/fr/blogue/cout-dune-renovation-de-salle-de-bain",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "SoumissionRenovation précise que, pour le couvre-plancher de salle de bain, le vinyle coûte généralement entre 4 $ et 12 $ par pied carré, la céramique entre 2 $ et 7 $ par pied carré et la pierre naturelle entre 5 $ et 12 $ par pied carré.",
+      "sourceLabel": "SoumissionRenovation – Prix d'une rénovation de salle de bain en 2026",
+      "sourceUrl": "https://soumissionrenovation.ca/fr/blogue/cout-dune-renovation-de-salle-de-bain",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "La Régie du bâtiment du Québec indique que le règlement modifiant le chapitre III, Plomberie, du Code de construction a été publié le 26 juin 2024 dans la Gazette officielle du Québec et est entré en vigueur le 11 juillet 2024, avec une période de transition de six mois où l'édition 2015 ou le code 2020 peuvent être utilisés sans les combiner sur une même installation.",
+      "sourceLabel": "RBQ – Réglementation et processus d'intervention en plomberie",
+      "sourceUrl": "https://www.rbq.gouv.qc.ca/domaines-dintervention/plomberie/la-rbq-et-la-plomberie/reglementation-et-processus-dintervention/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Écohabitation rappelle que, selon le Code du bâtiment du Québec en vigueur depuis le 17 mai 2008, la présence d'un ventilateur d'extraction dans la salle de bain est obligatoire et sa capacité doit être d'au minimum 25 litres par seconde.",
+      "sourceLabel": "Écohabitation – La réglementation du Code de construction sur la ventilation",
+      "sourceUrl": "https://www.ecohabitation.com/guides/2571/la-nouvelle-reglementation-du-code-de-construction-sur-la-ventilation/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Écohabitation indique que le Règlement sur l'efficacité énergétique au Québec exige l'installation d'un ventilateur récupérateur de chaleur (VRC) ayant un taux de récupération de chaleur d'au moins 54 % à une température extérieure de -25 degrés Celsius pour les bâtiments résidentiels visés.",
+      "sourceLabel": "Écohabitation – La réglementation du Code de construction sur la ventilation",
+      "sourceUrl": "https://www.ecohabitation.com/guides/2571/la-nouvelle-reglementation-du-code-de-construction-sur-la-ventilation/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Écohabitation précise que les exigences de performance des VRC s'appliquent aux bâtiments dont la superficie est d'au plus 600 m² et dont la hauteur est d'au plus trois étages.",
+      "sourceLabel": "Écohabitation – La réglementation du Code de construction sur la ventilation",
+      "sourceUrl": "https://www.ecohabitation.com/guides/2571/la-nouvelle-reglementation-du-code-de-construction-sur-la-ventilation/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "La Ville de Québec mentionne que, la Société d'habitation du Québec ayant suspendu le programme Rénovation Québec jusqu'à nouvel ordre, elle n'accepte plus de nouvelles demandes pour le volet remise en état des logements et des bâtiments résidentiels.",
+      "sourceLabel": "Ville de Québec – Rénovation résidentielle, volet remise en état des logements et des bâtiments",
+      "sourceUrl": "https://www.ville.quebec.qc.ca/apropos/programmes-subventions/habitation/renovation-quebec-interieur-zone.aspx",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Québec"
+    },
+    {
+      "statement": "La Ville de Québec décrit que le programme Rénovation résidentielle, volet remise en état des logements et des bâtiments, vise à aider financièrement les propriétaires d'immeubles résidentiels présentant des défectuosités majeures dans les secteurs les plus détériorés de la ville en exigeant la correction de toutes les composantes du bâtiment qui le nécessitent et la mise en conformité aux codes et règlements applicables pour qu'il ne nécessite plus de travaux pendant 20 ans, à part l'entretien normal.",
+      "sourceLabel": "Ville de Québec – Rénovation résidentielle, volet remise en état des logements et des bâtiments",
+      "sourceUrl": "https://www.ville.quebec.qc.ca/apropos/programmes-subventions/habitation/renovation-quebec-interieur-zone.aspx",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Québec"
+    },
+    {
+      "statement": "Pour les logements locatifs situés dans la Ville de Québec, le programme de subvention de base en rénovation résidentielle prévoit des coûts admissibles par logement entre 5 000 $ et 50 000 $, avec une subvention correspondant à 50 % des coûts admissibles jusqu'à un maximum de 25 000 $ par logement.",
+      "sourceLabel": "Ville de Québec – Rénovation résidentielle, volet remise en état des logements et des bâtiments",
+      "sourceUrl": "https://www.ville.quebec.qc.ca/apropos/programmes-subventions/habitation/renovation-quebec-interieur-zone.aspx",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Québec"
+    },
+    {
+      "statement": "La Ville de Québec exige que, pour être admissibles à une subvention de rénovation résidentielle, les travaux soient exécutés après la date de confirmation de la réserve de subvention et en conformité avec le permis délivré, si requis.",
+      "sourceLabel": "Ville de Québec – Rénovation résidentielle, volet remise en état des logements et des bâtiments",
+      "sourceUrl": "https://www.ville.quebec.qc.ca/apropos/programmes-subventions/habitation/renovation-quebec-interieur-zone.aspx",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Québec"
+    },
+    {
+      "statement": "La Ville de Québec indique qu'un délai d'environ 30 jours est à prévoir pour recevoir une première réponse à une demande de permis résidentiel, délai qui peut varier en fonction de la période de l'année et des particularités applicables au projet.",
+      "sourceLabel": "Ville de Québec – Permis résidentiel",
+      "sourceUrl": "https://www.ville.quebec.qc.ca/permis",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Québec"
+    },
+    {
+      "statement": "Le guide de conformité en plomberie résidentielle à Montréal explique qu'en règle générale, le remplacement d'appareils existants comme une toilette ou un robinet sans modifier la tuyauterie ne requiert pas de permis, tandis que toute modification, ajout ou déplacement d'un élément de tuyauterie nécessite presque toujours un permis municipal et une déclaration à la Régie du bâtiment du Québec.",
+      "sourceLabel": "Montréal-Plomberie – Légalité et sécurité des travaux résidentiels en plomberie",
+      "sourceUrl": "https://www.montreal-plomberie.com/legalite-et-securite-des-travaux-residentiels-le-guide-de-conformite-en-plomberie-a-montreal/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Montréal"
+    },
+    {
+      "statement": "Le même guide précise que toute nouvelle installation de plomberie réalisée à partir du 11 janvier 2025 devra être conforme aux exigences de la dernière mouture du Code de construction du Québec, qui adopte le Code national de la plomberie 2020.",
+      "sourceLabel": "Montréal-Plomberie – Légalité et sécurité des travaux résidentiels en plomberie",
+      "sourceUrl": "https://www.montreal-plomberie.com/legalite-et-securite-des-travaux-residentiels-le-guide-de-conformite-en-plomberie-a-montreal/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "La Garantie de construction résidentielle publie une fiche technique, dont le volet réglementaire est approuvé par la Régie du bâtiment du Québec, qui traite des principes à appliquer pour assurer l'étanchéité des douches vitrées en carrelage de céramique comportant une base préfabriquée et un revêtement mural en carrelage de céramique.",
+      "sourceLabel": "GCR – Étanchéité des douches en carrelage de céramique",
+      "sourceUrl": "https://www.garantiegcr.com/fr/entrepreneurs/fiches-techniques/etancheite-des-douches-en-carrelage-de-ceramique/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Bonbain souligne que le carrelage en grès cérame est réputé pour sa résistance à l'eau, aux taches et à l'usure et qu'il convient aux murs comme aux sols de salle de bain, en se déclinant dans une large variété de formats, de textures et d'aspects.",
+      "sourceLabel": "Bonbain – Quels matériaux choisir pour une salle de bain durable",
+      "sourceUrl": "https://www.bonbain.ca/post/materiaux-salle-de-bain-durable",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Général"
+    },
+    {
+      "statement": "Bonbain explique que les panneaux muraux en stratifié compact ou en matériaux composites permettent de créer des surfaces continues sans joints de carrelage dans la salle de bain, avec un entretien très facile et sans moisissure ni décoloration, ce qui les rend adaptés aux zones de douche ou aux murs complets.",
+      "sourceLabel": "Bonbain – Quels matériaux choisir pour une salle de bain durable",
+      "sourceUrl": "https://www.bonbain.ca/post/materiaux-salle-de-bain-durable",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Général"
+    },
+    {
+      "statement": "Bonbain indique qu'en remplacement du bois ou du marbre, les surfaces en quartz, Corian ou matériaux composites pour la salle de bain offrent une grande résistance aux éclaboussures, aux produits ménagers et aux impacts, tout en étant non poreuses et sans nécessiter de traitement particulier.",
+      "sourceLabel": "Bonbain – Quels matériaux choisir pour une salle de bain durable",
+      "sourceUrl": "https://www.bonbain.ca/post/materiaux-salle-de-bain-durable",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Général"
+    },
+    {
+      "statement": "Bonbain précise que les joints de carrelage époxy sont plus résistants à l'humidité et aux taches que les joints classiques, ce qui réduit l'entretien nécessaire dans une salle de bain.",
+      "sourceLabel": "Bonbain – Quels matériaux choisir pour une salle de bain durable",
+      "sourceUrl": "https://www.bonbain.ca/post/materiaux-salle-de-bain-durable",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Général"
+    },
+    {
+      "statement": "CAA-Québec recommande de prévoir au moins 30 pouces de dégagement devant la baignoire, la douche, le meuble-lavabo et les toilettes dans une salle de bain résidentielle.",
+      "sourceLabel": "CAA-Québec – Rénovation de la salle de bain : comment allier confort et fonctionnalité",
+      "sourceUrl": "https://www.caaquebec.com/fr/conseils/renover/renovation-de-la-salle-de-bain-comment-allier-confort-et-fonctionnalite",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "CAA-Québec suggère de respecter un dégagement minimal de 12 pouces de chaque côté des toilettes afin d'assurer le confort et la fonctionnalité dans la salle de bain.",
+      "sourceLabel": "CAA-Québec – Rénovation de la salle de bain : comment allier confort et fonctionnalité",
+      "sourceUrl": "https://www.caaquebec.com/fr/conseils/renover/renovation-de-la-salle-de-bain-comment-allier-confort-et-fonctionnalite",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "CAA-Québec mentionne une hauteur minimale suggérée de 32 pouces pour le meuble-lavabo dans une salle de bain afin d'assurer un usage ergonomique.",
+      "sourceLabel": "CAA-Québec – Rénovation de la salle de bain : comment allier confort et fonctionnalité",
+      "sourceUrl": "https://www.caaquebec.com/fr/conseils/renover/renovation-de-la-salle-de-bain-comment-allier-confort-et-fonctionnalite",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "CAA-Québec conseille d'installer une membrane de désolidarisation sous les carreaux du plancher et une membrane d'étanchéité derrière les carreaux de la douche, ces membranes étant imperméables contrairement aux joints de céramique, afin de prévenir les dégâts d'eau dans la salle de bain.",
+      "sourceLabel": "CAA-Québec – Rénovation de la salle de bain : comment allier confort et fonctionnalité",
+      "sourceUrl": "https://www.caaquebec.com/fr/conseils/renover/renovation-de-la-salle-de-bain-comment-allier-confort-et-fonctionnalite",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "CAA-Québec indique que le choix d'un extracteur d'air mécanique pour la salle de bain doit tenir compte de la nature et du nombre d'installations sanitaires, de l'achalandage aux heures de pointe, de la dimension de la pièce et de la longueur du conduit d'évacuation.",
+      "sourceLabel": "CAA-Québec – Rénovation de la salle de bain : comment allier confort et fonctionnalité",
+      "sourceUrl": "https://www.caaquebec.com/fr/conseils/renover/renovation-de-la-salle-de-bain-comment-allier-confort-et-fonctionnalite",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "CAA-Québec précise que la performance d'un ventilateur d'extraction de salle de bain est optimisée lorsque le conduit d'évacuation vers l'extérieur suit un parcours aussi court et aussi direct que possible.",
+      "sourceLabel": "CAA-Québec – Rénovation de la salle de bain : comment allier confort et fonctionnalité",
+      "sourceUrl": "https://www.caaquebec.com/fr/conseils/renover/renovation-de-la-salle-de-bain-comment-allier-confort-et-fonctionnalite",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "CAA-Québec recommande de sélectionner une peinture conçue spécialement pour salle de bain, qui comporte un fongicide destiné à protéger contre l'humidité et la moisissure.",
+      "sourceLabel": "CAA-Québec – Rénovation de la salle de bain : comment allier confort et fonctionnalité",
+      "sourceUrl": "https://www.caaquebec.com/fr/conseils/renover/renovation-de-la-salle-de-bain-comment-allier-confort-et-fonctionnalite",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "CAA-Québec suggère d'envisager l'installation d'un plancher chauffant dans la salle de bain pour offrir un confort thermique supérieur.",
+      "sourceLabel": "CAA-Québec – Rénovation de la salle de bain : comment allier confort et fonctionnalité",
+      "sourceUrl": "https://www.caaquebec.com/fr/conseils/renover/renovation-de-la-salle-de-bain-comment-allier-confort-et-fonctionnalite",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "CAA-Québec propose d'installer au moins trois sources d'éclairage dans la salle de bain, notamment des appliques de chaque côté du miroir, des encastrés ou des luminaires multiples au centre de la pièce, ainsi que des encastrés pour la douche, afin d'adapter l'éclairage aux différents usages.",
+      "sourceLabel": "CAA-Québec – Rénovation de la salle de bain : comment allier confort et fonctionnalité",
+      "sourceUrl": "https://www.caaquebec.com/fr/conseils/renover/renovation-de-la-salle-de-bain-comment-allier-confort-et-fonctionnalite",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    }
+  ]
+}

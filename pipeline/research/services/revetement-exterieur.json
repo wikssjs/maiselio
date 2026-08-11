@@ -1,0 +1,151 @@
+{
+  "id": "service:revetement-exterieur",
+  "kind": "service",
+  "slug": "revetement-exterieur",
+  "facts": [
+    {
+      "statement": "À Outremont, réparer le parement ou remplacer jusqu’à 50 % par le même matériau est dispensé de permis sauf statut patrimonial; plus de 50 % ou un changement de matériau exige un permis.",
+      "sourceLabel": "Ville de Montréal — règles de revêtement extérieur par arrondissement",
+      "sourceUrl": "https://montreal.ca/demarches/reparer-ou-remplacer-un-revetement-exterieur",
+      "publishedAt": "2026-02-03",
+      "consultedAt": "2026-08-11",
+      "scope": "Arrondissements d’Outremont et de Verdun; chaque claim doit nommer l’arrondissement correspondant"
+    },
+    {
+      "statement": "À Verdun, l’entretien, la réparation et le remplacement jusqu’à 50 % par un matériau identique sont dispensés de permis.",
+      "sourceLabel": "Ville de Montréal — règles de revêtement extérieur par arrondissement",
+      "sourceUrl": "https://montreal.ca/demarches/reparer-ou-remplacer-un-revetement-exterieur",
+      "publishedAt": "2026-02-03",
+      "consultedAt": "2026-08-11",
+      "scope": "Arrondissements d’Outremont et de Verdun; chaque claim doit nommer l’arrondissement correspondant"
+    },
+    {
+      "statement": "À Verdun, un remplacement supérieur à 50 % ou le remplacement d’un élément architectural particulier exige un permis.",
+      "sourceLabel": "Ville de Montréal — règles de revêtement extérieur par arrondissement",
+      "sourceUrl": "https://montreal.ca/demarches/reparer-ou-remplacer-un-revetement-exterieur",
+      "publishedAt": "2026-02-03",
+      "consultedAt": "2026-08-11",
+      "scope": "Arrondissements d’Outremont et de Verdun; chaque claim doit nommer l’arrondissement correspondant"
+    },
+    {
+      "statement": "Dans les quartiers existants visés de La Cité-Limoilou, un PIIA peut s’appliquer au remplacement ou à l’installation du revêtement d’une façade principale ou secondaire.",
+      "sourceLabel": "Ville de Québec — documents PIIA pour La Cité-Limoilou",
+      "sourceUrl": "https://www.ville.quebec.qc.ca/docs/reglementation/requis_PIIA_ACL.pdf",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Arrondissement de La Cité-Limoilou; seulement les quartiers existants et les zones où le PIIA visé s’applique"
+    },
+    {
+      "statement": "Le dossier PIIA demande notamment des photos de moins de trois mois, des élévations en couleur et la description des matériaux.",
+      "sourceLabel": "Ville de Québec — documents PIIA pour La Cité-Limoilou",
+      "sourceUrl": "https://www.ville.quebec.qc.ca/docs/reglementation/requis_PIIA_ACL.pdf",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Arrondissement de La Cité-Limoilou; seulement les quartiers existants et les zones où le PIIA visé s’applique"
+    },
+    {
+      "statement": "Le délai annoncé pour le dossier PIIA peut atteindre 60 jours.",
+      "sourceLabel": "Ville de Québec — documents PIIA pour La Cité-Limoilou",
+      "sourceUrl": "https://www.ville.quebec.qc.ca/docs/reglementation/requis_PIIA_ACL.pdf",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Arrondissement de La Cité-Limoilou; seulement les quartiers existants et les zones où le PIIA visé s’applique"
+    },
+    {
+      "statement": "L’article 693 interdit notamment le papier ou carton imitant un matériau naturel comme revêtement extérieur.",
+      "sourceLabel": "Ville de Québec — R.V.Q. 1400, article 693, codification au 4 avril 2025",
+      "sourceUrl": "https://reglements.ville.quebec.qc.ca/fr/document/rc/R.V.Q.%201400/20250404",
+      "publishedAt": "2025-04-04",
+      "consultedAt": "2026-08-11",
+      "scope": "Territoire régi par R.V.Q. 1400; version historique arrêtée au 4 avril 2025"
+    },
+    {
+      "statement": "L’article 693 interdit notamment le plastique imitant pierre ou brique, un matériau détérioré et le bardeau d’asphalte ailleurs que sur un toit.",
+      "sourceLabel": "Ville de Québec — R.V.Q. 1400, article 693, codification au 4 avril 2025",
+      "sourceUrl": "https://reglements.ville.quebec.qc.ca/fr/document/rc/R.V.Q.%201400/20250404",
+      "publishedAt": "2025-04-04",
+      "consultedAt": "2026-08-11",
+      "scope": "Territoire régi par R.V.Q. 1400; version historique arrêtée au 4 avril 2025"
+    },
+    {
+      "statement": "La partie de fondation visible hors sol doit recevoir un matériau de finition tel qu’un crépi, de la brique ou de la pierre.",
+      "sourceLabel": "Ville de Québec — R.V.Q. 1400, article 693, codification au 4 avril 2025",
+      "sourceUrl": "https://reglements.ville.quebec.qc.ca/fr/document/rc/R.V.Q.%201400/20250404",
+      "publishedAt": "2025-04-04",
+      "consultedAt": "2026-08-11",
+      "scope": "Territoire régi par R.V.Q. 1400; version historique arrêtée au 4 avril 2025"
+    },
+    {
+      "statement": "Sauf les bardeaux de cèdre, les revêtements de bois doivent être peints ou teints pour les protéger de l’eau et des UV.",
+      "sourceLabel": "Ville de Québec — revêtements de bois",
+      "sourceUrl": "https://www.ville.quebec.qc.ca/citoyens/propriete/docs/patrimoine/guide_tech09.pdf",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Parements de bois de bâtiments anciens"
+    },
+    {
+      "statement": "Les trous et fissures doivent être bouchés pour prévenir l’infiltration.",
+      "sourceLabel": "Ville de Québec — revêtements de bois",
+      "sourceUrl": "https://www.ville.quebec.qc.ca/citoyens/propriete/docs/patrimoine/guide_tech09.pdf",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Parements de bois de bâtiments anciens"
+    },
+    {
+      "statement": "Une réparation localisée peut suffire lorsque l’atteinte est limitée.",
+      "sourceLabel": "Ville de Québec — revêtements de bois",
+      "sourceUrl": "https://www.ville.quebec.qc.ca/citoyens/propriete/docs/patrimoine/guide_tech09.pdf",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Parements de bois de bâtiments anciens"
+    },
+    {
+      "statement": "Sur un bâtiment ancien, conserver et réparer le crépi ou l’enduit est privilégié, et son remplacement complet ne devrait être envisagé que s’il est sérieusement endommagé.",
+      "sourceLabel": "Ville de Québec — crépis et enduits",
+      "sourceUrl": "https://www.ville.quebec.qc.ca/citoyens/propriete/docs/patrimoine/guide_tech08.pdf",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Crépis et enduits traditionnels de bâtiments anciens dans un contexte patrimonial"
+    },
+    {
+      "statement": "Dégarnir une façade enduite pour exposer la maçonnerie peut retirer une protection conçue pour des pierres moins résistantes.",
+      "sourceLabel": "Ville de Québec — crépis et enduits",
+      "sourceUrl": "https://www.ville.quebec.qc.ca/citoyens/propriete/docs/patrimoine/guide_tech08.pdf",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Crépis et enduits traditionnels de bâtiments anciens dans un contexte patrimonial"
+    },
+    {
+      "statement": "Les fissures et décollements devraient être réparés promptement.",
+      "sourceLabel": "Ville de Québec — crépis et enduits",
+      "sourceUrl": "https://www.ville.quebec.qc.ca/citoyens/propriete/docs/patrimoine/guide_tech08.pdf",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Crépis et enduits traditionnels de bâtiments anciens dans un contexte patrimonial"
+    },
+    {
+      "statement": "Un défaut visible du revêtement peut signaler un problème sous-jacent de l’enveloppe ou de la structure de soutien.",
+      "sourceLabel": "SCHL — diagnostic des revêtements extérieurs de maisons",
+      "sourceUrl": "https://publications.gc.ca/collections/collection_2017/schl-cmhc/NH15-194-1998-fra.pdf",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Diagnostic de rénovation résidentielle au Canada, chapitre sur la réparation et le remplacement des revêtements extérieurs"
+    },
+    {
+      "statement": "Les défaillances peuvent venir du matériau, de la pose ou d’un autre système du bâtiment.",
+      "sourceLabel": "SCHL — diagnostic des revêtements extérieurs de maisons",
+      "sourceUrl": "https://publications.gc.ca/collections/collection_2017/schl-cmhc/NH15-194-1998-fra.pdf",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Diagnostic de rénovation résidentielle au Canada, chapitre sur la réparation et le remplacement des revêtements extérieurs"
+    },
+    {
+      "statement": "Le choix d’un revêtement doit tenir compte de l’emplacement et des charges sur le mur.",
+      "sourceLabel": "SCHL — diagnostic des revêtements extérieurs de maisons",
+      "sourceUrl": "https://publications.gc.ca/collections/collection_2017/schl-cmhc/NH15-194-1998-fra.pdf",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Diagnostic de rénovation résidentielle au Canada, chapitre sur la réparation et le remplacement des revêtements extérieurs"
+    }
+  ]
+}

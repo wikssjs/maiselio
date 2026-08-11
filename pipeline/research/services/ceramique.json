@@ -1,0 +1,167 @@
+{
+  "id": "service:ceramique",
+  "kind": "service",
+  "slug": "ceramique",
+  "facts": [
+    {
+      "statement": "La sous-catégorie 4.2 de licence de la Régie du bâtiment du Québec autorise les travaux de construction relatifs à la maçonnerie non structurale, au marbre, au granit, à la céramique, au terrazzo et aux matériaux similaires.",
+      "sourceLabel": "Régie du bâtiment du Québec – sous-catégorie 4.2",
+      "sourceUrl": "https://www.rbq.gouv.qc.ca/services-en-ligne/licence/determiner-la-licence-requise/liste-des-sous-categories/?tx_gdlr_pi1[external]=1&tx_gdlr_pi1[subcat]=53&cHash=d3e016085abca439b5940eb76562a475",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (réglementation des licences d’entrepreneur)"
+    },
+    {
+      "statement": "Selon Soumissions Ceramique, tout entrepreneur qui effectue la pose de céramique contre rémunération au Québec doit détenir une licence de la Régie du bâtiment du Québec, généralement sous-catégorie 4.2 Maçonnerie non structurale, marbre et céramique.",
+      "sourceLabel": "Soumissions Ceramique – 7 erreurs à éviter lors de la pose de céramique",
+      "sourceUrl": "https://soumissionsceramique.ca/erreurs-pose-ceramique-maison/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (rénovation résidentielle, pose de céramique)"
+    },
+    {
+      "statement": "Le Code de construction du Québec exige qu’un revêtement mural imperméable soit installé dans une douche et qu’il remonte à au moins 1,8 mètre, soit environ 5 pieds 11 pouces, au-dessus du plancher de la douche.",
+      "sourceLabel": "Soumissions Ceramique – 7 erreurs à éviter lors de la pose de céramique",
+      "sourceUrl": "https://soumissionsceramique.ca/erreurs-pose-ceramique-maison/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (Code de construction du Québec pour les douches en céramique)"
+    },
+    {
+      "statement": "L’article 9.29.2.2 du Code de construction du Québec, reproduit sur QCCodes, précise que les revêtements muraux imperméables doivent être faits de carreaux de céramique, de plastique ou de métal, de feuilles de vinyle, de panneaux de fibres durs, de plaques décoratives thermodurcissables stratifiées ou de linoléum.",
+      "sourceLabel": "QCCodes – Matériaux des revêtements muraux imperméables",
+      "sourceUrl": "https://www.qccodes.ca/salle-de-bain/materiaux-des-revetements-muraux-impermeables/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (Code de construction du Québec, Chapitre I – Partie 9)"
+    },
+    {
+      "statement": "QCCodes indique que les carreaux de céramique, de porcelaine, de verre, de marbre et de granite peuvent servir de revêtement mural dans les salles de bains et les cuisines selon les prescriptions du Code de construction du Québec.",
+      "sourceLabel": "QCCodes – Matériaux des revêtements muraux imperméables",
+      "sourceUrl": "https://www.qccodes.ca/salle-de-bain/materiaux-des-revetements-muraux-impermeables/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (revêtements muraux en céramique dans les pièces humides)"
+    },
+    {
+      "statement": "QCCodes précise que les carreaux de porcelaine posés sur les murs des cabines de douche et des baignoires doivent être installés sur un fond résistant à l’humidité conformément au Code de construction du Québec.",
+      "sourceLabel": "QCCodes – Matériaux des revêtements muraux imperméables",
+      "sourceUrl": "https://www.qccodes.ca/salle-de-bain/materiaux-des-revetements-muraux-impermeables/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (cabines de douche et baignoires avec carreaux de porcelaine)"
+    },
+    {
+      "statement": "QCCodes rappelle que le joint entre une baignoire ou une cabine de douche et le revêtement mural doit être pourvu d’un mastic d’étanchéité répondant à la norme CAN/CGSB-19.22-M relative aux mastics résistants à la moisissure pour baignoires et carreaux.",
+      "sourceLabel": "QCCodes – Matériaux des revêtements muraux imperméables",
+      "sourceUrl": "https://www.qccodes.ca/salle-de-bain/materiaux-des-revetements-muraux-impermeables/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (étanchéité des joints bain-douche et céramique)"
+    },
+    {
+      "statement": "Soumissions Ceramique rapporte que, selon la RBQ et la Garantie de Construction Résidentielle, l’omission de membranes d’étanchéité dans les douches est considérée comme l’erreur la plus coûteuse car elle peut entraîner des infiltrations et des dommages majeurs.",
+      "sourceLabel": "Soumissions Ceramique – 7 erreurs à éviter lors de la pose de céramique",
+      "sourceUrl": "https://soumissionsceramique.ca/erreurs-pose-ceramique-maison/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (douches en céramique dans les bâtiments résidentiels)"
+    },
+    {
+      "statement": "La Garantie de Construction Résidentielle indique dans sa fiche technique sur l’étanchéité des douches en carrelage de céramique que ce document traite des principes à appliquer pour assurer l’étanchéité des enceintes de douches vitrées avec base préfabriquée et revêtement mural en carrelage de céramique.",
+      "sourceLabel": "Garantie de Construction Résidentielle – Étanchéité des douches en carrelage de céramique",
+      "sourceUrl": "https://www.garantiegcr.com/fr/entrepreneurs/fiches-techniques/etancheite-des-douches-en-carrelage-de-ceramique/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (douches vitrées avec carrelage de céramique dans les habitations neuves couvertes par GCR)"
+    },
+    {
+      "statement": "SoumissionRenovation indique qu’au Québec en 2026, pour des pièces de dimensions standard avec des tuiles régulières de formats comme 12x12 ou 12x24 pouces, la main-d’œuvre d’un carreleur pour une pose droite standard varie généralement entre 7 $ et 15 $ par pied carré.",
+      "sourceLabel": "SoumissionRenovation – Prix de la pose de céramique au pied carré au Québec en 2026",
+      "sourceUrl": "https://soumissionrenovation.ca/fr/blogue/prix-de-la-pose-de-ceramique-au-pied-carre-au-quebec-en-2026-estimez-vos-couts-de-renovation",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (tarifs indicatifs de main-d’œuvre pour pose de céramique en 2026)"
+    },
+    {
+      "statement": "SoumissionRenovation précise que pour des projets de céramique haut de gamme avec pose complexe ou carreaux de grands formats de 24x24 pouces et plus, la main-d’œuvre de pose se situe généralement entre 15 $ et 25 $ par pied carré.",
+      "sourceLabel": "SoumissionRenovation – Prix de la pose de céramique au pied carré au Québec en 2026",
+      "sourceUrl": "https://soumissionrenovation.ca/fr/blogue/prix-de-la-pose-de-ceramique-au-pied-carre-au-quebec-en-2026-estimez-vos-couts-de-renovation",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (pose de céramique de grands formats en rénovation résidentielle)"
+    },
+    {
+      "statement": "SoumissionRenovation indique que les professionnels facturent généralement le retrait de l’ancien sol avant la pose de céramique entre 1,50 $ et 4 $ par pied carré, selon l’adhérence et la difficulté de dépose.",
+      "sourceLabel": "SoumissionRenovation – Prix de la pose de céramique au pied carré au Québec en 2026",
+      "sourceUrl": "https://soumissionrenovation.ca/fr/blogue/prix-de-la-pose-de-ceramique-au-pied-carre-au-quebec-en-2026-estimez-vos-couts-de-renovation",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (coût indicatif de retrait d’ancien revêtement avant céramique)"
+    },
+    {
+      "statement": "SoumissionRenovation mentionne que le coulage d’un ciment autonivelant ou l’application d’un enduit de ragréage pour préparer le support avant la pose de céramique coûte généralement entre 2 $ et 6 $ par pied carré, incluant le produit et le temps de séchage.",
+      "sourceLabel": "SoumissionRenovation – Prix de la pose de céramique au pied carré au Québec en 2026",
+      "sourceUrl": "https://soumissionrenovation.ca/fr/blogue/prix-de-la-pose-de-ceramique-au-pied-carre-au-quebec-en-2026-estimez-vos-couts-de-renovation",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (préparation de support avant pose de céramique en rénovation résidentielle)"
+    },
+    {
+      "statement": "SoumissionRenovation recommande pour agrandir visuellement une petite salle de bain l’usage de dalles de céramique rectifiées de 24 pouces par 24 pouces, selon les conseils de Yanick Dupré de Dupré Carrelage Inc.",
+      "sourceLabel": "SoumissionRenovation – Carrelage petite salle de bain",
+      "sourceUrl": "https://soumissionrenovation.ca/fr/blogue/idee-carrelage-petite-salle-bain",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (aménagement de petites salles de bains en céramique)"
+    },
+    {
+      "statement": "SoumissionRenovation indique qu’un revêtement de sol pour salle de bain doit être non poreux, imputrescible et résistant à l’humidité pour convenir à l’usage dans une salle d’eau.",
+      "sourceLabel": "SoumissionRenovation – Carrelage petite salle de bain",
+      "sourceUrl": "https://soumissionrenovation.ca/fr/blogue/idee-carrelage-petite-salle-bain",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (revêtements de sol de salle de bain résidentielle)"
+    },
+    {
+      "statement": "SoumissionRenovation précise que dans une salle d’eau, les principaux types de sol utilisés sont le carrelage, le PVC et le bois, à condition de respecter les critères de résistance à l’humidité.",
+      "sourceLabel": "SoumissionRenovation – Carrelage petite salle de bain",
+      "sourceUrl": "https://soumissionrenovation.ca/fr/blogue/idee-carrelage-petite-salle-bain",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (choix de matériaux de plancher pour salle de bain)"
+    },
+    {
+      "statement": "L’Entrepôt de la Réno indique que ses céramiques rectifiées pour planchers permettent une pose précise avec des joints fins afin d’obtenir un rendu moderne et épuré.",
+      "sourceLabel": "L’Entrepôt de la Réno – Céramiques Planchers",
+      "sourceUrl": "https://entrepotdelareno.com/collections/ceramiques-planchers",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (produits de céramique pour planchers intérieurs)"
+    },
+    {
+      "statement": "L’Entrepôt de la Réno précise que ses céramiques rectifiées pour planchers sont compatibles avec les systèmes de plancher chauffant, ce qui permet de les utiliser avec un chauffage par le sol.",
+      "sourceLabel": "L’Entrepôt de la Réno – Céramiques Planchers",
+      "sourceUrl": "https://entrepotdelareno.com/collections/ceramiques-planchers",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (céramique et planchers chauffants résidentiels)"
+    },
+    {
+      "statement": "Hydro-Blok décrit la membrane de découplage comme une couche spécialisée installée entre le substrat et le carreau de céramique pour permettre un mouvement indépendant entre les deux surfaces.",
+      "sourceLabel": "Hydro-Blok – Le guide définitif des membranes de découplage",
+      "sourceUrl": "https://global.hydroblok.com/fr_ca/blog/uncoupling-membrane/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Canada (utilisation de membranes de découplage sous carrelage)"
+    },
+    {
+      "statement": "Hydro-Blok explique qu’une membrane de découplage aide à prévenir les contraintes, les mouvements et les fissures dans les carreaux et le coulis provoqués notamment par l’expansion et la contraction du substrat sous le carrelage.",
+      "sourceLabel": "Hydro-Blok – Le guide définitif des membranes de découplage",
+      "sourceUrl": "https://global.hydroblok.com/fr_ca/blog/uncoupling-membrane/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Canada (performance des membranes de découplage pour carrelage)"
+    }
+  ]
+}

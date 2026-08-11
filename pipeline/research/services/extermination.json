@@ -1,0 +1,207 @@
+{
+  "id": "service:extermination",
+  "kind": "service",
+  "slug": "extermination",
+  "facts": [
+    {
+      "statement": "Le site Québec.ca précise qu’avant d’accorder un contrat, un propriétaire doit s’assurer que l’entreprise de gestion parasitaire choisie est titulaire d’un permis valide pour l’utilisation de pesticides en consultant le registre public.",
+      "sourceLabel": "Gouvernement du Québec – Recourir aux services d'une entreprise de gestion parasitaire",
+      "sourceUrl": "https://www.quebec.ca/habitation-territoire/milieu-de-vie-sain/recourir-services-entreprise-gestion-parasitaire",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Le gouvernement du Québec indique que l’application de pesticides par une entreprise de gestion parasitaire doit être réalisée par un employé certifié ou sous la surveillance d’une personne certifiée.",
+      "sourceLabel": "Gouvernement du Québec – Recourir aux services d'une entreprise de gestion parasitaire",
+      "sourceUrl": "https://www.quebec.ca/habitation-territoire/milieu-de-vie-sain/recourir-services-entreprise-gestion-parasitaire",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Québec.ca mentionne que selon la Loi sur les pesticides, un propriétaire peut s’adresser à un tribunal pour faire annuler un contrat de gestion parasitaire si les travaux sont exécutés par une entreprise non titulaire de permis ou par une personne non certifiée.",
+      "sourceLabel": "Gouvernement du Québec – Recourir aux services d'une entreprise de gestion parasitaire",
+      "sourceUrl": "https://www.quebec.ca/habitation-territoire/milieu-de-vie-sain/recourir-services-entreprise-gestion-parasitaire",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Le gouvernement du Québec précise que lors de l’application de pesticides, aucune personne autre que celles participant à l’application ne doit être présente sur les lieux et ne doit être exposée au pesticide.",
+      "sourceLabel": "Gouvernement du Québec – Recourir aux services d'une entreprise de gestion parasitaire",
+      "sourceUrl": "https://www.quebec.ca/habitation-territoire/milieu-de-vie-sain/recourir-services-entreprise-gestion-parasitaire",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Le Code de gestion des pesticides prévoit que pour contrôler ou détruire des rongeurs à l’intérieur d’un bâtiment servant d’habitation, le pesticide ne peut être utilisé que sous une forme solide dans des pièges, stations ou contenants empêchant tout contact avec une personne ou un animal non ciblé.",
+      "sourceLabel": "Code de gestion des pesticides (P-9.3, r. 1)",
+      "sourceUrl": "https://www.legisquebec.gouv.qc.ca/fr/document/rc/p-9.3,%20r.%201",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Le Code de gestion des pesticides interdit d’effectuer un traitement aérosol de pesticides dans un bâtiment servant d’habitation sauf au moyen d’une bonbonne pressurisée.",
+      "sourceLabel": "Code de gestion des pesticides (P-9.3, r. 1)",
+      "sourceUrl": "https://www.legisquebec.gouv.qc.ca/fr/document/rc/p-9.3,%20r.%201",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Le Code de gestion des pesticides impose à la personne qui applique des pesticides dans un bâtiment servant d’habitation avec un permis C5 ou D5 d’aviser tous les occupants concernés du bâtiment après chaque application.",
+      "sourceLabel": "Code de gestion des pesticides (P-9.3, r. 1)",
+      "sourceUrl": "https://www.legisquebec.gouv.qc.ca/fr/document/rc/p-9.3,%20r.%201",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Le Code de gestion des pesticides exige qu’un applicateur ne traite pas de pesticides à l’extérieur d’un bâtiment si les ouvertures susceptibles d’occasionner l’infiltration du pesticide à l’intérieur n’ont pas été fermées.",
+      "sourceLabel": "Code de gestion des pesticides (P-9.3, r. 1)",
+      "sourceUrl": "https://www.legisquebec.gouv.qc.ca/fr/document/rc/p-9.3,%20r.%201",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Le site de la Ville de Montréal indique que si des rats sont présents sur une propriété, le problème se situe dans les égouts qui la relient au tuyau collecteur et que le propriétaire doit faire appel à un exterminateur qualifié et apporter les correctifs nécessaires.",
+      "sourceLabel": "Ville de Montréal – Rats et rongeurs",
+      "sourceUrl": "https://montreal.ca/sujets/rats-et-rongeurs",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Montréal (ville)"
+    },
+    {
+      "statement": "La Ville de Montréal précise qu’il n’est pas nécessaire d’obtenir un permis pour utiliser des rodenticides à l’intérieur d’un bâtiment ou à l’intérieur des égouts pour l’extermination des rats.",
+      "sourceLabel": "Ville de Montréal – Rats et rongeurs",
+      "sourceUrl": "https://montreal.ca/sujets/rats-et-rongeurs",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Montréal (ville)"
+    },
+    {
+      "statement": "Sur le site de Montréal, il est indiqué que pour utiliser des rodenticides à l’extérieur des bâtiments, l’exterminateur doit obtenir un permis annuel d’utilisation de pesticides pour usage commercial.",
+      "sourceLabel": "Ville de Montréal – Rats et rongeurs",
+      "sourceUrl": "https://montreal.ca/sujets/rats-et-rongeurs",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Montréal (ville)"
+    },
+    {
+      "statement": "La Ville de Montréal précise que si des rats se trouvent dans un logement, le locataire doit le signaler à son propriétaire sans tarder.",
+      "sourceLabel": "Ville de Montréal – Rats et rongeurs",
+      "sourceUrl": "https://montreal.ca/sujets/rats-et-rongeurs",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Montréal (ville)"
+    },
+    {
+      "statement": "La Ville de Montréal indique que lorsqu’un locataire signale la présence de punaises de lit, le propriétaire doit immédiatement faire appel à un exterminateur qualifié et lui permettre de visiter l’ensemble de l’immeuble afin d’établir l’ampleur de l’infestation et l’enrayer.",
+      "sourceLabel": "Ville de Montréal – Comment se débarrasser des punaises de lit",
+      "sourceUrl": "https://montreal.ca/articles/comment-se-debarrasser-des-punaises-de-lit-98709",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Montréal (ville)"
+    },
+    {
+      "statement": "La Ville de Montréal mentionne qu’un locataire ne doit pas tenter de régler lui-même un problème de punaises de lit et qu’il doit aviser immédiatement son propriétaire, qui doit faire venir un exterminateur.",
+      "sourceLabel": "Ville de Montréal – Comment se débarrasser des punaises de lit",
+      "sourceUrl": "https://montreal.ca/articles/comment-se-debarrasser-des-punaises-de-lit-98709",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Montréal (ville)"
+    },
+    {
+      "statement": "La Ville de Montréal précise que si le propriétaire ne prend pas les mesures nécessaires pour exterminer les punaises de lit, le locataire doit communiquer avec le 311 pour faire une plainte.",
+      "sourceLabel": "Ville de Montréal – Comment se débarrasser des punaises de lit",
+      "sourceUrl": "https://montreal.ca/articles/comment-se-debarrasser-des-punaises-de-lit-98709",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Montréal (ville)"
+    },
+    {
+      "statement": "La Direction régionale de santé publique de Montréal indique qu’il est important de ne pas traiter soi-même son logement en cas d’infestation de punaises de lit et qu’il faut faire appel à un professionnel.",
+      "sourceLabel": "DRSP Montréal – Punaises de lit",
+      "sourceUrl": "https://santepubliquemontreal.ca/conseils-et-prevention/conseils/punaises-de-lit",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Montréal (région sociosanitaire)"
+    },
+    {
+      "statement": "La Direction régionale de santé publique de Montréal recommande de procéder à un traitement contre les punaises de lit en s’assurant de faire appel à un exterminateur certifié.",
+      "sourceLabel": "DRSP Montréal – Punaises de lit",
+      "sourceUrl": "https://santepubliquemontreal.ca/conseils-et-prevention/conseils/punaises-de-lit",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Montréal (région sociosanitaire)"
+    },
+    {
+      "statement": "Le ministère de la Santé et des Services sociaux rapporte qu’en 2015, 1,1 % des ménages québécois, soit près de 40 000 ménages, ont eu des punaises de lit dans leur domicile au cours de l’année précédant l’enquête.",
+      "sourceLabel": "MSSS – Situation au Québec et dans le monde – Punaises de lit",
+      "sourceUrl": "https://msss.gouv.qc.ca/professionnels/sante-environnementale/punaises-de-lit/situation-au-quebec-et-dans-le-monde/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Le MSSS indique que sur l’Île de Montréal environ 3 % des ménages auraient des punaises de lit au cours d’une année, selon l’enquête populationnelle mentionnée.",
+      "sourceLabel": "MSSS – Situation au Québec et dans le monde – Punaises de lit",
+      "sourceUrl": "https://msss.gouv.qc.ca/professionnels/sante-environnementale/punaises-de-lit/situation-au-quebec-et-dans-le-monde/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Montréal (île)"
+    },
+    {
+      "statement": "Le MSSS considère que les infestations de punaises de lit au Québec représentent une réelle nuisance et constituent un problème de santé publique non négligeable.",
+      "sourceLabel": "MSSS – Situation au Québec et dans le monde – Punaises de lit",
+      "sourceUrl": "https://msss.gouv.qc.ca/professionnels/sante-environnementale/punaises-de-lit/situation-au-quebec-et-dans-le-monde/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Elite Extermination précise qu’à Montréal le coût moyen pour exterminer des souris débute autour de 149,99 $ plus taxes, en indiquant qu’il s’agit d’un prix indicatif de départ.",
+      "sourceLabel": "Elite Extermination – Combien coûte un exterminateur de souris à Montréal",
+      "sourceUrl": "https://eliteextermination.com/nouvelles/combien-coute-exterminateur-de-souris/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Montréal (ville)"
+    },
+    {
+      "statement": "Bestia Extermination indique que le coût moyen pour exterminer des coquerelles est d’environ 250 $ pour une infestation légère, avec des montants pouvant atteindre 1 500 $ en cas de grande infestation.",
+      "sourceLabel": "Bestia Extermination – Quel est le prix d'un exterminateur de coquerelles?",
+      "sourceUrl": "https://www.bestiaextermination.ca/quel-est-le-prix-dun-exterminateur-de-coquerelles",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Bestia Extermination mentionne que pour un traitement standard par pulvérisation contre les coquerelles, les tarifs commencent généralement autour de 350 $.",
+      "sourceLabel": "Bestia Extermination – Quel est le prix d'un exterminateur de coquerelles?",
+      "sourceUrl": "https://www.bestiaextermination.ca/quel-est-le-prix-dun-exterminateur-de-coquerelles",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Orkin Canada explique que les chaudières, les appareils électroménagers, l’isolation des greniers et les pièces chauffées constituent d’excellents abris et sites de nidification pour les rongeurs qui s’installent dans les maisons en hiver.",
+      "sourceLabel": "Orkin Canada – Les rongeurs en hiver : pourquoi ils s'installent chez vous et comment les empêcher d’entrer",
+      "sourceUrl": "https://www.orkincanada.ca/fr/blog/les-rongeurs-en-hiver-pourquoi-ils-sinstallent-chez-vous-et-comment-les-empecher-dentrer/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Canada"
+    },
+    {
+      "statement": "Orkin Canada précise qu’un rat peut se faufiler par un trou de la taille d’une pièce de vingt-cinq cents et qu’une souris peut passer par une ouverture de la taille du petit doigt.",
+      "sourceLabel": "Orkin Canada – Les rongeurs en hiver : pourquoi ils s'installent chez vous et comment les empêcher d’entrer",
+      "sourceUrl": "https://www.orkincanada.ca/fr/blog/les-rongeurs-en-hiver-pourquoi-ils-sinstallent-chez-vous-et-comment-les-empecher-dentrer/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Canada"
+    }
+  ]
+}

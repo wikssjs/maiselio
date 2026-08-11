@@ -1,0 +1,287 @@
+{
+  "id": "service:plomberie",
+  "kind": "service",
+  "slug": "plomberie",
+  "facts": [
+    {
+      "statement": "Le nouveau chapitre III, Plomberie, du Code de construction du Québec ainsi qu’une version modifiée du Code national de la plomberie – Canada 2015 ont été publiés par le Conseil national de recherches du Canada et sont consultables gratuitement en version numérique.",
+      "sourceLabel": "Régie du bâtiment du Québec – Plomberie : le nouveau chapitre III du Code de construction du Québec est publié",
+      "sourceUrl": "https://www.rbq.gouv.qc.ca/salle-de-presse/les-nouvelles/nouvelles-detail/item/2021-10-20-plomberie-le-nouveau-chapitre-iii-du-code-de-construction-du-quebec-est-publie/",
+      "publishedAt": "2021-10-20",
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province, réglementation de la plomberie)"
+    },
+    {
+      "statement": "Une directive technique de la Régie du bâtiment du Québec sur l’accessibilité des composants d’une installation de plomberie se fonde sur l’article 2.1.3.2.1 du chapitre III, Plomberie, du Code de construction du Québec.",
+      "sourceLabel": "RBQ – L’accessibilité des composants d’une installation de plomberie",
+      "sourceUrl": "https://www.rbq.gouv.qc.ca/domaines-dintervention/plomberie/interpretations-et-directives-techniques/laccessibilite-des-composants-dune-installation-de-plomberie/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province, interprétation du Code de construction)"
+    },
+    {
+      "statement": "À Montréal, les propriétaires sont responsables de la tuyauterie d’alimentation en eau potable à partir de l’intérieur de leur bâtiment jusqu’à la limite de leur propriété.",
+      "sourceLabel": "Ville de Montréal – Travaux de plomberie et d’égout",
+      "sourceUrl": "https://montreal.ca/sujets/travaux-de-plomberie-et-degout",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Montréal (ville, responsabilités des propriétaires)"
+    },
+    {
+      "statement": "À Montréal, les propriétaires sont responsables de l’entretien du branchement d’égout complet de leur immeuble jusqu’au point de raccordement à l’égout municipal situé sous la rue.",
+      "sourceLabel": "Ville de Montréal – Travaux de plomberie et d’égout",
+      "sourceUrl": "https://montreal.ca/sujets/travaux-de-plomberie-et-degout",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Montréal (ville, réseau d’égout résidentiel)"
+    },
+    {
+      "statement": "La Ville de Montréal précise que seules les personnes employées par la Ville sont autorisées à manipuler la valve donnant accès à l’entrée d’eau d’un immeuble.",
+      "sourceLabel": "Ville de Montréal – Travaux de plomberie et d’égout",
+      "sourceUrl": "https://montreal.ca/sujets/travaux-de-plomberie-et-degout",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Montréal (ville, accès aux équipements d’aqueduc)"
+    },
+    {
+      "statement": "La Ville de Montréal indique qu’en cas d’absence d’eau aux robinets liée à un possible gel de la tuyauterie, la partie publique de la conduite peut être en cause et les citoyens doivent alors composer le 311.",
+      "sourceLabel": "Ville de Montréal – Travaux de plomberie et d’égout",
+      "sourceUrl": "https://montreal.ca/sujets/travaux-de-plomberie-et-degout",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Montréal (ville, impacts du gel sur la plomberie)"
+    },
+    {
+      "statement": "Le règlement R.V.Q. 1083 de la Ville de Québec stipule que l’installation, l’entretien ou la réparation d’un branchement privé d’égout sanitaire ou pluvial ou d’un branchement privé d’eau potable se fait par le propriétaire, qui en assume les frais et l’entière responsabilité.",
+      "sourceLabel": "Ville de Québec – R.V.Q. 1083, Règlement sur les branchements privés d’eau potable et d’égout",
+      "sourceUrl": "https://reglements.ville.quebec.qc.ca/fr/showdoc/an/R.V.Q.1083/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Québec (règlementation des branchements privés)"
+    },
+    {
+      "statement": "Selon le règlement R.V.Q. 1083, la construction du branchement d’eau potable pour les résidences unifamiliales à Québec doit avoir un diamètre identique au branchement public d’eau potable et la conduite doit être en cuivre rouge de type « K » mou, sans joint, ou un matériau équivalent.",
+      "sourceLabel": "Ville de Québec – R.V.Q. 1083, Règlement sur les branchements privés d’eau potable et d’égout",
+      "sourceUrl": "https://reglements.ville.quebec.qc.ca/fr/showdoc/an/R.V.Q.1083/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Québec (matériaux des branchements d’eau potable)"
+    },
+    {
+      "statement": "Le règlement R.V.Q. 1083 fixe à 150 millimètres le diamètre minimal d’un branchement privé d’égout pluvial relié aux réseaux de la Ville de Québec.",
+      "sourceLabel": "Ville de Québec – R.V.Q. 1083, Règlement sur les branchements privés d’eau potable et d’égout",
+      "sourceUrl": "https://reglements.ville.quebec.qc.ca/fr/showdoc/an/R.V.Q.1083/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Québec (dimension minimale des égouts pluviaux privés)"
+    },
+    {
+      "statement": "Le règlement R.V.Q. 1083 exige qu’un essai au colorant soit réalisé dès la fin des travaux de plomberie des collecteurs sanitaire et pluvial afin de attester que les eaux usées sanitaires du bâtiment sont déversées dans l’égout sanitaire de la rue.",
+      "sourceLabel": "Ville de Québec – R.V.Q. 1083, Règlement sur les branchements privés d’eau potable et d’égout",
+      "sourceUrl": "https://reglements.ville.quebec.qc.ca/fr/showdoc/an/R.V.Q.1083/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Québec (contrôle de conformité des branchements d’égout)"
+    },
+    {
+      "statement": "Selon les taux de référence publiés pour 2025, le tarif horaire moyen d’un service de plomberie résidentiel léger dans la région de Montréal est de 110,54 $.",
+      "sourceLabel": "Plomberie Urgence Montréal – Quel est le prix d’un plombier dans la région de Montréal?",
+      "sourceUrl": "https://plomberieurgencemontreal.com/blogue/prix-plombier-montreal/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Région de Montréal (tarifs de services de plomberie résidentielle)"
+    },
+    {
+      "statement": "La même source indique qu’en moyenne les frais de déplacement d’un plombier dans la région de Montréal sont de l’ordre de 50 $.",
+      "sourceLabel": "Plomberie Urgence Montréal – Quel est le prix d’un plombier dans la région de Montréal?",
+      "sourceUrl": "https://plomberieurgencemontreal.com/blogue/prix-plombier-montreal/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Région de Montréal (frais de déplacement en plomberie)"
+    },
+    {
+      "statement": "Un guide de prix pour le remplacement de chauffe-eau mentionne que, dans le Grand Montréal, les prix publics observés en 2026 pour certains remplacements de chauffe-eau de 40 gallons se situent souvent autour de 900 $ à 1 500 $ avant taxes.",
+      "sourceLabel": "SOS Plombiers – Installation, réparation, remplacement chauffe-eau Grand Montréal",
+      "sourceUrl": "https://sos-plombiers.com/plomberie/installation-reparation-remplacement-chauffe-eau/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Grand Montréal (coût de remplacement de chauffe-eau résidentiel)"
+    },
+    {
+      "statement": "Un spécialiste de plomberie indique que le prix moyen pour l’installation d’un clapet anti-retour au Québec varie généralement entre 750 $ et 2 500 $, selon la complexité des travaux et l’accessibilité des conduites.",
+      "sourceLabel": "SOS Plombiers – Clapet anti-retour Grand Montréal : installation et prix 2026",
+      "sourceUrl": "https://sos-plombiers.com/plomberie/installation-clapets-anti-retour/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province, coûts d’installation de clapets anti-retour)"
+    },
+    {
+      "statement": "La même source précise que, dans plusieurs municipalités du Grand Montréal, l’installation d’un clapet anti-retour est exigée par la réglementation locale, notamment lors de rénovations majeures, de constructions neuves ou lors d’un raccordement au réseau d’égouts municipal.",
+      "sourceLabel": "SOS Plombiers – Clapet anti-retour Grand Montréal : installation et prix 2026",
+      "sourceUrl": "https://sos-plombiers.com/plomberie/installation-clapets-anti-retour/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Grand Montréal (exigences réglementaires relatives aux clapets anti-retour)"
+    },
+    {
+      "statement": "La Ville de Laval recommande qu’en cas de problème de refoulement d’égout, la première étape pour le citoyen soit d’appeler un plombier détenteur d’une licence RBQ et membre de la CMMTQ.",
+      "sourceLabel": "Ville de Laval – Accumulations d’eau, infiltrations et refoulements d’égout",
+      "sourceUrl": "https://www.laval.ca/environnement/eau/accumulation-eau-infiltration-refoulement-egout/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Laval (ville, gestion des refoulements d’égout résidentiels)"
+    },
+    {
+      "statement": "La Ville de Laval indique qu’elle exige l’installation de certains dispositifs de sûreté, dont des clapets antiretour, et précise qu’à défaut de ces dispositifs elle ne sera pas tenue responsable des dommages causés à un immeuble ou à son contenu.",
+      "sourceLabel": "Ville de Laval – Accumulations d’eau, infiltrations et refoulements d’égout",
+      "sourceUrl": "https://www.laval.ca/environnement/eau/accumulation-eau-infiltration-refoulement-egout/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Laval (ville, dispositifs de protection contre les refoulements d’égout)"
+    },
+    {
+      "statement": "La Ville de Montréal-Est offre une aide financière de 50 $ par année à tout occupant d’un logement admissible pour l’achat d’un système de filtration d’eau afin de lutter contre la présence de plomb dans l’eau potable.",
+      "sourceLabel": "Ville de Montréal-Est – Programme de lutte contre le plomb dans l’eau potable pour le secteur résidentiel",
+      "sourceUrl": "https://ville.montreal-est.qc.ca/services-citoyens/programmes-aide/plomb/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Montréal-Est (ville, programme d’aide pour la filtration d’eau potable)"
+    },
+    {
+      "statement": "Dans le même programme, la Ville de Montréal-Est permet à tout propriétaire d’un immeuble résidentiel admissible d’obtenir une aide de 2 500 $ pour le chemisage ou le remplacement d’un branchement privé en plomb reliant son immeuble au réseau d’aqueduc municipal.",
+      "sourceLabel": "Ville de Montréal-Est – Programme de lutte contre le plomb dans l’eau potable pour le secteur résidentiel",
+      "sourceUrl": "https://ville.montreal-est.qc.ca/services-citoyens/programmes-aide/plomb/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Montréal-Est (ville, subvention pour remplacement de branchements privés en plomb)"
+    },
+    {
+      "statement": "La Ville de Montréal-Est limite annuellement à un maximum de 50 le nombre de chemisages ou remplacements de branchements privés en plomb subventionnés dans le cadre de son programme de lutte contre le plomb.",
+      "sourceLabel": "Ville de Montréal-Est – Programme de lutte contre le plomb dans l’eau potable pour le secteur résidentiel",
+      "sourceUrl": "https://ville.montreal-est.qc.ca/services-citoyens/programmes-aide/plomb/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Montréal-Est (ville, modalités du programme de remplacement des branchements en plomb)"
+    },
+    {
+      "statement": "La Ville de Québec dispose d’un programme visant à subventionner le remplacement des branchements privés d’eau potable en plomb sur son territoire afin de réduire l’exposition de la population au plomb dans l’eau.",
+      "sourceLabel": "Ville de Québec – Remplacement des branchements privés d’eau potable en plomb",
+      "sourceUrl": "https://www.ville.quebec.qc.ca/apropos/programmes-subventions/habitation/remplacement-branchements-prives-eau-potable.aspx",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Québec (programme de remplacement des branchements privés en plomb)"
+    },
+    {
+      "statement": "Ce programme de la Ville de Québec prévoit que la subvention correspond à 100 % des coûts admissibles jusqu’à un montant maximal de 2 500 $ par branchement privé d’eau potable.",
+      "sourceLabel": "Ville de Québec – Remplacement des branchements privés d’eau potable en plomb",
+      "sourceUrl": "https://www.ville.quebec.qc.ca/apropos/programmes-subventions/habitation/remplacement-branchements-prives-eau-potable.aspx",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Québec (aide financière pour remplacement de branchements privés en plomb)"
+    },
+    {
+      "statement": "La Ville de Montréal indique que, lorsque des travaux de remplacement des entrées d’eau en plomb sont planifiés sur le domaine public, elle remplace aussi la partie privée en plomb ou non conforme, aux frais des propriétaires, conformément au règlement 20-030.",
+      "sourceLabel": "Ville de Montréal – Remplacer son entrée d’eau en plomb : votre responsabilité",
+      "sourceUrl": "https://montreal.ca/articles/remplacer-son-entree-deau-en-plomb-votre-responsabilite-53006",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Montréal (ville, responsabilités des propriétaires pour les entrées d’eau en plomb)"
+    },
+    {
+      "statement": "La Ville de Montréal estime que le montant moyen facturé pour le remplacement par la Ville de la section privée d’une entrée d’eau en plomb se situe entre 1 200 $ et 1 400 $ du mètre linéaire remplacé, selon les données de 2022 à 2025.",
+      "sourceLabel": "Ville de Montréal – Remplacer son entrée d’eau en plomb : votre responsabilité",
+      "sourceUrl": "https://montreal.ca/articles/remplacer-son-entree-deau-en-plomb-votre-responsabilite-53006",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Montréal (ville, coût moyen du remplacement des entrées d’eau en plomb)"
+    },
+    {
+      "statement": "La Ville de Montréal précise que le propriétaire qui ne remplace pas la section privée de son entrée d’eau en plomb dans les 24 mois suivant la réception d’un avis de non-conformité peut être en infraction et s’expose à des amendes allant de 500 $ à 2 000 $ pour une personne physique et de 1 000 $ à 4 000 $ pour une personne morale.",
+      "sourceLabel": "Ville de Montréal – Remplacer son entrée d’eau en plomb : votre responsabilité",
+      "sourceUrl": "https://montreal.ca/articles/remplacer-son-entree-deau-en-plomb-votre-responsabilite-53006",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Montréal (ville, sanctions liées au non-remplacement des entrées d’eau en plomb)"
+    },
+    {
+      "statement": "La Ville de Montréal exige, en vertu de son règlement 20-030, qu’une autorisation soit obtenue auprès du Service de l’eau pour toute installation de branchement d’eau d’usage domestique de 100 mm et plus, cette autorisation étant une condition obligatoire à l’obtention d’un permis de construction ou de transformation.",
+      "sourceLabel": "Ville de Montréal – Demander une autorisation pour la gestion des eaux pluviales ou le branchement d’eau domestique",
+      "sourceUrl": "https://montreal.ca/demarches/demander-une-autorisation-pour-la-gestion-des-eaux-pluviales-ou-le-branchement-deau-domestique",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Montréal (ville, autorisation pour branchements d’eau domestique et gestion des eaux pluviales)"
+    },
+    {
+      "statement": "La Ville de Montréal exige qu’un système de gestion des eaux pluviales soit prévu lorsque, après les travaux, le terrain d’un immeuble comporte plus de 1 000 m² de surfaces imperméables et que ces travaux sont assujettis au règlement 20-030.",
+      "sourceLabel": "Ville de Montréal – Demander une autorisation pour la gestion des eaux pluviales ou le branchement d’eau domestique",
+      "sourceUrl": "https://montreal.ca/demarches/demander-une-autorisation-pour-la-gestion-des-eaux-pluviales-ou-le-branchement-deau-domestique",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Montréal (ville, exigences de gestion des eaux pluviales pour les immeubles)"
+    },
+    {
+      "statement": "La Ville de Montréal indique que, conformément à l’article 122 du règlement 20-030, un propriétaire dispose de 60 jours pour corriger une demande d’autorisation jugée incomplète ou non conforme avant que celle-ci ne soit refusée et que le dossier ne soit fermé.",
+      "sourceLabel": "Ville de Montréal – Demander une autorisation pour la gestion des eaux pluviales ou le branchement d’eau domestique",
+      "sourceUrl": "https://montreal.ca/demarches/demander-une-autorisation-pour-la-gestion-des-eaux-pluviales-ou-le-branchement-deau-domestique",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Montréal (ville, délais de correction des demandes liées aux branchements et eaux pluviales)"
+    },
+    {
+      "statement": "Le programme RénoRégion du gouvernement du Québec aide financièrement les propriétaires-occupants à faible revenu vivant en milieu rural pour des travaux visant à corriger des défectuosités majeures, notamment en plomberie.",
+      "sourceLabel": "Gouvernement du Québec – Programme RénoRégion",
+      "sourceUrl": "https://www.quebec.ca/habitation-territoire/construction-renovation/renovation-residentielle/programme-renoregion",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province, territoires admissibles au programme RénoRégion)"
+    },
+    {
+      "statement": "Le programme RénoRégion prévoit que les travaux admissibles doivent représenter au moins 3 500 $ et peuvent porter sur des éléments tels que la plomberie, le chauffage, l’électricité ou la structure de la résidence.",
+      "sourceLabel": "Gouvernement du Québec – Programme RénoRégion",
+      "sourceUrl": "https://www.quebec.ca/habitation-territoire/construction-renovation/renovation-residentielle/programme-renoregion",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province, critères financiers des travaux admissibles RénoRégion)"
+    },
+    {
+      "statement": "La subvention RénoRégion peut atteindre 95 % du coût reconnu pour la réalisation des travaux admissibles, jusqu’à concurrence de 20 000 $, montant bonifiable jusqu’à 25 000 $ pour les ménages dont le revenu est inférieur ou égal au NRA.",
+      "sourceLabel": "Gouvernement du Québec – Programme RénoRégion",
+      "sourceUrl": "https://www.quebec.ca/habitation-territoire/construction-renovation/renovation-residentielle/programme-renoregion",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province, montants de subvention RénoRégion pour travaux de plomberie et autres)"
+    },
+    {
+      "statement": "Le gouvernement du Québec précise que les travaux admissibles au programme RénoRégion doivent être réalisés par un entrepreneur détenant une licence appropriée de la Régie du bâtiment du Québec et commencer seulement après la réception d’un certificat d’admissibilité délivré par la municipalité ou la MRC.",
+      "sourceLabel": "Gouvernement du Québec – Programme RénoRégion",
+      "sourceUrl": "https://www.quebec.ca/habitation-territoire/construction-renovation/renovation-residentielle/programme-renoregion",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province, conditions de réalisation des travaux subventionnés RénoRégion)"
+    },
+    {
+      "statement": "Le programme Chauffez vert du gouvernement du Québec accordait une aide financière de 1 275 $ pour une maison individuelle lors du remplacement d’un système de chauffage central fonctionnant au mazout ou au propane par un système neuf utilisant l’électricité ou une autre source d’énergie renouvelable.",
+      "sourceLabel": "Gouvernement du Québec – Montant de l’aide financière du programme Chauffez vert",
+      "sourceUrl": "https://www.quebec.ca/habitation-territoire/chauffage-consommation-energie/aide-financiere-renovation-ecoenergetique/chauffez-vert-mazout-propane/montant-subvention",
+      "publishedAt": "2026-03-30",
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province, montants d’aide Chauffez vert pour conversion de chauffage)"
+    },
+    {
+      "statement": "La même page précise que la conversion d’un chauffe-eau au mazout ou au propane était admissible à une aide financière si elle était effectuée en même temps que la conversion du système de chauffage central.",
+      "sourceLabel": "Gouvernement du Québec – Montant de l’aide financière du programme Chauffez vert",
+      "sourceUrl": "https://www.quebec.ca/habitation-territoire/chauffage-consommation-energie/aide-financiere-renovation-ecoenergetique/chauffez-vert-mazout-propane/montant-subvention",
+      "publishedAt": "2026-03-30",
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province, admissibilité des chauffe-eau au programme Chauffez vert)"
+    },
+    {
+      "statement": "Pour la conversion d’un chauffe-eau au mazout ou au propane dans une maison individuelle, le programme Chauffez vert prévoyait un montant d’aide financière de 250 $ par logement admissible dans l’un des barèmes présentés.",
+      "sourceLabel": "Gouvernement du Québec – Montant de l’aide financière du programme Chauffez vert",
+      "sourceUrl": "https://www.quebec.ca/habitation-territoire/chauffage-consommation-energie/aide-financiere-renovation-ecoenergetique/chauffez-vert-mazout-propane/montant-subvention",
+      "publishedAt": "2026-03-30",
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province, montants d’aide Chauffez vert pour conversion de chauffe-eau)"
+    }
+  ]
+}

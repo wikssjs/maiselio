@@ -1,0 +1,63 @@
+{
+  "id": "service:beton",
+  "kind": "service",
+  "slug": "beton",
+  "facts": [
+    {
+      "statement": "À Ahuntsic-Cartierville, le béton d’un nouvel aménagement ou d’un remplacement doit avoir un indice de réflectance solaire d’au moins 29.",
+      "sourceLabel": "Ville de Montréal — aménager ou modifier un espace de stationnement",
+      "sourceUrl": "https://montreal.ca/demarches/obtenir-un-permis-pour-amenager-ou-modifier-un-espace-de-stationnement",
+      "publishedAt": "2026-06-25",
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Montréal; exigences ventilées par arrondissement, avec le critère de matériau limité à Ahuntsic-Cartierville"
+    },
+    {
+      "statement": "Le béton et le pavé de béton font partie des recouvrements autorisés.",
+      "sourceLabel": "Ville de Québec — fiche 63 RCI, stationnement d’une habitation isolée de 3 logements ou moins",
+      "sourceUrl": "https://www.ville.quebec.qc.ca/docs/reglementation/63_RCI_stationnement_isole.pdf",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Territoire de la Ville de Québec visé par le RCI sur les bassins versants des prises d’eau potable; habitation isolée de 3 logements ou moins"
+    },
+    {
+      "statement": "Le béton et le pavé de béton sont des recouvrements autorisés.",
+      "sourceLabel": "Ville de Québec — fiche 68, stationnement d’une habitation en rangée de 1 logement",
+      "sourceUrl": "https://www.ville.quebec.qc.ca/docs/reglementation/68_stationnement_maison_rangee.pdf",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Québec; habitation en rangée de 1 logement"
+    },
+    {
+      "statement": "À l’intérieur du périmètre d’urbanisation, béton et pavé de béton font partie des matériaux autorisés pour tous les bâtiments.",
+      "sourceLabel": "Ville de Gatineau — agrandissement d’une allée de stationnement",
+      "sourceUrl": "https://www.gatineau.ca/portail/default.aspx?c=fr-CA&p=guichet_municipal%2Freglements_municipaux%2Fagrandissement_allee_stationnement",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Gatineau; distinction entre l’intérieur et l’extérieur du périmètre d’urbanisation et entre types d’habitations"
+    },
+    {
+      "statement": "Le béton contient couramment du quartz, forme principale de silice cristalline.",
+      "sourceLabel": "CNESST — silice cristalline",
+      "sourceUrl": "https://www.cnesst.gouv.qc.ca/fr/prevention-securite/identifier-corriger-risques/liste-informations-prevention/silice-cristalline",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Milieux de travail et chantiers de construction au Québec; obligations de l’employeur et des travailleurs"
+    },
+    {
+      "statement": "Le sciage, le cassage au marteau-piqueur, le forage, le meulage, le ponçage, le bouchardage et le perçage peuvent exposer les travailleurs aux poussières de silice.",
+      "sourceLabel": "CNESST — silice cristalline",
+      "sourceUrl": "https://www.cnesst.gouv.qc.ca/fr/prevention-securite/identifier-corriger-risques/liste-informations-prevention/silice-cristalline",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Milieux de travail et chantiers de construction au Québec; obligations de l’employeur et des travailleurs"
+    },
+    {
+      "statement": "L’employeur doit contrôler les poussières à la source et, lorsque requis, fournir un appareil de protection respiratoire approprié et s’assurer qu’il est porté.",
+      "sourceLabel": "CNESST — silice cristalline",
+      "sourceUrl": "https://www.cnesst.gouv.qc.ca/fr/prevention-securite/identifier-corriger-risques/liste-informations-prevention/silice-cristalline",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Milieux de travail et chantiers de construction au Québec; obligations de l’employeur et des travailleurs"
+    }
+  ]
+}

@@ -1,0 +1,319 @@
+{
+  "id": "service:portes-fenetres",
+  "kind": "service",
+  "slug": "portes-fenetres",
+  "facts": [
+    {
+      "statement": "Vaillancourt Portes et Fenêtres explique que, selon la norme Egress du Code national du bâtiment, une fenêtre de chambre servant d’issue de secours doit offrir une ouverture dégagée nette minimale de 0,35 m2 et chaque côté de cette ouverture doit mesurer au moins 380 mm.",
+      "sourceLabel": "Vaillancourt Portes et Fenêtres – Tout savoir sur la norme Egress pour une fenêtre de chambre",
+      "sourceUrl": "https://www.vaillancourt.ca/blogue/guide-dachat-de-portes-et-fenetres/les-normes-et-les-dimensions-a-respecter-pour-une-fenetre-de-chambre",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Canada (Code national du bâtiment, fenêtres de chambre)"
+    },
+    {
+      "statement": "Le même article de Vaillancourt précise qu’à moins qu’une chambre soit protégée par des gicleurs automatiques à eau, le Code national du bâtiment exige qu’elle comporte au moins une fenêtre ou une porte donnant directement vers l’extérieur afin de servir d’issue de secours en cas d’urgence.",
+      "sourceLabel": "Vaillancourt Portes et Fenêtres – Tout savoir sur la norme Egress pour une fenêtre de chambre",
+      "sourceUrl": "https://www.vaillancourt.ca/blogue/guide-dachat-de-portes-et-fenetres/les-normes-et-les-dimensions-a-respecter-pour-une-fenetre-de-chambre",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Canada (Code national du bâtiment, issues de secours des chambres)"
+    },
+    {
+      "statement": "Un article d’information de Soumission Rénovation indique qu’au Québec, la réglementation du Code de construction stipule généralement qu’une chambre habitable doit être dotée d’une fenêtre permettant une sortie de secours en cas d’incendie ou d’autre situation d’urgence, afin d’assurer la sécurité des occupants.",
+      "sourceLabel": "Soumission Rénovation – Emplacement et nombre de fenêtres: quelles réglementations?",
+      "sourceUrl": "https://soumissionrenovation.ca/fr/blogue/emplacement-nombre-fenetres-reglementation-residentielle",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (Code de construction, fenêtres de chambre)"
+    },
+    {
+      "statement": "Le même article de Soumission Rénovation rappelle que, selon le Code de construction du Québec, la surface vitrée minimale assurant l’éclairage naturel d’un logement doit représenter 10 % de la surface desservie pour le salon, la salle à manger, la salle de séjour ou un espace de sommeil combiné, 5 % pour les chambres et autres pièces, et 8 % pour les chambres d’une maison de chambres.",
+      "sourceLabel": "Soumission Rénovation – Emplacement et nombre de fenêtres: quelles réglementations?",
+      "sourceUrl": "https://soumissionrenovation.ca/fr/blogue/emplacement-nombre-fenetres-reglementation-residentielle",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (éclairage naturel minimal des logements)"
+    },
+    {
+      "statement": "Soumission Rénovation précise qu’au Canada l’installation des portes et fenêtres est encadrée par la norme CAN/CSA-A440.4, qui définit une marche à suivre globale pour la pose de ces produits dans les bâtiments résidentiels.",
+      "sourceLabel": "Soumission Rénovation – Emplacement et nombre de fenêtres: quelles réglementations?",
+      "sourceUrl": "https://soumissionrenovation.ca/fr/blogue/emplacement-nombre-fenetres-reglementation-residentielle",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Canada (norme CAN/CSA-A440.4 pour installation de portes et fenêtres)"
+    },
+    {
+      "statement": "Dans le même texte, Soumission Rénovation rappelle que les modifications apportées à une maison ne doivent en aucun cas affecter la stabilité de la structure du bâtiment, ce qui concerne notamment l’ajout ou l’agrandissement d’ouvertures pour des portes et fenêtres.",
+      "sourceLabel": "Soumission Rénovation – Emplacement et nombre de fenêtres: quelles réglementations?",
+      "sourceUrl": "https://soumissionrenovation.ca/fr/blogue/emplacement-nombre-fenetres-reglementation-residentielle",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (rénovations résidentielles et stabilité structurale)"
+    },
+    {
+      "statement": "Le même article souligne que chaque municipalité du Québec, et même chaque arrondissement à Montréal, possède ses propres règles relatives aux travaux résidentiels, de sorte que les propriétaires doivent se renseigner localement et fournir des documents comme les plans de charpente, le certificat de localisation et les devis d’entrepreneurs pour obtenir les permis nécessaires avant de modifier leurs portes et fenêtres.",
+      "sourceLabel": "Soumission Rénovation – Emplacement et nombre de fenêtres: quelles réglementations?",
+      "sourceUrl": "https://soumissionrenovation.ca/fr/blogue/emplacement-nombre-fenetres-reglementation-residentielle",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Municipalités du Québec (permis pour travaux de portes et fenêtres)"
+    },
+    {
+      "statement": "Soumission Rénovation précise également que, pour des raisons de sécurité, les chambres doivent être munies de fenêtres assez larges pour qu’un adulte puisse y passer, avec aucune dimension inférieure à 15 pouces, et que les grillages ou autres barrières doivent pouvoir s’ouvrir de l’intérieur.",
+      "sourceLabel": "Soumission Rénovation – Emplacement et nombre de fenêtres: quelles réglementations?",
+      "sourceUrl": "https://soumissionrenovation.ca/fr/blogue/emplacement-nombre-fenetres-reglementation-residentielle",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (dimensions minimales et dispositifs de sécurité des fenêtres de chambre)"
+    },
+    {
+      "statement": "Le site de l’entrepreneur D.P. Marchand explique qu’une licence de la Régie du bâtiment du Québec (RBQ) est une autorisation obligatoire pour tout entrepreneur souhaitant exécuter des travaux de construction ou de rénovation dans la province.",
+      "sourceLabel": "D.P. Marchand – Qu’est-ce que la licence RBQ et pourquoi est-elle requise pour les entrepreneurs installant des portes et fenêtres?",
+      "sourceUrl": "https://www.dpmarchand.com/ressources_qu-est-ce-que-la-licence-rbq-et-pourquoi-est-elle-requise-pour-les-entrepreneurs-installant-des-portes-et-fenetres",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (obligation de licence RBQ pour travaux de construction et rénovation)"
+    },
+    {
+      "statement": "Ce même article précise que pour les entrepreneurs qui installent des portes et fenêtres dans les bâtiments résidentiels, la licence RBQ appropriée est la sous-catégorie 15.1, délivrée par la Régie du bâtiment du Québec.",
+      "sourceLabel": "D.P. Marchand – Qu’est-ce que la licence RBQ et pourquoi est-elle requise pour les entrepreneurs installant des portes et fenêtres?",
+      "sourceUrl": "https://www.dpmarchand.com/ressources_qu-est-ce-que-la-licence-rbq-et-pourquoi-est-elle-requise-pour-les-entrepreneurs-installant-des-portes-et-fenetres",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (licence RBQ 15.1 pour installation de portes et fenêtres résidentielles)"
+    },
+    {
+      "statement": "D.P. Marchand recommande aux propriétaires qui envisagent de faire installer des portes et fenêtres de choisir un entrepreneur détenteur d’une licence RBQ valide et de vérifier que sa sous-catégorie est bien la 15.1 pour les portes et fenêtres résidentielles.",
+      "sourceLabel": "D.P. Marchand – Qu’est-ce que la licence RBQ et pourquoi est-elle requise pour les entrepreneurs installant des portes et fenêtres?",
+      "sourceUrl": "https://www.dpmarchand.com/ressources_qu-est-ce-que-la-licence-rbq-et-pourquoi-est-elle-requise-pour-les-entrepreneurs-installant-des-portes-et-fenetres",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (choix d’entrepreneur pour installation de portes et fenêtres)"
+    },
+    {
+      "statement": "La Régie du bâtiment du Québec indique que la sous-catégorie de licence « isolation, étanchéité, couvertures et revêtement extérieur » autorise les travaux de construction liés notamment à l’ignifugation, à l’étanchéité, à l’isolation, au calorifugeage, aux couvertures et au revêtement mural extérieur autre qu’en maçonnerie, ainsi que les travaux similaires ou connexes.",
+      "sourceLabel": "RBQ – isolation, étanchéité, couvertures et revêtement extérieur",
+      "sourceUrl": "https://www.rbq.gouv.qc.ca/services-en-ligne/licence/determiner-la-licence-requise/liste-des-sous-categories/?tx_gdlr_pi1[external]=1&tx_gdlr_pi1[subcat]=55&cHash=ac6d9a3dbc9d54c3491346ac88054bdb",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (licence RBQ – isolation, étanchéité, couvertures et revêtement extérieur)"
+    },
+    {
+      "statement": "Vaillancourt Portes et Fenêtres indique que ses produits sont conformes à la norme NAFS afin d’être en règle avec le Code national du bâtiment, et que chaque fenêtre doit être testée par un laboratoire indépendant accrédité pour trois paramètres de rendement précis: l’étanchéité à l’air, l’étanchéité à l’eau et la résistance au vent.",
+      "sourceLabel": "Vaillancourt – Normes et performance énergétique des portes et fenêtres",
+      "sourceUrl": "https://www.vaillancourt.ca/avantages-vaillancourt/performance-superieure",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Canada (norme NAFS appliquée aux fenêtres résidentielles)"
+    },
+    {
+      "statement": "Le même document de Vaillancourt précise que ses portes et fenêtres se conforment aussi aux normes du NFRC, lesquelles testent les produits afin d’évaluer et de classifier leur performance énergétique.",
+      "sourceLabel": "Vaillancourt – Normes et performance énergétique des portes et fenêtres",
+      "sourceUrl": "https://www.vaillancourt.ca/avantages-vaillancourt/performance-superieure",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Amérique du Nord (normes NFRC pour la performance énergétique des fenêtres)"
+    },
+    {
+      "statement": "Vaillancourt explique qu’une fenêtre homologuée ENERGY STAR est certifiée par un laboratoire agréé indépendant, répond à des exigences techniques précises en matière de performance énergétique et est de 20 à 40 % plus efficace que les modèles de fenêtres traditionnels.",
+      "sourceLabel": "Vaillancourt – Normes et performance énergétique des portes et fenêtres",
+      "sourceUrl": "https://www.vaillancourt.ca/avantages-vaillancourt/performance-superieure",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Canada (fenêtres ENERGY STAR pour habitations)"
+    },
+    {
+      "statement": "Installations Élite décrit le climat du Québec comme difficile, avec des hivers parmi les plus froids au pays, des températures descendant fréquemment sous les -20 °C, de grands vents, une humidité importante et de forts écarts de température, des conditions qui doivent absolument être prises en compte dans le choix des fenêtres.",
+      "sourceLabel": "Installations Élite – Climat Québec et choix de fenêtres",
+      "sourceUrl": "https://installationselite.com/climat-quebec-influence-choix-fenetres/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (conditions climatiques et choix de fenêtres)"
+    },
+    {
+      "statement": "Le même article recommande de privilégier des fenêtres à double ou triple vitrage avec gaz isolant afin de conserver la chaleur et d’améliorer le confort intérieur de la maison lors des journées les plus froides au Québec.",
+      "sourceLabel": "Installations Élite – Climat Québec et choix de fenêtres",
+      "sourceUrl": "https://installationselite.com/climat-quebec-influence-choix-fenetres/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (performance thermique des vitrages de fenêtres)"
+    },
+    {
+      "statement": "Installations Élite souligne qu’une fenêtre, même de très bonne qualité, perdra en efficacité si elle est mal posée, de sorte qu’il est important de privilégier une installation professionnelle pour assurer un ajustement précis et une étanchéité adéquate.",
+      "sourceLabel": "Installations Élite – Climat Québec et choix de fenêtres",
+      "sourceUrl": "https://installationselite.com/climat-quebec-influence-choix-fenetres/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (importance d’une installation professionnelle des fenêtres)"
+    },
+    {
+      "statement": "Le guide d’achat 2026 de Soumission Rénovation indique que le remplacement des portes et fenêtres au Québec peut améliorer l’efficacité énergétique d’une demeure jusqu’à 15 %, tout en éliminant les courants d’air hivernaux.",
+      "sourceLabel": "Soumission Rénovation – Portes et fenêtres au Québec : guide d’achat 2026",
+      "sourceUrl": "https://soumissionrenovation.ca/fr/blogue/portes-et-fenetres-au-quebec-comment-bien-les-choisir",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (impact énergétique du remplacement de portes et fenêtres)"
+    },
+    {
+      "statement": "Ce même guide conseille de privilégier au Québec des modèles de fenêtres certifiés ENERGY STAR dotés de triple vitrage, de gaz argon et d’une pellicule Low-E afin de maximiser l’investissement du propriétaire.",
+      "sourceLabel": "Soumission Rénovation – Portes et fenêtres au Québec : guide d’achat 2026",
+      "sourceUrl": "https://soumissionrenovation.ca/fr/blogue/portes-et-fenetres-au-quebec-comment-bien-les-choisir",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (choix de vitrages pour optimiser la performance des fenêtres)"
+    },
+    {
+      "statement": "Soumission Rénovation précise qu’en 2026, la facture pour le remplacement de portes et fenêtres au Québec peut varier entre 800 $ et 2 500 $ par fenêtre selon le matériau et la dimension choisie.",
+      "sourceLabel": "Soumission Rénovation – Portes et fenêtres au Québec : guide d’achat 2026",
+      "sourceUrl": "https://soumissionrenovation.ca/fr/blogue/portes-et-fenetres-au-quebec-comment-bien-les-choisir",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (coût de remplacement des portes et fenêtres en 2026)"
+    },
+    {
+      "statement": "Le même article souligne que, pour être admissible à des programmes d’aide financière comme LogisVert ou Rénoclimat et protéger légalement son investissement, le propriétaire doit confier l’installation des portes et fenêtres à un entrepreneur détenant une licence RBQ valide de catégorie 8.0, applicable à la construction et à la rénovation résidentielle.",
+      "sourceLabel": "Soumission Rénovation – Portes et fenêtres au Québec : guide d’achat 2026",
+      "sourceUrl": "https://soumissionrenovation.ca/fr/blogue/portes-et-fenetres-au-quebec-comment-bien-les-choisir",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (exigence de licence RBQ pour les subventions liées aux portes et fenêtres)"
+    },
+    {
+      "statement": "Renoconnect explique que Rénoclimat est un programme du gouvernement du Québec qui aide les propriétaires à améliorer la performance énergétique de leur maison, en offrant une aide financière calculée selon les gains mesurés avant et après les travaux, dont le remplacement des portes et fenêtres.",
+      "sourceLabel": "Renoconnect – Subvention Rénoclimat fenêtres 2026 (Québec)",
+      "sourceUrl": "https://renoconnect.net/subventions/renoclimat/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (programme provincial Rénoclimat pour l’efficacité énergétique résidentielle)"
+    },
+    {
+      "statement": "La même page précise que dans le cadre de Rénoclimat, une aide de 150 $ par ouverture est versée pour le remplacement d’une porte ou d’une fenêtre certifiée ENERGY STAR, le montant étant calculé par ouverture brute existante.",
+      "sourceLabel": "Renoconnect – Subvention Rénoclimat fenêtres 2026 (Québec)",
+      "sourceUrl": "https://renoconnect.net/subventions/renoclimat/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (aide Rénoclimat pour portes et fenêtres ENERGY STAR)"
+    },
+    {
+      "statement": "Renoconnect indique qu’afin d’obtenir l’aide de 150 $ par ouverture pour portes et fenêtres, les produits installés doivent être certifiés ENERGY STAR et le propriétaire doit conserver ses factures ainsi que les étiquettes ENERGY STAR pour vérification par le conseiller.",
+      "sourceLabel": "Renoconnect – Subvention Rénoclimat fenêtres 2026 (Québec)",
+      "sourceUrl": "https://renoconnect.net/subventions/renoclimat/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (conditions d’admissibilité Rénoclimat pour portes et fenêtres)"
+    },
+    {
+      "statement": "La fiche Renoconnect précise que pour participer au programme Rénoclimat, l’habitation doit être habitable à l’année et avoir été construite depuis au moins 12 mois avant la participation du propriétaire.",
+      "sourceLabel": "Renoconnect – Subvention Rénoclimat fenêtres 2026 (Québec)",
+      "sourceUrl": "https://renoconnect.net/subventions/renoclimat/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (admissibilité des habitations au programme Rénoclimat)"
+    },
+    {
+      "statement": "Renoconnect mentionne que l’évaluation énergétique d’avant-travaux dans le cadre de Rénoclimat coûte 150 $ plus taxes, montant remboursé si la demande d’aide est approuvée, alors que l’évaluation énergétique après travaux est gratuite.",
+      "sourceLabel": "Renoconnect – Subvention Rénoclimat fenêtres 2026 (Québec)",
+      "sourceUrl": "https://renoconnect.net/subventions/renoclimat/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (coût des évaluations énergétiques Rénoclimat)"
+    },
+    {
+      "statement": "Renoconnect souligne que, pour les propriétaires occupants, le programme LogisVert d’Hydro-Québec n’offre pas d’aide financière pour les fenêtres, de sorte que pour les projets de remplacement de fenêtres résidentielles, c’est le programme Rénoclimat qui s’applique.",
+      "sourceLabel": "Renoconnect – Subvention Rénoclimat fenêtres 2026 (Québec)",
+      "sourceUrl": "https://renoconnect.net/subventions/renoclimat/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (complémentarité entre LogisVert et Rénoclimat pour les fenêtres)"
+    },
+    {
+      "statement": "La Ville de Longueuil indique que la Société d’habitation du Québec a temporairement suspendu le Programme Rénovation Québec depuis le 1er avril 2025, qu’aucune nouvelle inscription en format électronique ou papier n’est acceptée et que la liste d’attente du PRQ est fermée.",
+      "sourceLabel": "Ville de Longueuil – Programme Rénovation Québec (PRQ)",
+      "sourceUrl": "https://www.longueuil.quebec/fr/programme-renovation-quebec-prq",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Longueuil (Programme Rénovation Québec pour la rénovation résidentielle)"
+    },
+    {
+      "statement": "Ressources naturelles Canada précise que le Prêt canadien pour des maisons plus vertes est maintenant fermé, que son financement est entièrement engagé et qu’aucune nouvelle demande de prêt ne peut être approuvée.",
+      "sourceLabel": "Ressources naturelles Canada – Prêt canadien pour des maisons plus vertes",
+      "sourceUrl": "https://ressources-naturelles.canada.ca/efficacite-energetique/efficacite-energetique-maison/initiative-canadienne-maisons-plus-vertes/pret-canadien-maisons-plus-vertes",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Canada (Prêt canadien pour des maisons plus vertes)"
+    },
+    {
+      "statement": "La même page de Ressources naturelles Canada indique que ce prêt offrait un financement sans intérêt d’un montant minimal de 5 000 $ et maximal de 40 000 $, remboursable sur une période maximale de 10 ans pour des rénovations admissibles visant notamment l’efficacité énergétique de l’habitation.",
+      "sourceLabel": "Ressources naturelles Canada – Prêt canadien pour des maisons plus vertes",
+      "sourceUrl": "https://ressources-naturelles.canada.ca/efficacite-energetique/efficacite-energetique-maison/initiative-canadienne-maisons-plus-vertes/pret-canadien-maisons-plus-vertes",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Canada (conditions financières du Prêt canadien pour des maisons plus vertes)"
+    },
+    {
+      "statement": "Ressources naturelles Canada précise également que le coût d’une évaluation ÉnerGuide avant rénovation incombe au propriétaire-occupant et n’est pas couvert par le programme de Prêt canadien pour des maisons plus vertes.",
+      "sourceLabel": "Ressources naturelles Canada – Prêt canadien pour des maisons plus vertes",
+      "sourceUrl": "https://ressources-naturelles.canada.ca/efficacite-energetique/efficacite-energetique-maison/initiative-canadienne-maisons-plus-vertes/pret-canadien-maisons-plus-vertes",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Canada (évaluation ÉnerGuide et Prêt canadien pour des maisons plus vertes)"
+    },
+    {
+      "statement": "Le site CombienÇaCoûte indique que, pour des fenêtres complètes incluant le cadrage, le prix moyen se situe autour de 800 $ à 1 200 $ par fenêtre dans le contexte du marché québécois de 2025-2026.",
+      "sourceLabel": "CombienÇaCoûte.ca – Prix porte et fenêtre 2026 | Coûts, subventions et conseils",
+      "sourceUrl": "https://combiencacoute.ca/prix-remplacer-fenetre/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (prix moyen d’une fenêtre complète 2025-2026)"
+    },
+    {
+      "statement": "Cette même analyse précise que pour de grandes fenêtres, il faut compter un coût plus élevé, généralement entre 1 500 $ et 2 000 $ par unité.",
+      "sourceLabel": "CombienÇaCoûte.ca – Prix porte et fenêtre 2026 | Coûts, subventions et conseils",
+      "sourceUrl": "https://combiencacoute.ca/prix-remplacer-fenetre/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (coût des grandes fenêtres complètes)"
+    },
+    {
+      "statement": "CombienÇaCoûte rapporte, en citant le fabricant québécois Giguère Portes et Fenêtres, que les prix pour le remplacement de portes et fenêtres au Québec se situent généralement autour de 1 500 $ par ouverture installée, avec un projet résidentiel typique totalisant environ 12 000 $ à 15 000 $ pour 8 à 10 ouvertures.",
+      "sourceLabel": "CombienÇaCoûte.ca – Prix porte et fenêtre 2026 | Coûts, subventions et conseils",
+      "sourceUrl": "https://combiencacoute.ca/prix-remplacer-fenetre/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (budget typique de remplacement de portes et fenêtres)"
+    },
+    {
+      "statement": "L’article de Soumission Rénovation consacré aux fenêtres en PVC indique que le prix d’une fenêtre à battant en PVC se situe aux alentours de 300 $ pour les modèles d’entrée de gamme et peut grimper jusqu’à environ 1 100 $ pour les modèles haut de gamme.",
+      "sourceLabel": "Soumission Rénovation – Les fenêtres en PVC : modèles et prix",
+      "sourceUrl": "https://soumissionrenovation.ca/fr/blogue/fenetres-pvc-modeles-prix",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (prix des fenêtres PVC à battant)"
+    },
+    {
+      "statement": "Le même article précise qu’une fenêtre en PVC à auvent coûte généralement entre 400 $ et 800 $ l’unité, selon le modèle et la dimension.",
+      "sourceLabel": "Soumission Rénovation – Les fenêtres en PVC : modèles et prix",
+      "sourceUrl": "https://soumissionrenovation.ca/fr/blogue/fenetres-pvc-modeles-prix",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (prix des fenêtres PVC à auvent)"
+    },
+    {
+      "statement": "Soumission Rénovation mentionne qu’une fenêtre coulissante en PVC peut coûter entre 200 $ et 1 000 $ en fonction de sa grandeur.",
+      "sourceLabel": "Soumission Rénovation – Les fenêtres en PVC : modèles et prix",
+      "sourceUrl": "https://soumissionrenovation.ca/fr/blogue/fenetres-pvc-modeles-prix",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (prix des fenêtres PVC coulissantes)"
+    },
+    {
+      "statement": "Le même guide de prix indique que les fenêtres en PVC à guillotine (simple ou double) se situent généralement dans une fourchette de 200 $ à 800 $ par fenêtre.",
+      "sourceLabel": "Soumission Rénovation – Les fenêtres en PVC : modèles et prix",
+      "sourceUrl": "https://soumissionrenovation.ca/fr/blogue/fenetres-pvc-modeles-prix",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (prix des fenêtres PVC à guillotine)"
+    }
+  ]
+}

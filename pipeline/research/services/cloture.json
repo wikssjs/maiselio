@@ -1,0 +1,311 @@
+{
+  "id": "service:cloture",
+  "kind": "service",
+  "slug": "cloture",
+  "facts": [
+    {
+      "statement": "Dans la Ville de Québec, la hauteur maximale d’une clôture ajourée à plus de 80 % est fixée à 1,20 m en cour avant et à 2 m en cour latérale ou arrière pour un terrain résidentiel.",
+      "sourceLabel": "Ville de Québec – Fiche d’information 65 Clôture ajourée",
+      "sourceUrl": "https://www.ville.quebec.qc.ca/docs/reglementation/65_cloture_ajouree.pdf",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Québec, clôtures ajourées résidentielles"
+    },
+    {
+      "statement": "Le règlement 65 de la Ville de Québec impose qu’une clôture ajourée soit située à au moins 0,50 m d’une bordure de rue, de la chaussée, d’un trottoir ou d’une piste cyclable, à 1,50 m d’une borne-fontaine et à l’extérieur des limites d’une servitude, tout en préservant en coin de rue un triangle de visibilité libre de constructions ou végétaux de plus de 0,50 m de hauteur.",
+      "sourceLabel": "Ville de Québec – Fiche d’information 65 Clôture ajourée",
+      "sourceUrl": "https://www.ville.quebec.qc.ca/docs/reglementation/65_cloture_ajouree.pdf",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Québec, clôtures ajourées résidentielles"
+    },
+    {
+      "statement": "La fiche sur les clôtures ajourées de la Ville de Québec précise que ces clôtures doivent être solidement ancrées au sol pour résister aux effets répétés du gel et du dégel, être de niveau vertical, constituées d’un ensemble uniforme de matériaux et maintenues en bon état, les clôtures de bois ou de métal devant être peintes ou teintes.",
+      "sourceLabel": "Ville de Québec – Fiche d’information 65 Clôture ajourée",
+      "sourceUrl": "https://www.ville.quebec.qc.ca/docs/reglementation/65_cloture_ajouree.pdf",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Québec, installation et entretien des clôtures ajourées"
+    },
+    {
+      "statement": "À Terrebonne, la Ville indique qu’aucun permis n’est requis pour installer une clôture, une haie ou un muret sur une propriété, sauf lorsqu’il s’agit d’une enceinte de sécurité pour piscine, qui nécessite alors l’obtention préalable d’un permis « ouvrage contrôlant l’accès à une piscine ».",
+      "sourceLabel": "Ville de Terrebonne – Clôture, haie ou muret",
+      "sourceUrl": "https://terrebonne.ca/reglements-permis/cloture-haie-muret/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Terrebonne, clôtures et enceintes résidentielles"
+    },
+    {
+      "statement": "Le règlement de Terrebonne prévoit qu’une clôture, haie ou muret doit être implanté à une distance minimale de 2 m du pavage d’une rue, 1,5 m de la bordure de rue, 0,5 m d’un trottoir et 1 m d’une borne-fontaine, sans empiéter sur l’emprise de rue.",
+      "sourceLabel": "Ville de Terrebonne – Clôture, haie ou muret",
+      "sourceUrl": "https://terrebonne.ca/reglements-permis/cloture-haie-muret/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Terrebonne, distances de clôture en domaine résidentiel"
+    },
+    {
+      "statement": "À Terrebonne, la hauteur maximale d’une clôture située dans une cour avant est de 1,2 m, tandis qu’une clôture dans une cour latérale ou arrière peut atteindre 2 m, alors qu’un muret ne doit pas dépasser 1,2 m et qu’une clôture, haie ou muret dans un triangle de visibilité est limitée à 1 m de hauteur.",
+      "sourceLabel": "Ville de Terrebonne – Clôture, haie ou muret",
+      "sourceUrl": "https://terrebonne.ca/reglements-permis/cloture-haie-muret/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Terrebonne, hauteurs maximales des clôtures résidentielles"
+    },
+    {
+      "statement": "La Ville de Gatineau précise qu’une clôture résidentielle doit être entièrement érigée sur un terrain privé, ne peut empiéter dans l’emprise d’une rue ou le domaine public et doit être implantée à au moins 1 m d’un trottoir ou à 1,5 m d’une bordure de rue lorsqu’il n’y a pas de trottoir, ainsi qu’à une distance minimale de 1,5 m d’une borne-fontaine.",
+      "sourceLabel": "Ville de Gatineau – Clôtures résidentielles",
+      "sourceUrl": "https://www.gatineau.ca/portail/default.aspx?p=guichet_municipal/reglements_municipaux/clotures_residentielles",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Gatineau, implantation des clôtures résidentielles"
+    },
+    {
+      "statement": "Pour les habitations d’un à quatre logements à Gatineau, la hauteur maximale autorisée d’une clôture est de 1,2 m en cour avant, de 1,5 m en cour latérale adjacente à une rue et de 2 m en cour latérale non adjacente à une rue ou en cour arrière.",
+      "sourceLabel": "Ville de Gatineau – Clôtures résidentielles",
+      "sourceUrl": "https://www.gatineau.ca/portail/default.aspx?p=guichet_municipal/reglements_municipaux/clotures_residentielles",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Gatineau, hauteurs maximales des clôtures pour habitations d’un à quatre logements"
+    },
+    {
+      "statement": "La réglementation de Gatineau autorise pour les clôtures résidentielles des matériaux tels que le métal ornemental assemblé (fer forgé, aluminium soudé, fonte moulée), le treillis à mailles d’acier ou d’aluminium, les treillis en lattes de bois ou de PVC, ainsi que les planches et bardeaux de bois, sous réserve que les éléments métalliques soient protégés contre la corrosion et que le bois soit peint, teint, traité ou verni.",
+      "sourceLabel": "Ville de Gatineau – Clôtures résidentielles",
+      "sourceUrl": "https://www.gatineau.ca/portail/default.aspx?p=guichet_municipal/reglements_municipaux/clotures_residentielles",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Gatineau, matériaux et entretien des clôtures résidentielles"
+    },
+    {
+      "statement": "La Ville de Gatineau indique qu’aucun permis n’est requis pour installer une clôture résidentielle, sauf lorsqu’il s’agit d’une clôture protégeant une piscine, pour laquelle un permis est nécessaire.",
+      "sourceLabel": "Ville de Gatineau – Clôtures résidentielles",
+      "sourceUrl": "https://www.gatineau.ca/portail/default.aspx?p=guichet_municipal/reglements_municipaux/clotures_residentielles",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Gatineau, exigence de permis pour clôtures résidentielles et de piscine"
+    },
+    {
+      "statement": "La Ville de Sherbrooke répond dans sa foire aux questions qu’il n’est pas nécessaire d’obtenir un permis pour la construction d’une clôture résidentielle, tout en rappelant que certaines règles de distance doivent être respectées.",
+      "sourceLabel": "Ville de Sherbrooke – Construction, rénovation et travaux – Foire aux questions",
+      "sourceUrl": "https://www.sherbrooke.ca/fr/services-a-la-population/permis-et-certificats/permis-pour-construction-renovation-et-travaux/construction-renovation-et-travaux-foire-aux-questions",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Sherbrooke, permis pour clôtures résidentielles"
+    },
+    {
+      "statement": "Les normes générales de Lévis prévoient qu’une clôture ou un muret résidentiel est autorisé en cour avant, cour avant secondaire, cour latérale ou arrière, qu’il doit respecter une distance minimale de 3 m du pavage de rue sans empiéter sur l’emprise, avec la possibilité pour une clôture ajourée ou un muret de moins de 75 cm de hauteur d’être implanté jusqu’à 1 m du pavage de rue, et qu’une distance minimale de 1,5 m d’une borne-fontaine doit être respectée.",
+      "sourceLabel": "Ville de Lévis – Normes générales Clôture ou muret",
+      "sourceUrl": "https://clotureprovinciale.com/Normes/9.%20LEVIS/Levis%20Norme%20Generales%20.pdf",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Lévis, implantation des clôtures et murets résidentiels"
+    },
+    {
+      "statement": "À Lévis, la hauteur maximale d’une clôture ou d’un muret en cour avant est de 1,2 m lorsqu’il est implanté à 3 m ou plus du pavage de rue et de 0,75 m lorsqu’il est situé entre 1 et 3 m du pavage, tandis qu’en cour avant secondaire, en cour latérale ou arrière la hauteur maximale permise est de 2 m, sous réserve de règles particulières pour les terrains de tennis.",
+      "sourceLabel": "Ville de Lévis – Normes générales Clôture ou muret",
+      "sourceUrl": "https://clotureprovinciale.com/Normes/9.%20LEVIS/Levis%20Norme%20Generales%20.pdf",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Lévis, hauteurs maximales des clôtures et murets résidentiels"
+    },
+    {
+      "statement": "Le document de la Ville de Lévis interdit pour la construction d’une clôture ou d’un muret l’emploi de matériaux comme les pneus, poteaux de téléphone, pièces de chemin de fer, blocs de béton non conçus pour les murets, matériaux de rebut, barils, pièces de bois non équarries, panneaux de bois, fibre de verre, fer non forgé, acier, polycarbonate, chaînes, broche à poule, broche carrelée, fil électrifié, fil barbelé, corde ou tessons cimentés.",
+      "sourceLabel": "Ville de Lévis – Normes générales Clôture ou muret",
+      "sourceUrl": "https://clotureprovinciale.com/Normes/9.%20LEVIS/Levis%20Norme%20Generales%20.pdf",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Lévis, matériaux interdits pour clôtures et murets résidentiels"
+    },
+    {
+      "statement": "Le règlement sur les clôtures et les haies de la Ville de Montréal fixe la hauteur maximale d’une clôture à 90 cm dans un triangle de visibilité et dans l’espace compris entre l’alignement de la voie publique et l’alignement de construction lorsque cet alignement est prescrit par le règlement d’urbanisme.",
+      "sourceLabel": "Ville de Montréal – Règlement sur les clôtures et les haies (C-5)",
+      "sourceUrl": "http://ville.montreal.qc.ca/pls/portal/url/ITEM/4E8B0621A5E17094E0530A9301327094",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Montréal, hauteur des clôtures en triangle de visibilité et près de la voie publique"
+    },
+    {
+      "statement": "Le règlement montréalais sur les clôtures interdit en principe l’usage de fil de fer barbelé, de tôle non prépeinte ou non traitée, de toile ou autres matériaux souples, de tessons de verre ou de faïence, de morceaux tranchants de métal et de matériaux non sains ou non solides pour la construction et la réparation d’une clôture en matériaux, sauf exceptions précises pour certaines clôtures de plus de 2,50 m.",
+      "sourceLabel": "Ville de Montréal – Règlement sur les clôtures et les haies (C-5)",
+      "sourceUrl": "http://ville.montreal.qc.ca/pls/portal/url/ITEM/4E8B0621A5E17094E0530A9301327094",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Montréal, matériaux interdits pour les clôtures"
+    },
+    {
+      "statement": "Le règlement de Trois-Rivières modifiant le cadre normatif en urbanisme prévoit que toute piscine doit être entourée d’une enceinte permanente protégeant l’accès, que les clôtures amovibles sont interdites et qu’une clôture faisant partie de l’enceinte doit respecter une hauteur maximale de 2 m, portée à 2,5 m pour les piscines liées à l’usage « parc et espace vert ».",
+      "sourceLabel": "Ville de Trois-Rivières – Règlement modifiant les normes relatives aux piscines (2026, chapitre 3)",
+      "sourceUrl": "https://conseil-v3r.maruche.ca/api/public/agenda-points/download-file/b485611f-1d50-417a-420f-08de53712f14/2026%20chapitre%203.pdf?isPublic=true",
+      "publishedAt": "2026-01-20",
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Trois-Rivières, enceintes de piscine et clôtures"
+    },
+    {
+      "statement": "Ce même règlement de Trois-Rivières précise que tout bassin d’eau ayant une hauteur d’eau potentielle de 0,6 m et plus en tout point et des parois de moins de 1,2 m hors du sol doit être entouré d’une enceinte conforme au Règlement sur la sécurité des piscines résidentielles et aux dispositions locales sur les enceintes de piscines.",
+      "sourceLabel": "Ville de Trois-Rivières – Règlement modifiant les normes relatives aux piscines (2026, chapitre 3)",
+      "sourceUrl": "https://conseil-v3r.maruche.ca/api/public/agenda-points/download-file/b485611f-1d50-417a-420f-08de53712f14/2026%20chapitre%203.pdf?isPublic=true",
+      "publishedAt": "2026-01-20",
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Trois-Rivières, exigences d’enceinte pour bassins d’eau résidentiels"
+    },
+    {
+      "statement": "La Ville de Laval indique que, conformément au règlement transitoire L-12907 et au règlement provincial, l’enceinte entourant une piscine doit avoir une hauteur minimale de 1,2 m et respecter des distances par rapport aux bâtiments et autres installations sur le terrain.",
+      "sourceLabel": "Ville de Laval – Permis pour la mise aux normes d’une piscine (enceinte)",
+      "sourceUrl": "https://www.laval.ca/reglements-permis/trouver-mon-permis/mise-norme-cloture-piscine/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Laval, hauteur minimale des enceintes de piscine résidentielles"
+    },
+    {
+      "statement": "Le même document de Laval précise que toute porte d’une enceinte de piscine doit être équipée d’un dispositif de sécurité passif permettant à la porte de se refermer et de se verrouiller automatiquement, que la porte doit s’ouvrir et se refermer automatiquement à l’aide d’un ressort, et que le loquet installé du côté extérieur de l’enceinte doit être fixé à une hauteur d’au moins 1,5 m.",
+      "sourceLabel": "Ville de Laval – Permis pour la mise aux normes d’une piscine (enceinte)",
+      "sourceUrl": "https://www.laval.ca/reglements-permis/trouver-mon-permis/mise-norme-cloture-piscine/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Laval, dispositifs de sécurité sur les portes d’enceintes de piscine"
+    },
+    {
+      "statement": "Dans l’arrondissement Ahuntsic-Cartierville à Montréal, la réglementation sur les piscines exige qu’en cas de correctifs nécessaires aux installations d’une piscine existante, le propriétaire obtienne au préalable un certificat de mise aux normes de piscine, lequel est requis pour tout bassin artificiel extérieur de 60 cm de profondeur d’eau ou plus.",
+      "sourceLabel": "Ville de Montréal – Réglementation pour la mise aux normes d’une piscine à Ahuntsic-Cartierville",
+      "sourceUrl": "https://montreal.ca/articles/reglementation-pour-la-mise-aux-normes-dune-piscine-ahuntsic-cartierville-87059",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Montréal, arrondissement Ahuntsic-Cartierville, mise aux normes des piscines et enceintes"
+    },
+    {
+      "statement": "Le même article de l’arrondissement Ahuntsic-Cartierville précise que la demande de certificat de mise aux normes de piscine doit être accompagnée notamment d’un certificat de localisation, d’un plan à l’échelle montrant la localisation et les dimensions de la piscine et des mesures de sécurisation projetées, d’une soumission des travaux et des fiches techniques des composantes à installer.",
+      "sourceLabel": "Ville de Montréal – Réglementation pour la mise aux normes d’une piscine à Ahuntsic-Cartierville",
+      "sourceUrl": "https://montreal.ca/articles/reglementation-pour-la-mise-aux-normes-dune-piscine-ahuntsic-cartierville-87059",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Montréal, arrondissement Ahuntsic-Cartierville, documents requis pour la mise aux normes de piscine"
+    },
+    {
+      "statement": "Le guide Clôtures SM rappelle que les hauteurs de clôture au Québec sont régies par les règlements de zonage de chaque municipalité et indique que, de façon générale, la hauteur maximale observée est d’environ 1,0 m en cour avant, de 1,8 à 2,0 m en cour arrière et latérale, avec un minimum de 1,22 m autour d’une piscine, sous réserve des règles locales.",
+      "sourceLabel": "Clôtures SM – Hauteur clôture Québec : 1 m en façade, 2 m en cour",
+      "sourceUrl": "https://cloturesm.ca/hauteur-cloture-reglement-quebec/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec, tendances générales de hauteur de clôtures résidentielles"
+    },
+    {
+      "statement": "Le guide de prix SoumissionRenovation indique qu’au Québec, une clôture en fer ornementale classique en acier coûte environ de 30 à 70 dollars par pied linéaire, en précisant que ce prix inclut l’installation.",
+      "sourceLabel": "SoumissionRenovation – Installation clôture prix : guide complet et comparatif 2026",
+      "sourceUrl": "https://soumissionrenovation.ca/fr/blogue/prix-differents-types-clotures",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec, prix moyens des clôtures en fer ornemental résidentiel"
+    },
+    {
+      "statement": "Ce même guide SoumissionRenovation mentionne qu’une clôture à maille de chaîne, souvent appelée « clôture frost », d’une hauteur d’environ cinq pieds se vend généralement pour un prix de 12 à 40 dollars par pied linéaire pour un modèle haut de gamme.",
+      "sourceLabel": "SoumissionRenovation – Installation clôture prix : guide complet et comparatif 2026",
+      "sourceUrl": "https://soumissionrenovation.ca/fr/blogue/prix-differents-types-clotures",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec, prix moyens des clôtures à maille de chaîne"
+    },
+    {
+      "statement": "Le guide SoumissionRenovation précise qu’une clôture en bois traité, produit très répandu sur le marché québécois, coûte entre 20 et 70 dollars par pied linéaire.",
+      "sourceLabel": "SoumissionRenovation – Installation clôture prix : guide complet et comparatif 2026",
+      "sourceUrl": "https://soumissionrenovation.ca/fr/blogue/prix-differents-types-clotures",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec, prix moyens des clôtures en bois traité résidentiel"
+    },
+    {
+      "statement": "Selon le même article, une clôture en PVC se vend pour un prix compris entre 55 et 100 dollars par pied linéaire sur le marché québécois.",
+      "sourceLabel": "SoumissionRenovation – Installation clôture prix : guide complet et comparatif 2026",
+      "sourceUrl": "https://soumissionrenovation.ca/fr/blogue/prix-differents-types-clotures",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec, prix moyens des clôtures en PVC résidentiel"
+    },
+    {
+      "statement": "Le guide SoumissionRenovation indique également que le prix d’une clôture composite peut atteindre de 85 à 155 dollars par pied linéaire, ce qui en fait une option parmi les plus coûteuses.",
+      "sourceLabel": "SoumissionRenovation – Installation clôture prix : guide complet et comparatif 2026",
+      "sourceUrl": "https://soumissionrenovation.ca/fr/blogue/prix-differents-types-clotures",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec, prix moyens des clôtures composites résidentielles"
+    },
+    {
+      "statement": "Ce guide précise enfin qu’un mur de clôture, généralement en pierre, béton ou brique, coûte en moyenne entre 100 et 300 dollars par mètre linéaire, selon le matériau et la hauteur du mur.",
+      "sourceLabel": "SoumissionRenovation – Installation clôture prix : guide complet et comparatif 2026",
+      "sourceUrl": "https://soumissionrenovation.ca/fr/blogue/prix-differents-types-clotures",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec, prix moyens des murs de clôture résidentiels"
+    },
+    {
+      "statement": "L’article de Districlos explique que les clôtures en bois apportent une esthétique chaleureuse mais sont sensibles à l’humidité et nécessitent un entretien régulier, notamment dans les climats pluvieux ou tropicaux, afin d’éviter la pourriture.",
+      "sourceLabel": "Districlos – Comment choisir sa clôture en fonction du climat local ?",
+      "sourceUrl": "https://www.cloture-discount.fr/distriblog/conseils/comment-choisir-sa-cloture-en-fonction-du-climat-local/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Général, comportement des clôtures en bois selon le climat"
+    },
+    {
+      "statement": "Le même article souligne que les clôtures métalliques, comme celles en aluminium ou en acier galvanisé, sont résistantes à la rouille et conviennent bien aux régions humides ou côtières.",
+      "sourceLabel": "Districlos – Comment choisir sa clôture en fonction du climat local ?",
+      "sourceUrl": "https://www.cloture-discount.fr/distriblog/conseils/comment-choisir-sa-cloture-en-fonction-du-climat-local/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Général, comportement des clôtures métalliques en climat humide ou côtier"
+    },
+    {
+      "statement": "Cet article précise également que le PVC est une option intéressante dans les climats secs et chauds car il résiste bien aux rayons UV et ne se fissure pas facilement, mais qu’il peut devenir cassant avec le gel dans les zones froides.",
+      "sourceLabel": "Districlos – Comment choisir sa clôture en fonction du climat local ?",
+      "sourceUrl": "https://www.cloture-discount.fr/distriblog/conseils/comment-choisir-sa-cloture-en-fonction-du-climat-local/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Général, comportement du PVC pour clôtures selon le climat"
+    },
+    {
+      "statement": "L’article de Districlos recommande, dans les régions venteuses, de privilégier des clôtures avec des panneaux ajourés ou grillagés qui permettent au vent de passer et réduisent ainsi la pression exercée sur la structure.",
+      "sourceLabel": "Districlos – Comment choisir sa clôture en fonction du climat local ?",
+      "sourceUrl": "https://www.cloture-discount.fr/distriblog/conseils/comment-choisir-sa-cloture-en-fonction-du-climat-local/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Général, recommandations de type de clôture en régions venteuses"
+    },
+    {
+      "statement": "Le guide SOS Poteau indique que, pour une clôture résidentielle standard au Québec, une profondeur minimale de 4 pieds, soit environ 1,2 mètre, est généralement recommandée pour les trous de poteaux afin de s’assurer que la base du poteau se situe sous la ligne de gel dans la plupart des zones habitées.",
+      "sourceLabel": "SOS Poteau – Profondeur du trou de poteau",
+      "sourceUrl": "https://www.sospoteau.com/profondeur-du-trou-de-poteau",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec, profondeur recommandée des trous de poteaux de clôture"
+    },
+    {
+      "statement": "Ce guide rappelle qu’il est impératif d’enfouir la base du poteau sous la ligne de gel locale pour assurer la stabilité de la fondation d’une clôture.",
+      "sourceLabel": "SOS Poteau – Profondeur du trou de poteau",
+      "sourceUrl": "https://www.sospoteau.com/profondeur-du-trou-de-poteau",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Régions soumises au gel, stabilité des poteaux de clôture"
+    },
+    {
+      "statement": "Le même texte conseille de contacter systématiquement le service Info-Excavation avant de creuser pour l’installation des poteaux d’une clôture, afin de localiser les infrastructures souterraines.",
+      "sourceLabel": "SOS Poteau – Profondeur du trou de poteau",
+      "sourceUrl": "https://www.sospoteau.com/profondeur-du-trou-de-poteau",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec, précautions d’excavation pour installation de clôture"
+    },
+    {
+      "statement": "La réglementation sur les clôtures résidentielles de Gatineau impose qu’un triangle de visibilité aux intersections soit libre de tout objet, construction, haie ou plantation d’une hauteur supérieure à 0,75 m, ce triangle étant défini par deux côtés de 9 m le long de chaque bordure de rue et un troisième côté les reliant.",
+      "sourceLabel": "Ville de Gatineau – Clôtures résidentielles",
+      "sourceUrl": "https://www.gatineau.ca/portail/default.aspx?p=guichet_municipal/reglements_municipaux/clotures_residentielles",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Gatineau, triangles de visibilité pour clôtures résidentielles"
+    },
+    {
+      "statement": "Le règlement montréalais sur les clôtures exige que celles-ci soient maintenues en bon état et que les haies vives soient convenablement entretenues, en prévoyant la réparation ou la repeinture des clôtures en matériaux au besoin.",
+      "sourceLabel": "Ville de Montréal – Règlement sur les clôtures et les haies (C-5)",
+      "sourceUrl": "http://ville.montreal.qc.ca/pls/portal/url/ITEM/4E8B0621A5E17094E0530A9301327094",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Montréal, entretien des clôtures et haies résidentielles"
+    }
+  ]
+}

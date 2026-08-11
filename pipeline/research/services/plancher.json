@@ -1,0 +1,127 @@
+{
+  "id": "service:plancher",
+  "kind": "service",
+  "slug": "plancher",
+  "facts": [
+    {
+      "statement": "Au Québec en 2026, Soumission Rénovation indique que l’installation d’un plancher de bois franc coûte entre 2,50 $ et 7 $ par pied carré, en plus du prix des matériaux.",
+      "sourceLabel": "Soumission Rénovation – Prix plancher : combien coûte votre projet en 2026",
+      "sourceUrl": "https://soumissionrenovation.ca/fr/blogue/prix-plancher",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Soumission Rénovation précise qu’en 2026 au Québec, un revêtement de sol en vinyle en tuiles coûte entre 1 $ et 9 $ par pied carré, avec des tarifs de pose allant de 0,60 $ à 2 $ par pied carré.",
+      "sourceLabel": "Soumission Rénovation – Prix plancher : combien coûte votre projet en 2026",
+      "sourceUrl": "https://soumissionrenovation.ca/fr/blogue/prix-plancher",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Soumissions Céramique indique qu’en 2026 au Québec, le prix moyen de la pose de céramique pour la main-d’œuvre seule se situe entre 7 $ et 20 $ par pied carré.",
+      "sourceLabel": "Soumissions Céramique – Combien coûte la pose de céramique au Québec ? Guide de prix 2026",
+      "sourceUrl": "https://soumissionsceramique.ca/prix-pose-ceramique-quebec/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Soumissions Céramique précise qu’en 2026 au Québec, une céramique standard en porcelaine ou en grès coûte généralement entre 2 $ et 7 $ par pied carré pour le matériau seul.",
+      "sourceLabel": "Soumissions Céramique – Combien coûte la pose de céramique au Québec ? Guide de prix 2026",
+      "sourceUrl": "https://soumissionsceramique.ca/prix-pose-ceramique-quebec/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Soumission Rénovation indique qu’au Québec en 2026, un revêtement de plancher en époxy coûte entre 3 $ et 12 $ par pied carré, incluant les matériaux et l’installation.",
+      "sourceLabel": "Soumission Rénovation – Prix plancher : combien coûte votre projet en 2026",
+      "sourceUrl": "https://soumissionrenovation.ca/fr/blogue/prix-plancher",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "OpenHouse QC mentionne qu’à Québec, le coût typique d’un projet de revêtement de sol résidentiel est de 8 $ à 14 $ par pied carré, pose incluse.",
+      "sourceLabel": "OpenHouse QC – Revêtement de sol à Québec — coûts, valeur et experts vérifiés",
+      "sourceUrl": "https://www.openhouseqc.com/services/revetement-de-sol/quebec",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (ville)"
+    },
+    {
+      "statement": "CAA-Québec indique que la plupart des municipalités exigent une hauteur libre d’au moins 2,1 m entre le plancher fini et le plafond pour l’aménagement d’un sous-sol.",
+      "sourceLabel": "CAA-Québec – Finition du plancher au sous-sol : vos options",
+      "sourceUrl": "https://www.caaquebec.com/fr/conseils/renover/finition-du-plancher-au-sous-sol-vos-options",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "CAA-Québec recommande d’inspecter attentivement la dalle de béton du sous-sol pour y détecter des fissures et les réparer avant de poser un revêtement de plancher.",
+      "sourceLabel": "CAA-Québec – Finition du plancher au sous-sol : vos options",
+      "sourceUrl": "https://www.caaquebec.com/fr/conseils/renover/finition-du-plancher-au-sous-sol-vos-options",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Écohabitation indique que le bois franc est présenté comme un matériau de plancher sain et durable pour les habitations.",
+      "sourceLabel": "Écohabitation – Planchers durables et sains, planchers écologiques",
+      "sourceUrl": "https://www.ecohabitation.com/guides/2820/les-planchers-durables-et-sains/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Lanctôt Couvre-Sol Décor explique qu’un plancher de bois préservé dans un taux d’humidité relative compris entre 40 % et 50 % demeure en stabilité dimensionnelle.",
+      "sourceLabel": "Lanctôt Couvre-Sol Décor – Humidité et plancher de bois, bonjour les problèmes",
+      "sourceUrl": "https://www.lanctotcsd.com/blogs/trucs-et-astuces/humidite-et-plancher-de-bois-bonjour-les-problemes",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "La Tuilerie explique que le choix d’un plancher de bois franc implique notamment de décider entre un bois massif et un plancher d’ingénierie avant l’achat.",
+      "sourceLabel": "La Tuilerie – Plancher de bois franc : tout savoir avant d’acheter",
+      "sourceUrl": "https://www.latuilerie.com/plancher-de-bois-franc-guide-achat/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Polysurface affirme que pour un revêtement de plancher de sous-sol, l’époxy est présenté comme le choix numéro un en raison de sa résistance à l’humidité et de sa pose directe sur la dalle de béton.",
+      "sourceLabel": "Polysurface – Revêtement de plancher pour le sous-sol : la lutte contre l’humidité",
+      "sourceUrl": "https://polysurface.ca/blogue/revetement-de-plancher-pour-le-sous-sol-la-lutte-contre-lhumidite/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Le programme Rénoclimat du gouvernement du Québec prévoit une aide financière de 380 $ pour l’isolation d’un plancher exposé, à condition que 100 % de la superficie d’au moins 14 m² soit isolée.",
+      "sourceLabel": "Gouvernement du Québec – Aide financière Rénoclimat pour améliorer l’isolation d’une habitation",
+      "sourceUrl": "https://www.quebec.ca/habitation-territoire/chauffage-consommation-energie/aide-financiere-renovation-ecoenergetique/renoclimat/aide-financiere/subvention-isolation",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "CondoLegal souligne qu’avant de remplacer une moquette par un nouveau revêtement de sol comme le bois franc, le bois d’ingénierie, le vinyle ou la céramique, il faut s’assurer de ne pas créer de perturbation acoustique génératrice d’un trouble anormal de voisinage en copropriété.",
+      "sourceLabel": "CondoLegal – Isolation acoustique",
+      "sourceUrl": "https://www.condolegal.com/achat/sousfiches/928-isolation-acoustique",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Acousti-Tech rappelle qu’au Canada, le Code national du bâtiment exige un indice STC d’au moins 50 pour les bâtiments multifamiliaux et recommande un STC et un IIC de 55 pour un confort acoustique optimal des assemblages plancher-plafond.",
+      "sourceLabel": "Acousti-Tech – Démystifier l’acoustique du bâtiment : guide pour les constructeurs et rénovateurs",
+      "sourceUrl": "https://www.acousti-tech.com/blogue/detail/demystifier-lacoustique-du-batiment-guide-pour-les-constructeurs-et-renovateurs-12202",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Canada"
+    }
+  ]
+}

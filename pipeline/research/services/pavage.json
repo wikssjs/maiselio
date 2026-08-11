@@ -1,0 +1,255 @@
+{
+  "id": "service:pavage",
+  "kind": "service",
+  "slug": "pavage",
+  "facts": [
+    {
+      "statement": "À Montréal, pour aménager ou remplacer une aire de stationnement résidentielle, seuls le pavé et le béton avec un indice de réflectance solaire (IRS) supérieur ou égal à 29 sont autorisés comme revêtement, ce qui exclut l’asphalte pour ces nouveaux aménagements.",
+      "sourceLabel": "Ville de Montréal – Obtenir un permis pour aménager ou modifier un espace de stationnement",
+      "sourceUrl": "https://montreal.ca/demarches/obtenir-un-permis-pour-amenager-ou-modifier-un-espace-de-stationnement",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Montréal – réglementation du revêtement des aires de stationnement résidentielles"
+    },
+    {
+      "statement": "À Montréal, l’asphalte peut être utilisée comme revêtement seulement pour la réfection d’une seule case de stationnement en cour avant ou pour la réfection d’au plus trois cases de stationnement lorsque l’accès se fait par une ruelle.",
+      "sourceLabel": "Ville de Montréal – Obtenir un permis pour aménager ou modifier un espace de stationnement",
+      "sourceUrl": "https://montreal.ca/demarches/obtenir-un-permis-pour-amenager-ou-modifier-un-espace-de-stationnement",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Montréal – exceptions à l’interdiction de l’asphalte en stationnement résidentiel"
+    },
+    {
+      "statement": "Dans la Ville de Montréal, une voie d’accès menant à une unité de stationnement résidentielle doit mesurer au moins 2,4 mètres de largeur et au plus 7,5 mètres.",
+      "sourceLabel": "Ville de Montréal – Obtenir un permis pour aménager une entrée charretière",
+      "sourceUrl": "https://montreal.ca/demarches/obtenir-un-permis-pour-amenager-une-entree-charretiere",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Montréal – dimensions minimales et maximales des voies d’accès à un stationnement résidentiel"
+    },
+    {
+      "statement": "À Montréal, la largeur totale des voies d’accès à un stationnement sur un terrain résidentiel ne doit pas excéder 50 % de la largeur du terrain.",
+      "sourceLabel": "Ville de Montréal – Obtenir un permis pour aménager une entrée charretière",
+      "sourceUrl": "https://montreal.ca/demarches/obtenir-un-permis-pour-amenager-une-entree-charretiere",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Montréal – proportion maximale des voies d’accès par rapport à la largeur du terrain résidentiel"
+    },
+    {
+      "statement": "À Montréal, une distance minimale de 7,5 mètres doit être respectée entre deux voies d’accès résidentielles menant à des unités de stationnement sur un même terrain.",
+      "sourceLabel": "Ville de Montréal – Obtenir un permis pour aménager une entrée charretière",
+      "sourceUrl": "https://montreal.ca/demarches/obtenir-un-permis-pour-amenager-une-entree-charretiere",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Montréal – distance minimale entre deux voies d’accès de stationnement résidentiel"
+    },
+    {
+      "statement": "À Montréal, les travaux municipaux d’abaissement ou de reconstruction de trottoir pour une entrée charretière résidentielle sont réalisés par la Ville exclusivement de mai à octobre.",
+      "sourceLabel": "Ville de Montréal – Obtenir un permis pour aménager une entrée charretière",
+      "sourceUrl": "https://montreal.ca/demarches/obtenir-un-permis-pour-amenager-une-entree-charretiere",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Montréal – période annuelle d’exécution des travaux d’entrée charretière"
+    },
+    {
+      "statement": "Selon la Ville de Montréal, le coût indiqué pour une entrée charretière résidentielle de 6 mètres ne nécessitant aucun déplacement de mobilier urbain est de 430 $ le mètre linéaire lorsqu’elle est construite dans un trottoir.",
+      "sourceLabel": "Ville de Montréal – Obtenir un permis pour aménager une entrée charretière",
+      "sourceUrl": "https://montreal.ca/demarches/obtenir-un-permis-pour-amenager-une-entree-charretiere",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Montréal – tarification indicative pour la construction d’une entrée charretière résidentielle dans un trottoir"
+    },
+    {
+      "statement": "Dans la Ville de Québec, une aire de stationnement résidentielle et son allée d’accès doivent être recouvertes d’un matériau qui empêche le soulèvement de poussière et la formation de boue.",
+      "sourceLabel": "Ville de Québec – R.V.Q. 1400 Règlement d’harmonisation sur l’urbanisme",
+      "sourceUrl": "https://reglements.ville.quebec.qc.ca/fr/showdoc/cr/R.V.Q.1400/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec – exigences de revêtement pour les aires de stationnement résidentielles"
+    },
+    {
+      "statement": "Dans la Ville de Québec, lorsqu’une aire de stationnement résidentielle comprend six cases de stationnement ou plus, cette aire et l’allée d’accès doivent être asphaltées, bétonnées ou recouvertes de pavés de béton ou de pierre, à l’exception de pierres concassées.",
+      "sourceLabel": "Ville de Québec – R.V.Q. 1400 Règlement d’harmonisation sur l’urbanisme",
+      "sourceUrl": "https://reglements.ville.quebec.qc.ca/fr/showdoc/cr/R.V.Q.1400/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec – matériau obligatoire pour les aires de stationnement résidentielles de six cases et plus"
+    },
+    {
+      "statement": "La Ville de Gatineau indique qu’elle n’exige pas de permis pour l’agrandissement d’une allée de stationnement résidentielle, mais que l’élargissement doit respecter la réglementation en vigueur.",
+      "sourceLabel": "Ville de Gatineau – Agrandissement d’une allée de stationnement",
+      "sourceUrl": "https://www.gatineau.ca/portail/default.aspx?c=en-CA&p=guichet_municipal/reglements_municipaux/agrandissement_allee_stationnement",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Gatineau – permis et conformité pour l’agrandissement des allées de stationnement résidentielles"
+    },
+    {
+      "statement": "À Gatineau, pour un terrain résidentiel de plus de 20 mètres de largeur, la Ville prévoit que l’allée de stationnement doit avoir une largeur comprise entre 2,5 mètres et 7,5 mètres.",
+      "sourceLabel": "Ville de Gatineau – Agrandissement d’une allée de stationnement",
+      "sourceUrl": "https://www.gatineau.ca/portail/default.aspx?c=en-CA&p=guichet_municipal/reglements_municipaux/agrandissement_allee_stationnement",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Gatineau – largeur autorisée des allées de stationnement résidentielles"
+    },
+    {
+      "statement": "À Laval, une nouvelle entrée charretière résidentielle peut être aménagée uniquement si toutes les entrées charretières déjà présentes sur le terrain sont conformes au règlement d’urbanisme en vigueur.",
+      "sourceLabel": "Ville de Laval – Dispositions générales – Stationnement",
+      "sourceUrl": "https://info-reglements.laval.ca/consultation/cdu/stationnement",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Laval – conditions d’aménagement d’une nouvelle entrée charretière résidentielle"
+    },
+    {
+      "statement": "À Longueuil, pour un bâtiment résidentiel, la superficie d’une aire de stationnement hors rue en cour avant ne doit pas représenter plus de 50 % de la superficie de la cour avant et sa largeur ne doit pas dépasser 50 % du frontage du terrain.",
+      "sourceLabel": "Ville de Longueuil – Règlement de zonage VL-2013-566",
+      "sourceUrl": "https://cms.longueuil.quebec/sites/default/files/medias/documents/reglements/2020-09/vl-2013-566_reglement.pdf",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Longueuil – proportion maximale de stationnement en cour avant résidentielle"
+    },
+    {
+      "statement": "À Saint-Jean-sur-Richelieu, le guide officiel du stationnement cité par Les Pavages Guilmain indique que la largeur d’une entrée de stationnement résidentielle doit se situer entre 2,5 mètres et 10 mètres.",
+      "sourceLabel": "Les Pavages Guilmain – Guide du pavage d’asphalte à Saint-Jean-sur-Richelieu",
+      "sourceUrl": "https://lespavagesguilmain.com/blog/pavage-asphalte-st-jean-sur-richelieu.html",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Saint-Jean-sur-Richelieu – largeur autorisée des entrées de stationnement résidentielles"
+    },
+    {
+      "statement": "À Saint-Jean-sur-Richelieu, le guide sur les aires de stationnement mentionné par Les Pavages Guilmain précise que le stationnement résidentiel ne doit pas occuper plus de 45 % de la superficie de la cour avant.",
+      "sourceLabel": "Les Pavages Guilmain – Guide du pavage d’asphalte à Saint-Jean-sur-Richelieu",
+      "sourceUrl": "https://lespavagesguilmain.com/blog/pavage-asphalte-st-jean-sur-richelieu.html",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Saint-Jean-sur-Richelieu – occupation maximale de la cour avant par le stationnement résidentiel"
+    },
+    {
+      "statement": "À Saint-Jean-sur-Richelieu, le guide du stationnement présenté par Les Pavages Guilmain indique que l’asphalte, le béton et les pavés sont les matériaux privilégiés pour les aires de stationnement résidentielles afin d’éviter la poussière et la boue.",
+      "sourceLabel": "Les Pavages Guilmain – Guide du pavage d’asphalte à Saint-Jean-sur-Richelieu",
+      "sourceUrl": "https://lespavagesguilmain.com/blog/pavage-asphalte-st-jean-sur-richelieu.html",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Saint-Jean-sur-Richelieu – matériaux recommandés pour le revêtement des stationnements résidentiels"
+    },
+    {
+      "statement": "Les Pavages Guilmain indiquent qu’à Saint-Jean-sur-Richelieu, un pavage résidentiel durable doit impérativement reposer sur une fondation granulaire de qualité supérieure pour résister au cycle de gel-dégel intense du sud du Québec.",
+      "sourceLabel": "Les Pavages Guilmain – Guide du pavage d’asphalte à Saint-Jean-sur-Richelieu",
+      "sourceUrl": "https://lespavagesguilmain.com/blog/pavage-asphalte-st-jean-sur-richelieu.html",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Saint-Jean-sur-Richelieu – importance de la fondation granulaire pour la durabilité du pavage résidentiel"
+    },
+    {
+      "statement": "Le site Aménagement Paysagiste Du Portugal décrit, pour les voies d’accès résidentielles en pavé dans la région de Québec, une fondation en pierre compactée d’épaisseur finie d’environ 8 pouces pour les voies d’accès supportant des véhicules.",
+      "sourceLabel": "Aménagement Paysagiste Du Portugal – Pavage et asphaltage à Québec",
+      "sourceUrl": "https://www.amenduportugal.ca/pavage-et-asphaltage",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Région de Québec – épaisseur typique de fondation pour une voie d’accès résidentielle en pavé"
+    },
+    {
+      "statement": "Aménagement Paysagiste Du Portugal précise qu’avant le pavage d’une voie d’accès résidentielle en pavé, il faut excaver la zone de manière à obtenir une pente minimale de 2 %, soit environ 20 mm par mètre, pour assurer le drainage.",
+      "sourceLabel": "Aménagement Paysagiste Du Portugal – Pavage et asphaltage à Québec",
+      "sourceUrl": "https://www.amenduportugal.ca/pavage-et-asphaltage",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Région de Québec – pente minimale recommandée pour l’excavation d’une voie d’accès en pavé"
+    },
+    {
+      "statement": "Aménagement Paysagiste Du Portugal indique qu’un géotextile doit être placé entre le sol naturel et la fondation granulaire lors de travaux de pavage résidentiel en pavé afin de bien séparer le sol et la future fondation.",
+      "sourceLabel": "Aménagement Paysagiste Du Portugal – Pavage et asphaltage à Québec",
+      "sourceUrl": "https://www.amenduportugal.ca/pavage-et-asphaltage",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Région de Québec – usage d’un géotextile sous la fondation d’un pavage résidentiel en pavé"
+    },
+    {
+      "statement": "SoumissionRenovation indique qu’un parement en asphalte pour une entrée résidentielle doit être construit avec une pente minimale de 2 %, soit l’équivalent d’environ ¼ de pouce par pied, pour permettre l’écoulement adéquat de l’eau.",
+      "sourceLabel": "SoumissionRenovation – Le pavage en asphalte : une durabilité assurée",
+      "sourceUrl": "https://soumissionrenovation.ca/fr/blogue/pavage-asphalte",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec – pente minimale conseillée pour le pavage d’une entrée en asphalte"
+    },
+    {
+      "statement": "SoumissionRenovation précise que pour le pavage d’une entrée résidentielle en asphalte, une épaisseur finie de 2 pouces, soit 50 mm après compactage, est indiquée comme épaisseur minimale pour assurer la résistance du revêtement.",
+      "sourceLabel": "SoumissionRenovation – Le pavage en asphalte : une durabilité assurée",
+      "sourceUrl": "https://soumissionrenovation.ca/fr/blogue/pavage-asphalte",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec – épaisseur minimale d’un revêtement d’entrée en asphalte"
+    },
+    {
+      "statement": "SoumissionRenovation recommande que les travaux de pavage en asphalte pour une entrée résidentielle au Québec soient réalisés entre le 1er mai et le 30 septembre, sous des conditions de température et de surface permettant un bon séchage de l’asphalte.",
+      "sourceLabel": "SoumissionRenovation – Le pavage en asphalte : une durabilité assurée",
+      "sourceUrl": "https://soumissionrenovation.ca/fr/blogue/pavage-asphalte",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec – période et conditions privilégiées pour les travaux de pavage en asphalte résidentiel"
+    },
+    {
+      "statement": "Le site Combien ça coûte indique qu’en 2026 au Québec, le prix moyen annoncé pour un pavage résidentiel en asphalte standard se situe généralement entre 3 $ et 7 $ par pied carré.",
+      "sourceLabel": "Combien ça coûte – Prix Pavage en 2026 au Québec",
+      "sourceUrl": "https://combiencacoute.ca/cout-pavage-entree-dauto-maison/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec – fourchette de prix pour un pavage résidentiel en asphalte standard"
+    },
+    {
+      "statement": "Selon Combien ça coûte, un pavage résidentiel en béton standard au Québec est annoncé avec un prix moyen entre 7 $ et 10 $ par pied carré et une durabilité moyenne estimée entre 25 et 30 ans.",
+      "sourceLabel": "Combien ça coûte – Prix Pavage en 2026 au Québec",
+      "sourceUrl": "https://combiencacoute.ca/cout-pavage-entree-dauto-maison/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec – coût et durabilité moyenne d’un pavage résidentiel en béton standard"
+    },
+    {
+      "statement": "Combien ça coûte précise qu’un pavage résidentiel en pavé uni de base au Québec coûte en moyenne entre 12 $ et 15 $ par pied carré et qu’il offre une durabilité indiquée de 40 ans et plus.",
+      "sourceLabel": "Combien ça coûte – Prix Pavage en 2026 au Québec",
+      "sourceUrl": "https://combiencacoute.ca/cout-pavage-entree-dauto-maison/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec – coût et durabilité d’un pavage résidentiel en pavé uni de base"
+    },
+    {
+      "statement": "Protégez-Vous indique qu’un revêtement d’entrée d’auto en asphalte coûte généralement entre 4 $ et 10 $ par pied carré et qu’il offre une durée de vie de moins de 20 ans.",
+      "sourceLabel": "Protégez-Vous – Comment choisir un revêtement d’entrée d’auto?",
+      "sourceUrl": "https://www.protegez-vous.ca/habitation/revetement-entree-auto",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec – coût et durée de vie typiques d’un revêtement d’entrée en asphalte"
+    },
+    {
+      "statement": "Protégez-Vous décrit l’asphalte pour les entrées d’auto comme un revêtement imperméable dont la perméabilité est nulle et qui est susceptible de créer des îlots de chaleur en emmagasinant la chaleur.",
+      "sourceLabel": "Protégez-Vous – Comment choisir un revêtement d’entrée d’auto?",
+      "sourceUrl": "https://www.protegez-vous.ca/habitation/revetement-entree-auto",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec – caractéristiques écologiques et thermiques d’un revêtement d’entrée en asphalte"
+    },
+    {
+      "statement": "Protégez-Vous précise qu’une entrée en asphalte est généralement en pente vers la rue, de sorte que l’eau de pluie qui tombe sur le revêtement ruisselle directement vers la chaussée.",
+      "sourceLabel": "Protégez-Vous – Comment choisir un revêtement d’entrée d’auto?",
+      "sourceUrl": "https://www.protegez-vous.ca/habitation/revetement-entree-auto",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec – comportement du ruissellement d’eau sur une entrée résidentielle en asphalte"
+    },
+    {
+      "statement": "Protégez-Vous recommande d’appliquer un scellant au minimum tous les cinq ans sur une entrée en asphalte pour rehausser la couleur et limiter les effets de fissures et l’accumulation de matières organiques.",
+      "sourceLabel": "Protégez-Vous – Comment choisir un revêtement d’entrée d’auto?",
+      "sourceUrl": "https://www.protegez-vous.ca/habitation/revetement-entree-auto",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec – entretien périodique recommandé pour une entrée résidentielle en asphalte"
+    },
+    {
+      "statement": "SoumissionRenovation indique qu’au Québec, le prix moyen d’un pavage résidentiel en pavé uni se situe généralement entre 10 $ et 30 $ par pied carré selon le type de pavé choisi.",
+      "sourceLabel": "SoumissionRenovation – Pavage entrée maison : prix, matériaux et conseils 2026",
+      "sourceUrl": "https://soumissionrenovation.ca/fr/blogue/pavage-de-lentree",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec – fourchette de prix pour un pavage résidentiel en pavé uni"
+    }
+  ]
+}

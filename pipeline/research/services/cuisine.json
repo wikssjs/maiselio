@@ -1,0 +1,239 @@
+{
+  "id": "service:cuisine",
+  "kind": "service",
+  "slug": "cuisine",
+  "facts": [
+    {
+      "statement": "Selon le guide de prix 2026 de SoumissionRenovation.ca pour la rénovation de cuisine au Québec, le coût moyen d’une armoire de cuisine standard se situe entre 100 $ et 700 $ par unité.",
+      "sourceLabel": "SoumissionRenovation.ca - Guide de prix rénovation de cuisine : combien ça coûte en 2026",
+      "sourceUrl": "https://soumissionrenovation.ca/fr/blogue/prix-cuisine",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Le même guide de prix de rénovation de cuisine indique qu’un évier de cuisine bas de gamme coûte généralement entre 90 $ et 200 $ au Québec.",
+      "sourceLabel": "SoumissionRenovation.ca - Guide de prix rénovation de cuisine : combien ça coûte en 2026",
+      "sourceUrl": "https://soumissionrenovation.ca/fr/blogue/prix-cuisine",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "SoumissionRenovation.ca précise qu’un robinet de cuisine de gamme standard se détaille en moyenne entre 120 $ et 250 $ dans un projet de rénovation de cuisine au Québec.",
+      "sourceLabel": "SoumissionRenovation.ca - Guide de prix rénovation de cuisine : combien ça coûte en 2026",
+      "sourceUrl": "https://soumissionrenovation.ca/fr/blogue/prix-cuisine",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Dans son tableau des coûts de rénovation de cuisine, SoumissionRenovation.ca estime le poste d’électricité pour une cuisine entre 1 000 $ et 2 000 $ au Québec.",
+      "sourceLabel": "SoumissionRenovation.ca - Guide de prix rénovation de cuisine : combien ça coûte en 2026",
+      "sourceUrl": "https://soumissionrenovation.ca/fr/blogue/prix-cuisine",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Le même guide de prix pour la cuisine indique que le couvre-plancher se chiffre habituellement entre 2 $ et 25 $ par pied carré, selon le revêtement choisi.",
+      "sourceLabel": "SoumissionRenovation.ca - Guide de prix rénovation de cuisine : combien ça coûte en 2026",
+      "sourceUrl": "https://soumissionrenovation.ca/fr/blogue/prix-cuisine",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Armodec souligne que le contreplaqué de qualité marine est le matériau le plus résistant à l’humidité pour la fabrication d’éléments de cuisine.",
+      "sourceLabel": "Armodec - Matériaux de cuisine : comment choisir",
+      "sourceUrl": "https://www.armodec.com/comment-choisir-les-bons-materiaux-pour-cuisine/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Général"
+    },
+    {
+      "statement": "Selon Armodec, le thermoplastique est un matériau polyvalent et durable pour les armoires de cuisine, particulièrement apprécié pour sa résistance à l’humidité et sa facilité d’entretien.",
+      "sourceLabel": "Armodec - Matériaux de cuisine : comment choisir",
+      "sourceUrl": "https://www.armodec.com/comment-choisir-les-bons-materiaux-pour-cuisine/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Général"
+    },
+    {
+      "statement": "Armodec recommande, pour une cuisine située dans une zone humide, de privilégier des matériaux résistants à l’eau pour les armoires et surfaces.",
+      "sourceLabel": "Armodec - Matériaux de cuisine : comment choisir",
+      "sourceUrl": "https://www.armodec.com/comment-choisir-les-bons-materiaux-pour-cuisine/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Général"
+    },
+    {
+      "statement": "JG Lessard indique que le programme provincial Rénoclimat peut accorder des subventions pouvant atteindre 3 750 $ pour des travaux d’amélioration de l’isolation d’une habitation au Québec.",
+      "sourceLabel": "JG Lessard - Subvention rénovation Québec : Guide complet en 2026",
+      "sourceUrl": "https://www.jglessard.com/blogue/admissibilite-subvention-renovation-maison/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Le même guide JG Lessard précise que dans le cadre du programme Rénoclimat, une aide de 150 $ par ouverture remplacée est offerte pour les portes et fenêtres écoénergétiques.",
+      "sourceLabel": "JG Lessard - Subvention rénovation Québec : Guide complet en 2026",
+      "sourceUrl": "https://www.jglessard.com/blogue/admissibilite-subvention-renovation-maison/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "JG Lessard rappelle que le Prêt canadien pour des maisons plus vertes offre toujours en 2026 un financement sans intérêt pouvant atteindre 40 000 $, remboursable sur une période maximale de 10 ans.",
+      "sourceLabel": "JG Lessard - Subvention rénovation Québec : Guide complet en 2026",
+      "sourceUrl": "https://www.jglessard.com/blogue/admissibilite-subvention-renovation-maison/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Canada"
+    },
+    {
+      "statement": "Selon le même article, le programme LogisVert d’Hydro-Québec accorde une aide de 50 $ par tranche de 1 000 BTU/h pour une thermopompe à air, jusqu’à un maximum de 6 700 $.",
+      "sourceLabel": "JG Lessard - Subvention rénovation Québec : Guide complet en 2026",
+      "sourceUrl": "https://www.jglessard.com/blogue/admissibilite-subvention-renovation-maison/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "L’Office de la protection du consommateur recommande de vérifier qu’un entrepreneur en rénovation détient une licence valide de la Régie du bâtiment du Québec avant de l’engager.",
+      "sourceLabel": "Office de la protection du consommateur - Avant d’engager un entrepreneur en rénovation",
+      "sourceUrl": "https://www.opc.gouv.qc.ca/consommateur/bien-service/habitation-renovation/renovation/conseils/entrepreneur",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "L’Office de la protection du consommateur conseille de toujours demander un contrat écrit à l’entrepreneur et d’y faire consigner tous les détails importants des travaux de rénovation.",
+      "sourceLabel": "Office de la protection du consommateur - Avant d’engager un entrepreneur en rénovation",
+      "sourceUrl": "https://www.opc.gouv.qc.ca/consommateur/bien-service/habitation-renovation/renovation/conseils/entrepreneur",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "L’Office de la protection du consommateur suggère de payer les travaux de rénovation par tranches selon leur avancement et de conserver un dernier paiement de 10 à 15 % du coût total jusqu’à la fin des travaux.",
+      "sourceLabel": "Office de la protection du consommateur - Avant d’engager un entrepreneur en rénovation",
+      "sourceUrl": "https://www.opc.gouv.qc.ca/consommateur/bien-service/habitation-renovation/renovation/conseils/entrepreneur",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "La Ville de Laval indique qu’un permis n’est pas requis pour la rénovation d’une cuisine existante dans une résidence.",
+      "sourceLabel": "Ville de Laval - Permis de rénovation ou de réparation résidentielle intérieure",
+      "sourceUrl": "https://www.laval.ca/reglements-permis/trouver-mon-permis/renovation-residentielle-interieure/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Laval"
+    },
+    {
+      "statement": "La même page de la Ville de Laval précise qu’un permis est requis lorsque des travaux intérieurs modifient les dimensions des pièces, le nombre de pièces ou la structure de l’habitation.",
+      "sourceLabel": "Ville de Laval - Permis de rénovation ou de réparation résidentielle intérieure",
+      "sourceUrl": "https://www.laval.ca/reglements-permis/trouver-mon-permis/renovation-residentielle-interieure/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Laval"
+    },
+    {
+      "statement": "La Ville de Laval fixe le coût du permis de construction pour rénovation intérieure à 92 $ pour les premiers 20 000 $ de travaux, plus 2,50 $ par tranche ou partie de tranche de 1 000 $ supplémentaire.",
+      "sourceLabel": "Ville de Laval - Permis de rénovation ou de réparation résidentielle intérieure",
+      "sourceUrl": "https://www.laval.ca/reglements-permis/trouver-mon-permis/renovation-residentielle-interieure/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Laval"
+    },
+    {
+      "statement": "La Ville de Montréal précise qu’un permis est nécessaire pour des travaux intérieurs qui touchent les murs ou les fondations d’un logement ou qui modifient les dimensions, la division ou l’usage des pièces.",
+      "sourceLabel": "Ville de Montréal - Rénover l’intérieur d’un bâtiment",
+      "sourceUrl": "https://montreal.ca/demarches/renover-linterieur-dun-batiment",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Montréal"
+    },
+    {
+      "statement": "Pour un immeuble exclusivement résidentiel, la Ville de Montréal facture des frais d’analyse de 9,80 $ par tranche de 1 000 $ de travaux, avec un minimum de 167,40 $ pour une demande de permis.",
+      "sourceLabel": "Ville de Montréal - Rénover l’intérieur d’un bâtiment",
+      "sourceUrl": "https://montreal.ca/demarches/renover-linterieur-dun-batiment",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Montréal"
+    },
+    {
+      "statement": "La Ville de Gatineau indique que les travaux effectués sur un bâtiment existant dont le coût de la main-d’œuvre et des matériaux est inférieur à 26 000 $ avant taxes ne requièrent pas de permis, sous réserve des exceptions mentionnées.",
+      "sourceLabel": "Ville de Gatineau - Ai-je besoin d’un permis de construire ou d’un certificat d’autorisation?",
+      "sourceUrl": "https://www.gatineau.ca/portail/default.aspx?p=guichet_municipal/permis_certificats_autorisation_urbanisme/ai_je_besoin_permis_construire_ou_certificat_autorisation",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Gatineau"
+    },
+    {
+      "statement": "La même page de la Ville de Gatineau précise qu’un permis est toujours requis, quel que soit le coût, pour des travaux concernant la fondation, la structure ou les murs intérieurs d’un bâtiment.",
+      "sourceLabel": "Ville de Gatineau - Ai-je besoin d’un permis de construire ou d’un certificat d’autorisation?",
+      "sourceUrl": "https://www.gatineau.ca/portail/default.aspx?p=guichet_municipal/permis_certificats_autorisation_urbanisme/ai_je_besoin_permis_construire_ou_certificat_autorisation",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Gatineau"
+    },
+    {
+      "statement": "La Ville de Gatineau mentionne qu’aucun permis n’est requis pour des travaux d’électricité, de plomberie ou de chauffage et climatisation effectués sur un bâtiment existant, lorsqu’ils ne touchent pas à des éléments assujettis à permis.",
+      "sourceLabel": "Ville de Gatineau - Ai-je besoin d’un permis de construire ou d’un certificat d’autorisation?",
+      "sourceUrl": "https://www.gatineau.ca/portail/default.aspx?p=guichet_municipal/permis_certificats_autorisation_urbanisme/ai_je_besoin_permis_construire_ou_certificat_autorisation",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Gatineau"
+    },
+    {
+      "statement": "Kilowatt Électrik indique que pour les prises de comptoir de cuisine, on ne peut pas avoir plus de deux prises sur le même disjoncteur ou circuit, et qu’un minimum de deux circuits est requis s’il n’y a que deux prises.",
+      "sourceLabel": "Kilowatt Électrik - Les prises de comptoir de cuisine",
+      "sourceUrl": "https://kilowattelectrik.com/les-prises-de-comptoir-de-cuisine/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Kilowatt Électrik précise que dans une cuisine, toute prise située à moins de 1,5 m de l’évier doit être de type DDFT ou GFCI pour protéger contre les risques de choc électrique liés à la proximité de l’eau.",
+      "sourceLabel": "Kilowatt Électrik - Les prises de comptoir de cuisine",
+      "sourceUrl": "https://kilowattelectrik.com/les-prises-de-comptoir-de-cuisine/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Hydro-Québec recommande de remplacer les ampoules halogènes ou à incandescence par des ampoules à DEL certifiées ENERGY STAR pour réduire la consommation d’électricité liée à l’éclairage.",
+      "sourceLabel": "Hydro-Québec - Conseils d’éclairage pour économiser",
+      "sourceUrl": "https://www.hydroquebec.com/residentiel/mieux-consommer/conseils/eclairage/conseils.html",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Hydro-Québec conseille d’installer un nombre adéquat de luminaires pour assurer à la fois l’éclairage général d’une pièce et l’éclairage localisé des zones de travail.",
+      "sourceLabel": "Hydro-Québec - Conseils d’éclairage pour économiser",
+      "sourceUrl": "https://www.hydroquebec.com/residentiel/mieux-consommer/conseils/eclairage/conseils.html",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Un article de SoumissionRenovation.ca consacré à la rénovation de cuisine à Québec indique qu’un test d’amiante résidentiel au Québec coûte généralement entre 195 $ et 955 $, selon qu’il s’agisse d’un simple échantillonnage ou d’une inspection complète.",
+      "sourceLabel": "SoumissionRenovation.ca - Ville de Québec : conseils pour rénover sa cuisine",
+      "sourceUrl": "https://soumissionrenovation.ca/fr/blogue/renovation-cuisine-quebec-quoi-savoir",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Le même article sur la rénovation de cuisine à Québec recommande de vérifier qu’un entrepreneur possède une licence valide à la RBQ, qu’il est inscrit au Registre des entreprises du Québec et qu’il n’a pas fait l’objet de poursuites ou de plaintes sur les sites de la SOQUIJ et de l’OPC.",
+      "sourceLabel": "SoumissionRenovation.ca - Ville de Québec : conseils pour rénover sa cuisine",
+      "sourceUrl": "https://soumissionrenovation.ca/fr/blogue/renovation-cuisine-quebec-quoi-savoir",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Québec"
+    }
+  ]
+}

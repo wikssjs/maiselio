@@ -1,0 +1,119 @@
+{
+  "id": "service:agrandissement",
+  "kind": "service",
+  "slug": "agrandissement",
+  "facts": [
+    {
+      "statement": "La Régie du bâtiment du Québec indique qu’un propriétaire n’a pas à détenir de licence pour construire ou rénover sa maison unifamiliale ainsi que les installations qui s’y rattachent, sauf pour les travaux touchant l’électricité, la plomberie, le gaz ou les produits pétroliers qui doivent être réalisés par un entrepreneur détenant la licence appropriée.",
+      "sourceLabel": "Travaux que vous pouvez faire vous-même – RBQ",
+      "sourceUrl": "https://www.rbq.gouv.qc.ca/vous-etes/citoyen/travaux-de-renovation/travaux-que-vous-pouvez-faire-vous-meme/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "La Régie du bâtiment du Québec précise que, pour les bâtiments résidentiels tels que les maisons unifamiliales, duplex et triplex, la réglementation de construction relève des municipalités, qui choisissent l’édition du chapitre Bâtiment du Code de construction applicable sur leur territoire.",
+      "sourceLabel": "Normes à respecter en construction et en rénovation – RBQ",
+      "sourceUrl": "https://www.rbq.gouv.qc.ca/vous-etes/citoyen/travaux-de-renovation/normes-a-respecter-en-construction-et-en-renovation/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Selon la Régie du bâtiment du Québec, les exigences de ventilation prévues au chapitre Bâtiment du Code de construction s’appliquent lors de l’agrandissement d’un bâtiment lorsque la surface additionnelle représente au moins 50 pour cent de l’aire de plancher initiale.",
+      "sourceLabel": "Ventilation – Exigences pour les agrandissements – RBQ",
+      "sourceUrl": "https://www.rbq.gouv.qc.ca/domaines-dintervention/batiment/interpretation-directives-techniques-et-administratives/chapitre-batiment-du-code-de-construction/ventilation-exigences-pour-les-agrandissements/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "La Ville de Montréal indique qu’un permis de construction est nécessaire pour agrandir un immeuble, et que ce permis doit être obtenu avant d’entreprendre les travaux d’agrandissement.",
+      "sourceLabel": "Obtenir un permis pour l’agrandissement d’un immeuble – Ville de Montréal",
+      "sourceUrl": "https://montreal.ca/demarches/obtenir-un-permis-pour-lagrandissement-dun-immeuble",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Montréal"
+    },
+    {
+      "statement": "Pour une demande de permis visant l’agrandissement d’un immeuble à Montréal, les frais d’analyse sont établis à 9,80 dollars par tranche de 1 000 dollars du coût estimé des travaux, indépendamment du type d’immeuble.",
+      "sourceLabel": "Obtenir un permis pour l’agrandissement d’un immeuble – Ville de Montréal",
+      "sourceUrl": "https://montreal.ca/demarches/obtenir-un-permis-pour-lagrandissement-dun-immeuble",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Montréal"
+    },
+    {
+      "statement": "La Ville de Québec annonce qu’un délai d’environ 30 jours est à prévoir pour recevoir une première réponse à une demande de permis de travaux sur une propriété résidentielle, ce qui inclut les projets d’agrandissement de maison.",
+      "sourceLabel": "Permis résidentiel – Ville de Québec",
+      "sourceUrl": "https://www.ville.quebec.qc.ca/permis",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Québec"
+    },
+    {
+      "statement": "Pour certains projets présentant des particularités, la Ville de Québec mentionne qu’un délai supplémentaire d’analyse d’environ 30 à 60 jours peut s’ajouter avant la délivrance du permis de travaux résidentiels, par exemple pour un agrandissement plus complexe.",
+      "sourceLabel": "Permis résidentiel – Ville de Québec",
+      "sourceUrl": "https://www.ville.quebec.qc.ca/permis",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Québec"
+    },
+    {
+      "statement": "Le programme provincial Rénoclimat précise que les travaux d’agrandissement d’une habitation résidentielle font partie des travaux non admissibles à l’aide financière offerte pour la rénovation écoénergétique.",
+      "sourceLabel": "Conditions d’admissibilité au programme d’aide financière Rénoclimat",
+      "sourceUrl": "https://www.quebec.ca/habitation-territoire/chauffage-consommation-energie/aide-financiere-renovation-ecoenergetique/renoclimat/conditions",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Selon Rénoclimat, lorsque des travaux d’agrandissement sont réalisés en même temps que des travaux admissibles d’efficacité énergétique, la portion agrandie de l’habitation est soustraite des calculs et les travaux d’agrandissement effectués entre les deux visites d’évaluation ne donnent pas droit à l’aide financière.",
+      "sourceLabel": "Conditions d’admissibilité au programme d’aide financière Rénoclimat",
+      "sourceUrl": "https://www.quebec.ca/habitation-territoire/chauffage-consommation-energie/aide-financiere-renovation-ecoenergetique/renoclimat/conditions",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Le guide de Centris sur l’agrandissement de maison estime qu’un agrandissement réalisé sur pieux se situe généralement dans une fourchette de coûts de 225 à 335 dollars par pied carré, selon le projet.",
+      "sourceLabel": "Planifier son agrandissement de maison : options et étapes clés – Centris",
+      "sourceUrl": "https://www.centris.ca/fr/blogue/astuces-et-deco/planifier-son-agrandissement-de-maison-options-et-etapes-cles",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Centris indique qu’un agrandissement de maison construit sur une dalle de béton représente habituellement un coût d’environ 200 à 335 dollars par pied carré, en fonction notamment de la taille et de la complexité des travaux.",
+      "sourceLabel": "Planifier son agrandissement de maison : options et étapes clés – Centris",
+      "sourceUrl": "https://www.centris.ca/fr/blogue/astuces-et-deco/planifier-son-agrandissement-de-maison-options-et-etapes-cles",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Pour un agrandissement de maison reposant sur de nouvelles fondations, Centris mentionne une fourchette de coûts approximative de 250 à 450 dollars par pied carré.",
+      "sourceLabel": "Planifier son agrandissement de maison : options et étapes clés – Centris",
+      "sourceUrl": "https://www.centris.ca/fr/blogue/astuces-et-deco/planifier-son-agrandissement-de-maison-options-et-etapes-cles",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Le même guide de Centris précise que ces estimations de prix pour un agrandissement de maison peuvent varier selon la région, les matériaux choisis et la complexité des travaux, et recommande de consulter un entrepreneur pour obtenir une évaluation plus précise.",
+      "sourceLabel": "Planifier son agrandissement de maison : options et étapes clés – Centris",
+      "sourceUrl": "https://www.centris.ca/fr/blogue/astuces-et-deco/planifier-son-agrandissement-de-maison-options-et-etapes-cles",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Écohabitation explique que, même dans les climats les plus froids du Québec, des fondations de type dalle sur sol protégée du gel peuvent être conformes au Code de construction et performantes, à condition de prévoir un niveau d’isolation adéquat dans la dalle.",
+      "sourceLabel": "Quelle fondation pour une maison ? – Écohabitation",
+      "sourceUrl": "https://www.ecohabitation.com/guides/3677/dalle-sur-le-sol-sous-sol-vide-sanitaire-pieux-quelles-fondations-pour-votre-maison/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    }
+  ]
+}

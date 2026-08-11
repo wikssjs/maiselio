@@ -1,0 +1,239 @@
+{
+  "id": "service:calfeutrage",
+  "kind": "service",
+  "slug": "calfeutrage",
+  "facts": [
+    {
+      "statement": "La sous-catégorie 55 de licence de la Régie du bâtiment du Québec intitulée « isolation, étanchéité, couvertures et revêtement extérieur » autorise les travaux de construction qui concernent notamment l’étanchéité et l’isolation des bâtiments.",
+      "sourceLabel": "RBQ – Isolation, étanchéité, couvertures et revêtement extérieur (sous-catégorie 55)",
+      "sourceUrl": "https://www.rbq.gouv.qc.ca/services-en-ligne/licence/determiner-la-licence-requise/liste-des-sous-categories/?tx_gdlr_pi1[external]=1&tx_gdlr_pi1[subcat]=55&cHash=ac6d9a3dbc9d54c3491346ac88054bdb",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province, réglementation RBQ sur les licences de construction)"
+    },
+    {
+      "statement": "Le programme Rénoclimat du gouvernement du Québec précise que les travaux d’étanchéité résidentiels consistent à calfeutrer les endroits propices aux fuites d’air afin d’éviter à la fois les entrées d’air froid et les pertes de chaleur.",
+      "sourceLabel": "Gouvernement du Québec – Aide financière Rénoclimat pour améliorer l’étanchéité d’une habitation",
+      "sourceUrl": "https://www.quebec.ca/habitation-territoire/chauffage-consommation-energie/aide-financiere-renovation-ecoenergetique/renoclimat/aide-financiere/subvention-etancheite",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province, programme Rénoclimat pour l’étanchéité des habitations)"
+    },
+    {
+      "statement": "Le même programme Rénoclimat prévoit une aide financière de 400 $ lorsque le taux de changement d’air à l’heure recommandé est atteint, de 600 $ lorsque ce taux est dépassé de 10 %, et de 800 $ lorsque la cible est dépassée de 20 % pour des travaux d’étanchéité résidentiels.",
+      "sourceLabel": "Gouvernement du Québec – Aide financière Rénoclimat pour améliorer l’étanchéité d’une habitation",
+      "sourceUrl": "https://www.quebec.ca/habitation-territoire/chauffage-consommation-energie/aide-financiere-renovation-ecoenergetique/renoclimat/aide-financiere/subvention-etancheite",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province, barème d’aide financière Rénoclimat pour l’étanchéité)"
+    },
+    {
+      "statement": "Hydro-Québec indique dans son programme LogisVert qu’une mesure combinée d’isolation de toit et de calfeutrage permet d’obtenir une subvention résidentielle de 1 500 $ pour réduire les fuites d’air et de ventilation.",
+      "sourceLabel": "Hydro-Québec – Programme LogisVert, clientèle résidentielle",
+      "sourceUrl": "https://www.hydroquebec.com/residentiel/mieux-consommer/aides-financieres/logisvert/residentiel.html",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province, clientèle résidentielle desservie par Hydro-Québec)"
+    },
+    {
+      "statement": "Hydro-Québec précise que les fuites d’air et de ventilation peuvent représenter jusqu’à 25 % des pertes de chaleur d’une maison, ce qui justifie des travaux de calfeutrage dans le cadre du programme LogisVert.",
+      "sourceLabel": "Hydro-Québec – Programme LogisVert, clientèle résidentielle",
+      "sourceUrl": "https://www.hydroquebec.com/residentiel/mieux-consommer/aides-financieres/logisvert/residentiel.html",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province, efficacité énergétique résidentielle – LogisVert)"
+    },
+    {
+      "statement": "IsolationResidentielle.quebec décrit que, pour être admissible au programme LogisVert d’Hydro-Québec, une habitation doit notamment être située au Québec, être habitable toute l’année, être chauffée principalement à l’électricité et être alimentée par Hydro-Québec ou un réseau électrique reconnu.",
+      "sourceLabel": "IsolationResidentielle.quebec – Calfeutrage intérieur Québec | Jusqu’à 1 500 $ LogisVert",
+      "sourceUrl": "https://isolationresidentielle.quebec/calfeutrage-quebec",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province, conditions d’admissibilité au programme LogisVert)"
+    },
+    {
+      "statement": "IsolationResidentielle.quebec précise qu’en général, pour une maison de taille moyenne au Québec, le prix de travaux combinés d’isolation du toit et de calfeutrage se situe entre 1 000 $ et 3 000 $.",
+      "sourceLabel": "IsolationResidentielle.quebec – Calfeutrage intérieur Québec | Jusqu’à 1 500 $ LogisVert",
+      "sourceUrl": "https://isolationresidentielle.quebec/calfeutrage-quebec",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province, coûts indicatifs de calfeutrage intérieur et isolation de toit)"
+    },
+    {
+      "statement": "Calfeutrage Apex indique que le prix moyen du recalfeutrage d’une maison oscille entre 3,50 $ et 6,00 $ par pied linéaire lorsque le coût est fourni au pied linéaire par les entreprises spécialisées.",
+      "sourceLabel": "Calfeutrage Apex – Quel est le coût du calfeutrage d’une maison ?",
+      "sourceUrl": "https://calfeutrageapex.com/quel-est-le-cout-du-calfeutrage-dune-maison%E2%80%89/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province, estimation de prix moyen au pied linéaire pour le recalfeutrage résidentiel)"
+    },
+    {
+      "statement": "Calfeutrage Apex précise que pour le propriétaire d’une maison de taille moyenne située sur la Rive-Sud devant refaire le calfeutrage des portes et fenêtres, le coût total représente généralement entre 1 000 $ et 3 000 $.",
+      "sourceLabel": "Calfeutrage Apex – Quel est le coût du calfeutrage d’une maison ?",
+      "sourceUrl": "https://calfeutrageapex.com/quel-est-le-cout-du-calfeutrage-dune-maison%E2%80%89/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Rive-Sud du Québec (résidentiel, coûts indicatifs de recalfeutrage complet)"
+    },
+    {
+      "statement": "Calfeutrage Apex recommande que l’isolation des portes et fenêtres soit inspectée tous les deux ans et remplacée tous les cinq ans afin de maintenir l’efficacité du calfeutrage.",
+      "sourceLabel": "Calfeutrage Apex – Quel est le coût du calfeutrage d’une maison ?",
+      "sourceUrl": "https://calfeutrageapex.com/quel-est-le-cout-du-calfeutrage-dune-maison%E2%80%89/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province, entretien des joints de calfeutrage de portes et fenêtres)"
+    },
+    {
+      "statement": "Le site CombienÇaCoûte indique qu’en 2026, un projet de calfeutrage de fenêtres pour une petite maison de 10 fenêtres au Québec est estimé entre 450 $ et 950 $ pour l’ensemble du travail.",
+      "sourceLabel": "CombienÇaCoûte – Prix et tarifs des services de calfeutrage en 2026",
+      "sourceUrl": "https://combiencacoute.ca/prix-tarifs-services-calfeutrage/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province, estimation de coût total pour calfeutrage de fenêtres en 2026)"
+    },
+    {
+      "statement": "CombienÇaCoûte présente des coûts approximatifs de matériaux de calfeutrage en 2026 au Québec, soit environ 3 $ par mètre linéaire pour le silicone, 10 $ par mètre linéaire pour le polyuréthane et 2 $ par mètre linéaire pour un scellant acrylique.",
+      "sourceLabel": "CombienÇaCoûte – Prix et tarifs des services de calfeutrage en 2026",
+      "sourceUrl": "https://combiencacoute.ca/prix-tarifs-services-calfeutrage/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province, coûts indicatifs de matériaux de calfeutrage en 2026)"
+    },
+    {
+      "statement": "SoumissionRénovation indique qu’un calfeutrage professionnel de fenêtres pour une maison de taille moyenne coûte entre 900 $ et 2 500 $, en distinguant ce coût des prix unitaires des différents scellants.",
+      "sourceLabel": "Soumission Rénovation – Spécialistes en calfeutrage à Québec",
+      "sourceUrl": "https://soumissionrenovation.ca/fr/repertoire/qc/quebec/calfeutrage",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province, estimation de prix pour calfeutrage professionnel d’une maison de taille moyenne)"
+    },
+    {
+      "statement": "SoumissionRénovation recommande de réaliser un projet de calfeutrage extérieur par une température située entre 8 °C et 25 °C afin d’éviter que le produit de calfeutrage ne sèche trop rapidement.",
+      "sourceLabel": "Soumission Rénovation – Spécialistes en calfeutrage à Québec",
+      "sourceUrl": "https://soumissionrenovation.ca/fr/repertoire/qc/quebec/calfeutrage",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province, conseils pratiques pour la pose de calfeutrage extérieur)"
+    },
+    {
+      "statement": "Action Calfeutrage indique qu’une enveloppe de bâtiment bien calfeutrée présente une bonne étanchéité, maintient la température ambiante et permet de réduire les frais de chauffage en hiver en limitant l’infiltration d’air froid.",
+      "sourceLabel": "Action Calfeutrage – FAQ sur le calfeutrage",
+      "sourceUrl": "http://actioncalfeutrage.com/faq/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province, avantages énergétiques d’un bon calfeutrage résidentiel)"
+    },
+    {
+      "statement": "Action Calfeutrage précise qu’en moyenne, les conditions climatiques du Québec dégradent la qualité du calfeutrage en 10 à 15 ans et recommande de contacter des experts à cette fréquence pour évaluer et refaire le calfeutrage d’un bâtiment.",
+      "sourceLabel": "Action Calfeutrage – FAQ sur le calfeutrage",
+      "sourceUrl": "http://actioncalfeutrage.com/faq/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province, fréquence indicative de réfection du calfeutrage résidentiel)"
+    },
+    {
+      "statement": "Resiguard explique que, dans la plupart des cas, une inspection visuelle sérieuse des joints de calfeutrage une fois par an constitue une bonne cadence pour décider d’un remplacement partiel ou complet des joints.",
+      "sourceLabel": "Resiguard – À quelle fréquence calfeutrer sa maison ?",
+      "sourceUrl": "https://resiguard.ca/a-quelle-frequence-calfeutrer-maison/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Portée non précisée (recommandations générales sur la fréquence d’inspection du calfeutrage résidentiel)"
+    },
+    {
+      "statement": "Le guide de Vosthermos décrit le calfeutrage comme l’un des moyens les plus économiques et efficaces d’améliorer l’isolation d’une maison et précise qu’un calfeutrage adéquat peut réduire la facture de chauffage de 10 % à 15 % par année.",
+      "sourceLabel": "Vosthermos – Guide complet du calfeutrage de fenêtres au Québec",
+      "sourceUrl": "https://www.vosthermos.com/blogue/guide-complet-calfeutrage-fenetres-quebec",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province, impact énergétique du calfeutrage de fenêtres)"
+    },
+    {
+      "statement": "Vosthermos précise qu’au Québec, la période idéale pour le calfeutrage extérieur des fenêtres se situe de la mi-mai à la mi-octobre, lorsque les températures sont supérieures à 5 °C afin de permettre au scellant de durcir correctement.",
+      "sourceLabel": "Vosthermos – Guide complet du calfeutrage de fenêtres au Québec",
+      "sourceUrl": "https://www.vosthermos.com/blogue/guide-complet-calfeutrage-fenetres-quebec",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province, conditions climatiques recommandées pour le calfeutrage extérieur)"
+    },
+    {
+      "statement": "Le même guide Vosthermos énumère comme signes qu’un recalfeutrage est nécessaire des joints fissurés ou craquelés, des joints décollés, la présence de courants d’air, une condensation excessive et l’apparition d’insectes ou de poussière autour des fenêtres.",
+      "sourceLabel": "Vosthermos – Guide complet du calfeutrage de fenêtres au Québec",
+      "sourceUrl": "https://www.vosthermos.com/blogue/guide-complet-calfeutrage-fenetres-quebec",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province, diagnostic des joints de calfeutrage de fenêtres)"
+    },
+    {
+      "statement": "EntrepreneurPeintre.com explique que les produits de calfeutrage extérieur sont habituellement utilisés pour empêcher l’infiltration d’air et d’eau ainsi que l’entrée de petits insectes, et qu’ils sont conçus pour fournir une étanchéité contre l’humidité et la moisissure.",
+      "sourceLabel": "Déco Romax – Le calfeutrage extérieur",
+      "sourceUrl": "https://www.entrepreneurpeintre.com/le-calfeutrage-exterieur/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province, fonctions du calfeutrage extérieur sur l’enveloppe du bâtiment)"
+    },
+    {
+      "statement": "Déco Romax recommande de retirer l’ancien produit de calfeutrage avant d’appliquer un nouveau scellant, afin d’assurer une bonne adhérence et une étanchéité durable des joints extérieurs.",
+      "sourceLabel": "Déco Romax – Le calfeutrage extérieur",
+      "sourceUrl": "https://www.entrepreneurpeintre.com/le-calfeutrage-exterieur/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province, pratique de retrait de l’ancien calfeutrage avant réfection)"
+    },
+    {
+      "statement": "Le site Calfeutrage Élite recommande de vérifier le calfeutrage au moins une fois par an, de préférence avant l’arrivée de l’hiver, en inspectant visuellement la présence de fissures, trous ou décollements et en s’assurant que les joints sont toujours bien en place.",
+      "sourceLabel": "Calfeutrage Élite – Comment entretenir et prolonger la durée de vie de votre calfeutrage",
+      "sourceUrl": "https://calfeutrage-elite.com/comment-entretenir-et-prolonger-la-duree-de-vie-de-votre-calfeutrage/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Portée non précisée (recommandations générales d’entretien annuel du calfeutrage résidentiel)"
+    },
+    {
+      "statement": "Calfeutrage Élite conseille de nettoyer régulièrement les zones autour du calfeutrage avec un chiffon ou une brosse douce, en évitant les nettoyants abrasifs ou produits chimiques agressifs, afin de ne pas endommager les joints et de conserver leur performance.",
+      "sourceLabel": "Calfeutrage Élite – Comment entretenir et prolonger la durée de vie de votre calfeutrage",
+      "sourceUrl": "https://calfeutrage-elite.com/comment-entretenir-et-prolonger-la-duree-de-vie-de-votre-calfeutrage/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Portée non précisée (entretien pratique des joints de calfeutrage résidentiel)"
+    },
+    {
+      "statement": "Calfeutrage Apex explique que les scellants de silicone conservent leur flexibilité dans une large gamme de températures allant d’environ −40 °C à +232 °C, ce qui les empêche de se fissurer au froid ou de fondre au soleil lorsqu’ils sont utilisés pour le calfeutrage.",
+      "sourceLabel": "Calfeutrage Apex – Le scellant de silicone vs : Acrylique, Polyuréthane et thermoplastiques",
+      "sourceUrl": "https://calfeutrageapex.com/scellant-de-silicone-vs-acrylique-polyurethane-et-thermoplastiques/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province, propriétés des scellants de silicone pour calfeutrage extérieur)"
+    },
+    {
+      "statement": "Calfeutrage Apex précise que les scellants de silicone sont imperméables et hydrofuges, qu’ils repoussent l’eau de leur surface et peuvent être appliqués sur une grande variété de surfaces comme la céramique, le verre et le métal, mais pas sur le bois.",
+      "sourceLabel": "Calfeutrage Apex – Le scellant de silicone vs : Acrylique, Polyuréthane et thermoplastiques",
+      "sourceUrl": "https://calfeutrageapex.com/scellant-de-silicone-vs-acrylique-polyurethane-et-thermoplastiques/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province, compatibilité des scellants de silicone avec différents matériaux de bâtiment)"
+    },
+    {
+      "statement": "Dans le même article, Calfeutrage Apex indique que les calfeutrages en polyuréthane présentent une forte adhérence et une bonne durabilité, mais qu’ils se détériorent sous l’effet des rayons UV, résistent moins bien aux cycles de froid et de chaleur et sont plus difficiles à nettoyer et à retirer que le silicone.",
+      "sourceLabel": "Calfeutrage Apex – Le scellant de silicone vs : Acrylique, Polyuréthane et thermoplastiques",
+      "sourceUrl": "https://calfeutrageapex.com/scellant-de-silicone-vs-acrylique-polyurethane-et-thermoplastiques/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province, caractéristiques et limites des scellants polyuréthane pour calfeutrage)"
+    },
+    {
+      "statement": "Isolation Québec souligne que le climat québécois, avec ses cycles de gel et de dégel intenses, exige pour le calfeutrage des matériaux dotés d’une élasticité et d’une adhérence exceptionnelles afin de rester performants sur l’enveloppe du bâtiment.",
+      "sourceLabel": "Isolation Québec – Le calfeutrage : le petit investissement qui rapporte gros sur votre facture de chauffage et votre confort",
+      "sourceUrl": "https://www.isolation-quebec.com/le-calfeutrage-le-petit-investissement-qui-rapporte-gros-sur-votre-facture-de-chauffage-et-votre-confort/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province, influence du climat sur le choix des matériaux de calfeutrage)"
+    },
+    {
+      "statement": "Le même article d’Isolation Québec recommande l’utilisation d’un fond de joint, ou « backer rod », dans les interstices de plus de 4 à 5 mm de large avant l’application du scellant afin d’optimiser la durabilité du calfeutrage.",
+      "sourceLabel": "Isolation Québec – Le calfeutrage : le petit investissement qui rapporte gros sur votre facture de chauffage et votre confort",
+      "sourceUrl": "https://www.isolation-quebec.com/le-calfeutrage-le-petit-investissement-qui-rapporte-gros-sur-votre-facture-de-chauffage-et-votre-confort/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province, technique de pose des joints de calfeutrage sur l’enveloppe du bâtiment)"
+    }
+  ]
+}

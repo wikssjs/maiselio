@@ -1,0 +1,287 @@
+{
+  "id": "service:fosse-septique",
+  "kind": "service",
+  "slug": "fosse-septique",
+  "facts": [
+    {
+      "statement": "Depuis 1981 au Québec, il est interdit de rejeter des eaux usées domestiques dans l’environnement sans traitement approprié, et les eaux usées des résidences isolées doivent être traitées au moyen de dispositifs conformes aux normes établies par le Bureau de normalisation du Québec (BNQ).",
+      "sourceLabel": "Première Tech Aqua – Guide pour les mises aux normes de fosse septique au Québec",
+      "sourceUrl": "https://www.premiertechaqua.com/fr-ca/blogue/mise-aux-normes-fosse-septique",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Le Règlement sur l’évacuation et le traitement des eaux usées des résidences isolées (Q-2, r.22) exige qu’une fosse septique utilisée de façon saisonnière soit vidangée au moins une fois tous les quatre ans, et qu’une fosse septique utilisée à longueur d’année soit vidangée au moins une fois tous les deux ans.",
+      "sourceLabel": "Règlement Q-2, r.22 – LégisQuébec",
+      "sourceUrl": "https://www.legisquebec.gouv.qc.ca/fr/document/rc/q-2,%20r.%2022",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Selon le règlement Q-2, r.22, toute fosse septique préfabriquée mise en place au Québec doit être conforme à la norme BNQ 3680-905 et installée conformément aux exigences techniques prévues à l’article 7.1.",
+      "sourceLabel": "Règlement Q-2, r.22 – LégisQuébec",
+      "sourceUrl": "https://www.legisquebec.gouv.qc.ca/fr/document/rc/q-2,%20r.%2022",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Le règlement Q-2, r.22 précise qu’une fosse septique recevant seulement les eaux ménagères doit avoir une capacité minimale de 2,3 m³ et être située à au moins 1,5 mètre de toute limite de propriété, d’une résidence et d’une conduite d’eau de consommation.",
+      "sourceLabel": "Règlement Q-2, r.22 – LégisQuébec",
+      "sourceUrl": "https://www.legisquebec.gouv.qc.ca/fr/document/rc/q-2,%20r.%2022",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Pour un champ d’évacuation associé à une installation à vidange périodique, le règlement Q-2, r.22 impose une distance minimale de 2 mètres par rapport à toute limite de propriété, à une résidence, au bord d’un talus, à une conduite d’eau de consommation, à une conduite de drainage du sol ou à un arbre.",
+      "sourceLabel": "Règlement Q-2, r.22 – LégisQuébec",
+      "sourceUrl": "https://www.legisquebec.gouv.qc.ca/fr/document/rc/q-2,%20r.%2022",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Le règlement Q-2, r.22 exige que tout système de traitement primaire, incluant la fosse septique, soit étanche de manière à ne permettre le passage de l’eau que par les orifices prévus à cet effet et qu’il soit localisé conformément aux normes de l’article 7.1.",
+      "sourceLabel": "Règlement Q-2, r.22 – LégisQuébec",
+      "sourceUrl": "https://www.legisquebec.gouv.qc.ca/fr/document/rc/q-2,%20r.%2022",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Le gouvernement du Québec indique que le rejet des eaux usées des résidences isolées peut poser des risques pour l’environnement, ce qui justifie la mise en place d’installations septiques adéquates pour ces habitations.",
+      "sourceLabel": "Gouvernement du Québec – Installations privées d’eaux usées",
+      "sourceUrl": "https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/eau/eaux-usees/installations-privees",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Première Tech Aqua rappelle qu’un propriétaire qui ne se conforme pas aux normes du Règlement sur l’évacuation et le traitement des eaux usées des résidences isolées s’expose à des amendes pouvant varier de 1 000 $ à 500 000 $.",
+      "sourceLabel": "Première Tech Aqua – Guide pour les mises aux normes de fosse septique au Québec",
+      "sourceUrl": "https://www.premiertechaqua.com/fr-ca/blogue/mise-aux-normes-fosse-septique",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Selon Première Tech Aqua, c’est le propriétaire qui est responsable d’assumer les coûts des travaux de mise aux normes de son installation septique lorsque celle-ci doit être réparée ou remplacée.",
+      "sourceLabel": "Première Tech Aqua – Guide pour les mises aux normes de fosse septique au Québec",
+      "sourceUrl": "https://www.premiertechaqua.com/fr-ca/blogue/mise-aux-normes-fosse-septique",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Première Tech Aqua mentionne que le gouvernement du Québec offre une aide financière sous forme de crédit d’impôt remboursable pouvant aller jusqu’à 5 500 $ pour des travaux de mise aux normes d’installations d’assainissement des eaux usées résidentielles.",
+      "sourceLabel": "Première Tech Aqua – Guide pour les mises aux normes de fosse septique au Québec",
+      "sourceUrl": "https://www.premiertechaqua.com/fr-ca/blogue/mise-aux-normes-fosse-septique",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Revenu Québec précise que le formulaire TP-1029.AE s’adresse à tout particulier ayant fait exécuter des travaux relatifs aux installations d’évacuation, de réception ou de traitement des eaux usées d’une habitation admissible et souhaitant demander le crédit d’impôt pour mise aux normes de ces installations.",
+      "sourceLabel": "Revenu Québec – Crédit d’impôt pour mise aux normes d’installations d’assainissement des eaux usées résidentielles (TP-1029.AE)",
+      "sourceUrl": "https://www.revenuquebec.ca/fr/services-en-ligne/formulaires-et-publications/details-courant/tp-1029-ae/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Experts Septiques indique qu’au Québec, en 2026, le coût total d’une installation septique neuve de type classique (fosse septique et champ d’épuration) se situe généralement entre 14 000 $ et 32 000 $, tandis qu’un système secondaire avancé se situe entre 22 000 $ et 45 000 $.",
+      "sourceLabel": "Experts Septiques – Prix fosse septique Québec : tableau 2026",
+      "sourceUrl": "https://www.expertsseptiques.ca/services/fosse-septique/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Selon Experts Septiques, le volume minimal d’une fosse septique fixé par l’article 15 du règlement Q-2, r.22 est de 2,3 m³ pour une résidence d’une chambre à coucher et atteint 4,8 m³ pour une résidence de six chambres à coucher.",
+      "sourceLabel": "Experts Septiques – Prix fosse septique Québec : tableau 2026",
+      "sourceUrl": "https://www.expertsseptiques.ca/services/fosse-septique/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Experts Septiques précise qu’en 2026, une fosse septique en béton standard installée au Québec coûte généralement entre 3 500 $ et 6 000 $, une fosse en polyéthylène entre 3 000 $ et 5 500 $, et une fosse étanche pour système secondaire avancé entre 5 000 $ et 9 000 $.",
+      "sourceLabel": "Experts Septiques – Prix fosse septique Québec : tableau 2026",
+      "sourceUrl": "https://www.expertsseptiques.ca/services/fosse-septique/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Experts Septiques indique que la durée de vie typique d’une fosse septique en béton au Québec est de 30 à 50 ans si elle est vidangée régulièrement, alors qu’une fosse en polyéthylène dure environ 25 à 40 ans et une fosse en fibre de verre environ 30 à 40 ans.",
+      "sourceLabel": "Experts Septiques – Prix fosse septique Québec : tableau 2026",
+      "sourceUrl": "https://www.expertsseptiques.ca/services/fosse-septique/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Selon Experts Septiques, toute fosse septique mise en service au Québec doit porter la certification BNQ NQ 3680-905, ce qui permet de vérifier sa conformité aux exigences applicables.",
+      "sourceLabel": "Experts Septiques – Prix fosse septique Québec : tableau 2026",
+      "sourceUrl": "https://www.expertsseptiques.ca/services/fosse-septique/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "L’Éclaireur Progrès rapporte qu’au Québec, le coût total de l’installation d’une fosse septique résidentielle peut varier entre 10 000 $ et 35 000 $, en fonction notamment du type de système choisi, de la complexité du projet et des caractéristiques du terrain.",
+      "sourceLabel": "L’Éclaireur Progrès – Les coûts à prévoir pour l’installation d’une fosse septique",
+      "sourceUrl": "https://www.leclaireurprogres.ca/publi-t/les-couts-a-prevoir-pour-linstallation-dune-fosse-septique/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "L’Éclaireur Progrès précise qu’un système de fosse septique conventionnelle coûte généralement entre 7 000 $ et 15 000 $, un système avec filtre biologique entre 15 000 $ et 25 000 $, et un système à traitement avancé entre 20 000 $ et 35 000 $.",
+      "sourceLabel": "L’Éclaireur Progrès – Les coûts à prévoir pour l’installation d’une fosse septique",
+      "sourceUrl": "https://www.leclaireurprogres.ca/publi-t/les-couts-a-prevoir-pour-linstallation-dune-fosse-septique/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "L’Éclaireur Progrès mentionne que l’obtention d’un permis municipal pour l’installation d’une fosse septique peut coûter entre 500 $ et 2 000 $, selon la municipalité concernée.",
+      "sourceLabel": "L’Éclaireur Progrès – Les coûts à prévoir pour l’installation d’une fosse septique",
+      "sourceUrl": "https://www.leclaireurprogres.ca/publi-t/les-couts-a-prevoir-pour-linstallation-dune-fosse-septique/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Bio-Sol indique qu’en moyenne, un champ d’épuration résidentiel a une durée de vie d’environ 25 ans, même si cette longévité peut varier considérablement selon les conditions de sol, l’utilisation et l’entretien.",
+      "sourceLabel": "Bio-Sol – Quelle est la durée de vie d’un champ d’épuration",
+      "sourceUrl": "https://bio-sol.ca/fr/blog/champ-epuration-duree-de-vie/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Bio-Sol recommande, pour éviter les problèmes de fosse septique gelée en hiver, d’éviter de compacter la neige au-dessus de l’installation, car la neige agit comme isolant naturel pour limiter le risque de gel.",
+      "sourceLabel": "Bio-Sol – Prévenir problèmes de fosse septique en hiver",
+      "sourceUrl": "https://bio-sol.ca/fr/blog/hiver-problemes-fosse-septique/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "L’Hebdo du St-Maurice explique que la neige laissée en place au-dessus d’une fosse septique réduit les variations de température dans le sol et diminue les risques de gel des conduites et du champ d’épuration, ce qui incite à éviter de déneiger ces zones lorsque possible.",
+      "sourceLabel": "L’Hebdo du St-Maurice – Pourquoi certaines fosses septiques gèlent… et d’autres non",
+      "sourceUrl": "https://www.lhebdodustmaurice.com/publi-t/pourquoi-certaines-fosses-septiques-gelent-et-dautres-non/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Soluo précise qu’avant toute installation d’un champ d’épuration au Québec, une analyse de sol est obligatoire pour déterminer la perméabilité du terrain, la profondeur de la nappe phréatique et la pente, et que cette évaluation doit être réalisée par un technologue professionnel ou un ingénieur certifié.",
+      "sourceLabel": "Soluo – Mise en place d’un champ d’épuration au Québec : quelles sont les conditions à respecter?",
+      "sourceUrl": "https://soluo.com/articles/mise-en-place-dun-champ-depuration-au-quebec-quelles-sont-les-conditions-a-respecter/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Soluo rappelle que la réglementation impose une distance minimale de 30 mètres entre un champ d’épuration et un puits de captage d’eau potable, de 15 mètres par rapport à un cours d’eau ou un lac, ainsi qu’une distance verticale minimale de 90 à 120 centimètres entre le fond du champ d’épuration et la nappe phréatique.",
+      "sourceLabel": "Soluo – Mise en place d’un champ d’épuration au Québec : quelles sont les conditions à respecter?",
+      "sourceUrl": "https://soluo.com/articles/mise-en-place-dun-champ-depuration-au-quebec-quelles-sont-les-conditions-a-respecter/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Soluo indique qu’un permis municipal est requis avant d’entreprendre les travaux d’installation d’un champ d’épuration et que la demande doit inclure le rapport d’analyse de sol, les plans de conception du système réalisés par un technologue ou un ingénieur et les informations sur l’emplacement prévu du champ.",
+      "sourceLabel": "Soluo – Mise en place d’un champ d’épuration au Québec : quelles sont les conditions à respecter?",
+      "sourceUrl": "https://soluo.com/articles/mise-en-place-dun-champ-depuration-au-quebec-quelles-sont-les-conditions-a-respecter/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Soluo précise que l’installation d’un champ d’épuration doit être effectuée par un entrepreneur détenteur d’une licence de la Régie du bâtiment du Québec (RBQ), ce qui contribue à assurer la conformité et la durabilité du système.",
+      "sourceLabel": "Soluo – Mise en place d’un champ d’épuration au Québec : quelles sont les conditions à respecter?",
+      "sourceUrl": "https://soluo.com/articles/mise-en-place-dun-champ-depuration-au-quebec-quelles-sont-les-conditions-a-respecter/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Soluo souligne qu’un champ d’épuration nécessite un entretien régulier, incluant la vidange de la fosse septique tous les deux à quatre ans et une inspection périodique pour détecter les signes de colmatage ou de dysfonctionnement.",
+      "sourceLabel": "Soluo – Mise en place d’un champ d’épuration au Québec : quelles sont les conditions à respecter?",
+      "sourceUrl": "https://soluo.com/articles/mise-en-place-dun-champ-depuration-au-quebec-quelles-sont-les-conditions-a-respecter/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "La Ville de Québec indique que les installations septiques situées sur son territoire sont vidangées entre le 1er mai et le 30 novembre dans le cadre du service municipal de vidange.",
+      "sourceLabel": "Ville de Québec – Vidange des fosses",
+      "sourceUrl": "https://www.ville.quebec.qc.ca/citoyens/propriete/vidange_fosses.aspx",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Québec"
+    },
+    {
+      "statement": "La Ville de Québec précise qu’une fosse septique utilisée toute l’année est vidangée une fois tous les deux ans, tandis qu’une fosse septique à usage saisonnier est vidangée une fois tous les quatre ans, alors qu’une fosse de rétention est vidangée une ou deux fois par année selon son utilisation.",
+      "sourceLabel": "Ville de Québec – Vidange des fosses",
+      "sourceUrl": "https://www.ville.quebec.qc.ca/citoyens/propriete/vidange_fosses.aspx",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Québec"
+    },
+    {
+      "statement": "La Ville de Québec mentionne qu’en 2026, toute vidange additionnelle à celle prévue par son règlement sur la vidange des installations septiques est facturée au propriétaire entre 377 $ et 590 $ par vidange, et qu’une vidange totale régulière d’une fosse de 10 m³ et plus est facturée 88 $ par mètre cube de capacité.",
+      "sourceLabel": "Ville de Québec – Vidange des fosses",
+      "sourceUrl": "https://www.ville.quebec.qc.ca/citoyens/propriete/vidange_fosses.aspx",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Québec"
+    },
+    {
+      "statement": "La Ville de Québec recommande un nettoyage biannuel du préfiltre de fosse septique, idéalement au printemps et à l’automne, afin d’assurer le bon fonctionnement du système et de prévenir les mauvaises surprises.",
+      "sourceLabel": "Ville de Québec – Vidange des fosses",
+      "sourceUrl": "https://www.ville.quebec.qc.ca/citoyens/propriete/vidange_fosses.aspx",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Québec"
+    },
+    {
+      "statement": "La Ville de Québec rappelle que, conformément au règlement Q-2, r.22, les propriétaires d’un système de traitement secondaire avancé ou tertiaire sans désinfection UV doivent être liés en tout temps par un contrat d’entretien avec le fabricant, son représentant ou un tiers qualifié, et transmettre chaque année à la Ville une copie du contrat et les résultats d’analyses le cas échéant.",
+      "sourceLabel": "Ville de Québec – Vidange des fosses",
+      "sourceUrl": "https://www.ville.quebec.qc.ca/citoyens/propriete/vidange_fosses.aspx",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Québec"
+    },
+    {
+      "statement": "MEi Assainissement explique qu’une fosse septique assure le traitement primaire des eaux usées par décantation des boues, flottation des huiles et graisses et filtration des eaux clarifiées avant leur acheminement vers l’étape suivante du traitement.",
+      "sourceLabel": "MEi Assainissement – Fosses septiques certifiées BNQ",
+      "sourceUrl": "https://meiassainissement.com/fosses-septiques",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "MEi Assainissement décrit une fosse septique type comme comprenant un déflecteur à l’entrée, un muret séparant la fosse en deux compartiments dont le premier correspond aux deux tiers du volume effectif, un préfiltre à la sortie et au moins deux ouvertures de visite pour l’inspection et la vidange.",
+      "sourceLabel": "MEi Assainissement – Fosses septiques certifiées BNQ",
+      "sourceUrl": "https://meiassainissement.com/fosses-septiques",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "MEi Assainissement précise que ses fosses septiques préassemblées respectent toutes les caractéristiques dimensionnelles et physiques de la norme BNQ 3680-905, ce qui constitue un gage de qualité pour les clients.",
+      "sourceLabel": "MEi Assainissement – Fosses septiques certifiées BNQ",
+      "sourceUrl": "https://meiassainissement.com/fosses-septiques",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    }
+  ]
+}

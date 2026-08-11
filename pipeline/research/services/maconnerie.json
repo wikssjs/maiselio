@@ -1,0 +1,167 @@
+{
+  "id": "service:maconnerie",
+  "kind": "service",
+  "slug": "maconnerie",
+  "facts": [
+    {
+      "statement": "La sous-catégorie 4.1 couvre la maçonnerie structurale et les contre-murs extérieurs en maçonnerie.",
+      "sourceLabel": "RBQ — sous-catégorie 4.1, Entrepreneur en structures de maçonnerie",
+      "sourceUrl": "https://www.rbq.gouv.qc.ca/services-en-ligne/licence/determiner-la-licence-requise/liste-des-sous-categories/?cHash=8800c968d8fa2b4c4a6a41739d715e70&tx_gdlr_pi1%5Bexternal%5D=1&tx_gdlr_pi1%5Bsubcat%5D=22",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Classification de licence québécoise pour le champ de travaux d’un entrepreneur en structures de maçonnerie"
+    },
+    {
+      "statement": "La sous-catégorie 4.1 comprend notamment les ouvrages en brique, pierre et blocs.",
+      "sourceLabel": "RBQ — sous-catégorie 4.1, Entrepreneur en structures de maçonnerie",
+      "sourceUrl": "https://www.rbq.gouv.qc.ca/services-en-ligne/licence/determiner-la-licence-requise/liste-des-sous-categories/?cHash=8800c968d8fa2b4c4a6a41739d715e70&tx_gdlr_pi1%5Bexternal%5D=1&tx_gdlr_pi1%5Bsubcat%5D=22",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Classification de licence québécoise pour le champ de travaux d’un entrepreneur en structures de maçonnerie"
+    },
+    {
+      "statement": "La sous-catégorie 4.1 comprend les cheminées en maçonnerie et les foyers de masse.",
+      "sourceLabel": "RBQ — sous-catégorie 4.1, Entrepreneur en structures de maçonnerie",
+      "sourceUrl": "https://www.rbq.gouv.qc.ca/services-en-ligne/licence/determiner-la-licence-requise/liste-des-sous-categories/?cHash=8800c968d8fa2b4c4a6a41739d715e70&tx_gdlr_pi1%5Bexternal%5D=1&tx_gdlr_pi1%5Bsubcat%5D=22",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Classification de licence québécoise pour le champ de travaux d’un entrepreneur en structures de maçonnerie"
+    },
+    {
+      "statement": "Les briqueteurs-maçons posent des briques, des blocs de béton et des pierres.",
+      "sourceLabel": "Gouvernement du Québec — description du métier de briqueteur-maçon",
+      "sourceUrl": "https://www.quebec.ca/emploi/informer-metier-profession/explorer-metiers-professions/72320-briqueteurs-macons-briqueteuses-maconnes",
+      "publishedAt": "2026-06-19",
+      "consultedAt": "2026-08-11",
+      "scope": "Description professionnelle du métier de briqueteur-maçon au Québec"
+    },
+    {
+      "statement": "Les briqueteurs-maçons construisent ou réparent notamment des murs, des cheminées et des foyers.",
+      "sourceLabel": "Gouvernement du Québec — description du métier de briqueteur-maçon",
+      "sourceUrl": "https://www.quebec.ca/emploi/informer-metier-profession/explorer-metiers-professions/72320-briqueteurs-macons-briqueteuses-maconnes",
+      "publishedAt": "2026-06-19",
+      "consultedAt": "2026-08-11",
+      "scope": "Description professionnelle du métier de briqueteur-maçon au Québec"
+    },
+    {
+      "statement": "Leurs tâches incluent les ouvrages préfabriqués de maçonnerie et certains ouvrages décoratifs.",
+      "sourceLabel": "Gouvernement du Québec — description du métier de briqueteur-maçon",
+      "sourceUrl": "https://www.quebec.ca/emploi/informer-metier-profession/explorer-metiers-professions/72320-briqueteurs-macons-briqueteuses-maconnes",
+      "publishedAt": "2026-06-19",
+      "consultedAt": "2026-08-11",
+      "scope": "Description professionnelle du métier de briqueteur-maçon au Québec"
+    },
+    {
+      "statement": "À Outremont, le rejointoiement de brique ou de pierre et la réparation d’une brique éclatée ne demandent pas de permis.",
+      "sourceLabel": "Ville de Montréal — section Outremont sur les réparations de maçonnerie",
+      "sourceUrl": "https://montreal.ca/demarches/reparer-ou-remplacer-un-revetement-exterieur",
+      "publishedAt": "2026-02-03",
+      "consultedAt": "2026-08-11",
+      "scope": "Arrondissement d’Outremont; uniquement les travaux de maçonnerie explicitement nommés"
+    },
+    {
+      "statement": "À Outremont, le remplacement par le même matériau jusqu’à 50 % est dispensé de permis, sauf statut patrimonial.",
+      "sourceLabel": "Ville de Montréal — section Outremont sur les réparations de maçonnerie",
+      "sourceUrl": "https://montreal.ca/demarches/reparer-ou-remplacer-un-revetement-exterieur",
+      "publishedAt": "2026-02-03",
+      "consultedAt": "2026-08-11",
+      "scope": "Arrondissement d’Outremont; uniquement les travaux de maçonnerie explicitement nommés"
+    },
+    {
+      "statement": "À Outremont, un remplacement de plus de 50 % ou un changement de matériau exige un permis.",
+      "sourceLabel": "Ville de Montréal — section Outremont sur les réparations de maçonnerie",
+      "sourceUrl": "https://montreal.ca/demarches/reparer-ou-remplacer-un-revetement-exterieur",
+      "publishedAt": "2026-02-03",
+      "consultedAt": "2026-08-11",
+      "scope": "Arrondissement d’Outremont; uniquement les travaux de maçonnerie explicitement nommés"
+    },
+    {
+      "statement": "Pour une dégradation localisée, la réfection partielle est préférable à la reconstruction complète.",
+      "sourceLabel": "Ville de Québec — guide de la maçonnerie de pierre",
+      "sourceUrl": "https://www.ville.quebec.qc.ca/citoyens/propriete/docs/patrimoine/guide_tech06.pdf",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Bâtiments anciens en maçonnerie de pierre, principalement dans le contexte patrimonial de Québec"
+    },
+    {
+      "statement": "Une pierre neuve devrait être de même nature et de même finition que la pierre originale.",
+      "sourceLabel": "Ville de Québec — guide de la maçonnerie de pierre",
+      "sourceUrl": "https://www.ville.quebec.qc.ca/citoyens/propriete/docs/patrimoine/guide_tech06.pdf",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Bâtiments anciens en maçonnerie de pierre, principalement dans le contexte patrimonial de Québec"
+    },
+    {
+      "statement": "Une déformation importante, une injection de coulis ou un mur menaçant de s’effondrer appelle une main-d’œuvre spécialisée et une supervision professionnelle.",
+      "sourceLabel": "Ville de Québec — guide de la maçonnerie de pierre",
+      "sourceUrl": "https://www.ville.quebec.qc.ca/citoyens/propriete/docs/patrimoine/guide_tech06.pdf",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Bâtiments anciens en maçonnerie de pierre, principalement dans le contexte patrimonial de Québec"
+    },
+    {
+      "statement": "Des joints très attaqués ou évidés doivent être rejointoyés aux endroits touchés.",
+      "sourceLabel": "Ville de Québec — guide de la maçonnerie de brique",
+      "sourceUrl": "https://www.ville.quebec.qc.ca/citoyens/propriete/docs/patrimoine/guide_tech07.pdf",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Murs de brique anciens et entretien patrimonial"
+    },
+    {
+      "statement": "Les chantepleures ne doivent pas être bouchées.",
+      "sourceLabel": "Ville de Québec — guide de la maçonnerie de brique",
+      "sourceUrl": "https://www.ville.quebec.qc.ca/citoyens/propriete/docs/patrimoine/guide_tech07.pdf",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Murs de brique anciens et entretien patrimonial"
+    },
+    {
+      "statement": "Le jet de sable est dommageable pour la plupart des maçonneries de brique, et un problème structurel ou de fondation devrait être confié à des professionnels expérimentés.",
+      "sourceLabel": "Ville de Québec — guide de la maçonnerie de brique",
+      "sourceUrl": "https://www.ville.quebec.qc.ca/citoyens/propriete/docs/patrimoine/guide_tech07.pdf",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Murs de brique anciens et entretien patrimonial"
+    },
+    {
+      "statement": "Des matériaux ou méthodes de rejointoiement inadéquats peuvent endommager durablement une maçonnerie ancienne.",
+      "sourceLabel": "CNRC — mortiers de rejointoiement pour maçonneries anciennes",
+      "sourceUrl": "https://publications-cnrc.canada.ca/eng/view/object/?id=7362f793-48ef-495c-96f0-13b41db6b82f",
+      "publishedAt": "2026-03-10",
+      "consultedAt": "2026-08-11",
+      "scope": "Conservation des maçonneries anciennes canadiennes, y compris les propriétés résidentielles anciennes"
+    },
+    {
+      "statement": "Le mortier doit être choisi pour être compatible avec l’assemblage existant.",
+      "sourceLabel": "CNRC — mortiers de rejointoiement pour maçonneries anciennes",
+      "sourceUrl": "https://publications-cnrc.canada.ca/eng/view/object/?id=7362f793-48ef-495c-96f0-13b41db6b82f",
+      "publishedAt": "2026-03-10",
+      "consultedAt": "2026-08-11",
+      "scope": "Conservation des maçonneries anciennes canadiennes, y compris les propriétés résidentielles anciennes"
+    },
+    {
+      "statement": "Un rejointoiement régulier et bien exécuté contribue à prolonger la vie utile de l’ouvrage.",
+      "sourceLabel": "CNRC — mortiers de rejointoiement pour maçonneries anciennes",
+      "sourceUrl": "https://publications-cnrc.canada.ca/eng/view/object/?id=7362f793-48ef-495c-96f0-13b41db6b82f",
+      "publishedAt": "2026-03-10",
+      "consultedAt": "2026-08-11",
+      "scope": "Conservation des maçonneries anciennes canadiennes, y compris les propriétés résidentielles anciennes"
+    },
+    {
+      "statement": "Les mortiers à liant de chaux sont employés en restauration pour leur compatibilité avec le mortier d’origine.",
+      "sourceLabel": "CNRC — compatibilité des mortiers de restauration",
+      "sourceUrl": "https://publications-cnrc.canada.ca/eng/view/object/?id=af82c665-1249-48b5-99dc-82d2b00f6fcc",
+      "publishedAt": "2001-04-01",
+      "consultedAt": "2026-08-11",
+      "scope": "Article technique canadien sur les bâtiments anciens et le rejointoiement des maçonneries anciennes"
+    },
+    {
+      "statement": "Il est préférable que les mouvements produisent des fissures dans les joints, plus faciles à refaire, plutôt que dans les briques ou pierres.",
+      "sourceLabel": "CNRC — compatibilité des mortiers de restauration",
+      "sourceUrl": "https://publications-cnrc.canada.ca/eng/view/object/?id=af82c665-1249-48b5-99dc-82d2b00f6fcc",
+      "publishedAt": "2001-04-01",
+      "consultedAt": "2026-08-11",
+      "scope": "Article technique canadien sur les bâtiments anciens et le rejointoiement des maçonneries anciennes"
+    }
+  ]
+}
