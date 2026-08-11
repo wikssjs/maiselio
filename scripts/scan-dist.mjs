@@ -210,16 +210,19 @@ async function generatedInventory(root) {
   const inventory = new Map();
   for (const file of files) {
     const path = relative(resolve(root), file).split(sep).join('/');
+    const document = JSON.parse(await readFile(file, 'utf8'));
+    const wordCount = Number.isInteger(document.wordCount) ? document.wordCount : undefined;
+    const entry = (kind) => ({ kind, wordCount });
     let match;
 
     if ((match = path.match(/^services\/([^/]+)\.json$/i))) {
-      inventory.set(`services/${match[1]}/index.html`, 'service');
+      inventory.set(`services/${match[1]}/index.html`, entry('service'));
     } else if ((match = path.match(/^regions\/([^/]+)\.json$/i))) {
-      inventory.set(`regions/${match[1]}/index.html`, 'region');
+      inventory.set(`regions/${match[1]}/index.html`, entry('region'));
     } else if ((match = path.match(/^cities\/([^/]+)\.json$/i))) {
-      inventory.set(`villes/${match[1]}/index.html`, 'city');
+      inventory.set(`villes/${match[1]}/index.html`, entry('city'));
     } else if ((match = path.match(/^local-pages\/([^/]+)--([^/]+)\.json$/i))) {
-      inventory.set(`services/${match[1]}/${match[2]}/index.html`, 'local');
+      inventory.set(`services/${match[1]}/${match[2]}/index.html`, entry('local'));
     }
   }
   return inventory;
@@ -256,12 +259,17 @@ export async function scanDist(root = resolve('dist'), { generatedRoot = resolve
       }
     }
 
-    const generatedKind = generatedPages.get(path);
-    if (generatedKind) {
+    const generatedPage = generatedPages.get(path);
+    if (generatedPage) {
+      const { kind: generatedKind, wordCount: generatedWordCount } = generatedPage;
       const minimum = generationConfig.wordRanges[generatedKind].min;
+      const maximum = generationConfig.wordRanges[generatedKind].max;
       const words = visibleWordCount(html);
       if (words < minimum) {
         errors.push(`${path}: visible word count ${words} is below generated ${generatedKind} minimum ${minimum}`);
+      }
+      if (generatedWordCount !== undefined && generatedWordCount > maximum) {
+        errors.push(`${path}: generated ${generatedKind} word count ${generatedWordCount} exceeds maximum ${maximum}`);
       }
       if ((generatedKind === 'service' || generatedKind === 'local') && sourceHrefs(html).length < 2) {
         errors.push(`${path}: at least two distinct HTTPS source links are required for generated content`);

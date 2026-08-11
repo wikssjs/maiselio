@@ -86,7 +86,9 @@ Contenu : données municipales utiles, parc immobilier, contexte local, contrain
 
 ### Service × territoire
 
-Longueur cible : 1 100 à 1 600 mots.
+Longueur validée : 1 100 à 1 750 mots.
+
+Le plafond de 1 750 mots est une tolérance éditoriale intentionnelle pour une réponse légèrement plus développée. Ce n'est ni un seuil SEO ni une cible à remplir; la cible de rédaction reste volontairement plus basse.
 
 Contenu : intention commerciale locale, prix et facteurs de variation, enjeux locaux, travaux courants, préparation, comparaison des soumissions et FAQ.
 

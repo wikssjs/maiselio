@@ -313,3 +313,39 @@ git check-ignore -v .generated-content-test-workspaces/site-gzqs5x/astro.config.
 ```
 
 No API call or generated-file edit was performed.
+
+## Local tolerance correction — 1,750-word hard maximum
+
+The proposed section/FAQ caps were cancelled before implementation. The user determined that rejecting a local page only 98 words over the former 1,600 maximum was overvalidation, so the minimal correction changes only the canonical local hard maximum to 1,750. The local minimum remains 1,100, the drafting target remains 1,100–1,200, and every other page-kind range remains unchanged.
+
+RED evidence covered the stale canonical configuration and the scanner's missing upper-bound check:
+
+```text
+npm.cmd test -- tests/pipeline-jobs.test.ts tests/pipeline-writing.test.ts tests/scan-dist.test.ts
+Test Files  2 failed, 1 passed
+Tests       2 failed, 90 passed
+```
+
+The config-derived writing job now carries 1,100–1,750 through prompt and central validation. The scanner reads the generated JSON `wordCount`, which uses the same introduction/sections/FAQ unit as the validator: 1,750 is accepted and 1,751 is rejected. It deliberately does not apply the maximum to all visible HTML, because navigation and conversion chrome are outside the generated-content word count.
+
+The active design and plan state that 1,750 is intentional editorial tolerance, not an SEO threshold or a drafting target. No section/FAQ maximum, truncation, schema-array cap or OpenAI request change was introduced.
+
+Final evidence:
+
+```text
+npm.cmd test -- tests/pipeline-jobs.test.ts tests/pipeline-writing.test.ts tests/scan-dist.test.ts
+Test Files  3 passed (3)
+Tests       92 passed (92)
+
+npm.cmd test
+Test Files  16 passed (16)
+Tests       221 passed (221)
+
+npx.cmd tsc --noEmit
+exit 0
+
+node scripts/scan-dist.mjs
+Scanned 38 HTML pages (20 service pages); 0 errors.
+```
+
+No API call or generated-file edit was performed.

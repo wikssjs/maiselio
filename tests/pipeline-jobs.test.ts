@@ -13,7 +13,7 @@ describe('pilot jobs', () => {
       service: { min: 1500, max: 2200 },
       region: { min: 900, max: 1300 },
       city: { min: 900, max: 1300 },
-      local: { min: 1100, max: 1600 },
+      local: { min: 1100, max: 1750 },
     });
   });
 

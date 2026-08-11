@@ -154,6 +154,27 @@ describe('generated output scanner', () => {
     expect(result.errors.join('\n')).not.toContain('services/fondations/index.html: visible word count');
   });
 
+  it('accepts the intentional local tolerance through 1750 words and rejects 1751', async () => {
+    const prose = Array.from({ length: 1100 }, () => 'mot').join(' ');
+    const marker = '<p data-content-provenance>Statistics Canada Census 2021</p>';
+    const sources = '<section data-service-section="sources"><a href="https://www.quebec.ca/habitation-territoire">Quebec.ca</a><a href="https://www.rbq.gouv.qc.ca/entrepreneur/">RBQ</a></section>';
+    const root = await fixtureDist({
+      'services/toiture/montreal/index.html': `<!doctype html><head>${canonical('services/toiture/montreal/')}</head><body><a href="/soumission/toiture/">Soumission</a>${marker}${sources}<p>${prose}</p></body>`,
+      'services/toiture/quebec/index.html': `<!doctype html><head>${canonical('services/toiture/quebec/')}</head><body><a href="/soumission/toiture/">Soumission</a>${marker}${sources}<p>${prose}</p></body>`,
+    });
+    const generatedRoot = join(root, '.generated-fixtures');
+    await mkdir(join(generatedRoot, 'local-pages'), { recursive: true });
+    await writeFile(join(generatedRoot, 'local-pages', 'toiture--montreal.json'), JSON.stringify({ wordCount: 1750 }), 'utf8');
+    await writeFile(join(generatedRoot, 'local-pages', 'toiture--quebec.json'), JSON.stringify({ wordCount: 1751 }), 'utf8');
+
+    const scanDist = await loadScanDist();
+    const result = await scanDist(root, { generatedRoot });
+
+    expect(result.errors).toEqual([
+      expect.stringContaining('services/toiture/quebec/index.html: generated local word count 1751 exceeds maximum 1750'),
+    ]);
+  });
+
   it('accepts two distinct institutional HTTPS source links for generated content', async () => {
     const root = await fixtureDist({
       'services/toiture/index.html': `<!doctype html><head>${canonical('services/toiture/')}</head><body><a href="/soumission/toiture/">Soumission</a><section data-service-section="sources"><a href="https://www.quebec.ca/habitation-territoire">Quebec.ca</a><a href="https://www.rbq.gouv.qc.ca/">RBQ</a></section><p>${Array.from({ length: 1500 }, () => 'mot').join(' ')}</p></body>`,

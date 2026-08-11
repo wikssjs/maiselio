@@ -60,8 +60,8 @@ describe('writing prompt length targeting', () => {
     },
     {
       kind: 'local',
-      job: { id: 'local:toiture:montreal', kind: 'local', service: 'toiture', territory: 'montreal', wordRange: { min: 1100, max: 1600 } } satisfies WritingJob,
-      hardMin: 1100, hardMax: 1600, targetMin: 1100, targetMax: 1200,
+      job: { id: 'local:toiture:montreal', kind: 'local', service: 'toiture', territory: 'montreal', wordRange: { min: 1100, max: 1750 } } satisfies WritingJob,
+      hardMin: 1100, hardMax: 1750, targetMin: 1100, targetMax: 1200,
     },
   ] as const)(
     'gives $kind an inset target while retaining its hard validation range',
