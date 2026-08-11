@@ -1,4 +1,4 @@
-import { access, mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -16,6 +16,47 @@ import { getMunicipalProfile } from '../pipeline/domain/municipal-data';
 import { runAll, runAllCli, type RunAllRoots } from '../pipeline/scripts/generate-all';
 
 const temporaryDirectories: string[] = [];
+
+const missingServiceIds = [
+  'service:agrandissement',
+  'service:beton',
+  'service:calfeutrage',
+  'service:ceramique',
+  'service:chauffage',
+  'service:cloture',
+  'service:cuisine',
+  'service:decontamination',
+  'service:drain-francais',
+  'service:electricite',
+  'service:emondage',
+  'service:excavation',
+  'service:extermination',
+  'service:fosse-septique',
+  'service:foyer',
+  'service:gouttieres',
+  'service:isolation',
+  'service:maconnerie',
+  'service:nettoyage-conduits',
+  'service:pavage',
+  'service:paysagement',
+  'service:peinture',
+  'service:piscine',
+  'service:plancher',
+  'service:plomberie',
+  'service:porte-garage',
+  'service:portes-fenetres',
+  'service:revetement-exterieur',
+  'service:salle-de-bain',
+  'service:sous-sol',
+  'service:terrasse',
+] as const;
+
+const approvedServiceIds = [
+  'service:fondations',
+  'service:inspection-batiment',
+  'service:thermopompe',
+  'service:toiture',
+] as const;
 
 afterEach(async () => {
   await Promise.all(temporaryDirectories.splice(0).map((directory) => rm(directory, { recursive: true, force: true })));
@@ -185,9 +226,11 @@ describe('complete content pipeline', () => {
     expect(write.mock.calls[0]?.[0].id).toBe('city:montreal');
   });
 
-  it('runs the committed-fixture dry-run without keys or production writes', async () => {
-    const roots = await createRoots();
+  it('reports the exact paid gates from committed outputs without keys, clients, or writes', async () => {
     const logger = { info: vi.fn(), error: vi.fn() };
+    const execute = vi.fn(async () => {
+      throw new Error('dry-run must not execute the content pipeline');
+    });
     const env = new Proxy({} as NodeJS.ProcessEnv, {
       get(_target, property) {
         if (property === 'PERPLEXITY_API_KEY' || property === 'OPENAI_API_KEY') {
@@ -197,17 +240,51 @@ describe('complete content pipeline', () => {
       },
     });
 
-    const exitCode = await runAllCli({ argv: ['--dry-run'], env, roots, logger });
+    const exitCode = await runAllCli({ argv: ['--dry-run'], env, logger, execute });
 
     expect(exitCode).toBe(0);
-    expect(logger.info.mock.calls.map(([message]) => message)).toEqual([
-      'Research: 35 completed, 0 skipped, 0 failed',
-      'Writing: 62 completed, 0 skipped, 0 failed',
-    ]);
+    expect(execute).not.toHaveBeenCalled();
+    expect(logger.info).toHaveBeenCalledOnce();
+    expect(JSON.parse(logger.info.mock.calls[0]![0])).toEqual({
+      offline: true,
+      networkCalls: 0,
+      researchMissing: missingServiceIds,
+      researchSkipped: approvedServiceIds,
+      serviceWritingMissing: missingServiceIds,
+      serviceWritingSkipped: approvedServiceIds,
+      localWritingMissing: [],
+      localWritingSkipped: [
+        'local:toiture:montreal',
+        'local:toiture:quebec',
+        'local:toiture:laval',
+        'local:toiture:monteregie',
+        'local:toiture:capitale-nationale',
+        'local:thermopompe:montreal',
+        'local:thermopompe:quebec',
+        'local:thermopompe:monteregie',
+        'local:thermopompe:capitale-nationale',
+        'local:fondations:montreal',
+        'local:fondations:laval',
+        'local:fondations:monteregie',
+        'local:fondations:laurentides',
+        'local:inspection-batiment:montreal',
+        'local:inspection-batiment:quebec',
+        'local:inspection-batiment:gatineau',
+      ],
+      models: { research: 'sonar-deep-research', writing: 'gpt-5.6-luna' },
+      workers: { research: 8, writing: 300 },
+      approvals: {
+        research: 'required',
+        serviceWriting: 'required-separately',
+        localWriting: 'not-approved',
+      },
+      commands: {
+        research: missingServiceIds.map((id) => `npm.cmd run content:research -- --id ${id}`),
+        serviceWriting: missingServiceIds.map((id) => `npm.cmd run content:write -- --id ${id}`),
+        localWriting: [],
+      },
+    });
     expect(logger.error).not.toHaveBeenCalled();
-    await expect(access(roots.researchManifest)).rejects.toThrow();
-    await expect(access(roots.writingManifest)).rejects.toThrow();
-    await expect(access(roots.generated)).rejects.toThrow();
   });
 
   it('prints only stage totals and failed job IDs', async () => {
@@ -222,7 +299,13 @@ describe('complete content pipeline', () => {
       };
     });
 
-    const exitCode = await runAllCli({ argv: ['--dry-run'], roots, logger, execute });
+    const exitCode = await runAllCli({
+      argv: [],
+      env: { PERPLEXITY_API_KEY: 'test-perplexity-key', OPENAI_API_KEY: 'test-openai-key' },
+      roots,
+      logger,
+      execute,
+    });
 
     expect(exitCode).toBe(1);
     expect(logger.info.mock.calls.map(([message]) => message)).toEqual([

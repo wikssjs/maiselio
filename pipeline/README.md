@@ -1,6 +1,6 @@
 # Pipeline de contenu Maiselio
 
-Le pipeline execute quatre recherches Perplexity de service, puis 31 redactions OpenAI. Les dossiers sont ecrits dans `pipeline/research/services/`, les pages approuvees dans `pipeline/generated/` et les manifests de reprise dans `pipeline/logs/`. Les anciennes entrees territoriales d'un manifest ne creent aucun travail : seul l'inventaire actif des quatre services est parcouru.
+Le pipeline indexe les 35 services du registre canonique. Il conserve les quatre dossiers et guides de service approuves, ainsi que les cinq guides de region, six guides de ville et 16 guides locaux existants. L'inventaire d'ecriture contient donc 62 travaux : 35 services, 5 regions, 6 villes et 16 pages locales. Les dossiers sont ecrits dans `pipeline/research/services/`, les pages approuvees dans `pipeline/generated/` et les manifests de reprise dans `pipeline/logs/`.
 
 ## Donnees municipales canoniques
 
@@ -47,7 +47,15 @@ $env:OPENAI_MODEL = "gpt-5.6-luna"
 npm.cmd run content:dry-run
 ```
 
-Cette commande utilise uniquement les fixtures versionnees de `pipeline/fixtures/`. Elle ne lit aucune cle API, ne fait aucune requete reseau et supprime ses sorties temporaires. Le resultat attendu est 4 dossiers et 31 pages termines.
+Cette commande inspecte uniquement les JSON deja versionnes. Elle ne lit aucune cle API, ne construit aucun client, ne fait aucune requete reseau et n'ecrit aucun fichier. Sa sortie JSON separe explicitement `researchMissing`, `serviceWritingMissing` et `localWritingMissing`, avec les sorties valides ignorees, les modeles par defaut, le nombre de workers, le statut d'approbation et une commande ciblee par ID.
+
+Pour l'inventaire versionne actuel, le resultat attendu est :
+
+- 31 `researchMissing` et 4 `researchSkipped` avec `sonar-deep-research`, 8 workers;
+- 31 `serviceWritingMissing` et 4 `serviceWritingSkipped` avec `gpt-5.6-luna`, 300 workers;
+- 0 `localWritingMissing` et 16 `localWritingSkipped`; l'ecriture locale reste non approuvee.
+
+Les commandes payantes imprimees sont volontairement ciblees avec `--id`. Ne lancez aucune commande de recherche sans approbation explicite, puis demandez une approbation distincte avant toute redaction de service. N'utilisez pas une commande agregee pour contourner ces portes : les manifests de reprise ne sont pas versionnes et une execution agregee pourrait inclure des travaux qui ne font pas partie de l'approbation courante.
 
 ## Pilote sur un seul element
 
@@ -81,7 +89,7 @@ npm.cmd run content:write -- --id service:toiture
 npm.cmd run content:all
 ```
 
-`content:all` lance les 4 recherches de service avant les 31 redactions et reprend automatiquement les resultats valides. **Cette commande peut depenser des credits API Perplexity et OpenAI.** Les totaux et les identifiants des travaux echoues sont les seules sorties du programme.
+`content:all` parcourt les 35 recherches de service avant l'inventaire complet de 62 redactions et reprend les travaux marques termines dans ses manifests avec une sortie encore valide. **Cette commande peut depenser des credits API Perplexity et OpenAI et ne doit pas etre utilisee a la porte d'approbation du dry-run.** Les recherches, les redactions de service et les redactions locales exigent les approbations indiquees par le dry-run.
 
 La construction du site reste locale et non payante :
 

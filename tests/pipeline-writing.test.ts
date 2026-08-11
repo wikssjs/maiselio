@@ -82,6 +82,45 @@ describe('writing prompt length targeting', () => {
   );
 });
 
+describe('writing prompt input boundaries', () => {
+  it('adds canonical service identity without exposing municipal or unrelated dossier data to service writing', () => {
+    const prompt = buildWritingPrompt(serviceJob, {
+      dossiers: [makeDossier('service', 'toiture'), makeDossier('service', 'fondations')],
+      municipalProfile: getMunicipalProfile('montreal')!,
+    });
+
+    expect(prompt).toContain('"name": "Toiture"');
+    expect(prompt).toContain('"category": "Habitation"');
+    expect(prompt).toContain('"synonyms"');
+    expect(prompt).toContain('"couvreur"');
+    expect(prompt).toContain('"id": "service:toiture"');
+    expect(prompt).not.toContain('service:fondations');
+    expect(prompt).not.toContain('municipalProfile');
+    expect(prompt).not.toContain('Statistics Canada Census 2021');
+  });
+
+  it('keeps local writing limited to its matched service dossier plus municipal profile', () => {
+    const prompt = buildWritingPrompt(localJob, {
+      dossiers: [makeDossier('service', 'fondations'), makeDossier('service', 'toiture')],
+      municipalProfile: getMunicipalProfile('montreal')!,
+    });
+
+    expect(prompt).toContain('"id": "service:toiture"');
+    expect(prompt).not.toContain('service:fondations');
+    expect(prompt).toContain('"municipalProfile"');
+    expect(prompt).toContain('Statistics Canada Census 2021');
+  });
+
+  it('forbids interface and source-availability meta-facts in visible copy', () => {
+    const prompt = buildWritingPrompt(serviceJob, {
+      dossiers: [makeDossier('service', 'toiture')],
+    });
+
+    expect(prompt).toMatch(/aucun méta-fait[\s\S]*interface[\s\S]*page[\s\S]*formulaire/i);
+    expect(prompt).toMatch(/sources fournies[\s\S]*dossier ne précise pas/i);
+  });
+});
+
 function makePage(job: WritingJob, suffix = ''): GeneratedPageInput {
   const municipalProfile = job.kind === 'service' ? undefined : getMunicipalProfile(job.territory);
   return {

@@ -1,4 +1,5 @@
 import type { ResearchJob } from '../domain/schema';
+import { serviceRegistry } from '../domain/service-registry';
 
 export const RESEARCH_SYSTEM_PROMPT = `You are a factual research assistant for a Québec home-services website.
 Return JSON only: no Markdown fences, commentary, citations outside the JSON, or unsupported claims.
@@ -29,6 +30,7 @@ export function buildResearchPrompt(job: ResearchJob): string {
 Exclusion : ne traite jamais d'emploi, de carrières ni d'offres d'emploi, et ignore les sites de recrutement.
 Règles de preuve :
 - Pour chaque fait, sourceUrl doit être l'URL d'une page profonde qui contient directement le fait, jamais une page d'accueil, une page d'index ou une page de résultats de recherche.
+- Remonte à la source primaire originale et retiens uniquement une affirmation qu'elle formule directement dans la portée exacte que tu inscris dans scope.
 - Ne fais aucune extrapolation d'un prix de rénovation générale vers un service précis.
 - N'ajoute aucune conclusion de marché ni aucun impact sur le bâtiment qui ne soit explicitement formulé par la source.
 - Respecte la portée géographique exacte : un fait ou programme municipal ne devient jamais provincial ou régional.
@@ -36,7 +38,12 @@ Règles de preuve :
 - Pour publishedAt, copie la date exacte visible de publication ou de mise à jour; sinon utilise null. N'invente jamais une date de référence.
 - Produis des faits atomiques : ne mêle jamais une donnée sourcée à une recommandation ou une inférence.`;
 
-  const assignment = `Rôle : produire un dossier de service réutilisable sur « ${job.slug} ». Recherche la réglementation applicable, les prix et facteurs de coût, les effets du climat, les matériaux pertinents, les programmes d'aides et les conseils pratiques pour les propriétaires.`;
+  const service = serviceRegistry.find(({ slug }) => slug === job.slug);
+  const serviceMetadata = service
+    ? { name: service.name, category: service.category, synonyms: service.synonyms }
+    : { name: job.slug, category: 'Service résidentiel', synonyms: [] };
+  const assignment = `Rôle : produire un dossier de service réutilisable sur « ${serviceMetadata.name} » (${serviceMetadata.category}). Utilise les synonymes uniquement pour trouver les sources pertinentes, sans les traiter comme des services distincts. Recherche la réglementation applicable, les prix et facteurs de coût, les effets du climat, les matériaux pertinents, les programmes d'aides et les conseils pratiques pour les propriétaires.
+Identité canonique du service (contexte seulement; ne pas ajouter ces champs au JSON) : ${JSON.stringify(serviceMetadata)}`;
 
   const metadata = JSON.stringify({ id: job.id, kind: job.kind, slug: job.slug });
   return `${common}\n${assignment}\nMetadata à recopier exactement dans le JSON : ${metadata}`;

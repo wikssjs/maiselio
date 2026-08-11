@@ -1,4 +1,5 @@
 import { DATA_PROVENANCE_LABEL, type WritingContext, type WritingJob } from '../domain/schema';
+import { serviceRegistry } from '../domain/service-registry';
 
 export const WRITING_SYSTEM_PROMPT = `Tu rédiges des pages de services en français québécois uniquement.
 
@@ -101,10 +102,30 @@ export function buildWritingPrompt(
   context: WritingContext,
 ): string {
   const targetWordRange = targetWordRanges[job.kind];
+  const service = job.service === null ? undefined : serviceRegistry.find(({ slug }) => slug === job.service);
+  const serviceMetadata = service
+    ? { name: service.name, category: service.category, synonyms: service.synonyms }
+    : undefined;
+  const serviceDossiers =
+    job.service === null
+      ? []
+      : context.dossiers
+          .filter(
+            (dossier) =>
+              dossier.id === `service:${job.service}` &&
+              dossier.kind === 'service' &&
+              dossier.slug === job.service,
+          )
+          .slice(0, 1);
+  const municipalProfile =
+    job.kind === 'service' || context.municipalProfile?.slug !== job.territory
+      ? undefined
+      : context.municipalProfile;
   const authorizedInput = {
     job,
-    ...(context.municipalProfile ? { municipalProfile: context.municipalProfile } : {}),
-    dossiers: context.dossiers,
+    ...(serviceMetadata ? { serviceMetadata } : {}),
+    ...(municipalProfile ? { municipalProfile } : {}),
+    dossiers: job.kind === 'region' || job.kind === 'city' ? [] : serviceDossiers,
   };
 
   const pageKindInstructions =
@@ -118,5 +139,6 @@ export function buildWritingPrompt(
 ${JSON.stringify(authorizedInput, null, 2)}
 
 Cible impérative : ${targetWordRange.min} à ${targetWordRange.max} mots au total. Ce total doit rester dans cette cible et compte l’introduction, les titres et corps des sections, ainsi que toutes les questions et réponses de FAQ. Plage absolue de validation : ${job.wordRange.min} à ${job.wordRange.max} mots. Ne dépasse jamais ${job.wordRange.max} mots. Les champs id, kind, service et territory doivent reprendre exactement le travail ci-dessus.
-${pageKindInstructions}`;
+${pageKindInstructions}
+N'écris aucun méta-fait sur l'interface, la page, le formulaire ou la disponibilité du contenu. Évite notamment les formulations « les sources fournies indiquent » et « le dossier ne précise pas » : omets simplement toute affirmation non étayée.`;
 }

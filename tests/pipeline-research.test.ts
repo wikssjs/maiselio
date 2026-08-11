@@ -490,6 +490,18 @@ describe('research prompts', () => {
     expect(prompt).not.toMatch(/prix de service.*interdit/is);
   });
 
+  it('gives research the canonical service name, category, and synonyms', () => {
+    const prompt = buildResearchPrompt({
+      id: 'service:calfeutrage',
+      kind: 'service',
+      slug: 'calfeutrage',
+    });
+
+    expect(prompt).toContain('"name":"Calfeutrage"');
+    expect(prompt).toContain('"category":"Enveloppe du bâtiment"');
+    expect(prompt).toContain('"synonyms":["scellant fenêtres","joints extérieurs"]');
+  });
+
   it('requires exact visible publication dates and atomic facts', () => {
     const userPrompt = buildResearchPrompt(job);
     const prompt = `${RESEARCH_SYSTEM_PROMPT}\n${userPrompt}`;
