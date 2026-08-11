@@ -1,0 +1,71 @@
+{
+  "id": "city:montreal",
+  "title": "Montréal : un portrait pour mieux planifier votre projet",
+  "description": "Découvrez les principales données démographiques, résidentielles et économiques de Montréal afin de situer votre projet dans le contexte de la métropole québécoise.",
+  "intro": "Montréal présente un profil urbain marqué par une population importante, une forte densité et un parc de logements largement établi avant 1981. Ces caractéristiques peuvent être utiles pour mettre en contexte un projet résidentiel, immobilier ou de services, sans remplacer l’analyse précise d’une propriété ou d’un secteur particulier. Selon les données du Recensement de 2021, la ville compte 1 762 949 personnes sur un territoire de 364,7 kilomètres carrés. Sa densité atteint 4 833,5 personnes par kilomètre carré. Ensemble, ces chiffres décrivent un territoire où les décisions doivent souvent tenir compte de la concentration de la population, de la diversité du bâti et des réalités propres aux ménages montréalais.",
+  "sections": [
+    {
+      "heading": "Une population et une densité qui définissent le contexte montréalais",
+      "body": "Avec 1 762 949 personnes, Montréal constitue un territoire où les projets s’inscrivent dans un environnement urbain très concentré. La densité de 4 833,5 personnes par kilomètre carré permet de comprendre pourquoi la nature du logement, l’utilisation de l’espace et la proximité des activités peuvent occuper une place importante dans la planification. Cette donnée ne permet pas, à elle seule, de décrire chaque secteur ou chaque immeuble. Elle fournit toutefois un point de départ pour évaluer l’échelle générale du marché et pour réfléchir à la façon dont un projet doit s’adapter à un territoire densément peuplé. Pour obtenir une lecture plus précise, il faut ensuite examiner la propriété, le bâtiment et les objectifs propres au projet."
+    },
+    {
+      "heading": "Un parc de logements majoritairement antérieur à 1981",
+      "body": "À Montréal, 66,4 % des logements ont été construits avant 1981. Cette proportion indique qu’une part importante du parc résidentiel appartient à un bâti plus ancien. Dans un contexte de rénovation, d’entretien ou d’achat, l’âge général des logements peut donc être un élément pertinent à considérer. Il ne permet pas de conclure automatiquement sur l’état d’un bâtiment donné, puisque chaque propriété possède son historique et ses caractéristiques. Il invite plutôt à poser les bonnes questions sur les travaux réalisés, la condition des composantes et les besoins à moyen terme. Une évaluation propre à l’immeuble demeure nécessaire avant toute décision importante."
+    },
+    {
+      "heading": "La propriété occupe une place particulière dans le marché résidentiel",
+      "body": "Les ménages propriétaires représentent 36,4 % des ménages montréalais, soit 297 340 ménages propriétaires selon le profil fourni. Cette proportion situe Montréal dans un contexte où le logement locatif et la propriété coexistent de façon importante. Pour un projet d’achat, de vente ou de transformation résidentielle, il est donc utile de préciser la clientèle visée et le type d’occupation recherché. Les données municipales ne permettent pas de décrire la répartition entre tous les types de logements ni les différences entre les secteurs. Elles montrent néanmoins que la propriété représente une composante définie du portrait local, tout en laissant une place considérable aux ménages qui ne sont pas propriétaires."
+    },
+    {
+      "heading": "Des logements individuels peu nombreux dans l’ensemble du parc",
+      "body": "Les maisons individuelles isolées représentent 7,1 % des logements. Ce résultat met en évidence le poids relativement limité de ce type de bâtiment dans le portrait résidentiel global de Montréal. Il peut être pertinent pour une personne qui compare différents formats d’habitation ou qui cherche à situer un projet de maison individuelle dans l’ensemble de la ville. Cette proportion ne dit pas combien de maisons se trouvent dans un secteur donné et ne permet pas d’évaluer la disponibilité actuelle. Elle sert plutôt à comprendre que le parc montréalais, considéré dans son ensemble, ne repose pas principalement sur la maison individuelle isolée. L’analyse d’une adresse précise reste essentielle pour aller au-delà de ce constat général."
+    },
+    {
+      "heading": "Revenu et valeur médiane : deux repères à lire ensemble",
+      "body": "Le revenu médian des ménages est de 36 800 $, tandis que la valeur médiane des logements atteint 500 000 $. Ces deux indicateurs offrent des repères différents pour réfléchir à l’abordabilité et au positionnement d’un projet. Le revenu médian décrit la situation centrale des ménages; il ne représente pas tous les revenus et ne permet pas de prévoir la capacité financière d’une personne ou d’une famille en particulier. La valeur médiane des logements donne pour sa part un point de comparaison général, sans constituer une évaluation de propriété. Leur lecture conjointe peut aider à formuler des questions réalistes sur le budget, le type de logement recherché et l’écart possible entre les objectifs résidentiels et les moyens disponibles."
+    },
+    {
+      "heading": "Les déplacements vers l’extérieur dans le portrait de la ville",
+      "body": "La proportion des personnes qui font la navette vers l’extérieur est de 19,5 %. Cette donnée indique qu’une part mesurable de la population active se déplace à l’extérieur du territoire de référence pour ses activités liées au travail. Elle peut être utile lorsqu’on réfléchit à l’emplacement d’un logement ou à l’organisation quotidienne d’un ménage. Elle ne précise toutefois ni les destinations, ni les moyens de transport, ni la durée des déplacements. Il faut donc éviter d’en tirer des conclusions précises sur la mobilité d’une adresse. Pour un projet concret, les besoins de déplacement des occupants, leur horaire et leurs priorités devraient être examinés séparément."
+    },
+    {
+      "heading": "Comment utiliser ce portrait dans une démarche concrète",
+      "body": "Les données de Montréal peuvent servir à établir un premier cadre de réflexion. La population et la densité donnent une idée de l’échelle urbaine; l’âge du parc de logements attire l’attention sur la possibilité d’un bâti plus ancien; la proportion de propriétaires et de maisons individuelles aide à situer le type d’habitation; enfin, le revenu médian, la valeur médiane des logements et la proportion des personnes qui font la navette vers l’extérieur ajoutent des repères économiques et fonctionnels. Ces indicateurs doivent être utilisés comme un portrait d’ensemble, et non comme une conclusion sur une propriété précise. Avant de prendre une décision, il est recommandé de compléter l’analyse avec les renseignements propres au logement, au bâtiment, au ménage et au projet envisagé."
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Quelle est la population de Montréal selon les données fournies?",
+      "answer": "La population de Montréal est de 1 762 949 personnes selon le profil municipal fondé sur le Recensement de 2021."
+    },
+    {
+      "question": "Quelle est la densité de Montréal?",
+      "answer": "La densité est de 4 833,5 personnes par kilomètre carré. Cette donnée décrit l’ensemble du territoire et ne permet pas de comparer directement chaque secteur ou chaque adresse."
+    },
+    {
+      "question": "Les logements montréalais sont-ils généralement anciens?",
+      "answer": "Selon le profil fourni, 66,4 % des logements ont été construits avant 1981. Cette proportion concerne l’ensemble du territoire; elle ne permet pas de déterminer l’âge ni l’état d’un bâtiment particulier."
+    },
+    {
+      "question": "Quelle proportion des ménages montréalais sont propriétaires?",
+      "answer": "Les ménages propriétaires représentent 36,4 % des ménages, soit 297 340 ménages propriétaires selon les données fournies."
+    },
+    {
+      "question": "Que signifie la valeur médiane des logements de 500 000 $?",
+      "answer": "Il s’agit d’un repère statistique pour l’ensemble du profil municipal, et non du prix ou de la valeur garantie d’une propriété précise. Une analyse propre au logement est nécessaire pour établir sa valeur."
+    },
+    {
+      "question": "Que faut-il vérifier avant de se fier à ces données pour un projet?",
+      "answer": "Ces données donnent un portrait général de Montréal. Il faut ensuite examiner les caractéristiques de l’adresse, du bâtiment et du ménage concernés, puisque les réalités peuvent varier d’une propriété à l’autre et d’un secteur à l’autre."
+    }
+  ],
+  "sources": [],
+  "kind": "city",
+  "service": null,
+  "territory": "montreal",
+  "dataProvenance": {
+    "label": "Statistics Canada Census 2021",
+    "censusYear": 2021
+  },
+  "wordCount": 1173
+}
