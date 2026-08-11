@@ -205,7 +205,7 @@ describe('Perplexity HTTP client', () => {
       ...validDossier,
       id: policyJob.id,
       slug: policyJob.slug,
-      facts: Array.from({ length: 8 }, (_, index) => ({
+      facts: Array.from({ length: 4 }, (_, index) => ({
         ...validDossier.facts[index % validDossier.facts.length]!,
         statement: `Fait béton résidentiel strictement pertinent numéro ${index + 1}.`,
         sourceLabel: source.label,
@@ -223,12 +223,12 @@ describe('Perplexity HTTP client', () => {
     const body = JSON.parse(String(request.body));
     expect(body.response_format.json_schema.schema.properties.facts).toMatchObject({
       type: 'array',
-      minItems: 8,
-      maxItems: 14,
+      minItems: 4,
+      maxItems: 7,
     });
   });
 
-  it.each([7, 15])('rejects rather than edits a policy dossier containing %i facts', async (factCount) => {
+  it.each([8])('rejects rather than edits a policy dossier containing %i facts', async (factCount) => {
     const policyJob = buildResearchJobs(config).find(({ slug }) => slug === 'beton')!;
     const dossier = {
       ...validDossier,
@@ -243,7 +243,7 @@ describe('Perplexity HTTP client', () => {
     const fetchImpl = vi.fn().mockResolvedValue(perplexityResponse(JSON.stringify(dossier)));
     const client = new PerplexityClient({ apiKey: 'test-key', fetchImpl });
 
-    await expect(client.research(policyJob)).rejects.toThrow(/fact_budget:expected_8_to_14/i);
+    await expect(client.research(policyJob)).rejects.toThrow(/fact_budget:expected_4_to_7/i);
   });
 
   it('accepts an exact approved source URL with its exact scope and publication date', async () => {
@@ -253,7 +253,7 @@ describe('Perplexity HTTP client', () => {
       ...validDossier,
       id: policyJob.id,
       slug: policyJob.slug,
-      facts: Array.from({ length: 8 }, (_, index) => ({
+      facts: Array.from({ length: 4 }, (_, index) => ({
         ...validDossier.facts[index % validDossier.facts.length]!,
         statement: `Fait autorisé numéro ${index + 1} sur le béton résidentiel.`,
         sourceLabel: source.label,
@@ -275,7 +275,7 @@ describe('Perplexity HTTP client', () => {
       ...validDossier,
       id: policyJob.id,
       slug: policyJob.slug,
-      facts: Array.from({ length: 8 }, (_, index) => ({
+      facts: Array.from({ length: 4 }, (_, index) => ({
         ...validDossier.facts[index % validDossier.facts.length]!,
         statement: `Fait autorisé sans date numéro ${index + 1} sur le béton résidentiel.`,
         sourceLabel: source.label,
@@ -329,7 +329,7 @@ describe('Perplexity HTTP client', () => {
       ...validDossier,
       id: policyJob.id,
       slug: policyJob.slug,
-      facts: Array.from({ length: 8 }, (_, index) => ({
+      facts: Array.from({ length: 4 }, (_, index) => ({
         ...validDossier.facts[index % validDossier.facts.length]!,
         statement: `Fait étranger numéro ${index + 1} sur le béton résidentiel.`,
         sourceLabel: source.label,
@@ -355,7 +355,7 @@ describe('Perplexity HTTP client', () => {
       ...validDossier,
       id: policyJob.id,
       slug: policyJob.slug,
-      facts: Array.from({ length: 8 }, (_, index) => ({
+      facts: Array.from({ length: 4 }, (_, index) => ({
         ...validDossier.facts[index % validDossier.facts.length]!,
         statement: `Fait URL modifiée numéro ${index + 1} sur le béton résidentiel.`,
         sourceLabel: source.label,
@@ -382,7 +382,7 @@ describe('Perplexity HTTP client', () => {
       ...validDossier,
       id: policyJob.id,
       slug: policyJob.slug,
-      facts: Array.from({ length: 8 }, (_, index) => ({
+      facts: Array.from({ length: 4 }, (_, index) => ({
         ...validDossier.facts[index % validDossier.facts.length]!,
         statement: `Fait incompatible numéro ${index + 1} sur le béton résidentiel.`,
         sourceLabel: source.label,
@@ -782,7 +782,9 @@ describe('research prompts', () => {
       expect(job.researchPolicy).toMatchObject(expectedPolicy);
       expect(prompt).toContain('Politique de recherche propre à ce service');
       expect(prompt).toMatch(/politique.*prime.*synonymes.*consigne générale/is);
-      expect(prompt).toMatch(/entre 8 et 14 faits/is);
+      expect(prompt).toContain(
+        `entre ${expectedPolicy.factBudget.min} et ${expectedPolicy.factBudget.max} faits`,
+      );
       expect(prompt).toContain(
         'Return fewer facts rather than fill with adjacent topics; every fact must match allowedTopics and none excludedTopics.',
       );

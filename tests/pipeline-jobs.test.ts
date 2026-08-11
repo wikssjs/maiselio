@@ -144,7 +144,9 @@ describe('pilot jobs', () => {
   });
 
   it('keeps every concrete source on-topic and every concrete claim outside excluded subjects', () => {
-    const sources = buildResearchJobs(config).find(({ slug }) => slug === 'beton')!.researchPolicy!.approvedSources;
+    const policy = buildResearchJobs(config).find(({ slug }) => slug === 'beton')!.researchPolicy!;
+    const sources = policy.approvedSources;
+    const claims = sources.flatMap(({ allowedClaims }) => allowedClaims);
     const excludedOverlapPatterns = [
       /\bpatios?\b|\bterrasses?\b|\bbalcons?\b|contours? de piscine|escaliers? extérieurs?/i,
       /\basphalte\b|\basphaltage\b|scellant d’asphalte|\binterbloc\b|\bpierre\b|pavé ou/i,
@@ -156,11 +158,22 @@ describe('pilot jobs', () => {
     const sourcesWithoutConcreteClaim = sources
       .filter(({ allowedClaims }) => !allowedClaims.some((claim) => /béton|silice cristalline/i.test(claim)))
       .map(({ url }) => url);
+    const genericAdministrativeClaims = claims.filter((claim) =>
+      /\bpermis\b|certificat d’autorisation|bordure de rue|\btrottoir\b|\b\d+(?:[,.]\d+)?\s*m\b|18 mois|deux allées/i.test(
+        claim,
+      ),
+    );
+    const uniqueClaims = new Set(claims);
 
-    expect({ overlappingClaims, sourcesWithoutConcreteClaim }).toEqual({
+    expect({ overlappingClaims, sourcesWithoutConcreteClaim, genericAdministrativeClaims }).toEqual({
       overlappingClaims: [],
       sourcesWithoutConcreteClaim: [],
+      genericAdministrativeClaims: [],
     });
+    expect(uniqueClaims.size).toBe(7);
+    expect(uniqueClaims.size).toBe(claims.length);
+    expect(policy.factBudget).toEqual({ min: 4, max: 7 });
+    expect(policy.factBudget.max).toBeLessThanOrEqual(uniqueClaims.size);
   });
 
   it('keeps the RBQ masonry print date out of publishedAt', () => {

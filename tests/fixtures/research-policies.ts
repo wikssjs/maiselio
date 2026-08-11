@@ -1,6 +1,6 @@
 export const expectedResearchPolicies = {
   beton: {
-    factBudget: { min: 8, max: 14 },
+    factBudget: { min: 4, max: 7 },
     allowedTopics: [
       'travaux de béton résidentiel relevant directement du service Béton',
       'prix, matériaux, préparation, cure, entretien et réparation du béton résidentiel',

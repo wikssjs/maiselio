@@ -44,8 +44,8 @@
     ],
     "researchPolicy": {
       "factBudget": {
-        "min": 8,
-        "max": 14
+        "min": 4,
+        "max": 7
       },
       "approvedSources": [
         {
@@ -54,8 +54,6 @@
           "scope": "Ville de Montréal; exigences ventilées par arrondissement, avec le critère de matériau limité à Ahuntsic-Cartierville",
           "publishedAt": "2026-06-25",
           "allowedClaims": [
-            "Ajouter une entrée pour véhicules ou modifier la surface d’un espace existant nécessite un permis.",
-            "Une unité de stationnement résidentielle doit mesurer au moins 2,5 m sur 5,5 m.",
             "À Ahuntsic-Cartierville, le béton d’un nouvel aménagement ou d’un remplacement doit avoir un indice de réflectance solaire d’au moins 29."
           ],
           "limits": [
@@ -68,9 +66,7 @@
           "scope": "Territoire de la Ville de Québec visé par le RCI sur les bassins versants des prises d’eau potable; habitation isolée de 3 logements ou moins",
           "publishedAt": null,
           "allowedClaims": [
-            "Un certificat d’autorisation est requis pour aménager ou agrandir l’aire de stationnement.",
-            "Le béton et le pavé de béton font partie des recouvrements autorisés.",
-            "Il est interdit au propriétaire de modifier une bordure de rue ou un trottoir pour accéder au stationnement; ces travaux doivent être faits par la Ville ou son représentant autorisé."
+            "Le béton et le pavé de béton font partie des recouvrements autorisés."
           ],
           "limits": [
             "Fiche de synthèse informative, non substitut au règlement; ne vaut ni pour toute la Ville sans vérifier la zone RCI, ni pour les habitations de 4 logements ou plus."
@@ -82,9 +78,7 @@
           "scope": "Ville de Québec; habitation en rangée de 1 logement",
           "publishedAt": null,
           "allowedClaims": [
-            "Le béton et le pavé de béton sont des recouvrements autorisés.",
-            "Une case de stationnement doit mesurer au moins 2,6 m sur 5,5 m.",
-            "Le recouvrement, la bordure ou la clôture doit être terminé dans les 18 mois suivant le début de l’occupation."
+            "Le béton et le pavé de béton sont des recouvrements autorisés."
           ],
           "limits": [
             "Il est interdit au propriétaire de modifier la bordure de rue ou le trottoir; la Ville ou son représentant autorisé doit exécuter ces travaux.",
@@ -97,9 +91,7 @@
           "scope": "Ville de Gatineau; distinction entre l’intérieur et l’extérieur du périmètre d’urbanisation et entre types d’habitations",
           "publishedAt": null,
           "allowedClaims": [
-            "Gatineau n’exige pas de permis pour agrandir une allée de stationnement, mais l’aménagement doit respecter le règlement de zonage.",
-            "À l’intérieur du périmètre d’urbanisation, béton et pavé de béton font partie des matériaux autorisés pour tous les bâtiments.",
-            "Une habitation unifamiliale, bifamiliale ou trifamiliale peut avoir au maximum deux allées de stationnement."
+            "À l’intérieur du périmètre d’urbanisation, béton et pavé de béton font partie des matériaux autorisés pour tous les bâtiments."
           ],
           "limits": [
             "Ne pas transposer l’absence de permis hors de Gatineau; les largeurs et matériaux changent selon le type de bâtiment, la largeur du terrain et le périmètre d’urbanisation.",
