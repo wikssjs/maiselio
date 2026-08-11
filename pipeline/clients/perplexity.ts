@@ -123,9 +123,9 @@ function approvedSourceReason(dossier: Dossier, job: ResearchJob): string | unde
   const approvedSources = job.researchPolicy?.approvedSources;
   if (!approvedSources) return undefined;
 
-  const byUrl = new Map(approvedSources.map((source) => [canonicalSourceUrl(source.url), source]));
+  const byUrl = new Map(approvedSources.map((source) => [source.url, source]));
   for (const fact of dossier.facts) {
-    const approvedSource = byUrl.get(canonicalSourceUrl(fact.sourceUrl));
+    const approvedSource = byUrl.get(fact.sourceUrl);
     if (!approvedSource) return 'approved_source:not_allowlisted';
     if (fact.scope !== approvedSource.scope) return 'approved_source:scope_mismatch';
     if (fact.publishedAt !== approvedSource.publishedAt) return 'approved_source:date_mismatch';

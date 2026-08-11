@@ -7,7 +7,7 @@ export const expectedResearchPolicies = {
     ],
     excludedTopics: [
       'patios, terrasses, balcons, contours de piscine et escaliers extérieurs',
-      'pavage et détails génériques de permis municipaux',
+      'asphaltage, scellant d’asphalte, pavage non-béton et détails génériques de permis municipaux sans exigence propre aux travaux de béton résidentiel',
       'fondations, murs de fondation, isolation, bris thermiques, sous-sols et pyrite',
     ],
     municipalScopePolicy:

@@ -292,6 +292,36 @@ describe('Perplexity HTTP client', () => {
     await expect(client.research(policyJob)).resolves.toEqual(dossier);
   });
 
+  it('uses null for the RBQ masonry print date in both prompt and client validation', async () => {
+    const policyJob = buildResearchJobs(config).find(({ slug }) => slug === 'maconnerie')!;
+    const rbqUrl =
+      'https://www.rbq.gouv.qc.ca/services-en-ligne/licence/determiner-la-licence-requise/liste-des-sous-categories/?cHash=8800c968d8fa2b4c4a6a41739d715e70&tx_gdlr_pi1%5Bexternal%5D=1&tx_gdlr_pi1%5Bsubcat%5D=22';
+    const source = policyJob.researchPolicy!.approvedSources.find(({ url }) => url === rbqUrl)!;
+    const dossier = {
+      ...validDossier,
+      id: policyJob.id,
+      slug: policyJob.slug,
+      facts: Array.from({ length: 8 }, (_, index) => ({
+        ...validDossier.facts[index % validDossier.facts.length]!,
+        statement: `Fait RBQ autorisé numéro ${index + 1} sur la maçonnerie résidentielle.`,
+        sourceLabel: source.label,
+        sourceUrl: source.url,
+        publishedAt: null,
+        scope: source.scope,
+      })),
+    };
+    const fetchImpl = vi
+      .fn()
+      .mockResolvedValue(perplexityResponse(JSON.stringify(dossier), 200, [{ url: source.url, date: '2026-08-11' }]));
+    const client = new PerplexityClient({ apiKey: 'test-key', fetchImpl });
+
+    expect(source.publishedAt).toBeNull();
+    expect(buildResearchPrompt(policyJob)).toMatch(
+      new RegExp(`${rbqUrl.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}[^{}]*"publishedAt":null`),
+    );
+    await expect(client.research(policyJob)).resolves.toEqual(dossier);
+  });
+
   it('rejects a grounded foreign URL outside the approved source allowlist', async () => {
     const policyJob = buildResearchJobs(config).find(({ slug }) => slug === 'beton')!;
     const source = policyJob.researchPolicy!.approvedSources[0]!;
@@ -309,6 +339,34 @@ describe('Perplexity HTTP client', () => {
       })),
     };
     const fetchImpl = vi.fn().mockResolvedValue(perplexityResponse(JSON.stringify(dossier)));
+    const client = new PerplexityClient({ apiKey: 'test-key', fetchImpl });
+
+    await expect(client.research(policyJob)).rejects.toThrow(/approved_source:not_allowlisted/i);
+  });
+
+  it.each([
+    ['trailing slash', (url: string) => `${url}/`],
+    ['fragment', (url: string) => `${url}#details`],
+  ])('rejects an approved source URL changed by a %s', async (_case, alterUrl) => {
+    const policyJob = buildResearchJobs(config).find(({ slug }) => slug === 'beton')!;
+    const source = policyJob.researchPolicy!.approvedSources[0]!;
+    const changedUrl = alterUrl(source.url);
+    const dossier = {
+      ...validDossier,
+      id: policyJob.id,
+      slug: policyJob.slug,
+      facts: Array.from({ length: 8 }, (_, index) => ({
+        ...validDossier.facts[index % validDossier.facts.length]!,
+        statement: `Fait URL modifiée numéro ${index + 1} sur le béton résidentiel.`,
+        sourceLabel: source.label,
+        sourceUrl: changedUrl,
+        publishedAt: source.publishedAt,
+        scope: source.scope,
+      })),
+    };
+    const fetchImpl = vi
+      .fn()
+      .mockResolvedValue(perplexityResponse(JSON.stringify(dossier), 200, [{ url: changedUrl }]));
     const client = new PerplexityClient({ apiKey: 'test-key', fetchImpl });
 
     await expect(client.research(policyJob)).rejects.toThrow(/approved_source:not_allowlisted/i);

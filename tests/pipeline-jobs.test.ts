@@ -133,6 +133,26 @@ describe('pilot jobs', () => {
     expect(total).toBe(39);
   });
 
+  it('allows concrete paving claims without reopening asphalt and non-concrete paving drift', () => {
+    const policy = buildResearchJobs(config).find(({ slug }) => slug === 'beton')!.researchPolicy!;
+    const claims = policy.approvedSources.flatMap(({ allowedClaims }) => allowedClaims).join(' ');
+    const exclusions = policy.excludedTopics.join(' ');
+
+    expect(claims).toMatch(/pavé de béton|pavé ou en béton/i);
+    expect(exclusions).toMatch(/asphaltage.*scellant d’asphalte.*pavage non-béton/is);
+    expect(exclusions).not.toMatch(/(?:^|, )pavage et détails génériques/i);
+  });
+
+  it('keeps the RBQ masonry print date out of publishedAt', () => {
+    const rbqUrl =
+      'https://www.rbq.gouv.qc.ca/services-en-ligne/licence/determiner-la-licence-requise/liste-des-sous-categories/?cHash=8800c968d8fa2b4c4a6a41739d715e70&tx_gdlr_pi1%5Bexternal%5D=1&tx_gdlr_pi1%5Bsubcat%5D=22';
+    const source = buildResearchJobs(config)
+      .find(({ slug }) => slug === 'maconnerie')!
+      .researchPolicy!.approvedSources.find(({ url }) => url === rbqUrl)!;
+
+    expect(source.publishedAt).toBeNull();
+  });
+
   it('strictly validates complete research policies at registry and job boundaries', () => {
     const service = getServices().find(({ slug }) => slug === 'beton')!;
     const job = buildResearchJobs(config).find(({ slug }) => slug === 'beton')!;

@@ -141,7 +141,7 @@
       ],
       "excludedTopics": [
         "patios, terrasses, balcons, contours de piscine et escaliers extérieurs",
-        "pavage et détails génériques de permis municipaux",
+        "asphaltage, scellant d’asphalte, pavage non-béton et détails génériques de permis municipaux sans exigence propre aux travaux de béton résidentiel",
         "fondations, murs de fondation, isolation, bris thermiques, sous-sols et pyrite"
       ],
       "municipalScopePolicy": "Pour le béton, nomme la municipalité exacte de toute règle de permis; ne transforme jamais « la plupart des municipalités » en règle québécoise.",
@@ -923,7 +923,7 @@
           "url": "https://www.rbq.gouv.qc.ca/services-en-ligne/licence/determiner-la-licence-requise/liste-des-sous-categories/?cHash=8800c968d8fa2b4c4a6a41739d715e70&tx_gdlr_pi1%5Bexternal%5D=1&tx_gdlr_pi1%5Bsubcat%5D=22",
           "label": "RBQ — sous-catégorie 4.1, Entrepreneur en structures de maçonnerie",
           "scope": "Classification de licence québécoise pour le champ de travaux d’un entrepreneur en structures de maçonnerie",
-          "publishedAt": "2026-08-11",
+          "publishedAt": null,
           "allowedClaims": [
             "La sous-catégorie 4.1 couvre la maçonnerie structurale et les contre-murs extérieurs en maçonnerie.",
             "La sous-catégorie 4.1 comprend notamment les ouvrages en brique, pierre et blocs.",
