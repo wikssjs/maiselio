@@ -68,13 +68,17 @@ describe('brand shell', () => {
     expect(footer).toContain('Guides r\u00e9sidentiels du Qu\u00e9bec');
   });
 
-  it('keeps the four service destinations in the footer', () => {
+  it('routes the footer service navigation through representative directory categories', () => {
     const footer = source('../src/components/SiteFooter.astro');
 
-    expect(footer).toContain('/services/toiture/');
-    expect(footer).toContain('/services/thermopompe/');
-    expect(footer).toContain('/services/fondations/');
-    expect(footer).toContain('/services/inspection-batiment/');
+    expect(footer).toContain('/services/#categorie-enveloppe-du-batiment');
+    expect(footer).toContain('/services/#categorie-renovation-interieure');
+    expect(footer).toContain('/services/#categorie-structure-et-drainage');
+    expect(footer).toContain('/services/#categorie-confort-et-energie');
+    expect(footer).not.toContain('/services/toiture/');
+    expect(footer).not.toContain('/services/thermopompe/');
+    expect(footer).not.toContain('/services/fondations/');
+    expect(footer).not.toContain('/services/inspection-batiment/');
   });
 
   it('keeps the trusted information and contact destinations in the footer', () => {

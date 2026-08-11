@@ -3,13 +3,22 @@ import ProjectFinder from '../components/ProjectFinder.astro';
 import ServiceCard from '../components/ServiceCard.astro';
 import TrustStrip from '../components/TrustStrip.astro';
 import { getServices, getTerritories } from '../domain/content';
+import { normalizeSearchText } from '../domain/service-search';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 const services = getServices();
 const territories = getTerritories();
+const popularSlugs = ['toiture', 'thermopompe', 'fondations', 'cuisine', 'pavage', 'inspection-batiment'];
+const popularServices = popularSlugs
+  .map((slug) => services.find((service) => service.slug === slug))
+  .filter((service): service is NonNullable<typeof service> => Boolean(service));
 const categories = Object.entries(
   Object.groupBy(services, (service) => service.category),
-).map(([name, groupedServices]) => ({ name, services: groupedServices ?? [] }));
+).map(([name, groupedServices]) => ({
+  id: `categorie-${normalizeSearchText(name).replaceAll(' ', '-')}`,
+  name,
+  services: groupedServices ?? [],
+}));
 const regions = territories.filter((territory) => territory.kind === 'region');
 const cities = territories.filter((territory) => territory.kind === 'city');
 const structuredData = {
@@ -53,7 +62,7 @@ const structuredData = {
       <p>Des repères concrets pour mieux observer, comparer et décider avant les travaux.</p>
     </div>
     <div class="service-grid">
-      {services.map((service) => <ServiceCard service={service} />)}
+      {popularServices.map((service) => <ServiceCard service={service} />)}
     </div>
   </section>
 
@@ -68,13 +77,10 @@ const structuredData = {
         {categories.map((category, index) => (
           <section class="category-row" aria-labelledby={`category-${index}`}>
             <h3 id={`category-${index}`}>{category.name}</h3>
-            <div class="category-links">
-              {category.services.map((service) => (
-                <a href={`/services/${service.slug}/`}>
-                  <span>{service.name}</span><span aria-hidden="true">↗</span>
-                </a>
-              ))}
-            </div>
+            <a class="category-link" href={`/services/#${category.id}`}>
+              <span>{category.services.length} {category.services.length === 1 ? 'guide' : 'guides'}</span>
+              <span aria-hidden="true">→</span>
+            </a>
           </section>
         ))}
       </div>
@@ -306,12 +312,7 @@ const structuredData = {
     text-transform: uppercase;
   }
 
-  .category-links {
-    display: grid;
-    gap: 0.55rem;
-  }
-
-  .category-links a {
+  .category-link {
     display: flex;
     justify-content: space-between;
     gap: 1rem;
@@ -321,7 +322,7 @@ const structuredData = {
     text-decoration: none;
   }
 
-  .category-links a:hover {
+  .category-link:hover {
     color: #8db8ff;
   }
 

@@ -39,36 +39,63 @@ function visibleText(html: string): string {
 }
 
 describe('discovery pages', () => {
-  it('renders the project finder as an accessible native form', () => {
+  it('renders the project finder as an accessible local combobox with a normal GET fallback', () => {
     const homepage = builtPage('index');
 
     expect(homepage).toContain('<form');
     expect(homepage).toContain('action="/services/"');
     expect(homepage).toContain('method="get"');
     expect(homepage).toContain('<label for="project-service"');
-    expect(homepage).toContain('<select id="project-service"');
+    expect(homepage).toContain('<input id="project-service"');
+    expect(homepage).toContain('name="q"');
+    expect(homepage).toContain('role="combobox"');
+    expect(homepage).toContain('aria-autocomplete="list"');
+    expect(homepage).toContain('aria-controls="project-service-results"');
+    expect(homepage).toContain('aria-expanded="false"');
+    expect(homepage).toContain('id="project-service-results" role="listbox"');
+    expect(homepage).toContain('role="status"');
+    expect(homepage).toContain('aria-live="polite"');
     expect(homepage).toContain('<label for="project-territory"');
     expect(homepage).toContain('<select id="project-territory"');
     expect(homepage).toContain('type="submit"');
     expect(homepage).toContain('sessionStorage');
     expect(homepage).not.toContain('name="territory"');
+  });
 
-    for (const service of getServices()) {
-      expect(homepage).toContain(`href="/services/${service.slug}/"`);
+  it('embeds exactly the safe public index required by local search', () => {
+    const homepage = builtPage('index');
+    const match = homepage.match(/<script type="application\/json" data-service-search-index>([\s\S]*?)<\/script>/);
+    expect(match).not.toBeNull();
+
+    const index = JSON.parse(match![1]!) as Array<Record<string, unknown>>;
+    expect(index).toHaveLength(35);
+    expect(index.map(({ slug }) => slug)).toEqual(getServices().map(({ slug }) => slug));
+
+    for (const entry of index) {
+      expect(Object.keys(entry)).toEqual(['slug', 'name', 'category', 'searchTerms']);
+      expect(entry).not.toHaveProperty('partnerUrl');
+      expect(entry).not.toHaveProperty('legacyDomains');
+      expect(entry).not.toHaveProperty('summary');
+      expect(entry).not.toHaveProperty('sections');
+      expect(entry).not.toHaveProperty('sources');
     }
   });
 
-  it('navigates to the selected service when browser storage rejects the territory', () => {
+  it('keeps the normal finder submit available when browser storage rejects the territory', () => {
     const homepage = builtPage('index');
     const scripts = [...homepage.matchAll(/<script type="module">([\s\S]*?)<\/script>/g)];
     const finderScript = scripts.map((match) => match[1]).find((script) => script.includes('[data-project-finder]'));
     expect(finderScript).toBeDefined();
 
-    let submitHandler: ((event: { preventDefault(): void }) => void) | undefined;
-    let destination = '';
+    let submitHandler: (() => void) | undefined;
+    let storageWriteAttempted = false;
 
     class FakeSelectElement {
       value = 'montreal';
+
+      addEventListener() {
+        // The storage regression exercises submit; the change listener remains a real selectable hook.
+      }
     }
 
     const territorySelect = new FakeSelectElement();
@@ -77,7 +104,7 @@ describe('discovery pages', () => {
         return territorySelect;
       }
 
-      addEventListener(type: string, handler: (event: { preventDefault(): void }) => void) {
+      addEventListener(type: string, handler: () => void) {
         if (type === 'submit') submitHandler = handler;
       }
     }
@@ -94,17 +121,16 @@ describe('discovery pages', () => {
       sessionStorage: {
         getItem: () => null,
         setItem: () => {
+          storageWriteAttempted = true;
           throw new Error('Storage unavailable');
         },
         removeItem: () => undefined,
       },
-      window: { location: { assign: (url: string) => { destination = url; } } },
-      encodeURIComponent,
     });
 
     expect(submitHandler).toBeDefined();
-    submitHandler!({ preventDefault: () => undefined });
-    expect(destination).toBe('/services/toiture/');
+    expect(() => submitHandler!()).not.toThrow();
+    expect(storageWriteAttempted).toBe(true);
   });
 
   it('keeps the finder available when the initial storage read is rejected', () => {
@@ -113,11 +139,14 @@ describe('discovery pages', () => {
     const finderScript = scripts.map((match) => match[1]).find((script) => script.includes('[data-project-finder]'));
     expect(finderScript).toBeDefined();
 
-    let submitHandler: ((event: { preventDefault(): void }) => void) | undefined;
-    let destination = '';
+    let submitHandler: (() => void) | undefined;
 
     class FakeSelectElement {
       value = 'montreal';
+
+      addEventListener() {
+        // The storage regression exercises submit; the change listener remains a real selectable hook.
+      }
     }
 
     const territorySelect = new FakeSelectElement();
@@ -126,7 +155,7 @@ describe('discovery pages', () => {
         return territorySelect;
       }
 
-      addEventListener(type: string, handler: (event: { preventDefault(): void }) => void) {
+      addEventListener(type: string, handler: () => void) {
         if (type === 'submit') submitHandler = handler;
       }
     }
@@ -147,13 +176,28 @@ describe('discovery pages', () => {
         setItem: () => undefined,
         removeItem: () => undefined,
       },
-      window: { location: { assign: (url: string) => { destination = url; } } },
-      encodeURIComponent,
     });
 
     expect(submitHandler).toBeDefined();
-    submitHandler!({ preventDefault: () => undefined });
-    expect(destination).toBe('/services/toiture/');
+    expect(() => submitHandler!()).not.toThrow();
+  });
+
+  it('keeps only a representative set of service cards on the homepage', () => {
+    const homepage = builtPage('index');
+    const serviceLinks = [...homepage.matchAll(/href="\/services\/([a-z0-9-]+)\/"/g)]
+      .map(([, slug]) => slug)
+      .filter((slug): slug is string => Boolean(slug));
+    const uniqueServiceLinks = [...new Set(serviceLinks)];
+
+    expect(uniqueServiceLinks).toEqual([
+      'toiture',
+      'thermopompe',
+      'fondations',
+      'cuisine',
+      'pavage',
+      'inspection-batiment',
+    ]);
+    expect(uniqueServiceLinks.length).toBeLessThan(getServices().length);
   });
 
   it('keeps the approved homepage sections in discovery order', () => {
@@ -179,6 +223,10 @@ describe('discovery pages', () => {
     for (const service of getServices()) {
       expect(directory).toContain(`href="/services/${service.slug}/"`);
     }
+
+    const serviceLinks = [...directory.matchAll(/href="\/services\/([a-z0-9-]+)\/"/g)];
+    expect(new Set(serviceLinks.map(([, slug]) => slug)).size).toBe(35);
+    expect(directory.match(/class="directory-group"/g)).toHaveLength(10);
   });
 });
 

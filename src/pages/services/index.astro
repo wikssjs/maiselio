@@ -1,12 +1,16 @@
 ---
-import ServiceCard from '../../components/ServiceCard.astro';
 import { getServices } from '../../domain/content';
+import { normalizeSearchText } from '../../domain/service-search';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
 const services = getServices();
 const categories = Object.entries(
   Object.groupBy(services, (service) => service.category),
-).map(([name, groupedServices]) => ({ name, services: groupedServices ?? [] }));
+).map(([name, groupedServices]) => ({
+  id: `categorie-${normalizeSearchText(name).replaceAll(' ', '-')}`,
+  name,
+  services: groupedServices ?? [],
+}));
 ---
 
 <BaseLayout
@@ -29,13 +33,19 @@ const categories = Object.entries(
 
   <div class="site-container directory" aria-label="Répertoire des services">
     {categories.map((category, index) => (
-      <section class="directory-group" aria-labelledby={`directory-${index}`}>
+      <section id={category.id} class="directory-group" aria-labelledby={`directory-${index}`}>
         <div class="group-heading">
           <p>{category.services.length === 1 ? '1 guide' : `${category.services.length} guides`}</p>
           <h2 id={`directory-${index}`}>{category.name}</h2>
         </div>
-        <div class="service-grid">
-          {category.services.map((service) => <ServiceCard service={service} />)}
+        <div class="service-list">
+          {category.services.map((service) => (
+            <a class="directory-link" href={`/services/${service.slug}/`}>
+              <span class="service-name">{service.name}</span>
+              <span class="service-summary">{service.summary}</span>
+              <span class="service-arrow" aria-hidden="true">→</span>
+            </a>
+          ))}
         </div>
       </section>
     ))}
@@ -120,10 +130,44 @@ const categories = Object.entries(
     line-height: 1;
   }
 
-  .service-grid {
+  .service-list {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1rem;
+    border-top: 1px solid #cbd8e8;
+  }
+
+  .directory-link {
+    min-height: 5.75rem;
+    display: grid;
+    grid-template-columns: minmax(10rem, 0.5fr) minmax(0, 1fr) auto;
+    align-items: center;
+    gap: clamp(1rem, 3vw, 2rem);
+    padding: 1rem 0.25rem;
+    border-bottom: 1px solid #cbd8e8;
+    text-decoration: none;
+  }
+
+  .directory-link:hover {
+    color: #0d4ed1;
+  }
+
+  .service-name {
+    font-family: "Aptos Display", Arial, sans-serif;
+    font-size: clamp(1.25rem, 2.4vw, 1.65rem);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+  }
+
+  .service-summary {
+    color: #52677e;
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+
+  .service-arrow {
+    color: #1463ff;
+    font-size: 1.25rem;
+    font-weight: 800;
   }
 
   .directory-cta {
@@ -168,8 +212,18 @@ const categories = Object.entries(
   }
 
   @media (max-width: 38rem) {
-    .service-grid {
-      grid-template-columns: 1fr;
+    .directory-link {
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 0.4rem 1rem;
+    }
+
+    .service-summary {
+      grid-column: 1 / -1;
+    }
+
+    .service-arrow {
+      grid-column: 2;
+      grid-row: 1;
     }
 
     .directory-cta {

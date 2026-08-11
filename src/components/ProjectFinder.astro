@@ -1,4 +1,5 @@
 ---
+import { buildPublicServiceSearchIndex } from '../domain/service-search';
 import type { Service, Territory } from '../domain/schema';
 
 interface Props {
@@ -7,21 +8,39 @@ interface Props {
 }
 
 const { services, territories } = Astro.props;
+const publicSearchIndex = buildPublicServiceSearchIndex(services);
+const serializedSearchIndex = JSON.stringify(publicSearchIndex).replaceAll('<', '\\u003c');
 ---
 
-<div class="finder-shell">
+<div class="finder-shell" data-project-finder-shell>
   <span class="registration-mark" aria-hidden="true"></span>
   <div class="finder-heading">
     <p>Ouvrir un guide</p>
     <h2>Décrivez votre projet</h2>
   </div>
   <form data-project-finder action="/services/" method="get">
-    <div class="field">
+    <div class="field service-field">
       <label for="project-service">Quel projet préparez-vous?</label>
-      <select id="project-service" name="service" required>
-        <option value="">Choisir un service</option>
-        {services.map((service) => <option value={service.slug}>{service.name}</option>)}
-      </select>
+      <div class="combobox" data-service-combobox>
+        <input
+          id="project-service"
+          name="q"
+          type="search"
+          placeholder="Ex. toiture, douche, climatisation"
+          autocomplete="off"
+          autocapitalize="none"
+          spellcheck="false"
+          role="combobox"
+          aria-autocomplete="list"
+          aria-haspopup="listbox"
+          aria-expanded="false"
+          aria-controls="project-service-results"
+          aria-describedby="project-service-help project-service-status"
+        />
+        <ul id="project-service-results" role="listbox" aria-label="Guides correspondants" hidden></ul>
+        <p id="project-service-help" class="service-help">Deux caractères minimum. Utilisez les flèches pour parcourir les guides.</p>
+        <p id="project-service-status" class="service-status" role="status" aria-live="polite" aria-atomic="true"></p>
+      </div>
     </div>
     <div class="field">
       <label for="project-territory">Où se trouve la propriété? <span>(facultatif)</span></label>
@@ -40,6 +59,7 @@ const { services, territories } = Astro.props;
       </select>
     </div>
     <button type="submit">Consulter le guide <span aria-hidden="true">→</span></button>
+    <script is:inline type="application/json" data-service-search-index set:html={serializedSearchIndex}></script>
   </form>
   <p class="finder-note">Votre région reste dans ce navigateur et ne modifie pas l’adresse du guide.</p>
 </div>
@@ -61,29 +81,28 @@ const { services, territories } = Astro.props;
       territorySelect.value = rememberedTerritory;
     }
 
-    const rememberTerritory = (territory) => {
+    const rememberTerritory = () => {
+      if (!(territorySelect instanceof HTMLSelectElement)) return;
       try {
-        if (territory) {
-          sessionStorage.setItem('maiselio:territory', territory);
+        if (territorySelect.value) {
+          sessionStorage.setItem('maiselio:territory', territorySelect.value);
         } else {
           sessionStorage.removeItem('maiselio:territory');
         }
       } catch {
-        // Storage is optional; navigation must remain available.
+        // Storage is optional; the normal GET navigation remains available.
       }
     };
 
-    form.addEventListener('submit', (event) => {
-      event.preventDefault();
-      const values = new FormData(form);
-      const service = values.get('service');
-      const territory = territorySelect instanceof HTMLSelectElement ? territorySelect.value : '';
-      if (typeof service !== 'string' || !service) return;
-
-      rememberTerritory(territory);
-      window.location.assign(`/services/${encodeURIComponent(service)}/`);
-    });
+    territorySelect?.addEventListener('change', rememberTerritory);
+    form.addEventListener('submit', rememberTerritory);
   });
+</script>
+
+<script>
+  import { initializeServiceComboboxes } from '../domain/service-search-client';
+
+  initializeServiceComboboxes();
 </script>
 
 <style>
@@ -177,6 +196,11 @@ const { services, territories } = Astro.props;
     font-weight: 500;
   }
 
+  .combobox {
+    position: relative;
+  }
+
+  input,
   select,
   button {
     width: 100%;
@@ -185,11 +209,90 @@ const { services, territories } = Astro.props;
     font: inherit;
   }
 
+  input,
   select {
-    padding: 0.75rem 2.4rem 0.75rem 0.85rem;
+    padding: 0.75rem 0.85rem;
     color: #10243e;
     background: #f6f9fd;
     border: 1px solid #9eb2c8;
+  }
+
+  input {
+    padding-right: 2.5rem;
+    appearance: none;
+  }
+
+  input::placeholder {
+    color: #667990;
+  }
+
+  [role='listbox'] {
+    position: absolute;
+    z-index: 4;
+    top: calc(3.25rem - 1px);
+    right: 0;
+    left: 0;
+    max-height: min(21rem, 52vh);
+    margin: 0;
+    padding: 0;
+    overflow-y: auto;
+    background: #ffffff;
+    border: 1px solid #7188a0;
+    box-shadow: 0 1.25rem 2.5rem rgb(16 36 62 / 18%);
+    list-style: none;
+  }
+
+  [role='listbox'][hidden] {
+    display: none;
+  }
+
+  :global([role='option']) {
+    min-height: 3.6rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.8rem 0.9rem;
+    border-bottom: 1px solid #cbd8e8;
+    cursor: pointer;
+  }
+
+  :global([role='option']:last-child) {
+    border-bottom: 0;
+  }
+
+  :global([role='option']:hover),
+  :global([role='option'][aria-selected='true']) {
+    color: #10243e;
+    background: #eaf2ff;
+    box-shadow: inset 0.25rem 0 #1463ff;
+  }
+
+  :global(.result-name) {
+    font-weight: 800;
+    line-height: 1.25;
+  }
+
+  :global(.result-category) {
+    color: #52677e;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.045em;
+    line-height: 1.25;
+    text-align: right;
+    text-transform: uppercase;
+  }
+
+  .service-help,
+  .service-status {
+    margin: 0.4rem 0 0;
+    color: #667990;
+    font-size: 0.72rem;
+    line-height: 1.4;
+  }
+
+  .service-status:empty {
+    display: none;
   }
 
   button {
@@ -225,6 +328,15 @@ const { services, territories } = Astro.props;
 
     .finder-heading p {
       order: -1;
+    }
+
+    :global([role='option']) {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.25rem;
+    }
+
+    :global(.result-category) {
+      text-align: left;
     }
   }
 </style>
