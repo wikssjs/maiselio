@@ -1,0 +1,71 @@
+{
+  "id": "region:monteregie",
+  "title": "Montérégie : comprendre le territoire à partir des données du recensement",
+  "description": "Portrait de la Montérégie fondé sur les données du Recensement de 2021 : population, logement, revenus, valeur des habitations et habitudes de navettage.",
+  "intro": "La Montérégie présente un profil résidentiel diversifié, marqué à la fois par une population importante, un taux élevé de propriétaires et une forte proportion de personnes qui font la navette vers l’extérieur. Les données disponibles permettent de mieux comprendre les principales caractéristiques du territoire sans réduire sa réalité à un seul indicateur. Elles donnent plutôt un point de départ pour analyser les besoins en habitation, les choix résidentiels et les déplacements quotidiens. Le présent portrait s’appuie uniquement sur les données municipales fournies, dont l’année de référence est 2021.",
+  "sections": [
+    {
+      "heading": "Une population importante dans un territoire étendu",
+      "body": "La Montérégie compte 1 404 605 personnes selon les données du Recensement de 2021. Son territoire couvre 8 677,9 kilomètres carrés et sa densité de population est de 161,9 personnes par kilomètre carré. Ces trois données doivent être lues ensemble. Le nombre total d’habitants montre l’ampleur de la population, tandis que la superficie et la densité donnent un autre éclairage sur la façon dont cette population se répartit dans l’espace. Une densité de 161,9 personnes par kilomètre carré ne décrit pas chaque secteur de la région, mais elle fournit une mesure globale utile pour situer le territoire dans son ensemble."
+    },
+    {
+      "heading": "La propriété occupe une place centrale",
+      "body": "Les ménages propriétaires représentent 68,4 % des ménages de la Montérégie, soit 401 755 ménages propriétaires. Cette proportion indique que la propriété résidentielle occupe une place importante dans le profil d’habitation régional. Elle ne signifie toutefois pas que toutes les personnes propriétaires vivent dans le même type de logement ni que les conditions d’accès à la propriété sont uniformes. Pour comprendre la situation résidentielle, il faut aussi regarder la forme des habitations, leur âge et leur valeur médiane. Ces indicateurs complémentaires permettent de nuancer l’image générale fournie par le taux de propriété."
+    },
+    {
+      "heading": "Le logement individuel domine, sans être exclusif",
+      "body": "Les maisons individuelles non attenantes représentent 54,2 % des logements. Autrement dit, un peu plus de la moitié des logements appartiennent à cette catégorie dans les données utilisées. Cette proportion confirme l’importance de ce type d’habitation dans le portrait régional, tout en laissant une place considérable aux autres formes de logements. Le chiffre ne permet pas, à lui seul, de déterminer la répartition exacte des appartements, des logements attenants ou des autres catégories. Il sert plutôt à comprendre la structure générale du parc résidentiel et à comparer la place de l’habitation individuelle avec celle des autres options."
+    },
+    {
+      "heading": "Un parc résidentiel dont une part importante est plus ancienne",
+      "body": "La proportion des logements construits avant 1981 est de 46,8 %. Près de la moitié du parc résidentiel visé par cet indicateur appartient donc à une période de construction antérieure à 1981. Cette donnée ne permet pas d’évaluer directement l’état des bâtiments, leur niveau d’entretien ou les travaux qui ont pu être réalisés depuis leur construction. Elle met toutefois en évidence l’importance d’un parc qui n’est pas récent dans son ensemble. Pour une analyse plus complète, il faudrait combiner l’âge des logements avec leur état, leur type, leur occupation et les rénovations effectuées; ces renseignements ne sont pas fournis ici."
+    },
+    {
+      "heading": "Revenus et valeur médiane des habitations",
+      "body": "Le revenu médian des ménages est de 43 984 $, tandis que la valeur médiane des logements est de 366 219 $. Ces deux mesures décrivent des réalités différentes. Le revenu médian situe le niveau de revenu du ménage placé au milieu de la distribution, alors que la valeur médiane concerne les logements et non les revenus des propriétaires. Il faut donc éviter de les comparer comme s’il s’agissait de deux montants équivalents ou d’une mesure directe de l’abordabilité. Ensemble, ils offrent néanmoins un aperçu du contexte économique et résidentiel régional. Ils peuvent servir de repères pour une réflexion plus approfondie sur les coûts d’habitation, à condition de ne pas tirer de conclusion individuelle à partir d’une médiane."
+    },
+    {
+      "heading": "Des déplacements quotidiens largement orientés vers l’extérieur",
+      "body": "La proportion des personnes qui font la navette vers l’extérieur est de 66,2 %. Cette donnée montre qu’une part importante des personnes visées par la mesure se déplace à l’extérieur du territoire pour leurs activités de navettage. Elle ne précise pas la destination, la distance parcourue, le moyen de transport utilisé ni la durée du déplacement. Elle ne permet pas non plus de conclure que toutes ces personnes se rendent au même endroit. Elle constitue plutôt un indicateur global de mobilité et rappelle que l’organisation résidentielle de la Montérégie doit être examinée en lien avec les déplacements quotidiens. Pour interpréter ce résultat correctement, il faut le considérer avec les autres caractéristiques du territoire et éviter de le transformer en description de chaque ménage."
+    },
+    {
+      "heading": "Comment lire ce portrait régional",
+      "body": "Les données présentées sont des médianes, des proportions ou des totaux régionaux. Elles décrivent une tendance d’ensemble, mais elles ne remplacent pas une analyse détaillée de chaque municipalité, quartier ou type de ménage. Par exemple, le taux de propriétaires de 68,4 % ne donne pas le taux propre à chacune des localités, et la densité globale de 161,9 personnes par kilomètre carré ne montre pas les écarts possibles à l’intérieur du territoire. Le même principe s’applique au revenu médian, à la valeur médiane des logements et à la proportion de navettage vers l’extérieur. Ces résultats sont donc particulièrement utiles pour établir un contexte général, formuler des questions et orienter une recherche plus précise."
+    },
+    {
+      "heading": "Un point de départ pour les décisions résidentielles",
+      "body": "Pour une personne qui évalue une possibilité résidentielle en Montérégie, ce portrait fournit plusieurs repères. La forte présence de propriétaires et de maisons individuelles aide à comprendre la structure dominante du logement. La part de 46,8 % de logements construits avant 1981 invite à porter attention à l’âge d’une habitation particulière, sans présumer de son état. La valeur médiane de 366 219 $ peut servir de repère statistique, mais elle ne remplace pas l’évaluation d’un logement donné. Enfin, la proportion de navettage vers l’extérieur rappelle que l’emplacement et les déplacements peuvent compter dans une décision. Toute conclusion individuelle doit toutefois reposer sur des renseignements propres au logement, au ménage et au secteur étudié."
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Quelle est la population de la Montérégie selon les données utilisées?",
+      "answer": "La Montérégie compte 1 404 605 personnes selon les données du Recensement de 2021. Il s’agit d’un total régional, et non d’une ventilation par municipalité ou par secteur."
+    },
+    {
+      "question": "Quelle proportion des ménages sont propriétaires en Montérégie?",
+      "answer": "Les ménages propriétaires représentent 68,4 % des ménages, ce qui correspond à 401 755 ménages propriétaires dans le profil fourni. Cette proportion décrit l’ensemble régional et ne permet pas de déterminer le taux applicable à une localité précise."
+    },
+    {
+      "question": "Quelle est la valeur médiane des logements?",
+      "answer": "La valeur médiane des logements est de 366 219 $. Une médiane est un repère statistique : elle ne correspond pas nécessairement au prix ou à la valeur d’un logement précis et ne constitue pas une évaluation immobilière."
+    },
+    {
+      "question": "Que signifie la proportion de personnes qui font la navette vers l’extérieur?",
+      "answer": "La proportion est de 66,2 %. Elle indique la part mesurée des personnes qui font la navette vers l’extérieur, sans préciser leur destination, leur moyen de transport, la distance parcourue ou la durée du trajet."
+    },
+    {
+      "question": "Les données permettent-elles de comparer toutes les municipalités de la Montérégie?",
+      "answer": "Non. Le profil fourni décrit la Montérégie comme région. Il présente des indicateurs régionaux, mais ne fournit pas les résultats détaillés de chaque municipalité, quartier ou secteur."
+    }
+  ],
+  "sources": [],
+  "kind": "region",
+  "service": null,
+  "territory": "monteregie",
+  "dataProvenance": {
+    "label": "Statistics Canada Census 2021",
+    "censusYear": 2021
+  },
+  "wordCount": 1215
+}

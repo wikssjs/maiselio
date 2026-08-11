@@ -1,0 +1,311 @@
+{
+  "id": "service:toiture",
+  "kind": "service",
+  "slug": "toiture",
+  "facts": [
+    {
+      "statement": "Un article sur la rénovation de toiture au Québec précise que le Code de construction interdit la pose de bardeaux bitumés sur des toits dont la pente est inférieure à 1:3, soit environ 18,4 degrés.",
+      "sourceLabel": "Règlementation pour la rénovation de toiture au Québec",
+      "sourceUrl": "https://www.perroncouvreurs.com/b/renovation-de-toiture-quels-sont-les-reglements-municipaux-a-respecter-au-quebec",
+      "publishedAt": null,
+      "consultedAt": "2026-08-10",
+      "scope": "Québec (Code de construction du Québec)"
+    },
+    {
+      "statement": "Selon cette même ressource, lorsque la pente d’un toit est inférieure au seuil requis pour les bardeaux d’asphalte, des matériaux alternatifs comme les membranes élastomères ou TPO sont généralement exigés.",
+      "sourceLabel": "Règlementation pour la rénovation de toiture au Québec",
+      "sourceUrl": "https://www.perroncouvreurs.com/b/renovation-de-toiture-quels-sont-les-reglements-municipaux-a-respecter-au-quebec",
+      "publishedAt": null,
+      "consultedAt": "2026-08-10",
+      "scope": "Québec (rénovation de toiture résidentielle)"
+    },
+    {
+      "statement": "Une analyse des règlements municipaux indique qu’il n’existe pas une norme provinciale unique pour la rénovation des toitures résidentielles au Québec et que chaque municipalité peut adopter l’édition du Code de construction qu’elle juge appropriée.",
+      "sourceLabel": "Règlementation pour la rénovation de toiture au Québec",
+      "sourceUrl": "https://www.perroncouvreurs.com/b/renovation-de-toiture-quels-sont-les-reglements-municipaux-a-respecter-au-quebec",
+      "publishedAt": null,
+      "consultedAt": "2026-08-10",
+      "scope": "Québec (municipalités)"
+    },
+    {
+      "statement": "Cette même source souligne que les exigences de rénovation de toiture peuvent varier considérablement entre des villes comme Montréal, Québec, Gatineau et les petites municipalités en région, ce qui impose de vérifier les normes locales avant les travaux.",
+      "sourceLabel": "Règlementation pour la rénovation de toiture au Québec",
+      "sourceUrl": "https://www.perroncouvreurs.com/b/renovation-de-toiture-quels-sont-les-reglements-municipaux-a-respecter-au-quebec",
+      "publishedAt": null,
+      "consultedAt": "2026-08-10",
+      "scope": "Québec (municipalités)"
+    },
+    {
+      "statement": "L’article dédié aux règlements de toiture précise que, dans la majorité des cas au Québec, un permis de rénovation est requis pour refaire une toiture afin que la municipalité puisse vérifier le respect des normes en vigueur.",
+      "sourceLabel": "Règlementation pour la rénovation de toiture au Québec",
+      "sourceUrl": "https://www.perroncouvreurs.com/b/renovation-de-toiture-quels-sont-les-reglements-municipaux-a-respecter-au-quebec",
+      "publishedAt": null,
+      "consultedAt": "2026-08-10",
+      "scope": "Québec (municipalités)"
+    },
+    {
+      "statement": "La même ressource recommande fortement aux propriétaires de faire appel à un entrepreneur titulaire d’une licence de la Régie du bâtiment du Québec pour la réfection de toiture, afin d’assurer des travaux conformes aux règles de l’art.",
+      "sourceLabel": "Règlementation pour la rénovation de toiture au Québec",
+      "sourceUrl": "https://www.perroncouvreurs.com/b/renovation-de-toiture-quels-sont-les-reglements-municipaux-a-respecter-au-quebec",
+      "publishedAt": null,
+      "consultedAt": "2026-08-10",
+      "scope": "Québec (rénovation de toiture résidentielle)"
+    },
+    {
+      "statement": "La Ville de Montréal indique qu’il faut, dans la plupart des cas, obtenir un permis pour installer ou remplacer le revêtement d’un toit plat ou à faible pente, défini comme une pente inférieure à 2:12 ou 16,7 %. ",
+      "sourceLabel": "Rénover un toit plat ou à faible pente - Ville de Montréal",
+      "sourceUrl": "https://montreal.ca/demarches/renover-un-toit-plat-ou-faible-pente",
+      "publishedAt": null,
+      "consultedAt": "2026-08-10",
+      "scope": "Montréal (réglementation toiture)"
+    },
+    {
+      "statement": "La page d’information de la Ville de Montréal précise que seuls certains matériaux de revêtement sont autorisés pour les toits plats, notamment un matériau blanc ou recouvert d’un enduit réfléchissant ou de gravier blanc, un matériau avec un indice de réflectance solaire d’au moins 78, ou un toit végétalisé.",
+      "sourceLabel": "Rénover un toit plat ou à faible pente - Ville de Montréal",
+      "sourceUrl": "https://montreal.ca/demarches/renover-un-toit-plat-ou-faible-pente",
+      "publishedAt": null,
+      "consultedAt": "2026-08-10",
+      "scope": "Montréal (réglementation toiture)"
+    },
+    {
+      "statement": "Cette même ressource municipale mentionne que, pour les nouveaux bâtiments à Montréal, les toitures composées de goudron et de gravier blanc sont interdites, ce qui limite ce type de revêtement dans les nouvelles constructions.",
+      "sourceLabel": "Rénover un toit plat ou à faible pente - Ville de Montréal",
+      "sourceUrl": "https://montreal.ca/demarches/renover-un-toit-plat-ou-faible-pente",
+      "publishedAt": null,
+      "consultedAt": "2026-08-10",
+      "scope": "Montréal (nouvelles constructions résidentielles)"
+    },
+    {
+      "statement": "Le guide du programme RénoPlex de Montréal indique qu’un toit plat doit être refait avec une membrane blanche pour que les travaux soient admissibles à la subvention, en plus de respecter les autres exigences techniques du programme.",
+      "sourceLabel": "RénoPlex : subventions à la rénovation des immeubles de 1 à 5 logements",
+      "sourceUrl": "https://montreal.ca/programmes/renoplex-subventions-la-renovation-des-immeubles-de-1-5-logements",
+      "publishedAt": null,
+      "consultedAt": "2026-08-10",
+      "scope": "Montréal (programme de subvention RénoPlex)"
+    },
+    {
+      "statement": "Une analyse de prix réalisée en 2026 indique qu’une toiture en bardeaux d’asphalte pour un bungalow typique d’environ 1000 pieds carrés au Québec coûte généralement entre 7000 $ et 9500 $, selon la situation du bâtiment.",
+      "sourceLabel": "Prix d'une toiture de maison en 2026 - RénoAssistance",
+      "sourceUrl": "https://www.renoassistance.ca/fr/residentiel/ressources-inspirations/article/prix-toiture",
+      "publishedAt": null,
+      "consultedAt": "2026-08-10",
+      "scope": "Québec (toiture en bardeaux d’asphalte)"
+    },
+    {
+      "statement": "La même étude de coûts estime qu’un toit plat résidentiel au Québec peut coûter au minimum environ 13 000 $ pour une superficie de 1000 pieds carrés, en fonction du type de membrane et des travaux requis.",
+      "sourceLabel": "Prix d'une toiture de maison en 2026 - RénoAssistance",
+      "sourceUrl": "https://www.renoassistance.ca/fr/residentiel/ressources-inspirations/article/prix-toiture",
+      "publishedAt": null,
+      "consultedAt": "2026-08-10",
+      "scope": "Québec (toit plat résidentiel)"
+    },
+    {
+      "statement": "Cette ressource de coûts indique aussi qu’en 2026, le coût moyen d’une toiture en bardeaux d’asphalte est d’environ 7 $ par pied carré et que la durée de vie habituelle d’une toiture en bardeaux standards se situe entre 15 et 25 ans.",
+      "sourceLabel": "Prix d'une toiture de maison en 2026 - RénoAssistance",
+      "sourceUrl": "https://www.renoassistance.ca/fr/residentiel/ressources-inspirations/article/prix-toiture",
+      "publishedAt": null,
+      "consultedAt": "2026-08-10",
+      "scope": "Québec (toiture en bardeaux d’asphalte)"
+    },
+    {
+      "statement": "Une estimation spécialisée pour le Québec indique qu’une toiture en tôle coûte en moyenne entre 20 000 $ et 30 000 $, ce qui correspond généralement à un prix de l’ordre de 15 $ à 22 $ le pied carré installé.",
+      "sourceLabel": "Toiture en tôle : combien ça coûte au Québec ? | 123Couvreur",
+      "sourceUrl": "https://www.123couvreur.com/blog/combien-coute-une-toiture-en-tole-au-quebec",
+      "publishedAt": null,
+      "consultedAt": "2026-08-10",
+      "scope": "Québec (toiture en tôle résidentielle)"
+    },
+    {
+      "statement": "Un autre guide de prix sur la rénovation de toiture au Québec indique que le coût moyen au pied carré pour des bardeaux d’asphalte se situe entre 6 $ et 12 $ par pied carré, selon le projet et la région.",
+      "sourceLabel": "Prix toiture : combien coûte votre projet en 2026",
+      "sourceUrl": "https://soumissionrenovation.ca/fr/blogue/cout-dune-renovation-de-toiture",
+      "publishedAt": null,
+      "consultedAt": "2026-08-10",
+      "scope": "Québec (réfection de toiture en bardeaux)"
+    },
+    {
+      "statement": "Ce même document de soumissions estime qu’une toiture en bardeaux d’asphalte d’environ 2000 pieds carrés coûte entre 12 000 $ et 24 000 $, toujours à titre indicatif pour des rénovations au Québec.",
+      "sourceLabel": "Prix toiture : combien coûte votre projet en 2026",
+      "sourceUrl": "https://soumissionrenovation.ca/fr/blogue/cout-dune-renovation-de-toiture",
+      "publishedAt": null,
+      "consultedAt": "2026-08-10",
+      "scope": "Québec (réfection de toiture en bardeaux)"
+    },
+    {
+      "statement": "Un article technique rappelle que le climat du Québec, caractérisé par des écarts de température importants, le gel et le dégel ainsi que des précipitations abondantes, a une incidence directe sur les toits plats et leurs matériaux.",
+      "sourceLabel": "Comment le climat du Québec met votre toiture à l'épreuve chaque année",
+      "sourceUrl": "https://cliniquedelatoiturefca.com/fr/comment-le-climat-du-quebec-met-votre-toiture-a-lepreuve-chaque-annee/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-10",
+      "scope": "Québec (toitures résidentielles)"
+    },
+    {
+      "statement": "La même ressource souligne que le gel et le dégel ont pour effet de contracter et d’étendre les matériaux de toiture, ce qui peut provoquer des fissures, en particulier là où l’eau stagne sur le toit.",
+      "sourceLabel": "Comment le climat du Québec met votre toiture à l'épreuve chaque année",
+      "sourceUrl": "https://cliniquedelatoiturefca.com/fr/comment-le-climat-du-quebec-met-votre-toiture-a-lepreuve-chaque-annee/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-10",
+      "scope": "Québec (toits plats résidentiels)"
+    },
+    {
+      "statement": "Cet article explique aussi qu’en hiver, l’accumulation de neige et de glace sur un toit plat crée une surcharge qui peut exercer une pression supplémentaire sur la structure du bâtiment.",
+      "sourceLabel": "Comment le climat du Québec met votre toiture à l'épreuve chaque année",
+      "sourceUrl": "https://cliniquedelatoiturefca.com/fr/comment-le-climat-du-quebec-met-votre-toiture-a-lepreuve-chaque-annee/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-10",
+      "scope": "Québec (toits plats résidentiels)"
+    },
+    {
+      "statement": "Une ressource d’ingénierie précise que pour les maisons et petits bâtiments au Québec, la partie 9 du Code de construction simplifie le calcul de la charge de neige sur une toiture en prenant 55 % de la charge de neige au sol additionnée à la charge de pluie, ou 45 % si la toiture a une largeur de 4,3 mètres ou moins.",
+      "sourceLabel": "Les charges de neige au Québec : de lourdes conséquences",
+      "sourceUrl": "https://technorm.ca/articles/charges-de-neige/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-10",
+      "scope": "Québec (dimensionnement structural des toitures)"
+    },
+    {
+      "statement": "Une fiche de Toitures Aubin mentionne que les matériaux de toiture couramment comparés au Québec incluent les bardeaux, la tôle, différentes membranes, le bardeau de cèdre et les toits verts.",
+      "sourceLabel": "Matériaux de toiture au Québec - Toitures Aubin",
+      "sourceUrl": "https://www.toituresaubin.com/blogue/detail/materiaux-toiture-quebec-avantages-inconvenients",
+      "publishedAt": null,
+      "consultedAt": "2026-08-10",
+      "scope": "Québec (choix de matériaux de toiture)"
+    },
+    {
+      "statement": "Un article spécialisé sur les bardeaux d’asphalte indique qu’au Québec, la durée de vie réelle d’un toit en bardeaux d’asphalte se situe généralement entre 15 et 30 ans, selon le type de bardeau, la ventilation et l’exposition des versants.",
+      "sourceLabel": "Bardeaux d'asphalte : quelle est leur durée de vie réelle au Québec?",
+      "sourceUrl": "https://www.conseiltoit.com/duree-vie-bardeaux-asphalte-quebec/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-10",
+      "scope": "Québec (toitures en bardeaux d’asphalte)"
+    },
+    {
+      "statement": "La même ressource donne des repères en climat québécois en précisant qu’un bardeau à trois pattes d’entrée de gamme dure habituellement environ 15 à 20 ans lorsque la pose et la ventilation sont adéquates.",
+      "sourceLabel": "Bardeaux d'asphalte : quelle est leur durée de vie réelle au Québec?",
+      "sourceUrl": "https://www.conseiltoit.com/duree-vie-bardeaux-asphalte-quebec/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-10",
+      "scope": "Québec (bardeaux d’asphalte à trois pattes)"
+    },
+    {
+      "statement": "Ce même article explique qu’un bardeau architectural ou laminé présente généralement une longévité d’environ 20 à 30 ans dans le climat québécois, pour un entretoit bien ventilé et une pose soignée.",
+      "sourceLabel": "Bardeaux d'asphalte : quelle est leur durée de vie réelle au Québec?",
+      "sourceUrl": "https://www.conseiltoit.com/duree-vie-bardeaux-asphalte-quebec/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-10",
+      "scope": "Québec (bardeaux architecturaux)"
+    },
+    {
+      "statement": "La page officielle du programme Rénoclimat précise que pour obtenir une aide financière en isolation, les travaux d’isolation du toit doivent couvrir au moins 20 % de la superficie totale de la toiture.",
+      "sourceLabel": "Aide financière Rénoclimat pour améliorer l'isolation d'une habitation",
+      "sourceUrl": "https://www.quebec.ca/habitation-territoire/chauffage-consommation-energie/aide-financiere-renovation-ecoenergetique/renoclimat/aide-financiere/subvention-isolation",
+      "publishedAt": null,
+      "consultedAt": "2026-08-10",
+      "scope": "Québec (programme Rénoclimat)"
+    },
+    {
+      "statement": "Cette même page Rénoclimat indique qu’en fonction du type de toit, comme un grenier, un plafond cathédrale ou un toit plat, l’aide financière pour l’isolation peut varier de 50 $ à 1500 $.",
+      "sourceLabel": "Aide financière Rénoclimat pour améliorer l'isolation d'une habitation",
+      "sourceUrl": "https://www.quebec.ca/habitation-territoire/chauffage-consommation-energie/aide-financiere-renovation-ecoenergetique/renoclimat/aide-financiere/subvention-isolation",
+      "publishedAt": null,
+      "consultedAt": "2026-08-10",
+      "scope": "Québec (programme Rénoclimat – isolation du toit)"
+    },
+    {
+      "statement": "Le dispositif provincial RénoRégion indique que les travaux admissibles doivent viser à corriger des défectuosités majeures, parmi lesquelles la toiture figure explicitement dans la liste des éléments admissibles.",
+      "sourceLabel": "Programme RénoRégion | Gouvernement du Québec",
+      "sourceUrl": "https://www.quebec.ca/habitation-territoire/construction-renovation/renovation-residentielle/programme-renoregion",
+      "publishedAt": null,
+      "consultedAt": "2026-08-10",
+      "scope": "Québec (programme RénoRégion – résidences rurales)"
+    },
+    {
+      "statement": "La description du programme RénoRégion précise que la subvention peut couvrir jusqu’à 95 % du coût reconnu pour les travaux admissibles, jusqu’à concurrence de 20 000 $, montant pouvant être bonifié à 25 000 $ pour les ménages dont le revenu est inférieur ou égal au niveau de revenu applicable.",
+      "sourceLabel": "Programme RénoRégion | Gouvernement du Québec",
+      "sourceUrl": "https://www.quebec.ca/habitation-territoire/construction-renovation/renovation-residentielle/programme-renoregion",
+      "publishedAt": null,
+      "consultedAt": "2026-08-10",
+      "scope": "Québec (programme RénoRégion – aide financière)"
+    },
+    {
+      "statement": "La même page précise que le programme RénoRégion s’applique sur l’ensemble des municipalités de moins de 15 000 habitants, ainsi que dans certains autres territoires définis, pour les propriétaires-occupants à revenu faible.",
+      "sourceLabel": "Programme RénoRégion | Gouvernement du Québec",
+      "sourceUrl": "https://www.quebec.ca/habitation-territoire/construction-renovation/renovation-residentielle/programme-renoregion",
+      "publishedAt": null,
+      "consultedAt": "2026-08-10",
+      "scope": "Québec (municipalités de moins de 15 000 habitants)"
+    },
+    {
+      "statement": "Une fiche de la Ville de Montréal sur RénoPlex précise que ce programme de subventions s’adresse aux propriétaires d’immeubles de 1 à 5 logements pour des travaux de rénovation, incluant la toiture ou la toiture végétalisée, lorsque certaines conditions de valeur foncière sont respectées.",
+      "sourceLabel": "RénoPlex : subventions à la rénovation des immeubles de 1 à 5 logements",
+      "sourceUrl": "https://montreal.ca/programmes/renoplex-subventions-la-renovation-des-immeubles-de-1-5-logements",
+      "publishedAt": null,
+      "consultedAt": "2026-08-10",
+      "scope": "Montréal (programme RénoPlex – immeubles de 1 à 5 logements)"
+    },
+    {
+      "statement": "Une ressource d’Écohabitation explique que la subvention SCHL Maison écolo prend la forme d’un remboursement de prime d’assurance prêt hypothécaire, représentant 10 % de la prime déjà payée au prêteur pour un projet répondant aux critères d’efficacité énergétique.",
+      "sourceLabel": "Connaissez-vous la subvention SCHL Maison écolo - Écohabitation",
+      "sourceUrl": "https://www.ecohabitation.com/discussions/1119/maison-ecologique-connaissez-vous-la-subvention-schl-maison-ecolo/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-10",
+      "scope": "Canada (programme SCHL Maison écolo)"
+    },
+    {
+      "statement": "Un guide d’entretien des toitures au Québec recommande de nettoyer les gouttières et les descentes pluviales, ainsi que de retirer les branches et feuilles mortes, afin de limiter les problèmes causés par l’accumulation de débris sur le toit.",
+      "sourceLabel": "L'Entretien des Toitures au Québec : Guide Complet par Saison",
+      "sourceUrl": "https://www.protectoit.com/post/entretien-toiture-quebec-guide-saisonnier",
+      "publishedAt": null,
+      "consultedAt": "2026-08-10",
+      "scope": "Québec (entretien des toitures résidentielles)"
+    },
+    {
+      "statement": "Ce même guide saisonnier souligne qu’un entretien professionnel régulier de la toiture est recommandé pour détecter les problèmes potentiels avant qu’ils ne deviennent majeurs et pour assurer une longévité maximale à l’investissement des propriétaires.",
+      "sourceLabel": "L'Entretien des Toitures au Québec : Guide Complet par Saison",
+      "sourceUrl": "https://www.protectoit.com/post/entretien-toiture-quebec-guide-saisonnier",
+      "publishedAt": null,
+      "consultedAt": "2026-08-10",
+      "scope": "Québec (entretien professionnel de toiture)"
+    },
+    {
+      "statement": "Un article sur l’inspection de toiture rapporte que l’Association des Maîtres Couvreurs du Québec recommande de faire inspecter la toiture deux fois par année pour prévenir les dommages liés aux changements climatiques saisonniers.",
+      "sourceLabel": "Inspection de toiture: à quel moment intervenir?",
+      "sourceUrl": "https://soumissionrenovation.ca/fr/blogue/inspection-de-toiture-a-quel-moment-intervenir",
+      "publishedAt": null,
+      "consultedAt": "2026-08-10",
+      "scope": "Québec (inspection de toiture résidentielle)"
+    },
+    {
+      "statement": "Cette ressource indique aussi qu’en 2025, le coût moyen d’une inspection professionnelle de toiture variait généralement entre 250 $ et 500 $, selon la taille et le type de toiture ainsi que les services inclus.",
+      "sourceLabel": "Inspection de toiture: à quel moment intervenir?",
+      "sourceUrl": "https://soumissionrenovation.ca/fr/blogue/inspection-de-toiture-a-quel-moment-intervenir",
+      "publishedAt": null,
+      "consultedAt": "2026-08-10",
+      "scope": "Québec (coût d’inspection de toiture)"
+    },
+    {
+      "statement": "Le même article souligne que les toits plus anciens, âgés de 15 à 20 ans, doivent être inspectés plus fréquemment, car ils sont plus susceptibles de présenter des signes d’usure comme des bardeaux recourbés ou une perte d’étanchéité.",
+      "sourceLabel": "Inspection de toiture: à quel moment intervenir?",
+      "sourceUrl": "https://soumissionrenovation.ca/fr/blogue/inspection-de-toiture-a-quel-moment-intervenir",
+      "publishedAt": null,
+      "consultedAt": "2026-08-10",
+      "scope": "Québec (toitures vieillissantes)"
+    },
+    {
+      "statement": "Un article consacré aux infiltrations sur toit-terrasse explique que des taches d’humidité visibles sur les plafonds, les murs ou les sols situés sous le toit sont souvent le premier signe d’un problème d’étanchéité de la toiture.",
+      "sourceLabel": "Comment trouver une infiltration d'eau sur un toit-terrasse",
+      "sourceUrl": "https://morintoiture.com/2025/05/comment-trouver-une-infiltration-deau-sur-un-toit-terrasse-2/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-10",
+      "scope": "Québec (toits-terrasses résidentiels)"
+    },
+    {
+      "statement": "La même ressource mentionne que sur un toit-terrasse, l’accumulation d’eau stagnante due à une pente insuffisante ou à l’obstruction des drains fait partie des causes fréquentes d’infiltration d’eau.",
+      "sourceLabel": "Comment trouver une infiltration d'eau sur un toit-terrasse",
+      "sourceUrl": "https://morintoiture.com/2025/05/comment-trouver-une-infiltration-deau-sur-un-toit-terrasse-2/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-10",
+      "scope": "Québec (toits-terrasses résidentiels)"
+    }
+  ]
+}

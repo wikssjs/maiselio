@@ -1,0 +1,167 @@
+{
+  "id": "service:thermopompe",
+  "kind": "service",
+  "slug": "thermopompe",
+  "facts": [
+    {
+      "statement": "Daikin Québec indique qu’au Québec l’installation d’un appareil contenant des fluides frigorigènes, comme une thermopompe murale, est réservée aux professionnels accrédités et que la manipulation de ces réfrigérants sans certification est illégale.",
+      "sourceLabel": "Thermopompe murale : peut-on l'installer soi-même ? - Daikin",
+      "sourceUrl": "https://daikinquebec.net/thermopompe/installation-soi-meme-quebec/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec"
+    },
+    {
+      "statement": "Le gouvernement du Québec rappelle que la catégorie la plus répandue de thermopompe à air est la thermopompe bibloc à air, particulièrement le type air-air, qui s’installe dans les maisons avec système de chauffage à air chaud ou dans les maisons sans système de chauffage central.",
+      "sourceLabel": "Thermopompe | Gouvernement du Québec",
+      "sourceUrl": "https://www.quebec.ca/habitation-territoire/chauffage-consommation-energie/conseils-consommation-energie-maison/gestion-chauffage-climatisation/thermopompe",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec"
+    },
+    {
+      "statement": "Le ministère de l’Énergie et des Ressources naturelles du Québec précise qu’une thermopompe présente un rendement de 200 % à 500 % selon la température extérieure, comparativement à 75 % à 100 % pour un système de chauffage au gaz naturel ou électrique.",
+      "sourceLabel": "Huit mesures d'efficacité énergétique à implanter dans une petite ou moyenne entreprise",
+      "sourceUrl": "https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/energie/reussir-ses-projets-transition-energetique/performance-energetique-batiments/efficacite-energetique-commerce-petite-entreprise/mesures-efficacite-energetique-petit-batiment",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec"
+    },
+    {
+      "statement": "Hydro-Québec indique qu’une thermopompe peut être jusqu’à trois fois plus efficace que les plinthes électriques pour le chauffage durant la saison froide, ce qui permet d’importantes économies sur la facture d’électricité.",
+      "sourceLabel": "La thermopompe : une valeur sûre en toute saison - Hydro-Québec",
+      "sourceUrl": "https://www.hydroquebec.com/residentiel/mieux-consommer/conseils/fenetres-chauffage-climatisation/thermopompes",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec"
+    },
+    {
+      "statement": "Hydro-Québec présente une règle courante de dimensionnement selon laquelle la capacité de climatisation d’une thermopompe devrait être d’environ 12 000 BTU/h par 750 pieds carrés de superficie à chauffer, avec des ajustements selon le type de bâtiment et l’emplacement géographique.",
+      "sourceLabel": "Guide d'achat thermopompe : déterminer la puissance adéquate",
+      "sourceUrl": "https://www.hydroquebec.com/residentiel/mieux-consommer/conseils/fenetres-chauffage-climatisation/thermopompes/puissance-thermopompe.html",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec"
+    },
+    {
+      "statement": "Novair Plus décrit que certaines thermopompes murales dites climat froid assurent un chauffage performant jusqu’à -30 °C grâce à des compresseurs Inverter haute performance, tout en offrant une climatisation efficace l’été.",
+      "sourceLabel": "Installer une thermopompe murale à Montréal : règles, climat froid et meilleures pratiques",
+      "sourceUrl": "https://www.novairplus.com/post/installer-thermopompe-murale-montreal-regles-meilleures-pratiques",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec, climat froid"
+    },
+    {
+      "statement": "Entreprises MST indique que le coût d’installation d’un système mini-split, incluant l’unité de thermopompe et les frais d’installation, varie généralement entre 1 500 $ et 5 000 $ pour une maison au Québec.",
+      "sourceLabel": "Comprendre le coût d'installation d'une thermopompe",
+      "sourceUrl": "https://entreprisesmst.com/blogue/thermopompe/couts-dinstallation-dune-thermopompe-a-quoi-sattendre-et-comment-etablir-son-budget/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec"
+    },
+    {
+      "statement": "Le Groupe Mon Confort explique qu’au Québec le prix des thermopompes murales de 12 000 à 18 000 BTU débute généralement entre 3 000 $ et 3 500 $, installation incluse, pour les modèles les plus courants.",
+      "sourceLabel": "Prix de thermopompes : attention aux abus! - Mon Confort",
+      "sourceUrl": "https://www.groupemonconfort.com/blog/prix-de-thermopompes-attention-aux-abus",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec"
+    },
+    {
+      "statement": "BranchéQC recommande en règle générale une visite d’entretien professionnel par année pour une thermopompe au Québec, idéalement au printemps avant la saison de climatisation.",
+      "sourceLabel": "Entretien thermopompe Québec : fréquence, coûts - BranchéQC",
+      "sourceUrl": "https://brancheqc.ca/guide/entretien-thermopompe-quebec",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec"
+    },
+    {
+      "statement": "BranchéQC indique qu’en moyenne au Québec en 2026 une visite d’entretien annuelle complète pour une thermopompe coûte entre 150 $ et 350 $, selon le type de système et l’accessibilité des équipements.",
+      "sourceLabel": "Entretien thermopompe Québec : fréquence, coûts - BranchéQC",
+      "sourceUrl": "https://brancheqc.ca/guide/entretien-thermopompe-quebec",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec"
+    },
+    {
+      "statement": "BranchéQC précise que la fréquence générale de nettoyage ou de remplacement des filtres intérieurs d’une thermopompe est de tous les 1 à 2 mois pendant les périodes d’utilisation intense, avec une fréquence mensuelle recommandée en présence d’animaux de compagnie ou d’allergies.",
+      "sourceLabel": "Entretien thermopompe Québec : fréquence, coûts - BranchéQC",
+      "sourceUrl": "https://brancheqc.ca/guide/entretien-thermopompe-quebec",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec"
+    },
+    {
+      "statement": "Hydro-Québec conseille de nettoyer ou de vérifier les filtres de la thermopompe chaque mois, surtout en période d’utilisation intensive, et au minimum au début de chaque saison, afin d’assurer le bon fonctionnement de l’appareil.",
+      "sourceLabel": "La thermopompe : une valeur sûre en toute saison – Conseils d'utilisation",
+      "sourceUrl": "https://www.hydroquebec.com/residentiel/mieux-consommer/conseils/fenetres-chauffage-climatisation/thermopompes/conseils-utilisation.html",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec"
+    },
+    {
+      "statement": "Hydro-Québec recommande, pour une thermopompe murale, de régler l’appareil à une température confortable comme 21 °C et de régler les plinthes électriques à une température plus basse comme 19 °C afin que la thermopompe assure le chauffage principal et que les plinthes ne fonctionnent qu’en cas de besoin.",
+      "sourceLabel": "La thermopompe : une valeur sûre en toute saison – Conseils d'utilisation",
+      "sourceUrl": "https://www.hydroquebec.com/residentiel/mieux-consommer/conseils/fenetres-chauffage-climatisation/thermopompes/conseils-utilisation.html",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec, thermopompe murale résidentielle"
+    },
+    {
+      "statement": "Hydro-Québec présente le programme LogisVert qui permet de recevoir une aide financière pouvant atteindre 6 700 $ à l’achat d’une thermopompe certifiée ENERGY STAR, sous réserve de certaines conditions d’admissibilité.",
+      "sourceLabel": "La thermopompe : une valeur sûre en toute saison – Aide financière",
+      "sourceUrl": "https://www.hydroquebec.com/residentiel/mieux-consommer/conseils/fenetres-chauffage-climatisation/thermopompes/aide-financiere.html",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Clients résidentiels Hydro-Québec au Québec"
+    },
+    {
+      "statement": "Perform-Air indique qu’en 2026 les propriétaires québécois peuvent obtenir jusqu’à 6 700 $ de subvention pour l’installation d’une thermopompe via le programme LogisVert d’Hydro-Québec et jusqu’à 7 400 $ via le programme biénergie d’Énergir pour les habitations chauffées au gaz naturel.",
+      "sourceLabel": "Subventions thermopompes Québec 2026 : jusqu'à 7 400$",
+      "sourceUrl": "https://perform-air.com/subventions-thermopompes-quebec/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec, clients Hydro-Québec et Énergir"
+    },
+    {
+      "statement": "Énergir explique que dans le cadre de l’offre de chauffage biénergie les subventions de Hydro-Québec et Énergir peuvent couvrir jusqu’à 80 % des surcoûts d’achat et d’installation de nouveaux appareils électriques, comme une thermopompe, pour les clients résidentiels admissibles.",
+      "sourceLabel": "Découvrez la biénergie pour votre habitation - Énergir",
+      "sourceUrl": "https://energir.com/fr/residentiel/bienergie",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Clients résidentiels Énergir au Québec"
+    },
+    {
+      "statement": "La Ville de Montréal précise qu’aucun permis n’est nécessaire pour installer une thermopompe ou un appareil de climatisation sur un immeuble exclusivement résidentiel, mais que l’installation est autorisée seulement dans les cours arrière et latérales, à au moins 2 mètres des limites de propriété, conformément au règlement d’urbanisme.",
+      "sourceLabel": "Obtenir un permis pour installer une thermopompe ou un appareil de climatisation",
+      "sourceUrl": "https://montreal.ca/demarches/obtenir-un-permis-pour-installer-une-thermopompe-ou-un-appareil-de-climatisation",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Montréal, immeubles résidentiels"
+    },
+    {
+      "statement": "La Ville de Montréal stipule que le bruit produit par une thermopompe ou un appareil de climatisation installé sur une propriété résidentielle ne doit pas dépasser 50 décibels lorsqu’il est mesuré aux limites du terrain, selon les critères de son règlement municipal.",
+      "sourceLabel": "Obtenir un permis pour installer une thermopompe ou un appareil de climatisation",
+      "sourceUrl": "https://montreal.ca/demarches/obtenir-un-permis-pour-installer-une-thermopompe-ou-un-appareil-de-climatisation",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Montréal, règlement sur le bruit résidentiel"
+    },
+    {
+      "statement": "Le ministère de l’Environnement du Québec indique que l’objectif principal du Règlement sur les halocarbures est de réduire les émissions d’halocarbures dans l’atmosphère, ce qui encadre notamment la récupération, le traitement et la élimination des halocarbures utilisés dans les appareils de réfrigération comme les thermopompes.",
+      "sourceLabel": "Les halocarbures - Le règlement en bref",
+      "sourceUrl": "https://www.environnement.gouv.qc.ca/air/halocarbures/enbref.htm",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec, réglementation sur les halocarbures"
+    },
+    {
+      "statement": "BranchéQC mentionne que des contrats d’entretien annuels pour thermopompes, incluant une ou deux visites et un tarif préférentiel en cas d’appel d’urgence, coûtent généralement entre 250 $ et 500 $ par an pour les systèmes plus vieux.",
+      "sourceLabel": "Entretien thermopompe Québec : fréquence, coûts - BranchéQC",
+      "sourceUrl": "https://brancheqc.ca/guide/entretien-thermopompe-quebec",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec, contrats d'entretien de thermopompes"
+    }
+  ]
+}

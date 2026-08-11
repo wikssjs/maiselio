@@ -1,0 +1,631 @@
+{
+  "id": "service:fondations",
+  "kind": "service",
+  "slug": "fondations",
+  "facts": [
+    {
+      "statement": "Un article technique sur les fondations au Québec définit la « ligne de gel » comme la profondeur maximale atteinte par le gel dans le sol durant l’hiver.",
+      "sourceLabel": "Couvreur Québec – Fondations et structure au Québec",
+      "sourceUrl": "https://www.couvreur-quebec.com/fondations-et-structure-au-quebec-les-regles-dor-pour-batir-une-base-qui-defie-le-climat/",
+      "publishedAt": "2025-09-15",
+      "consultedAt": "2026-08-11",
+      "scope": "Québec"
+    },
+    {
+      "statement": "Le même article explique que pour assurer la stabilité, la semelle d’une fondation doit être placée sous la ligne de gel, sur un sol qui ne gèle jamais.",
+      "sourceLabel": "Couvreur Québec – Fondations et structure au Québec",
+      "sourceUrl": "https://www.couvreur-quebec.com/fondations-et-structure-au-quebec-les-regles-dor-pour-batir-une-base-qui-defie-le-climat/",
+      "publishedAt": "2025-09-15",
+      "consultedAt": "2026-08-11",
+      "scope": "Québec"
+    },
+    {
+      "statement": "Selon cet article, la profondeur de gel couramment utilisée pour concevoir des fondations au Québec se situe généralement entre 1,2 m et 1,5 m selon les régions.",
+      "sourceLabel": "Couvreur Québec – Fondations et structure au Québec",
+      "sourceUrl": "https://www.couvreur-quebec.com/fondations-et-structure-au-quebec-les-regles-dor-pour-batir-une-base-qui-defie-le-climat/",
+      "publishedAt": "2025-09-15",
+      "consultedAt": "2026-08-11",
+      "scope": "Québec"
+    },
+    {
+      "statement": "L’article souligne qu’un rapport récent sur l’adaptation des constructions recommande de creuser les fondations de 15 à 30 cm plus bas que la ligne de gel réglementaire pour anticiper les effets futurs des changements climatiques.",
+      "sourceLabel": "Couvreur Québec – Fondations et structure au Québec",
+      "sourceUrl": "https://www.couvreur-quebec.com/fondations-et-structure-au-quebec-les-regles-dor-pour-batir-une-base-qui-defie-le-climat/",
+      "publishedAt": "2025-09-15",
+      "consultedAt": "2026-08-11",
+      "scope": "Québec"
+    },
+    {
+      "statement": "Le même texte indique qu’au Québec, trois grandes solutions dominent pour les fondations résidentielles : les semelles filantes, la dalle monolithique et les pieux.",
+      "sourceLabel": "Couvreur Québec – Fondations et structure au Québec",
+      "sourceUrl": "https://www.couvreur-quebec.com/fondations-et-structure-au-quebec-les-regles-dor-pour-batir-une-base-qui-defie-le-climat/",
+      "publishedAt": "2025-09-15",
+      "consultedAt": "2026-08-11",
+      "scope": "Québec"
+    },
+    {
+      "statement": "Cet article recommande, pour limiter les problèmes d’humidité au sous-sol, un système combinant membrane d’imperméabilisation, panneau de drainage et drain français autour des fondations.",
+      "sourceLabel": "Couvreur Québec – Fondations et structure au Québec",
+      "sourceUrl": "https://www.couvreur-quebec.com/fondations-et-structure-au-quebec-les-regles-dor-pour-batir-une-base-qui-defie-le-climat/",
+      "publishedAt": "2025-09-15",
+      "consultedAt": "2026-08-11",
+      "scope": "Québec"
+    },
+    {
+      "statement": "Selon la même source, l’APCHQ recommande de remplacer le sol qui retient l’eau le long des murs de fondation par un matériau granulaire comme de la pierre concassée nette.",
+      "sourceLabel": "Couvreur Québec – Fondations et structure au Québec",
+      "sourceUrl": "https://www.couvreur-quebec.com/fondations-et-structure-au-quebec-les-regles-dor-pour-batir-une-base-qui-defie-le-climat/",
+      "publishedAt": "2025-09-15",
+      "consultedAt": "2026-08-11",
+      "scope": "Québec"
+    },
+    {
+      "statement": "Le plan d’action présenté dans cet article conseille d’aménager autour de la maison une pente de terrain positive d’au moins 5 % qui s’éloigne du bâtiment sur une distance minimale de 2 m pour gérer les eaux de surface.",
+      "sourceLabel": "Couvreur Québec – Fondations et structure au Québec",
+      "sourceUrl": "https://www.couvreur-quebec.com/fondations-et-structure-au-quebec-les-regles-dor-pour-batir-une-base-qui-defie-le-climat/",
+      "publishedAt": "2025-09-15",
+      "consultedAt": "2026-08-11",
+      "scope": "Québec"
+    },
+    {
+      "statement": "La même ressource recommande d’ajouter des rallonges aux descentes de gouttières pour rejeter l’eau de pluie à plus de 1,5 m des murs de fondation.",
+      "sourceLabel": "Couvreur Québec – Fondations et structure au Québec",
+      "sourceUrl": "https://www.couvreur-quebec.com/fondations-et-structure-au-quebec-les-regles-dor-pour-batir-une-base-qui-defie-le-climat/",
+      "publishedAt": "2025-09-15",
+      "consultedAt": "2026-08-11",
+      "scope": "Québec"
+    },
+    {
+      "statement": "La Régie du bâtiment du Québec explique qu’il vaut mieux prévenir les risques d’affaissement des fondations lorsqu’on construit sur un sol argileux afin d’éviter des problèmes ultérieurs.",
+      "sourceLabel": "RBQ – Sols argileux",
+      "sourceUrl": "https://www.rbq.gouv.qc.ca/vous-etes/citoyen/problemes-particuliers-en-batiment/sols-argileux/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Province de Québec"
+    },
+    {
+      "statement": "La page de la RBQ sur les sols argileux rappelle que ces conditions de sol peuvent entraîner des risques d’affaissement pour les fondations si des mesures préventives ne sont pas prises.",
+      "sourceLabel": "RBQ – Sols argileux",
+      "sourceUrl": "https://www.rbq.gouv.qc.ca/vous-etes/citoyen/problemes-particuliers-en-batiment/sols-argileux/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Province de Québec"
+    },
+    {
+      "statement": "Le Code de construction du Québec, publié sur Légis Québec, prévoit à un article qu’un réservoir visé doit être installé à une distance d’au moins 1 m des fondations de tout bâtiment.",
+      "sourceLabel": "Code de construction du Québec – Légis Québec",
+      "sourceUrl": "https://www.legisquebec.gouv.qc.ca/fr/document/rc/b-1.1,%20r.%202",
+      "publishedAt": "2025-01-01",
+      "consultedAt": "2026-08-11",
+      "scope": "Province de Québec"
+    },
+    {
+      "statement": "Le même article du Code de construction du Québec exige que ce réservoir soit aussi situé à une distance d’au moins 1 m de tout autre réservoir.",
+      "sourceLabel": "Code de construction du Québec – Légis Québec",
+      "sourceUrl": "https://www.legisquebec.gouv.qc.ca/fr/document/rc/b-1.1,%20r.%202",
+      "publishedAt": "2025-01-01",
+      "consultedAt": "2026-08-11",
+      "scope": "Province de Québec"
+    },
+    {
+      "statement": "Une fiche d’information sur le drain français décrit ce dispositif comme un système de drainage destiné à capter l’eau accumulée autour et sous les fondations d’un bâtiment.",
+      "sourceLabel": "Vopaa Gatineau – Le drain français : tout ce qu’il faut savoir",
+      "sourceUrl": "https://vopaa.com/drain-francais-tout-ce-quil-faut-savoir/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec"
+    },
+    {
+      "statement": "La même source précise que le drain français sert à prévenir les infiltrations d’eau et l’accumulation d’humidité afin de protéger la structure du bâtiment.",
+      "sourceLabel": "Vopaa Gatineau – Le drain français : tout ce qu’il faut savoir",
+      "sourceUrl": "https://vopaa.com/drain-francais-tout-ce-quil-faut-savoir/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec"
+    },
+    {
+      "statement": "Selon cette description, un drain français se compose généralement d’un tuyau perforé flexible entouré de pierres et enveloppé d’une membrane géotextile qui filtre les particules de sol.",
+      "sourceLabel": "Vopaa Gatineau – Le drain français : tout ce qu’il faut savoir",
+      "sourceUrl": "https://vopaa.com/drain-francais-tout-ce-quil-faut-savoir/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec"
+    },
+    {
+      "statement": "La page explique qu’un drain français de fondation est habituellement installé à une profondeur d’environ 4 à 8 pieds le long de la semelle des fondations et qu’il dirige l’eau vers un point d’évacuation approprié.",
+      "sourceLabel": "Vopaa Gatineau – Le drain français : tout ce qu’il faut savoir",
+      "sourceUrl": "https://vopaa.com/drain-francais-tout-ce-quil-faut-savoir/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec"
+    },
+    {
+      "statement": "Cette ressource distingue principalement deux types de drains français utilisés pour le drainage des fondations, soit le drain extérieur et le drain intérieur.",
+      "sourceLabel": "Vopaa Gatineau – Le drain français : tout ce qu’il faut savoir",
+      "sourceUrl": "https://vopaa.com/drain-francais-tout-ce-quil-faut-savoir/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec"
+    },
+    {
+      "statement": "La même page indique que l’installation d’un drain français est obligatoire au Québec pour toutes les nouvelles constructions depuis 1955.",
+      "sourceLabel": "Vopaa Gatineau – Le drain français : tout ce qu’il faut savoir",
+      "sourceUrl": "https://vopaa.com/drain-francais-tout-ce-quil-faut-savoir/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Province de Québec"
+    },
+    {
+      "statement": "Selon ce guide, le Code national du bâtiment impose un diamètre minimal de 100 mm, soit 4 pouces, pour les drains français de fondation.",
+      "sourceLabel": "Vopaa Gatineau – Le drain français : tout ce qu’il faut savoir",
+      "sourceUrl": "https://vopaa.com/drain-francais-tout-ce-quil-faut-savoir/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Province de Québec"
+    },
+    {
+      "statement": "La même source précise que le drain de fondation doit être recouvert sur les côtés et sur le dessus d’une couche d’au moins 150 mm, soit 6 pouces, de pierre.",
+      "sourceLabel": "Vopaa Gatineau – Le drain français : tout ce qu’il faut savoir",
+      "sourceUrl": "https://vopaa.com/drain-francais-tout-ce-quil-faut-savoir/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Province de Québec"
+    },
+    {
+      "statement": "Cette fiche indique aussi que la partie supérieure du drain de fondation doit se situer sous la sous-face de la dalle du sous-sol.",
+      "sourceLabel": "Vopaa Gatineau – Le drain français : tout ce qu’il faut savoir",
+      "sourceUrl": "https://vopaa.com/drain-francais-tout-ce-quil-faut-savoir/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Province de Québec"
+    },
+    {
+      "statement": "Selon ce document, l’eau captée par le drain français doit obligatoirement être dirigée vers un égout, un fossé ou un puits perdu.",
+      "sourceLabel": "Vopaa Gatineau – Le drain français : tout ce qu’il faut savoir",
+      "sourceUrl": "https://vopaa.com/drain-francais-tout-ce-quil-faut-savoir/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Province de Québec"
+    },
+    {
+      "statement": "Un article d’Ecohabitation répondant à un propriétaire mentionne qu’il est courant d’installer une jupe d’isolant rigide R10 d’environ 4 pieds de largeur tout autour de la maison pour limiter la descente du gel près de fondations peu profondes.",
+      "sourceLabel": "Ecohabitation – Isolation du sol en surface autour des fondations",
+      "sourceUrl": "https://www.ecohabitation.com/discussions/2958/isolation-existe-t-il-de-la-documentation-sur-lisolation-du-sol-en-surface-pour-limiter-la-descente-du-gel-autour-des-fondations/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec"
+    },
+    {
+      "statement": "Dans la même réponse, Ecohabitation précise qu’à sa connaissance il n’existe pas de documentation standardisée pour l’isolation du sol en surface autour des fondations, et qu’il faut l’avis d’un expert pour concevoir un tel détail.",
+      "sourceLabel": "Ecohabitation – Isolation du sol en surface autour des fondations",
+      "sourceUrl": "https://www.ecohabitation.com/discussions/2958/isolation-existe-t-il-de-la-documentation-sur-lisolation-du-sol-en-surface-pour-limiter-la-descente-du-gel-autour-des-fondations/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec"
+    },
+    {
+      "statement": "Un site spécialisé en inspection rappelle que, compte tenu de leur rôle, l’inspection des fondations est jugée essentielle pour assurer la pérennité de la structure, prévenir les infiltrations d’eau et les problèmes d’humidité, et préserver l’habitabilité du sous-sol.",
+      "sourceLabel": "Soumissions Inspecteurs – Inspection des fondations au Québec",
+      "sourceUrl": "https://soumissionsinspecteurs.ca/inspection-fondations-quebec/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec"
+    },
+    {
+      "statement": "Ce même site recommande que l’inspection d’un bâtiment ou des fondations d’une maison soit toujours confiée à un inspecteur qualifié.",
+      "sourceLabel": "Soumissions Inspecteurs – Inspection des fondations au Québec",
+      "sourceUrl": "https://soumissionsinspecteurs.ca/inspection-fondations-quebec/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec"
+    },
+    {
+      "statement": "La ressource précise qu’une inspection préachat standard se limite aux composantes visibles de la maison et des fondations et qu’elle n’est pas aussi exhaustive qu’une inspection spécifique du solage.",
+      "sourceLabel": "Soumissions Inspecteurs – Inspection des fondations au Québec",
+      "sourceUrl": "https://soumissionsinspecteurs.ca/inspection-fondations-quebec/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec"
+    },
+    {
+      "statement": "Le même texte indique que des problèmes d’humidité récurrents au sous-sol constituent un signe clair que les fondations sont exposées à un excès d’eau.",
+      "sourceLabel": "Soumissions Inspecteurs – Inspection des fondations au Québec",
+      "sourceUrl": "https://soumissionsinspecteurs.ca/inspection-fondations-quebec/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec"
+    },
+    {
+      "statement": "Cette source mentionne aussi que l’apparition de fissures et d’infiltrations d’eau est un moment propice pour faire inspecter les fondations par un spécialiste.",
+      "sourceLabel": "Soumissions Inspecteurs – Inspection des fondations au Québec",
+      "sourceUrl": "https://soumissionsinspecteurs.ca/inspection-fondations-quebec/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec"
+    },
+    {
+      "statement": "Un guide de rénovation explique que le prix de réparation de simples fissures de fondation varie de 600 $ à 2 500 $ par fissure selon la technique utilisée.",
+      "sourceLabel": "Vopaa – Quel prix pour rénover des fondations",
+      "sourceUrl": "https://vopaa.com/prix-renovation-fondations/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec"
+    },
+    {
+      "statement": "Le même guide indique que l’injection de polyuréthane constitue une solution économique pour une fissure de fondation, avec un coût de l’ordre de 300 $ à 600 $ par fissure.",
+      "sourceLabel": "Vopaa – Quel prix pour rénover des fondations",
+      "sourceUrl": "https://vopaa.com/prix-renovation-fondations/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec"
+    },
+    {
+      "statement": "Cette ressource recommande en cas d’infiltrations d’eau de vérifier l’état du drain français, car une simple réparation ou un nettoyage peut parfois suffire à éviter les débordements.",
+      "sourceLabel": "Vopaa – Quel prix pour rénover des fondations",
+      "sourceUrl": "https://vopaa.com/prix-renovation-fondations/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec"
+    },
+    {
+      "statement": "Le même article précise que l’imperméabilisation des fondations se chiffre généralement entre 90 $ et 130 $ par pied linéaire.",
+      "sourceLabel": "Vopaa – Quel prix pour rénover des fondations",
+      "sourceUrl": "https://vopaa.com/prix-renovation-fondations/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec"
+    },
+    {
+      "statement": "Ce guide de prix mentionne qu’en présence d’infiltrations d’eau, la solution privilégiée est souvent la pose d’un drain français combinée à l’imperméabilisation, pour un coût total situé entre 15 000 $ et 25 000 $.",
+      "sourceLabel": "Vopaa – Quel prix pour rénover des fondations",
+      "sourceUrl": "https://vopaa.com/prix-renovation-fondations/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec"
+    },
+    {
+      "statement": "La même page rappelle de prévoir des coûts de 2 500 $ à 5 000 $ pour le terrassement et le paysagement après les travaux sur les fondations.",
+      "sourceLabel": "Vopaa – Quel prix pour rénover des fondations",
+      "sourceUrl": "https://vopaa.com/prix-renovation-fondations/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec"
+    },
+    {
+      "statement": "Ce site ajoute que certaines villes et municipalités peuvent offrir des aides financières pour les travaux touchant les fondations, selon les programmes en vigueur.",
+      "sourceLabel": "Vopaa – Quel prix pour rénover des fondations",
+      "sourceUrl": "https://vopaa.com/prix-renovation-fondations/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Municipalités du Québec"
+    },
+    {
+      "statement": "Un article sur les fissures de fondation rapporte qu’une étude de l’APCHQ estime qu’environ 60 % des maisons québécoises présentent des fissures ou des dégradations de surface après 20 ans, en grande partie à cause du climat rigoureux.",
+      "sourceLabel": "Construction Rénovation Québec – Fissure de fondation",
+      "sourceUrl": "https://www.constructionrenovationquebec.com/fissure-de-fondation-quand-est-elle-dangereuse-pour-la-structure-de-votre-maison/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec"
+    },
+    {
+      "statement": "Le même texte explique que le principal responsable de ces dégradations est le cycle de gel-dégel, l’eau s’infiltrant dans le béton puis gelant et faisant éclater la couche superficielle.",
+      "sourceLabel": "Construction Rénovation Québec – Fissure de fondation",
+      "sourceUrl": "https://www.constructionrenovationquebec.com/fissure-de-fondation-quand-est-elle-dangereuse-pour-la-structure-de-votre-maison/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec"
+    },
+    {
+      "statement": "Ce guide précise que pour une petite fissure de fondation, le coût moyen de réparation se situe généralement entre 400 $ et 2 000 $ au Québec, avec des montants plus élevés pour les problèmes d’envergure.",
+      "sourceLabel": "Construction Rénovation Québec – Fissure de fondation",
+      "sourceUrl": "https://www.constructionrenovationquebec.com/fissure-de-fondation-quand-est-elle-dangereuse-pour-la-structure-de-votre-maison/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec"
+    },
+    {
+      "statement": "Le même article précise qu’un effritement superficiel n’affecte pas la solidité de la fondation, mais qu’un effritement profond révélant l’agrégat et friable sur plusieurs centimètres peut indiquer une dégradation qui affaiblit potentiellement la structure.",
+      "sourceLabel": "Construction Rénovation Québec – Fissure de fondation",
+      "sourceUrl": "https://www.constructionrenovationquebec.com/fissure-de-fondation-quand-est-elle-dangereuse-pour-la-structure-de-votre-maison/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec"
+    },
+    {
+      "statement": "La même ressource recommande, sur la base de l’ACQC, d’assurer une pente de terrain positive sur au moins 2 m autour de la maison pour que l’eau de pluie s’éloigne des fondations.",
+      "sourceLabel": "Construction Rénovation Québec – Fissure de fondation",
+      "sourceUrl": "https://www.constructionrenovationquebec.com/fissure-de-fondation-quand-est-elle-dangereuse-pour-la-structure-de-votre-maison/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec"
+    },
+    {
+      "statement": "Ce même article rapporte que l’ACQC recommande d’installer des gouttières fonctionnelles et de les prolonger avec des rallonges afin de rejeter l’eau à plus de 2 m des murs de fondation.",
+      "sourceLabel": "Construction Rénovation Québec – Fissure de fondation",
+      "sourceUrl": "https://www.constructionrenovationquebec.com/fissure-de-fondation-quand-est-elle-dangereuse-pour-la-structure-de-votre-maison/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec"
+    },
+    {
+      "statement": "Selon les conseils relayés, en période de sécheresse prolongée il peut être utile d’envisager un arrosage lent et en profondeur du sol près des fondations pour compenser la perte d’humidité.",
+      "sourceLabel": "Construction Rénovation Québec – Fissure de fondation",
+      "sourceUrl": "https://www.constructionrenovationquebec.com/fissure-de-fondation-quand-est-elle-dangereuse-pour-la-structure-de-votre-maison/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec"
+    },
+    {
+      "statement": "Le même texte cite l’ACQC, qui recommande un élagage régulier des arbres matures proches de la maison afin de limiter leur consommation d’eau à proximité des fondations.",
+      "sourceLabel": "Construction Rénovation Québec – Fissure de fondation",
+      "sourceUrl": "https://www.constructionrenovationquebec.com/fissure-de-fondation-quand-est-elle-dangereuse-pour-la-structure-de-votre-maison/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec"
+    },
+    {
+      "statement": "Cette ressource évoque aussi l’installation possible d’une barrière anti-racinaire pour les maisons plus anciennes comme solution supplémentaire pour protéger les fondations.",
+      "sourceLabel": "Construction Rénovation Québec – Fissure de fondation",
+      "sourceUrl": "https://www.constructionrenovationquebec.com/fissure-de-fondation-quand-est-elle-dangereuse-pour-la-structure-de-votre-maison/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec"
+    },
+    {
+      "statement": "Un article de RénoAssistance indique que le prix d’un remplacement de drain français pour un bungalow typique varie généralement entre 18 000 $ et 24 000 $, incluant la membrane hydrofuge.",
+      "sourceLabel": "RénoAssistance – Prix d’un drain français en 2025",
+      "sourceUrl": "https://www.renoassistance.ca/fr/residentiel/ressources-inspirations/article/prix-drain-francais",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec"
+    },
+    {
+      "statement": "La même page précise qu’on peut estimer le coût d’un remplacement de drain français à environ 180 $ à 240 $ du pied linéaire selon les obstacles présents autour de la maison.",
+      "sourceLabel": "RénoAssistance – Prix d’un drain français en 2025",
+      "sourceUrl": "https://www.renoassistance.ca/fr/residentiel/ressources-inspirations/article/prix-drain-francais",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec"
+    },
+    {
+      "statement": "Ce guide tarifaire mentionne qu’un poste « drain + imperméabilisation » peut être évalué à environ 150 $ par pied linéaire à titre indicatif.",
+      "sourceLabel": "RénoAssistance – Prix d’un drain français en 2025",
+      "sourceUrl": "https://www.renoassistance.ca/fr/residentiel/ressources-inspirations/article/prix-drain-francais",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec"
+    },
+    {
+      "statement": "Une entreprise d’excavation de Québec explique que le coût de l’imperméabilisation d’une fondation varie notamment selon la taille de la maison et l’état des fondations, et recommande de demander un devis personnalisé.",
+      "sourceLabel": "Excavation JF Caron – Imperméabilisation de fondation à Québec",
+      "sourceUrl": "https://excavationjfcaron.com/nos-services/impermeabilisation-de-fondation/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Québec"
+    },
+    {
+      "statement": "La même entreprise précise que le temps nécessaire pour imperméabiliser une fondation est généralement de quelques jours à une semaine selon la dimension du bâtiment et la complexité des travaux.",
+      "sourceLabel": "Excavation JF Caron – Imperméabilisation de fondation à Québec",
+      "sourceUrl": "https://excavationjfcaron.com/nos-services/impermeabilisation-de-fondation/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Québec"
+    },
+    {
+      "statement": "Un dossier sur l’aide financière explique que les programmes décrits s’appliquent notamment au remplacement du drain périmétrique extérieur, qui nécessite une excavation, et au débranchement des gouttières et drains de fondation du réseau d’égout municipal.",
+      "sourceLabel": "Experts Fondation et Sous-sol – Aide financière drain français au Québec",
+      "sourceUrl": "https://www.expertsfondationetsoussol.ca/aide-financiere-drain-francais-quebec/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec"
+    },
+    {
+      "statement": "Ce même dossier indique que le programme provincial « Crédit mise aux normes installations septiques » de Revenu Québec offre un crédit d’impôt remboursable maximal de 5 500 $ pour des travaux admissibles, et qu’il est en vigueur jusqu’au 31 mars 2027.",
+      "sourceLabel": "Experts Fondation et Sous-sol – Aide financière drain français au Québec",
+      "sourceUrl": "https://www.expertsfondationetsoussol.ca/aide-financiere-drain-francais-quebec/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Province de Québec"
+    },
+    {
+      "statement": "La même page mentionne que les subventions municipales pour les travaux de drainage, comme celles de Montréal, Laval ou Longueuil, sont généralement non remboursables lorsque les conditions des programmes sont respectées.",
+      "sourceLabel": "Experts Fondation et Sous-sol – Aide financière drain français au Québec",
+      "sourceUrl": "https://www.expertsfondationetsoussol.ca/aide-financiere-drain-francais-quebec/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Municipalités du Québec"
+    },
+    {
+      "statement": "Ce guide recommande de demander au moins trois soumissions d’entrepreneurs détenant une licence RBQ de sous-catégorie 2.5 pour des travaux sur les drains de fondation avant de commencer le chantier.",
+      "sourceLabel": "Experts Fondation et Sous-sol – Aide financière drain français au Québec",
+      "sourceUrl": "https://www.expertsfondationetsoussol.ca/aide-financiere-drain-francais-quebec/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec"
+    },
+    {
+      "statement": "La Ville de Trois-Rivières indique que son programme lié à la pyrrhotite vise à soutenir financièrement les propriétaires de bâtiments résidentiels dont les fondations sont endommagées par la présence de ce minerai dans le béton.",
+      "sourceLabel": "Ville de Trois-Rivières – Pyrrhotite",
+      "sourceUrl": "https://www.v3r.net/services-a-la-population/subventions-a-la-population/pyrrhotite",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Trois-Rivières"
+    },
+    {
+      "statement": "Cette page municipale précise que la Société d’habitation du Québec a annoncé la suspension de tous ses programmes à compter du 1er avril 2025, et ce jusqu’à nouvel ordre, mais que la Ville continue de recevoir les inscriptions en vue d’une éventuelle réouverture.",
+      "sourceLabel": "Ville de Trois-Rivières – Pyrrhotite",
+      "sourceUrl": "https://www.v3r.net/services-a-la-population/subventions-a-la-population/pyrrhotite",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Trois-Rivières"
+    },
+    {
+      "statement": "Pour être admissible à ce programme, le propriétaire doit notamment détenir un rapport de laboratoire signé par un membre de l’Ordre des ingénieurs du Québec ou de l’Ordre des géologues du Québec concluant à la présence de pyrrhotite dans le béton et établissant un lien avec les fissures de fondation.",
+      "sourceLabel": "Ville de Trois-Rivières – Pyrrhotite",
+      "sourceUrl": "https://www.v3r.net/services-a-la-population/subventions-a-la-population/pyrrhotite",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Trois-Rivières"
+    },
+    {
+      "statement": "La même page précise qu’aucune aide financière n’est accordée pour les bâtiments qui ont été vendus après le 22 juin 2011, date d’entrée en vigueur du programme pyrrhotite.",
+      "sourceLabel": "Ville de Trois-Rivières – Pyrrhotite",
+      "sourceUrl": "https://www.v3r.net/services-a-la-population/subventions-a-la-population/pyrrhotite",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Trois-Rivières"
+    },
+    {
+      "statement": "Le programme décrit par la Ville de Trois-Rivières prévoit une aide couvrant 75 % des coûts admissibles jusqu’à un maximum de 75 000 $ pour un bâtiment ne bénéficiant pas du Plan de garantie des bâtiments résidentiels neufs, avec un supplément possible de 25 000 $ par unité additionnelle dans un multilogement.",
+      "sourceLabel": "Ville de Trois-Rivières – Pyrrhotite",
+      "sourceUrl": "https://www.v3r.net/services-a-la-population/subventions-a-la-population/pyrrhotite",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Trois-Rivières"
+    },
+    {
+      "statement": "Pour un bâtiment couvert par le Plan de garantie des bâtiments résidentiels neufs, la même page prévoit une aide maximale de 15 000 $ pour la remise en état des pièces du sous-sol lorsque les travaux ne sont pas déjà couverts par ce plan.",
+      "sourceLabel": "Ville de Trois-Rivières – Pyrrhotite",
+      "sourceUrl": "https://www.v3r.net/services-a-la-population/subventions-a-la-population/pyrrhotite",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Trois-Rivières"
+    },
+    {
+      "statement": "Le Programme RénoRégion du gouvernement du Québec aide financièrement les propriétaires-occupants à faible revenu vivant en milieu rural à corriger les défectuosités majeures de leur résidence.",
+      "sourceLabel": "Gouvernement du Québec – Programme RénoRégion",
+      "sourceUrl": "https://www.quebec.ca/habitation-territoire/construction-renovation/renovation-residentielle/programme-renoregion",
+      "publishedAt": "2026-07-31",
+      "consultedAt": "2026-08-11",
+      "scope": "Milieu rural au Québec"
+    },
+    {
+      "statement": "La fiche officielle précise que le programme RénoRégion est financé et administré par la Société d’habitation du Québec, avec une gestion confiée aux MRC et à certaines municipalités sur leur territoire.",
+      "sourceLabel": "Gouvernement du Québec – Programme RénoRégion",
+      "sourceUrl": "https://www.quebec.ca/habitation-territoire/construction-renovation/renovation-residentielle/programme-renoregion",
+      "publishedAt": "2026-07-31",
+      "consultedAt": "2026-08-11",
+      "scope": "Province de Québec"
+    },
+    {
+      "statement": "Selon les critères d’admissibilité, la différence entre le revenu annuel du ménage et le niveau de revenu applicable doit être inférieure ou égale à 12 000 $ pour accéder au Programme RénoRégion.",
+      "sourceLabel": "Gouvernement du Québec – Programme RénoRégion",
+      "sourceUrl": "https://www.quebec.ca/habitation-territoire/construction-renovation/renovation-residentielle/programme-renoregion",
+      "publishedAt": "2026-07-31",
+      "consultedAt": "2026-08-11",
+      "scope": "Province de Québec"
+    },
+    {
+      "statement": "La même page indique que le bâtiment admissible au Programme RénoRégion doit compter au plus deux logements, dont celui du propriétaire-occupant.",
+      "sourceLabel": "Gouvernement du Québec – Programme RénoRégion",
+      "sourceUrl": "https://www.quebec.ca/habitation-territoire/construction-renovation/renovation-residentielle/programme-renoregion",
+      "publishedAt": "2026-07-31",
+      "consultedAt": "2026-08-11",
+      "scope": "Province de Québec"
+    },
+    {
+      "statement": "Le Programme RénoRégion exige que la valeur du bâtiment n’excède pas la valeur uniformisée maximale fixée par la municipalité ou la MRC, et cette valeur ne peut dépasser 150 000 $ selon la limite fixée par la SHQ.",
+      "sourceLabel": "Gouvernement du Québec – Programme RénoRégion",
+      "sourceUrl": "https://www.quebec.ca/habitation-territoire/construction-renovation/renovation-residentielle/programme-renoregion",
+      "publishedAt": "2026-07-31",
+      "consultedAt": "2026-08-11",
+      "scope": "Province de Québec"
+    },
+    {
+      "statement": "La fiche précise que les travaux admissibles au Programme RénoRégion doivent coûter au moins 3 500 $ et viser à corriger des défectuosités majeures concernant notamment la structure, la toiture ou d’autres éléments listés.",
+      "sourceLabel": "Gouvernement du Québec – Programme RénoRégion",
+      "sourceUrl": "https://www.quebec.ca/habitation-territoire/construction-renovation/renovation-residentielle/programme-renoregion",
+      "publishedAt": "2026-07-31",
+      "consultedAt": "2026-08-11",
+      "scope": "Province de Québec"
+    },
+    {
+      "statement": "Le même document indique que les travaux financés par le Programme RénoRégion doivent être réalisés par un entrepreneur possédant une licence appropriée de la Régie du bâtiment du Québec et commencer seulement après l’obtention du certificat d’admissibilité.",
+      "sourceLabel": "Gouvernement du Québec – Programme RénoRégion",
+      "sourceUrl": "https://www.quebec.ca/habitation-territoire/construction-renovation/renovation-residentielle/programme-renoregion",
+      "publishedAt": "2026-07-31",
+      "consultedAt": "2026-08-11",
+      "scope": "Province de Québec"
+    },
+    {
+      "statement": "Selon la description officielle, la subvention RénoRégion peut atteindre 95 % du coût reconnu des travaux admissibles, jusqu’à concurrence de 20 000 $, ou 25 000 $ pour les ménages dont le revenu est inférieur ou égal au niveau de revenu applicable.",
+      "sourceLabel": "Gouvernement du Québec – Programme RénoRégion",
+      "sourceUrl": "https://www.quebec.ca/habitation-territoire/construction-renovation/renovation-residentielle/programme-renoregion",
+      "publishedAt": "2026-07-31",
+      "consultedAt": "2026-08-11",
+      "scope": "Province de Québec"
+    },
+    {
+      "statement": "La Ville de Montréal précise que le programme RénoPlex accorde 60 $ par mètre linéaire pour l’installation ou le remplacement d’un drain de fondation, intérieur ou extérieur.",
+      "sourceLabel": "Ville de Montréal – RénoPlex : montants accordés par type de travaux",
+      "sourceUrl": "https://montreal.ca/articles/renoplex-determiner-les-montants-accordes-par-type-de-travaux-11573",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Montréal"
+    },
+    {
+      "statement": "Cette page municipale indique que les montants maximums accordés par RénoPlex sont de 26 000 $ pour une maison unifamiliale et de 52 000 $ pour un immeuble de deux à cinq logements.",
+      "sourceLabel": "Ville de Montréal – RénoPlex : montants accordés par type de travaux",
+      "sourceUrl": "https://montreal.ca/articles/renoplex-determiner-les-montants-accordes-par-type-de-travaux-11573",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Montréal"
+    },
+    {
+      "statement": "La même fiche signale que pour un immeuble détenu par une coopérative ou un organisme sans but lucratif d’habitation, le montant de la subvention RénoPlex est multiplié par 1,5 par rapport aux montants accordés par type de travaux.",
+      "sourceLabel": "Ville de Montréal – RénoPlex : montants accordés par type de travaux",
+      "sourceUrl": "https://montreal.ca/articles/renoplex-determiner-les-montants-accordes-par-type-de-travaux-11573",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Montréal"
+    },
+    {
+      "statement": "La Ville de Montréal mentionne aussi qu’une nouvelle fosse de retenue et un nouveau système de pompe peuvent être subventionnés à hauteur de 1 600 $ par bâtiment dans le cadre de RénoPlex.",
+      "sourceLabel": "Ville de Montréal – RénoPlex : montants accordés par type de travaux",
+      "sourceUrl": "https://montreal.ca/articles/renoplex-determiner-les-montants-accordes-par-type-de-travaux-11573",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Montréal"
+    },
+    {
+      "statement": "Un guide sur les drains français à Laval estime qu’une installation pour une maison standard coûte généralement entre 5 000 $ et 15 000 $.",
+      "sourceLabel": "Construction Ampro – Drains français à Laval : guide complet",
+      "sourceUrl": "https://www.constructionampro.ca/post/drains-fran%C3%A7ais-%C3%A0-laval-guide-complet-pour-prot%C3%A9ger-votre-fondation",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Laval"
+    },
+    {
+      "statement": "Le même guide indique que pour un projet complexe de drainage, comprenant par exemple la pose de membrane et de pompe de puisard, la fourchette de prix se situe entre 10 000 $ et 30 000 $.",
+      "sourceLabel": "Construction Ampro – Drains français à Laval : guide complet",
+      "sourceUrl": "https://www.constructionampro.ca/post/drains-fran%C3%A7ais-%C3%A0-laval-guide-complet-pour-prot%C3%A9ger-votre-fondation",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Laval"
+    },
+    {
+      "statement": "Cette entreprise précise qu’un permis municipal est souvent exigé pour des travaux de drainage et qu’il est conseillé de vérifier les exigences auprès de la ville ou de l’arrondissement avant d’entreprendre un chantier.",
+      "sourceLabel": "Construction Ampro – Drains français à Laval : guide complet",
+      "sourceUrl": "https://www.constructionampro.ca/post/drains-fran%C3%A7ais-%C3%A0-laval-guide-complet-pour-prot%C3%A9ger-votre-fondation",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Municipalités du Québec"
+    },
+    {
+      "statement": "Le même texte déconseille la pose d’un drain français par soi-même, en soulignant qu’une mauvaise installation peut provoquer des infiltrations et qu’il vaut mieux faire appel à un professionnel.",
+      "sourceLabel": "Construction Ampro – Drains français à Laval : guide complet",
+      "sourceUrl": "https://www.constructionampro.ca/post/drains-fran%C3%A7ais-%C3%A0-laval-guide-complet-pour-prot%C3%A9ger-votre-fondation",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec"
+    },
+    {
+      "statement": "Cette ressource propose comme conseils d’entretien de vérifier que les descentes pluviales dirigent l’eau loin des fondations et de nettoyer régulièrement les regards de nettoyage pour éviter l’accumulation de débris dans le drain.",
+      "sourceLabel": "Construction Ampro – Drains français à Laval : guide complet",
+      "sourceUrl": "https://www.constructionampro.ca/post/drains-fran%C3%A7ais-%C3%A0-laval-guide-complet-pour-prot%C3%A9ger-votre-fondation",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec"
+    }
+  ]
+}

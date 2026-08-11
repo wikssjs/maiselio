@@ -1,0 +1,407 @@
+{
+  "id": "service:inspection-batiment",
+  "kind": "service",
+  "slug": "inspection-batiment",
+  "facts": [
+    {
+      "statement": "Au Québec, le Règlement sur l’encadrement des inspecteurs en bâtiments d’habitation exige qu’une personne qui réalise une inspection visée par la norme BNQ 3009-500 détienne un certificat d’inspecteur en bâtiments d’habitation délivré par la Régie du bâtiment du Québec et comportant la catégorie appropriée.",
+      "sourceLabel": "B-1.1, r. 3.1 - Règlement sur l'encadrement des inspecteurs en bâtiments d'habitation",
+      "sourceUrl": "https://www.legisquebec.gouv.qc.ca/fr/document/rc/B-1.1,%20r.%203.1",
+      "publishedAt": "2025-01-01",
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Pour obtenir un certificat d’inspecteur en bâtiments d’habitation en vertu du règlement québécois, une personne déjà en pratique doit démontrer avoir été couverte pendant au moins trois ans au cours des cinq années précédant la demande par un contrat d’assurance responsabilité civile générale ou responsabilité professionnelle erreurs et omissions spécifique aux fonctions d’inspecteur.",
+      "sourceLabel": "B-1.1, r. 3.1 - Règlement sur l'encadrement des inspecteurs en bâtiments d'habitation",
+      "sourceUrl": "https://www.legisquebec.gouv.qc.ca/fr/document/rc/B-1.1,%20r.%203.1",
+      "publishedAt": "2025-01-01",
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Le Conseil des ministres du Québec a adopté le Règlement sur l’encadrement des inspecteurs en bâtiments d’habitation pour les inspections en vue d’une transaction immobilière, qui entre en vigueur le 1er octobre 2024 et prévoit une période transitoire de trois ans durant laquelle les inspecteurs déjà en exercice peuvent continuer de travailler sans détenir de certificat.",
+      "sourceLabel": "Transaction immobilière : le rôle de l’inspecteur en bâtiment bientôt encadré",
+      "sourceUrl": "https://www.rbq.gouv.qc.ca/salle-de-presse/les-nouvelles/nouvelles-detail/item/2024-02-28-communique-transaction-immobiliere-le-role-de-linspecteur-en-batiment-bientot-encadre/",
+      "publishedAt": "2024-02-28",
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "La Régie du bâtiment du Québec précise que les nouveaux inspecteurs en bâtiments d’habitation devront détenir une attestation d’études collégiales en technique d’inspection de bâtiments pour obtenir la certification prévue par le règlement sur l’encadrement des inspecteurs.",
+      "sourceLabel": "Transaction immobilière : le rôle de l’inspecteur en bâtiment bientôt encadré",
+      "sourceUrl": "https://www.rbq.gouv.qc.ca/salle-de-presse/les-nouvelles/nouvelles-detail/item/2024-02-28-communique-transaction-immobiliere-le-role-de-linspecteur-en-batiment-bientot-encadre/",
+      "publishedAt": "2024-02-28",
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Selon la Régie du bâtiment du Québec, les citoyens qui feront affaire avec un inspecteur certifié bénéficieront de pratiques basées sur la norme BNQ 3009-500 « Bâtiment d’habitation – Pratiques pour l’inspection en vue d’une transaction immobilière » élaborée par le Bureau de normalisation du Québec.",
+      "sourceLabel": "Transaction immobilière : le rôle de l’inspecteur en bâtiment bientôt encadré",
+      "sourceUrl": "https://www.rbq.gouv.qc.ca/salle-de-presse/les-nouvelles/nouvelles-detail/item/2024-02-28-communique-transaction-immobiliere-le-role-de-linspecteur-en-batiment-bientot-encadre/",
+      "publishedAt": "2024-02-28",
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "La norme BNQ 3009-500 intitulée « Bâtiment d’habitation – Pratiques pour l’inspection en vue d’une transaction immobilière » décrit une démarche d’inspection visant à apprécier l’état d’une partie ou de l’ensemble d’un bâtiment d’habitation par l’examen attentif de systèmes et de composantes observables et l’appréciation de l’état de fonctionnement des appareils observables.",
+      "sourceLabel": "Norme BNQ 3009-500 – Inspection d'un bâtiment d'habitation",
+      "sourceUrl": "https://bnq.qc.ca/fr/normalisation/construction/inspection-d-un-batiment-d-habitation.html",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Le Bureau de normalisation du Québec indique que les pratiques décrites dans la norme BNQ 3009-500 pour l’inspection en vue d’une transaction immobilière sont applicables à toutes les catégories de bâtiments d’habitation, peu importe le type de propriété.",
+      "sourceLabel": "Norme BNQ 3009-500 – Inspection d'un bâtiment d'habitation",
+      "sourceUrl": "https://bnq.qc.ca/fr/normalisation/construction/inspection-d-un-batiment-d-habitation.html",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Depuis le 1er octobre 2024, la Régie du bâtiment du Québec délivre des certificats aux inspectrices et inspecteurs en bâtiments d’habitation qui effectuent des inspections en vue d’une transaction immobilière de type préachat.",
+      "sourceLabel": "Faire inspecter une propriété",
+      "sourceUrl": "https://www.rbq.gouv.qc.ca/vous-etes/citoyen/achat-ou-construction-dune-propriete/faire-inspecter-une-propriete/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "La Régie du bâtiment du Québec annonce que le certificat d’inspecteur en bâtiment d’habitation deviendra obligatoire à compter du 1er octobre 2027 pour toutes les inspectrices et tous les inspecteurs qui souhaitent exercer au Québec.",
+      "sourceLabel": "Faire inspecter une propriété",
+      "sourceUrl": "https://www.rbq.gouv.qc.ca/vous-etes/citoyen/achat-ou-construction-dune-propriete/faire-inspecter-une-propriete/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "La page « Faire inspecter une propriété » de la RBQ précise qu’un registre en ligne permet de trouver une inspectrice ou un inspecteur certifié et de vérifier la validité de son certificat, incluant les certificats non valides depuis cinq ans ou moins.",
+      "sourceLabel": "Faire inspecter une propriété",
+      "sourceUrl": "https://www.rbq.gouv.qc.ca/vous-etes/citoyen/achat-ou-construction-dune-propriete/faire-inspecter-une-propriete/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Éducaloi souligne qu’il n’existe pas d’ordre professionnel pour les inspectrices et inspecteurs préachat au Québec, mais que ceux-ci doivent détenir un certificat d’inspecteur en bâtiment d’habitation délivré par la Régie du bâtiment du Québec.",
+      "sourceLabel": "L'inspection préachat",
+      "sourceUrl": "https://educaloi.qc.ca/capsules/inspection-preachat/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Selon Éducaloi, la loi n’oblige pas un acheteur de propriété à retenir les services d’une inspectrice ou d’un inspecteur, mais impose une obligation de prudence qui inclut la détection des problèmes apparents de l’immeuble.",
+      "sourceLabel": "L'inspection préachat",
+      "sourceUrl": "https://educaloi.qc.ca/capsules/inspection-preachat/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Éducaloi décrit deux catégories de certificat d’inspecteur en bâtiment d’habitation, la catégorie 1 autorisant l’inspection des maisons, des condos et des édifices de six appartements ou moins, et la catégorie 2 permettant l’inspection de tous les types de bâtiments d’habitation.",
+      "sourceLabel": "L'inspection préachat",
+      "sourceUrl": "https://educaloi.qc.ca/capsules/inspection-preachat/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Pour obtenir le certificat d’inspecteur en bâtiment d’habitation, Éducaloi indique qu’il faut notamment réussir un programme d’attestation d’études collégiales en inspection de bâtiments d’habitation d’une durée minimale de 600 heures.",
+      "sourceLabel": "L'inspection préachat",
+      "sourceUrl": "https://educaloi.qc.ca/capsules/inspection-preachat/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "La capsule d’Éducaloi précise qu’un inspecteur doit être couvert par une assurance responsabilité civile générale et responsabilité professionnelle, avec un montant minimal de 1 000 000 $ pour un certificat de catégorie 1 et de 2 000 000 $ pour un certificat de catégorie 2.",
+      "sourceLabel": "L'inspection préachat",
+      "sourceUrl": "https://educaloi.qc.ca/capsules/inspection-preachat/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Éducaloi mentionne que les inspectrices et inspecteurs en bâtiments d’habitation doivent suivre les heures de formation continue prévues par la loi afin de conserver leur certificat.",
+      "sourceLabel": "L'inspection préachat",
+      "sourceUrl": "https://educaloi.qc.ca/capsules/inspection-preachat/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Selon Éducaloi, l’inspectrice ou l’inspecteur doit obligatoirement faire signer un contrat de service au client avant l’inspection, contrat qui doit lui être remis et qui comporte les coordonnées de l’inspecteur, son numéro de certificat, les coordonnées de son assureur ainsi que l’adresse complète de la bâtisse inspectée.",
+      "sourceLabel": "L'inspection préachat",
+      "sourceUrl": "https://educaloi.qc.ca/capsules/inspection-preachat/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "La même source précise qu’un contrat de service peut énumérer des éléments du bâtiment qui ne seront pas inspectés, mais ne peut pas contenir de clauses permettant à l’inspectrice ou à l’inspecteur de limiter sa responsabilité.",
+      "sourceLabel": "L'inspection préachat",
+      "sourceUrl": "https://educaloi.qc.ca/capsules/inspection-preachat/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Éducaloi explique qu’une inspection préachat est principalement une inspection visuelle de la maison, sans percer les murs, durant laquelle l’inspecteur doit attirer l’attention du client sur les éléments qui posent question avant de les consigner dans un rapport.",
+      "sourceLabel": "L'inspection préachat",
+      "sourceUrl": "https://educaloi.qc.ca/capsules/inspection-preachat/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "L’article de Centris sur l’inspection préachat indique que le prix d’une inspection de maison se situe généralement entre 750 $ et 850 $ pour une maison unifamiliale, selon l’Association des inspecteurs en bâtiments du Québec.",
+      "sourceLabel": "Inspection préachat : ce qu'il faut savoir",
+      "sourceUrl": "https://www.centris.ca/fr/blogue/immobilier/inspection-preachat-ce-qu-il-faut-savoir",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Centris précise que l’inspection d’une propriété avant un achat n’est pas obligatoire au Québec, mais qu’elle est fortement recommandée car l’absence d’inspection peut faire perdre des recours si un problème aurait été repérable par un professionnel.",
+      "sourceLabel": "Inspection préachat : ce qu'il faut s'avoir",
+      "sourceUrl": "https://www.centris.ca/fr/blogue/immobilier/inspection-preachat-ce-qu-il-faut-savoir",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Le même article de Centris rappelle qu’un courtier immobilier a l’obligation, en vertu de la Loi sur le courtage immobilier, de recommander la réalisation d’une inspection complète du bâtiment par un professionnel reconnu.",
+      "sourceLabel": "Inspection préachat : ce qu'il faut savoir",
+      "sourceUrl": "https://www.centris.ca/fr/blogue/immobilier/inspection-preachat-ce-qu-il-faut-savoir",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Centris décrit que la clause d’inspection dans une promesse d’achat indique habituellement un délai de sept à dix jours pour réaliser l’inspection et le rapport, délai porté à dix à quatorze jours entre février et mai pour trouver un inspecteur d’expérience.",
+      "sourceLabel": "Inspection préachat : ce qu'il faut savoir",
+      "sourceUrl": "https://www.centris.ca/fr/blogue/immobilier/inspection-preachat-ce-qu-il-faut-savoir",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Le guide de coût publié par Axiome³ rapporte que, selon les données de QuebecProprio, le prix d’une inspection préachat résidentielle au Québec en 2026 se situe entre 620 $ et 825 $ pour une maison unifamiliale et entre 410 $ et 515 $ pour un condo, avec des majorations pour les duplex et multiplex.",
+      "sourceLabel": "Prix logiciel inspection bâtiment Québec : guide coût réel",
+      "sourceUrl": "https://www.axiome3.com/blogue/cout-logiciel-inspection-batiment",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Oolong Media indique que le prix d’une inspection préachat pour une maison au Québec se situe généralement entre 750 $ et 1 000 $, bien qu’il soit possible de trouver des inspections à partir de 400 $ à 500 $ pour des services jugés moins complets.",
+      "sourceLabel": "Quel est le Prix d'une Inspection Préachat au Québec",
+      "sourceUrl": "https://oolongmedia.ca/prix-inspection-preachat/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Le même article mentionne que le prix d’une inspection préachat pour un condo au Québec se situe généralement entre 400 $ et 650 $, ce qui s’explique notamment par une superficie habitable souvent plus petite.",
+      "sourceLabel": "Quel est le Prix d'une Inspection Préachat au Québec",
+      "sourceUrl": "https://oolongmedia.ca/prix-inspection-preachat/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Oolong Media précise que l’inspection préachat n’est pas encore obligatoire selon la loi au Québec, mais qu’un projet de loi est en cours de création et pourrait éventuellement rendre cette inspection obligatoire.",
+      "sourceLabel": "Quel est le Prix d'une Inspection Préachat au Québec",
+      "sourceUrl": "https://oolongmedia.ca/prix-inspection-preachat/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Centris rappelle dans un article sur les mythes de l’inspection de maison que l’inspection préachat n’est généralement pas obligatoire au Québec, mais que certaines institutions financières peuvent l’exiger, notamment lorsque la propriété présente des particularités ou un certain âge.",
+      "sourceLabel": "Inspection de maison : 10 mythes à déconstruire avant l'achat",
+      "sourceUrl": "https://www.centris.ca/fr/blogue/immobilier/inspection-de-maison-10-mythes-a-deconstruire-avant-l-achat",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Le même texte de Centris indique que le cadre réglementaire évolue et que certaines mesures visent à rendre l’inspection obligatoire pour les bâtiments résidentiels de 25 ans et plus.",
+      "sourceLabel": "Inspection de maison : 10 mythes à déconstruire avant l'achat",
+      "sourceUrl": "https://www.centris.ca/fr/blogue/immobilier/inspection-de-maison-10-mythes-a-deconstruire-avant-l-achat",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Centris précise qu’une inspection de maison dure généralement entre deux et trois heures, selon la taille, l’âge et l’état de la propriété inspectée.",
+      "sourceLabel": "Inspection de maison : 10 mythes à déconstruire avant l'achat",
+      "sourceUrl": "https://www.centris.ca/fr/blogue/immobilier/inspection-de-maison-10-mythes-a-deconstruire-avant-l-achat",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Dans le même article, Centris souligne que, selon les bonnes pratiques du secteur, une inspection devrait notamment comporter une assurance responsabilité professionnelle, une convention de service précisant la portée, le respect d’une norme de pratique reconnue et la remise d’un rapport écrit détaillé.",
+      "sourceLabel": "Inspection de maison : 10 mythes à déconstruire avant l'achat",
+      "sourceUrl": "https://www.centris.ca/fr/blogue/immobilier/inspection-de-maison-10-mythes-a-deconstruire-avant-l-achat",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Le site couvreur-quebec.com indique que l’humidité est la principale cause de dommages aux bâtiments et que l’infiltration d’eau représente le risque numéro un pour les bâtiments au Québec.",
+      "sourceLabel": "Travaux de gros entretien",
+      "sourceUrl": "https://www.couvreur-quebec.com/travaux-de-gros-entretien/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Conseil-Toit décrit l’inspection de toiture comme une évaluation visuelle préventive de l’état général de la couverture, portant notamment sur la membrane, les solins, les drains, les équipements et les pénétrations, et la présente comme un bilan de santé utile en prévention.",
+      "sourceLabel": "Expert en infiltration de toiture | Bureau de contrôle AMCQ",
+      "sourceUrl": "https://www.conseiltoit.ca/expertise-toiture-infiltration/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "La même page distingue l’expertise en infiltration d’eau, déclenchée lorsqu’un problème précis existe déjà, qui va au-delà de l’inspection visuelle et peut recourir à des techniques spécialisées comme la thermographie ou les carottages pour identifier la cause exacte d’une infiltration.",
+      "sourceLabel": "Expert en infiltration de toiture | Bureau de contrôle AMCQ",
+      "sourceUrl": "https://www.conseiltoit.ca/expertise-toiture-infiltration/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Genispec explique qu’une inspection de fondation d’immeuble au Québec peut être effectuée pour identifier le comportement de l’édifice à travers le temps et vérifier que les composantes structurales réagissent de manière normale.",
+      "sourceLabel": "Inspection de fondation d'immeuble au Québec",
+      "sourceUrl": "https://genispec.com/inspection-batiment/fondation/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Genispec précise qu’une inspection des fondations permet de déterminer la nature d’un problème ainsi que les réparations ou interventions requises en présence de fissures de fondations, de problèmes d’imperméabilisation ou d’anomalies structurales.",
+      "sourceLabel": "Inspection de fondation d'immeuble au Québec",
+      "sourceUrl": "https://genispec.com/inspection-batiment/fondation/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "La même page indique que Genispec offre des inspections de fondations au Québec, notamment dans le cadre d’inspections préventives, d’inspection des fissures de fondations, de problèmes d’imperméabilisation et d’inspection préachat.",
+      "sourceLabel": "Inspection de fondation d'immeuble au Québec",
+      "sourceUrl": "https://genispec.com/inspection-batiment/fondation/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Construction Rénovation Québec rapporte qu’une étude de l’APCHQ estime qu’environ 60 % des maisons québécoises présentent des fissures ou des dégradations de surface après 20 ans, en grande partie à cause du climat rigoureux.",
+      "sourceLabel": "Fissure de fondation : quand est-elle dangereuse pour la structure de votre maison?",
+      "sourceUrl": "https://www.constructionrenovationquebec.com/fissure-de-fondation-quand-est-elle-dangereuse-pour-la-structure-de-votre-maison/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Le même article explique que le cycle de gel-dégel au Québec favorise l’infiltration de l’eau dans les pores du béton, dont le gel hivernal entraîne une expansion et l’éclatement de la couche superficielle des fondations.",
+      "sourceLabel": "Fissure de fondation : quand est-elle dangereuse pour la structure de votre maison?",
+      "sourceUrl": "https://www.constructionrenovationquebec.com/fissure-de-fondation-quand-est-elle-dangereuse-pour-la-structure-de-votre-maison/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Construction Rénovation Québec explique que les sols argileux gonflent en période humide puis se rétractent en période de sécheresse, créant des vides sous les fondations et provoquant des mouvements qui peuvent engendrer des fissures structurelles, souvent en forme d’escalier dans les murs de briques.",
+      "sourceLabel": "Fissure de fondation : quand est-elle dangereuse pour la structure de votre maison?",
+      "sourceUrl": "https://www.constructionrenovationquebec.com/fissure-de-fondation-quand-est-elle-dangereuse-pour-la-structure-de-votre-maison/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Le même texte indique que l’Association des consommateurs pour la qualité dans la construction recommande de maintenir une pente de terrain positive sur au moins deux mètres autour de la maison pour que l’eau de pluie s’éloigne des fondations.",
+      "sourceLabel": "Fissure de fondation : quand est-elle dangereuse pour la structure de votre maison?",
+      "sourceUrl": "https://www.constructionrenovationquebec.com/fissure-de-fondation-quand-est-elle-dangereuse-pour-la-structure-de-votre-maison/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Selon Construction Rénovation Québec, une fissure de fondation est considérée comme un vice caché au Québec si elle était inconnue de l’acheteur, non apparente lors d’une inspection normale, suffisamment grave pour affecter l’usage du bâtiment et existait avant la vente.",
+      "sourceLabel": "Fissure de fondation : quand est-elle dangereuse pour la structure de votre maison?",
+      "sourceUrl": "https://www.constructionrenovationquebec.com/fissure-de-fondation-quand-est-elle-dangereuse-pour-la-structure-de-votre-maison/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Le programme présenté sur PortailNDP.com prévoit une aide financière correspondant à 50 % des coûts admissibles, jusqu’à un maximum de 400 $, à la suite de travaux d’inspection et d’évaluation des systèmes d’évacuation des égouts municipaux des bâtiments résidentiels raccordés au réseau.",
+      "sourceLabel": "Programme d'aide financière pour l'inspection et l'évaluation des systèmes d'évacuation des égouts municipaux",
+      "sourceUrl": "https://www.portailndp.com/demandes-en-ligne/demande-dinscription-programme-aide-financiere-inspection-et-evaluation-systemes-evacuation-egouts-municipaux",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Programme municipal local (Portail NDP)"
+    },
+    {
+      "statement": "La Ville de Laval propose un programme d’adaptation de domicile permettant d’obtenir jusqu’à 50 000 $ pour des travaux d’adaptation répondant aux besoins d’une personne handicapée dans un logement.",
+      "sourceLabel": "Aides financières pour les propriétaires",
+      "sourceUrl": "https://www.laval.ca/aides-subventions/habitation-logement/aides-financieres-habitation/aides-financieres-proprietaires/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Laval"
+    },
+    {
+      "statement": "La même page de la Ville de Laval présente un programme de revitalisation des immeubles patrimoniaux offrant une aide financière pouvant atteindre 35 000 $ pour rénover ou restaurer un bâtiment patrimonial.",
+      "sourceLabel": "Aides financières pour les propriétaires",
+      "sourceUrl": "https://www.laval.ca/aides-subventions/habitation-logement/aides-financieres-habitation/aides-financieres-proprietaires/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Laval"
+    },
+    {
+      "statement": "La Ville de Laval offre une subvention pouvant aller jusqu’à 1 000 $ pour le remplacement d’un appareil de chauffage ou foyer intérieur au bois non conforme par un nouvel appareil certifié.",
+      "sourceLabel": "Aides financières pour les propriétaires",
+      "sourceUrl": "https://www.laval.ca/aides-subventions/habitation-logement/aides-financieres-habitation/aides-financieres-proprietaires/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Laval"
+    },
+    {
+      "statement": "Un programme de la Ville de Laval prévoit une subvention pouvant atteindre 2 000 $ pour le remplacement d’un système de chauffage au mazout par un système alimenté exclusivement à l’électricité ou avec des énergies renouvelables.",
+      "sourceLabel": "Aides financières pour les propriétaires",
+      "sourceUrl": "https://www.laval.ca/aides-subventions/habitation-logement/aides-financieres-habitation/aides-financieres-proprietaires/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Laval"
+    },
+    {
+      "statement": "La même page municipale indique que Laval offre une aide financière pouvant aller jusqu’à 35 000 $ pour des travaux de stabilisation d’une maison lézardée.",
+      "sourceLabel": "Aides financières pour les propriétaires",
+      "sourceUrl": "https://www.laval.ca/aides-subventions/habitation-logement/aides-financieres-habitation/aides-financieres-proprietaires/",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Ville de Laval"
+    },
+    {
+      "statement": "Habitam souligne que l’Association des inspecteurs en bâtiments du Québec a établi en 1987 des normes de pratique pour l’inspection en bâtiment reconnues par les professionnels du secteur ainsi que par les tribunaux.",
+      "sourceLabel": "Tout savoir sur l'AIBQ",
+      "sourceUrl": "https://habitam.ca/blogue/conseils-experts-immobilier/tout-savoir-aibq",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    },
+    {
+      "statement": "Le même article affirme que la norme de pratique de l’AIBQ est considérée comme la plus exigeante de l’industrie et qu’elle constitue l’exigence minimale à l’exécution de toute inspection en bâtiment.",
+      "sourceLabel": "Tout savoir sur l'AIBQ",
+      "sourceUrl": "https://habitam.ca/blogue/conseils-experts-immobilier/tout-savoir-aibq",
+      "publishedAt": null,
+      "consultedAt": "2026-08-11",
+      "scope": "Québec (province)"
+    }
+  ]
+}

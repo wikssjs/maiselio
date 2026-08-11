@@ -1,0 +1,67 @@
+{
+  "id": "city:longueuil",
+  "title": "Longueuil : comprendre le profil résidentiel et démographique de la ville",
+  "description": "Découvrez les principaux indicateurs de Longueuil selon les données du Recensement de 2021 : population, densité, logement, revenus, valeur des habitations et habitudes de déplacement.",
+  "intro": "Longueuil se présente comme un territoire urbain dont le profil peut être mieux compris en regardant quelques indicateurs démographiques, résidentiels et économiques. Selon les données du Recensement de 2021, la ville comptait 254 483 personnes sur une superficie de 115,8 kilomètres carrés. Ces chiffres permettent de situer l’ampleur du territoire, tandis que les données sur les ménages propriétaires, les types d’habitations, les revenus et les déplacements donnent un aperçu plus nuancé des réalités qui y sont observées. La présente page rassemble ces informations de façon claire, sans leur attribuer une interprétation qui dépasserait les données disponibles.",
+  "sections": [
+    {
+      "heading": "Une population importante sur un territoire défini",
+      "body": "Avec une population de 254 483 personnes et une superficie de 115,8 kilomètres carrés, Longueuil possède un profil urbain marqué. Sa densité de population s’établissait à 2 198,2 personnes par kilomètre carré en 2021. La densité est un indicateur qui met en relation le nombre de personnes et la superficie du territoire; elle ne décrit pas à elle seule la forme des quartiers, la hauteur des bâtiments ou la répartition exacte de la population. Elle fournit toutefois un repère utile pour situer Longueuil parmi les territoires où la population et l’espace résidentiel se côtoient de façon relativement rapprochée."
+    },
+    {
+      "heading": "La propriété et la composition du parc résidentiel",
+      "body": "Les données de 2021 indiquent que 59 155 ménages étaient propriétaires de leur logement, ce qui représentait 52,3 % des ménages. Cette proportion signifie que la propriété et la location occupent toutes deux une place importante dans le portrait résidentiel présenté par le recensement. Les données disponibles indiquent aussi que 31,9 % des logements étaient des maisons individuelles non attenantes. Ce résultat ne permet pas de décrire chaque secteur ni de déterminer la part exacte des autres formes d’habitation, mais il montre que la maison individuelle non attenante constitue une composante mesurable du parc de logements de Longueuil."
+    },
+    {
+      "heading": "Un parc de logements dont une part importante est plus ancienne",
+      "body": "En 2021, 55,3 % des logements de Longueuil avaient été construits avant 1981. L’année de construction ne permet pas, à elle seule, de conclure à l’état d’un bâtiment, à son niveau d’entretien ou aux travaux qui ont pu être réalisés depuis. Elle donne plutôt une indication sur l’âge général d’une part du parc résidentiel. Pour les personnes qui évaluent un logement, cette donnée peut servir de contexte lorsqu’elles examinent la construction, les rénovations et les caractéristiques propres à une propriété. Elle doit cependant être distinguée de l’âge d’un logement précis, qui peut varier considérablement."
+    },
+    {
+      "heading": "Revenus et valeur médiane des logements",
+      "body": "Le revenu médian des ménages à Longueuil était de 41 200 $ selon le profil municipal fondé sur le Recensement de 2021. La valeur médiane des logements s’établissait à 376 000 $. Ces deux mesures offrent des repères différents : le revenu médian concerne la situation financière des ménages, alors que la valeur médiane concerne les logements. Une médiane n’est pas une moyenne et ne décrit pas toutes les situations individuelles. Elle signifie que les observations se répartissent de part et d’autre d’un point central. Il faut donc éviter d’utiliser ces chiffres pour estimer le budget d’un ménage précis ou la valeur d’une propriété particulière."
+    },
+    {
+      "heading": "Les déplacements liés au travail",
+      "body": "La proportion des personnes qui font la navette vers l’extérieur était de 58,3 % en 2021. Cet indicateur présente la part des personnes dont les déplacements liés au travail se font vers l’extérieur du territoire de référence. Il ne précise pas, dans les données fournies, la destination, la durée du trajet, le moyen de transport ou la fréquence des déplacements. Il ne permet pas non plus de décrire les habitudes de chaque résident. Il constitue néanmoins un élément pertinent du profil de Longueuil, puisque les déplacements professionnels représentent une dimension mesurable de la vie quotidienne d’une partie de la population."
+    },
+    {
+      "heading": "Comment lire ces indicateurs à Longueuil",
+      "body": "Pris ensemble, les indicateurs dressent le portrait d’une ville de 254 483 personnes, avec une densité de 2 198,2 personnes par kilomètre carré, un taux de propriété de 52,3 % et une proportion de 31,9 % de maisons individuelles non attenantes. Le parc résidentiel comprend aussi une part de 55,3 % de logements construits avant 1981. Enfin, le revenu médian des ménages était de 41 200 $, la valeur médiane des logements de 376 000 $ et la proportion des personnes qui font la navette vers l’extérieur de 58,3 %. Ces données sont des repères statistiques; elles ne remplacent pas l’analyse d’une adresse, d’un logement ou d’une situation familiale précise."
+    },
+    {
+      "heading": "Une base de comparaison pour les projets résidentiels",
+      "body": "Ces renseignements peuvent aider à structurer une réflexion avant de comparer des logements, d’évaluer un secteur ou de planifier un projet résidentiel à Longueuil. La densité et la population donnent une première mesure de l’échelle de la ville. Les données sur la propriété, les maisons individuelles et l’âge des logements éclairent ensuite la composition du parc résidentiel. Les indicateurs de revenu et de valeur médiane ajoutent un contexte économique général, alors que la proportion des personnes qui font la navette vers l’extérieur rappelle l’importance des déplacements professionnels dans le portrait statistique. Pour passer des données générales à une décision concrète, il faut ensuite vérifier les caractéristiques propres au logement et au ménage concernés."
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Quelle était la population de Longueuil en 2021?",
+      "answer": "Longueuil comptait 254 483 personnes selon les données municipales fondées sur le Recensement de 2021. Cette valeur décrit la population de la ville pour cette année de recensement et ne constitue pas une estimation actuelle."
+    },
+    {
+      "question": "Quelle est la densité de population de Longueuil?",
+      "answer": "La densité de population de Longueuil était de 2 198,2 personnes par kilomètre carré en 2021. Elle est calculée à partir de la population et de la superficie du territoire; elle ne décrit pas la densité de chaque quartier."
+    },
+    {
+      "question": "Quelle proportion des ménages étaient propriétaires?",
+      "answer": "Le profil municipal indique que 59 155 ménages étaient propriétaires de leur logement, soit 52,3 % des ménages en 2021. La proportion restante ne peut pas être détaillée davantage à partir des données fournies ici."
+    },
+    {
+      "question": "Quelle est la valeur médiane des logements à Longueuil?",
+      "answer": "La valeur médiane des logements était de 376 000 $ en 2021. Il s’agit d’une médiane pour l’ensemble du profil utilisé, et non d’une évaluation d’une propriété précise."
+    },
+    {
+      "question": "Que signifie la proportion des personnes qui font la navette vers l’extérieur?",
+      "answer": "Cette proportion était de 58,3 % en 2021. Elle indique la part des personnes dont les déplacements liés au travail se font vers l’extérieur du territoire de référence, sans préciser la destination, la durée ou le moyen de transport."
+    }
+  ],
+  "sources": [],
+  "kind": "city",
+  "service": null,
+  "territory": "longueuil",
+  "dataProvenance": {
+    "label": "Statistics Canada Census 2021",
+    "censusYear": 2021
+  },
+  "wordCount": 1084
+}

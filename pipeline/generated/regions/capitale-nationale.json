@@ -1,0 +1,71 @@
+{
+  "id": "region:capitale-nationale",
+  "title": "Capitale-Nationale : comprendre le portrait régional avant de planifier votre projet",
+  "description": "Un portrait clair de la Capitale-Nationale fondé sur les données du Recensement de 2021 : population, densité, propriété, types d’habitations, âge du parc résidentiel, revenus, valeur des logements et navettage.",
+  "intro": "La Capitale-Nationale présente un profil résidentiel et démographique qui mérite d’être lu dans son ensemble. Les données disponibles indiquent une population de 765 743 personnes répartie sur un territoire de 19 113,8 kilomètres carrés, pour une densité de 40,1 personnes par kilomètre carré. Ces chiffres donnent une première mesure de l’échelle régionale, mais ils ne racontent pas à eux seuls la réalité de chaque ménage ou de chaque secteur. Pour comprendre les besoins liés à l’habitation, à la propriété ou à la planification d’un projet, il faut aussi regarder la répartition des ménages propriétaires, le type de logement, l’âge du parc résidentiel, les revenus et la mobilité quotidienne. Le présent portrait rassemble ces repères dans un langage simple, afin de faciliter une première analyse et de mieux cerner les questions à approfondir.",
+  "sections": [
+    {
+      "heading": "Une population importante sur un vaste territoire",
+      "body": "Avec 765 743 personnes et une superficie de 19 113,8 kilomètres carrés, la Capitale-Nationale couvre un territoire étendu. Sa densité de 40,1 personnes par kilomètre carré constitue une moyenne pour l’ensemble du territoire. Une moyenne régionale ne permet pas de décrire uniformément chaque endroit : elle sert plutôt de point de départ pour situer l’échelle générale de la région. Dans une démarche de projet, cette donnée rappelle qu’il est utile de préciser le secteur visé avant de tirer des conclusions sur le logement, les déplacements ou les conditions d’occupation."
+    },
+    {
+      "heading": "La propriété occupe une place importante",
+      "body": "Le profil municipal compte 209 075 ménages propriétaires, soit 58,4 % des ménages. Cette proportion indique que la propriété représente une composante majeure du portrait résidentiel régional, sans être la seule forme d’occupation. Pour une personne qui évalue une acquisition, une rénovation ou un changement de logement, ce repère peut aider à formuler les bonnes questions : le projet concerne-t-il un ménage propriétaire, un logement destiné à la location ou une autre situation? Les données régionales ne remplacent pas l’analyse d’une adresse précise, mais elles fournissent un contexte utile pour organiser cette réflexion."
+    },
+    {
+      "heading": "Des habitations de types variés",
+      "body": "Les maisons individuelles non attenantes représentent 41,5 % des logements selon le profil fourni. Ce pourcentage montre qu’elles constituent une part notable du parc résidentiel, tout en laissant place à d’autres types d’habitations. Il faut donc éviter de présumer qu’un besoin régional correspond automatiquement à une maison individuelle. La nature du logement influence la portée d’un projet : une intervention sur une maison, un immeuble comportant plusieurs logements ou une habitation d’un autre type peut soulever des considérations différentes. Une description précise du bâtiment et de son usage demeure essentielle avant toute décision."
+    },
+    {
+      "heading": "Un parc résidentiel dont une part est antérieure à 1981",
+      "body": "Le profil indique que 49,5 % des logements ont été construits avant 1981. Cette donnée fournit un repère sur l’âge du parc résidentiel, mais elle ne permet pas de déterminer l’état d’un bâtiment particulier. Deux logements construits durant la même période peuvent avoir connu des travaux, un entretien ou des transformations différents. Pour un projet visant un logement plus ancien, l’âge indiqué dans le portrait peut justifier une vérification plus attentive de la situation réelle, sans remplacer une inspection, une évaluation ou la consultation des documents propres à la propriété."
+    },
+    {
+      "heading": "Les revenus comme repère de planification",
+      "body": "Le revenu médian des ménages est de 45 218 $. Une médiane décrit le point central d’une distribution : elle ne correspond ni au revenu de chaque ménage ni à une moyenne qui résumerait toutes les situations. Ce repère peut aider à mettre en contexte une réflexion sur les dépenses liées au logement, à l’entretien ou à un projet résidentiel. Il ne suffit toutefois pas pour établir la capacité financière d’une personne ou d’une famille. Les obligations, l’épargne, le financement, la composition du ménage et la nature exacte du projet doivent aussi être considérés séparément."
+    },
+    {
+      "heading": "La valeur médiane des logements",
+      "body": "La valeur médiane des logements est de 295 999 $. Comme toute médiane, ce montant sert à situer le milieu du portrait observé; il ne représente pas la valeur de chaque habitation et ne constitue pas une évaluation d’une propriété donnée. La valeur réelle peut dépendre de caractéristiques qui ne sont pas détaillées dans le profil régional. Pour prendre une décision, il est préférable de traiter cette donnée comme un indicateur de contexte et de compléter l’analyse avec des renseignements directement liés au logement concerné."
+    },
+    {
+      "heading": "Le navettage vers l’extérieur",
+      "body": "La proportion des personnes qui font la navette vers l’extérieur est de 29,4 %. Ce pourcentage apporte un repère sur les déplacements liés au travail, mais il ne décrit pas la durée des trajets, les moyens de transport utilisés, leur fréquence ni la destination de chaque personne. Il ne permet donc pas, à lui seul, de calculer un temps de déplacement ou de conclure sur l’accessibilité d’une adresse. Dans une planification résidentielle, cette donnée invite plutôt à préciser les lieux fréquentés, les horaires et les contraintes quotidiennes propres au ménage."
+    },
+    {
+      "heading": "Comment utiliser ce portrait pour avancer",
+      "body": "Les chiffres régionaux sont surtout utiles lorsqu’ils servent à structurer une démarche. Commencez par définir le type de propriété, le secteur visé et l’objectif du projet. Ensuite, comparez les besoins du ménage avec les grands repères du territoire : proportion de propriétaires, types d’habitations, âge du parc, revenu médian, valeur médiane et navettage. Enfin, distinguez clairement ce qui relève d’une tendance régionale de ce qui doit être vérifié pour une adresse ou une propriété précise. Cette méthode évite de transformer une statistique générale en certitude individuelle et aide à préparer des questions plus précises avant d’aller plus loin."
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Que signifie la densité de 40,1 personnes par kilomètre carré?",
+      "answer": "Il s’agit de la population moyenne rapportée à la superficie totale de la Capitale-Nationale. La région compte 765 743 personnes sur 19 113,8 kilomètres carrés. Cette moyenne décrit l’ensemble du territoire et ne permet pas de connaître la densité d’un secteur précis."
+    },
+    {
+      "question": "La proportion de 58,4 % signifie-t-elle que la majorité des logements sont des maisons?",
+      "answer": "Non. Le taux de 58,4 % concerne les ménages propriétaires. Il ne décrit pas le type de bâtiment. Par ailleurs, les maisons individuelles non attenantes représentent 41,5 % des logements. Ces deux pourcentages portent sur des aspects différents du portrait résidentiel."
+    },
+    {
+      "question": "Un logement construit avant 1981 est-il nécessairement en mauvais état?",
+      "answer": "Non. Le chiffre de 49,5 % indique seulement la part des logements construits avant 1981. Il ne permet pas d’évaluer l’état d’une propriété particulière. L’entretien, les rénovations et les transformations peuvent varier considérablement d’un bâtiment à l’autre."
+    },
+    {
+      "question": "Puis-je utiliser la valeur médiane de 295 999 $ pour fixer le prix d’une propriété?",
+      "answer": "Non. La valeur médiane est un indicateur régional, pas une évaluation individuelle. Elle ne tient pas lieu d’analyse de la propriété concernée. Pour établir une valeur ou prendre une décision financière, il faut considérer les caractéristiques et la situation propres au logement."
+    },
+    {
+      "question": "Que faut-il retenir de la proportion de 29,4 % liée à la navette vers l’extérieur?",
+      "answer": "Elle indique la proportion des personnes qui font la navette vers l’extérieur dans le profil fourni. Elle ne précise pas la destination, la durée ou le moyen de transport. Pour un projet résidentiel, il faut donc analyser les déplacements réels du ménage et les contraintes associées à son quotidien."
+    }
+  ],
+  "sources": [],
+  "kind": "region",
+  "service": null,
+  "territory": "capitale-nationale",
+  "dataProvenance": {
+    "label": "Statistics Canada Census 2021",
+    "censusYear": 2021
+  },
+  "wordCount": 1189
+}

@@ -1,0 +1,67 @@
+{
+  "id": "region:laurentides",
+  "title": "Les Laurentides : comprendre le territoire et planifier votre projet",
+  "description": "Découvrez les principales données sur les Laurentides pour mieux réfléchir à un projet résidentiel, professionnel ou de vie dans la région.",
+  "intro": "Les Laurentides forment un vaste territoire où les réalités résidentielles et les besoins peuvent varier considérablement d’un secteur à l’autre. Avant d’entreprendre un projet, il est utile de prendre le temps de comprendre le contexte général de la région : sa population, son étendue, le type d’habitation qui y domine et les habitudes de déplacement des ménages. Les données du recensement de 2021 offrent un point de départ concret pour organiser cette réflexion. Elles ne remplacent pas une analyse propre à une municipalité ou à une propriété, mais elles permettent de situer votre projet dans un portrait régional cohérent.",
+  "sections": [
+    {
+      "heading": "Un territoire vaste et une population importante",
+      "body": "En 2021, les Laurentides comptaient 632 303 habitants sur une superficie de 20 425,4 kilomètres carrés. La densité moyenne s’établissait à 31 habitants par kilomètre carré. Ces trois données doivent être considérées ensemble : la région possède une population importante, mais elle est répartie sur un territoire étendu. Pour une personne qui évalue un déménagement, un achat ou un projet d’habitation, cette réalité invite à ne pas traiter les Laurentides comme un marché uniforme. La distance entre le lieu de résidence, les services recherchés et les destinations quotidiennes peut influencer concrètement le choix d’un secteur."
+    },
+    {
+      "heading": "Un profil résidentiel marqué par la propriété",
+      "body": "Le portrait résidentiel régional montre une forte présence de ménages propriétaires. En 2021, 69,6 % des ménages étaient propriétaires de leur logement. La même année, 61 % des logements étaient des maisons individuelles non attenantes. Ces proportions donnent une indication générale sur la composition du parc résidentiel, sans permettre à elles seules de conclure sur une municipalité précise, un quartier ou une rue. Elles peuvent toutefois aider à formuler les bonnes questions : recherchez-vous une maison individuelle, un autre type de logement ou une propriété qui correspond à un mode de vie différent? Votre budget et vos besoins d’entretien sont-ils compatibles avec le type d’habitation visé?"
+    },
+    {
+      "heading": "L’âge du parc de logements à considérer",
+      "body": "Une part notable des logements de la région a été construite avant 1981 : elle représentait 37,9 % du parc en 2021. Cette donnée ne signifie pas que chaque propriété plus ancienne présente un problème, ni qu’un bâtiment récent conviendra automatiquement mieux. Elle rappelle plutôt l’importance de vérifier l’état réel du logement choisi. Selon le projet, une attention particulière peut être portée à l’entretien général, aux travaux réalisés, à la performance des composantes du bâtiment et aux rénovations à prévoir. Une évaluation professionnelle et l’examen des documents pertinents demeurent essentiels avant de prendre une décision importante."
+    },
+    {
+      "heading": "Un revenu médian qui aide à cadrer la réflexion",
+      "body": "Le revenu médian des ménages dans les Laurentides était de 42 475 $ en 2021. Cette donnée constitue un indicateur régional, et non une mesure du revenu d’une personne ou d’un ménage particulier. Elle peut néanmoins servir à amorcer une réflexion réaliste sur la capacité financière associée à un projet. Pour établir un budget, il faut aller au-delà d’un seul chiffre et tenir compte de la mise de fonds, du financement, des taxes, de l’entretien, des assurances, des déplacements et des travaux éventuels. Dans le cas d’une propriété plus ancienne ou d’une maison individuelle, les coûts récurrents et les besoins d’entretien méritent d’être intégrés dès le départ."
+    },
+    {
+      "heading": "La valeur médiane des logements dans le portrait régional",
+      "body": "La valeur médiane d’un logement était de 335 654 $ en 2021. Comme les autres données du profil, cette valeur décrit l’ensemble régional à un moment donné; elle ne constitue pas une estimation pour une propriété précise et ne devrait pas être utilisée seule pour fixer un prix. La valeur réelle d’un logement dépend notamment de ses caractéristiques, de son emplacement, de son état et des conditions applicables au moment de l’analyse. Pour préparer un achat ou une vente, comparez donc cette donnée générale avec des renseignements propres au secteur et avec une évaluation adaptée au logement concerné."
+    },
+    {
+      "heading": "Les déplacements : un élément central du choix d’un secteur",
+      "body": "En 2021, 70,9 % des personnes faisaient la navette vers l’extérieur de leur secteur de résidence. Cette proportion souligne l’importance de réfléchir aux déplacements avant de choisir un lieu où vivre ou d’implanter un projet. La distance vers les destinations quotidiennes, le temps consacré au transport et les coûts associés peuvent modifier sensiblement l’expérience d’un ménage. Une propriété qui semble intéressante sur le plan résidentiel peut devenir moins adaptée si elle complique les trajets réguliers. Il est donc pertinent de dresser la liste des déplacements habituels, d’évaluer leur fréquence et de vérifier si le secteur envisagé correspond réellement à votre organisation quotidienne."
+    },
+    {
+      "heading": "Une méthode simple pour avancer",
+      "body": "Commencez par définir votre objectif : acheter, vendre, déménager, rénover ou simplement comparer des secteurs. Établissez ensuite vos critères prioritaires, comme le type de logement, l’espace recherché, le budget disponible et la tolérance aux déplacements. Utilisez les données régionales pour obtenir une vue d’ensemble, puis complétez cette première lecture avec des renseignements propres à la municipalité et à la propriété ciblée. Enfin, demandez les validations nécessaires aux professionnels concernés avant de vous engager. Cette démarche permet de distinguer les tendances générales des éléments réellement déterminants pour votre situation."
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Les données régionales s’appliquent-elles à toutes les municipalités des Laurentides?",
+      "answer": "Non. Les chiffres présentés décrivent les Laurentides dans leur ensemble. Ils ne permettent pas de déduire automatiquement la situation d’une municipalité, d’un quartier ou d’une propriété précise. Pour une décision concrète, il faut compléter le portrait régional par une analyse locale."
+    },
+    {
+      "question": "Que signifie la proportion de 70,9 % qui font la navette vers l’extérieur?",
+      "answer": "Cette donnée indique la proportion des personnes qui se déplacent vers l’extérieur de leur secteur de résidence pour leurs activités de navette. Elle sert à mettre en contexte l’importance des déplacements dans la région, mais elle ne décrit pas la durée, la fréquence ni le trajet de chaque personne."
+    },
+    {
+      "question": "La valeur médiane de 335 654 $ correspond-elle au prix d’une propriété?",
+      "answer": "Non. Il s’agit d’une valeur médiane régionale observée en 2021, et non d’une évaluation ou d’un prix applicable à une propriété donnée. Une analyse propre au logement et au secteur est nécessaire pour obtenir une indication pertinente."
+    },
+    {
+      "question": "Comment utiliser ce portrait avant un projet résidentiel?",
+      "answer": "Servez-vous-en pour établir vos premières questions sur le type d’habitation, le budget, l’âge du logement et les déplacements. Vérifiez ensuite les renseignements propres au secteur visé et faites appel aux professionnels requis avant de prendre une décision."
+    },
+    {
+      "question": "Pourquoi l’année des données est-elle importante?",
+      "answer": "Les chiffres proviennent du recensement de 2021. Ils donnent un portrait correspondant à cette année et doivent être interprétés comme une base de référence. Les conditions d’un secteur ou d’un logement peuvent évoluer; une validation actuelle demeure donc pertinente pour tout projet."
+    }
+  ],
+  "sources": [],
+  "kind": "region",
+  "service": null,
+  "territory": "laurentides",
+  "dataProvenance": {
+    "label": "Statistics Canada Census 2021",
+    "censusYear": 2021
+  },
+  "wordCount": 1100
+}
