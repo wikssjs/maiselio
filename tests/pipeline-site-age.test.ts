@@ -1,12 +1,23 @@
 import { createHash } from 'node:crypto';
+import { existsSync } from 'node:fs';
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { monthsActive } from '../pipeline/domain/site-age';
 import { importSiteAges } from '../pipeline/scripts/import-site-ages';
 
-const empireRoot = 'C:\\Users\\bellj\\OneDrive\\Desktop\\Programmatic seo\\Empire-PSEO';
+function findEmpireRoot(start: string): string {
+  let candidate = dirname(start);
+  while (dirname(candidate) !== candidate) {
+    if (existsSync(join(candidate, 'sites_age.json'))) return candidate;
+    candidate = dirname(candidate);
+  }
+  throw new Error('Could not find the Empire-PSEO root containing sites_age.json.');
+}
+
+const empireRoot = findEmpireRoot(fileURLToPath(import.meta.url));
 const siteAgeSource = join(empireRoot, 'sites_age.json');
 
 describe('canonical site age source', () => {
@@ -72,6 +83,39 @@ describe('site age importer', () => {
     try {
       await writeFile(duplicateSourcePath, source.replace('    "prix-toiture.ca": {', `${duplicateRecord}    "prix-toiture.ca": {`));
       await expect(importSiteAges(duplicateSourcePath, outputPath)).rejects.toThrow(/Duplicate site domain.*prix-deneigement\.ca/i);
+    } finally {
+      await rm(temporaryDirectory, { recursive: true, force: true });
+    }
+  });
+
+  it('rejects a duplicate key without a dot before JSON parsing can discard it', async () => {
+    const temporaryDirectory = await mkdtemp(join(tmpdir(), 'maiselio-site-age-duplicate-'));
+    const duplicateSourcePath = join(temporaryDirectory, 'sites_age.json');
+    const outputPath = join(temporaryDirectory, 'site-ages.json');
+    const source = await readFile(siteAgeSource, 'utf8');
+    const duplicateRecord = `    "legacy": {"registered":"2025-11-24","niche":"deneigement"},\n`;
+
+    try {
+      await writeFile(
+        duplicateSourcePath,
+        source.replace('    "prix-toiture.ca": {', `${duplicateRecord}${duplicateRecord}    "prix-toiture.ca": {`),
+      );
+      await expect(importSiteAges(duplicateSourcePath, outputPath)).rejects.toThrow(/Duplicate site domain.*legacy/i);
+    } finally {
+      await rm(temporaryDirectory, { recursive: true, force: true });
+    }
+  });
+
+  it('refuses an output path that resolves to its source path without modifying the source', async () => {
+    const temporaryDirectory = await mkdtemp(join(tmpdir(), 'maiselio-site-age-alias-'));
+    const sourcePath = join(temporaryDirectory, 'sites_age.json');
+    const outputAlias = join(temporaryDirectory, 'nested', '..', 'sites_age.json');
+    const source = await readFile(siteAgeSource);
+
+    try {
+      await writeFile(sourcePath, source);
+      await expect(importSiteAges(sourcePath, outputAlias)).rejects.toThrow(/output.*source/i);
+      expect(await readFile(sourcePath)).toEqual(source);
     } finally {
       await rm(temporaryDirectory, { recursive: true, force: true });
     }

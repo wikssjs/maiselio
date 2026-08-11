@@ -14,6 +14,8 @@ type SiteAgeSource = {
   sites: unknown;
 };
 
+const domainPattern = /^(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/i;
+
 function isIsoDate(value: string): boolean {
   return /^\d{4}-\d{2}-\d{2}$/.test(value) && new Date(`${value}T00:00:00.000Z`).toISOString().slice(0, 10) === value;
 }
@@ -30,6 +32,12 @@ function requiredText(value: unknown, label: string): string {
   return value;
 }
 
+function requiredDomain(value: unknown): string {
+  const domain = requiredText(value, 'Site domain');
+  if (!domainPattern.test(domain)) throw new Error(`Site domain must be a valid domain: ${domain}.`);
+  return domain;
+}
+
 export function normalizeSiteAges(source: unknown): SiteAgesArtifact {
   if (!source || typeof source !== 'object' || Array.isArray(source)) {
     throw new Error('Site age source must be an object.');
@@ -42,7 +50,7 @@ export function normalizeSiteAges(source: unknown): SiteAgesArtifact {
 
   const seenDomains = new Set<string>();
   const normalizedSites = Object.entries(sites).map(([domain, record]) => {
-    const normalizedDomain = requiredText(domain, 'Site domain');
+    const normalizedDomain = requiredDomain(domain);
     if (seenDomains.has(normalizedDomain)) throw new Error(`Duplicate site domain: ${normalizedDomain}.`);
     seenDomains.add(normalizedDomain);
 
