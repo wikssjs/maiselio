@@ -32,6 +32,12 @@ export function buildResearchPrompt(job: ResearchJob): string {
     : { name: job.slug, category: 'Service résidentiel', synonyms: [] };
   const common = `Contexte : cette recherche de rénovation résidentielle concerne uniquement le service canonique « ${serviceMetadata.name} », dans la catégorie « ${serviceMetadata.category} » des services résidentiels au Québec. Ses synonymes de recherche sont ${JSON.stringify(serviceMetadata.synonyms)}; utilise-les uniquement pour trouver des sources sur ce même service. Elle doit fournir des faits concrets utiles aux propriétaires pour ce service précis.
 Exclusion : ne traite jamais d'emploi, de carrières ni d'offres d'emploi, et ignore les sites de recrutement.
+Filtre éditorial obligatoire :
+- N'ajoute aucun méta-fait sur une interface, une page, un assistant-permis, un formulaire ou un outil de vérification; extrais seulement la règle, le tarif ou l'exigence résidentielle directement utile, si la source la formule.
+- Exclus les programmes et tarifs commerciaux, industriels ou institutionnels ainsi que les faits sur les façades non résidentielles ou les bâtiments de cinq étages ou plus, sauf si le service canonique exige précisément ce contexte.
+- Exclus les sources de France et les sources internationales lorsque le contexte vise le Québec; utilise une source québécoise ou canadienne pertinente, sinon omets le fait.
+- Ne présente jamais une proposition, un projet de loi ou une règle proposée comme une obligation en vigueur; omets-la si son entrée en vigueur n'est pas confirmée par une source officielle.
+- Chaque fait doit être directement utile à un propriétaire résidentiel au Québec et directement lié au service canonique courant; omets toute aide, réglementation ou information générale qui ne vise pas ce service précis.
 Règles de preuve :
 - Pour chaque fait, sourceUrl doit être l'URL d'une page profonde qui contient directement le fait, jamais une page d'accueil, une page d'index ou une page de résultats de recherche.
 - Remonte à la source primaire originale et retiens uniquement une affirmation qu'elle formule directement dans la portée exacte que tu inscris dans scope.

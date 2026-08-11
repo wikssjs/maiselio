@@ -548,6 +548,23 @@ describe('research prompts', () => {
     expect(prompt).toMatch(/ne mêle.*donnée sourcée.*recommandation.*inférence/is);
   });
 
+  it.each([
+    'agrandissement',
+    'beton',
+    'decontamination',
+    'excavation',
+    'maconnerie',
+    'terrasse',
+  ])('blocks recurring residential-scope contamination for service:%s', (slug) => {
+    const prompt = buildResearchPrompt({ id: `service:${slug}`, kind: 'service', slug });
+
+    expect(prompt).toMatch(/n['’]ajoute aucun méta-fait.*interface.*page.*assistant.*permis.*formulaire.*outil/is);
+    expect(prompt).toMatch(/exclus.*programmes.*tarifs.*commerciaux.*industriels.*institutionnels.*façades.*cinq.*étages/is);
+    expect(prompt).toMatch(/exclus.*sources.*France.*internationales.*contexte.*Québec/is);
+    expect(prompt).toMatch(/proposition.*projet de loi.*règle proposée.*obligation en vigueur/is);
+    expect(prompt).toMatch(/chaque fait.*directement utile.*propriétaire résidentiel.*Québec.*service canonique/is);
+  });
+
 });
 
 describe('research source URLs', () => {
