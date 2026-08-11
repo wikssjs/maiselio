@@ -13,7 +13,7 @@ import { territoriesConfigSchema } from '../pipeline/domain/territories';
 import { getMunicipalProfile } from '../pipeline/domain/municipal-data';
 import { getServices } from '../src/domain/content';
 import { serviceSchema } from '../src/domain/schema';
-import { expectedResearchPolicies } from './fixtures/research-policies';
+import { expectedApprovedSourceUrls, expectedResearchPolicies } from './fixtures/research-policies';
 
 describe('pilot jobs', () => {
   it('loads pipeline jobs under Node and tsx without Vite transforms', () => {
@@ -99,12 +99,38 @@ describe('pilot jobs', () => {
 
     expect(jobsWithPolicy.map(({ slug }) => slug)).toEqual(Object.keys(expectedResearchPolicies));
     for (const [slug, policy] of Object.entries(expectedResearchPolicies)) {
-      expect(jobs.find((job) => job.slug === slug)?.researchPolicy).toEqual(policy);
-      expect(getServices().find((service) => service.slug === slug)?.researchPolicy).toEqual(policy);
+      expect(jobs.find((job) => job.slug === slug)?.researchPolicy).toMatchObject(policy);
+      expect(getServices().find((service) => service.slug === slug)?.researchPolicy).toMatchObject(policy);
     }
     expect(jobs.filter((job) => job.researchPolicy === undefined)).toHaveLength(29);
     expect(jobs.find((job) => job.slug === 'agrandissement')).not.toHaveProperty('researchPolicy');
     expect(jobs.find((job) => job.slug === 'toiture')).not.toHaveProperty('researchPolicy');
+  });
+
+  it('loads the exact 39 approved source entries without duplicates inside a service allowlist', () => {
+    const jobs = buildResearchJobs(config);
+    const expectedCounts = { beton: 6, electricite: 8, excavation: 6, maconnerie: 7, 'revetement-exterieur': 6, terrasse: 6 };
+    let total = 0;
+
+    for (const [slug, expectedUrls] of Object.entries(expectedApprovedSourceUrls)) {
+      const sources = jobs.find((job) => job.slug === slug)?.researchPolicy?.approvedSources ?? [];
+      const urls = sources.map(({ url }) => url);
+      expect(urls).toEqual(expectedUrls);
+      expect(sources).toHaveLength(expectedCounts[slug as keyof typeof expectedCounts]);
+      expect(new Set(urls).size).toBe(urls.length);
+      for (const source of sources) {
+        expect(new URL(source.url).protocol).toBe('https:');
+        expect(new URL(source.url).pathname).not.toBe('/');
+        expect(source.label.length).toBeGreaterThan(1);
+        expect(source.scope.length).toBeGreaterThan(1);
+        expect(source.allowedClaims.length).toBeGreaterThan(0);
+        expect(source.limits.length).toBeGreaterThan(0);
+        expect(source.publishedAt === null || /^\d{4}-\d{2}-\d{2}$/.test(source.publishedAt)).toBe(true);
+      }
+      total += sources.length;
+    }
+
+    expect(total).toBe(39);
   });
 
   it('strictly validates complete research policies at registry and job boundaries', () => {
@@ -125,6 +151,25 @@ describe('pilot jobs', () => {
       researchJobSchema.parse({
         ...job,
         researchPolicy: { ...job.researchPolicy, factBudget: { min: 15, max: 8 } },
+      }),
+    ).toThrow();
+    const approvedSource = job.researchPolicy!.approvedSources[0]!;
+    expect(() =>
+      researchJobSchema.parse({
+        ...job,
+        researchPolicy: {
+          ...job.researchPolicy,
+          approvedSources: [...job.researchPolicy!.approvedSources, approvedSource],
+        },
+      }),
+    ).toThrow();
+    expect(() =>
+      researchJobSchema.parse({
+        ...job,
+        researchPolicy: {
+          ...job.researchPolicy,
+          approvedSources: [{ ...approvedSource, url: 'http://example.com/not-official' }],
+        },
       }),
     ).toThrow();
   });

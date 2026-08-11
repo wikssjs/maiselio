@@ -1,4 +1,4 @@
-import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -13,7 +13,7 @@ import type {
   WritingJob,
 } from '../pipeline/domain/schema';
 import { getMunicipalProfile } from '../pipeline/domain/municipal-data';
-import { runAll, runAllCli, type RunAllRoots } from '../pipeline/scripts/generate-all';
+import { defaultRunAllRoots, runAll, runAllCli, type RunAllRoots } from '../pipeline/scripts/generate-all';
 
 const temporaryDirectories: string[] = [];
 
@@ -75,21 +75,61 @@ async function createRoots(): Promise<RunAllRoots> {
 }
 
 function dossierFor(job: ResearchJob): Dossier {
+  const { id, kind, slug } = job;
+  const factCount = job.researchPolicy?.factBudget.min ?? 4;
   return {
-    ...job,
-    facts: Array.from({ length: 4 }, (_, index) => ({
-      statement: `Fait public documente ${index + 1} pour le travail ${job.id}.`,
-      sourceLabel: `Source publique ${index + 1}`,
-      sourceUrl: `https://fixture.example/${job.kind}/${job.slug}/${index + 1}`,
-      publishedAt: null,
-      consultedAt: '2026-08-10',
-      scope: 'Quebec',
-    })),
+    id,
+    kind,
+    slug,
+    facts: Array.from({ length: factCount }, (_, index) => {
+      const source = job.researchPolicy?.approvedSources[index % job.researchPolicy.approvedSources.length];
+      return {
+        statement: `Fait public documente ${index + 1} pour le travail ${job.id}.`,
+        sourceLabel: source?.label ?? `Source publique ${index + 1}`,
+        sourceUrl: source?.url ?? `https://fixture.example/${job.kind}/${job.slug}/${index + 1}`,
+        publishedAt: source?.publishedAt ?? null,
+        consultedAt: '2026-08-10',
+        scope: source?.scope ?? 'Quebec',
+      };
+    }),
   };
 }
 
-function pageFor(job: WritingJob): GeneratedPageInput {
+async function seedTrackedApprovedOutputs(roots: RunAllRoots): Promise<void> {
+  const files = [
+    ...approvedServiceIds.flatMap((id) => {
+      const slug = id.slice('service:'.length);
+      return [
+        ['research', 'services', `${slug}.json`],
+        ['generated', 'services', `${slug}.json`],
+      ] as const;
+    }),
+    ...buildWritingJobs(generationConfig, localPages)
+      .filter(
+        (job) =>
+          job.kind === 'local' &&
+          (approvedServiceIds as readonly string[]).includes(`service:${job.service}`),
+      )
+      .map((job) => ['generated', 'local-pages', `${job.service}--${job.territory}.json`] as const),
+  ];
+
+  for (const [rootKey, directory, filename] of files) {
+    const targetDirectory = join(roots[rootKey], directory);
+    await mkdir(targetDirectory, { recursive: true });
+    await copyFile(join(defaultRunAllRoots[rootKey], directory, filename), join(targetDirectory, filename));
+  }
+}
+
+function pageFor(job: WritingJob, context?: WritingContext): GeneratedPageInput {
   const profile = job.kind === 'service' ? undefined : getMunicipalProfile(job.territory);
+  const dossierSources = [
+    ...new Map(
+      (context?.dossiers[0]?.facts ?? []).map((fact) => [
+        fact.sourceUrl,
+        { label: fact.sourceLabel, url: fact.sourceUrl, consultedAt: fact.consultedAt },
+      ]),
+    ).values(),
+  ];
   return {
     id: job.id,
     kind: job.kind,
@@ -109,7 +149,9 @@ function pageFor(job: WritingJob): GeneratedPageInput {
     sources:
       job.kind === 'region' || job.kind === 'city'
         ? []
-        : [
+        : dossierSources.length >= 2
+          ? dossierSources.slice(0, 2)
+          : [
             {
               label: 'Source publique A',
               url: `https://fixture.example/service/${job.service}/1`,
@@ -132,9 +174,9 @@ describe('complete content pipeline', () => {
     const write = vi.fn(
       async (
         job: WritingJob,
-        _context: WritingContext,
+        context: WritingContext,
         _signal?: AbortSignal,
-      ) => pageFor(job),
+      ) => pageFor(job, context),
     );
 
     const first = await runAll({
@@ -227,6 +269,8 @@ describe('complete content pipeline', () => {
   });
 
   it('reports the exact paid gates from committed outputs without keys, clients, or writes', async () => {
+    const roots = await createRoots();
+    await seedTrackedApprovedOutputs(roots);
     const logger = { info: vi.fn(), error: vi.fn() };
     const execute = vi.fn(async () => {
       throw new Error('dry-run must not execute the content pipeline');
@@ -240,7 +284,7 @@ describe('complete content pipeline', () => {
       },
     });
 
-    const exitCode = await runAllCli({ argv: ['--dry-run'], env, logger, execute });
+    const exitCode = await runAllCli({ argv: ['--dry-run'], env, roots, logger, execute });
 
     expect(exitCode).toBe(0);
     expect(execute).not.toHaveBeenCalled();

@@ -47,6 +47,94 @@
         "min": 8,
         "max": 14
       },
+      "approvedSources": [
+        {
+          "url": "https://montreal.ca/demarches/obtenir-un-permis-pour-amenager-ou-modifier-un-espace-de-stationnement",
+          "label": "Ville de Montréal — aménager ou modifier un espace de stationnement",
+          "scope": "Ville de Montréal; exigences ventilées par arrondissement, avec le critère de matériau limité à Ahuntsic-Cartierville",
+          "publishedAt": "2026-06-25",
+          "allowedClaims": [
+            "Ajouter une entrée pour véhicules ou modifier la surface d’un espace existant nécessite un permis.",
+            "Une unité de stationnement résidentielle doit mesurer au moins 2,5 m sur 5,5 m.",
+            "À Ahuntsic-Cartierville, un nouvel aménagement ou un remplacement doit être en pavé ou en béton avec un indice de réflectance solaire d’au moins 29; l’asphalte y est interdit dans ce cas."
+          ],
+          "limits": [
+            "Ne pas généraliser la règle IRS 29 ni l’interdiction de l’asphalte aux autres arrondissements; la page demande de sélectionner l’arrondissement et de vérifier auprès du comptoir des permis."
+          ]
+        },
+        {
+          "url": "https://montreal.ca/demarches/obtenir-un-permis-pour-amenager-une-entree-charretiere",
+          "label": "Ville de Montréal — aménager une entrée charretière",
+          "scope": "Ville de Montréal, avec normes, tarifs et procédures propres à chaque arrondissement",
+          "publishedAt": "2026-06-11",
+          "allowedClaims": [
+            "Une entrée charretière est créée par l’abaissement du trottoir ou supprimée par sa reconstruction.",
+            "Avant de modifier l’entrée, il faut demander le permis associé au projet de stationnement, garage, passage ou quai de chargement.",
+            "La Ville effectue les travaux d’abaissement ou de reconstruction de trottoir de mai à octobre."
+          ],
+          "limits": [
+            "Les montants au mètre carré pour béton, caniveau, trottoir ou bordure sont propres à l’arrondissement affiché; ne pas en faire un prix résidentiel québécois ni un tarif montréalais uniforme."
+          ]
+        },
+        {
+          "url": "https://www.ville.quebec.qc.ca/docs/reglementation/63_RCI_stationnement_isole.pdf",
+          "label": "Ville de Québec — fiche 63 RCI, stationnement d’une habitation isolée de 3 logements ou moins",
+          "scope": "Territoire de la Ville de Québec visé par le RCI sur les bassins versants des prises d’eau potable; habitation isolée de 3 logements ou moins",
+          "publishedAt": null,
+          "allowedClaims": [
+            "Un certificat d’autorisation est requis pour aménager ou agrandir l’aire de stationnement.",
+            "Le béton, le pavé de béton ou de pierre et l’interbloc font partie des recouvrements autorisés.",
+            "Il est interdit au propriétaire de modifier une bordure de rue ou un trottoir pour accéder au stationnement; ces travaux doivent être faits par la Ville ou son représentant autorisé."
+          ],
+          "limits": [
+            "Fiche de synthèse informative, non substitut au règlement; ne vaut ni pour toute la Ville sans vérifier la zone RCI, ni pour les habitations de 4 logements ou plus."
+          ]
+        },
+        {
+          "url": "https://www.ville.quebec.qc.ca/docs/reglementation/68_stationnement_maison_rangee.pdf",
+          "label": "Ville de Québec — fiche 68, stationnement d’une habitation en rangée de 1 logement",
+          "scope": "Ville de Québec; habitation en rangée de 1 logement",
+          "publishedAt": null,
+          "allowedClaims": [
+            "Le béton, le pavé de béton ou de pierre et l’interbloc sont des recouvrements autorisés.",
+            "Une case de stationnement doit mesurer au moins 2,6 m sur 5,5 m.",
+            "Le recouvrement, la bordure ou la clôture doit être terminé dans les 18 mois suivant le début de l’occupation."
+          ],
+          "limits": [
+            "Il est interdit au propriétaire de modifier la bordure de rue ou le trottoir; la Ville ou son représentant autorisé doit exécuter ces travaux.",
+            "La fiche est une synthèse et ne doit pas être étendue aux maisons isolées, jumelées ou multifamiliales."
+          ]
+        },
+        {
+          "url": "https://www.gatineau.ca/portail/default.aspx?c=fr-CA&p=guichet_municipal%2Freglements_municipaux%2Fagrandissement_allee_stationnement",
+          "label": "Ville de Gatineau — agrandissement d’une allée de stationnement",
+          "scope": "Ville de Gatineau; distinction entre l’intérieur et l’extérieur du périmètre d’urbanisation et entre types d’habitations",
+          "publishedAt": null,
+          "allowedClaims": [
+            "Gatineau n’exige pas de permis pour agrandir une allée de stationnement, mais l’aménagement doit respecter le règlement de zonage.",
+            "À l’intérieur du périmètre d’urbanisation, béton et pavé de béton font partie des matériaux autorisés pour tous les bâtiments.",
+            "Une habitation unifamiliale, bifamiliale ou trifamiliale peut avoir au maximum deux allées de stationnement."
+          ],
+          "limits": [
+            "Ne pas transposer l’absence de permis hors de Gatineau; les largeurs et matériaux changent selon le type de bâtiment, la largeur du terrain et le périmètre d’urbanisation.",
+            "Une route sous juridiction du MTQ exige l’autorisation préalable du MTQ pour les changements décrits par la page."
+          ]
+        },
+        {
+          "url": "https://www.cnesst.gouv.qc.ca/fr/prevention-securite/identifier-corriger-risques/liste-informations-prevention/silice-cristalline",
+          "label": "CNESST — silice cristalline",
+          "scope": "Milieux de travail et chantiers de construction au Québec; obligations de l’employeur et des travailleurs",
+          "publishedAt": null,
+          "allowedClaims": [
+            "Le béton contient couramment du quartz, forme principale de silice cristalline.",
+            "Le sciage, le cassage au marteau-piqueur, le forage, le meulage, le ponçage, le bouchardage et le perçage peuvent exposer les travailleurs aux poussières de silice.",
+            "L’employeur doit contrôler les poussières à la source et, lorsque requis, fournir un appareil de protection respiratoire approprié et s’assurer qu’il est porté."
+          ],
+          "limits": [
+            "Source de santé-sécurité au travail, pas une spécification de mélange, une méthode de finition résidentielle ni un guide de bricolage; les lois et règlements ont priorité sur la page informative."
+          ]
+        }
+      ],
       "allowedTopics": [
         "travaux de béton résidentiel relevant directement du service Béton",
         "prix, matériaux, préparation, cure, entretien et réparation du béton résidentiel"
@@ -297,6 +385,123 @@
         "min": 8,
         "max": 14
       },
+      "approvedSources": [
+        {
+          "url": "https://www.quebec.ca/securite-situations-urgence/securite-incendie/prevenir-incendie/electricite",
+          "label": "Gouvernement du Québec — prévenir les risques d’incendie liés à l’électricité",
+          "scope": "Sécurité électrique résidentielle au Québec",
+          "publishedAt": "2025-10-10",
+          "allowedClaims": [
+            "Il faut faire appel à un maître électricien pour réparer une installation électrique et pour les travaux touchant l’électricité.",
+            "Tout accessoire électrique vendu au Québec doit être approuvé ou certifié par un organisme accrédité.",
+            "Les prises de salle de bain et extérieures doivent avoir un disjoncteur intégré, et les prises extérieures doivent aussi avoir un couvercle protecteur."
+          ],
+          "limits": [
+            "Conseils de prévention incendie; la page ne remplace pas le Code de construction, ne décrit pas la portée complète d’une licence et ne fixe pas de prix de travaux."
+          ]
+        },
+        {
+          "url": "https://www.quebec.ca/transport-electrique/aide-financiere-recharge/borne-domicile/travaux-installation-borne",
+          "label": "Gouvernement du Québec — installation d’une borne de recharge à domicile",
+          "scope": "Borne de recharge à domicile au Québec, sur mur extérieur, dans un garage ou sur piédestal",
+          "publishedAt": "2026-03-19",
+          "allowedClaims": [
+            "Le Code de construction exige que les travaux d’électricité soient réalisés par un entrepreneur électricien titulaire d’une licence RBQ.",
+            "Une borne de 240 V installée par un maître électricien est comparée à l’installation d’une prise de cuisinière, de sécheuse ou de soudeuse.",
+            "Un panneau de distribution à remplacer ou du câblage à enfouir augmente les coûts d’installation."
+          ],
+          "limits": [
+            "Ne pas convertir le facteur de coût en prix ou en surcoût chiffré; une prise 240 V existante n’écarte l’intervention que si elle est conforme et selon la borne choisie.",
+            "Aucun claim d’aide financière générique n’est permis."
+          ]
+        },
+        {
+          "url": "https://www.hydroquebec.com/residentiel/espace-clients/demande-de-travaux/",
+          "label": "Hydro-Québec — demandes de travaux, clientèle résidentielle",
+          "scope": "Clientèle résidentielle d’Hydro-Québec; projets de raccordement ou de modification nécessitant un entrepreneur en électricité ou une intervention sur son réseau",
+          "publishedAt": null,
+          "allowedClaims": [
+            "La première étape d’un projet de raccordement ou de modification de l’installation est de communiquer avec un entrepreneur en électricité.",
+            "L’entrepreneur mandaté doit être membre de la Corporation des maîtres électriciens du Québec.",
+            "Seul un membre de la CMEQ peut exécuter ou faire exécuter les travaux liés à une installation électrique et transmettre une déclaration de travaux à Hydro-Québec."
+          ],
+          "limits": [
+            "Règles de démarche et de raccordement d’Hydro-Québec; ne pas les présenter comme la procédure d’un autre distributeur ou comme une règle municipale."
+          ]
+        },
+        {
+          "url": "https://www.hydroquebec.com/securite/panne-electricite-regles-securite.html",
+          "label": "Hydro-Québec — sécurité pendant une panne d’électricité",
+          "scope": "Sécurité des résidences et occupants pendant une panne dans le contexte Hydro-Québec",
+          "publishedAt": null,
+          "allowedClaims": [
+            "Une génératrice doit être placée à l’extérieur, à bonne distance de la maison, selon la distance minimale du fabricant.",
+            "Il ne faut pas tenter d’atteindre un panneau électrique en marchant dans l’eau.",
+            "Les appareils peuvent être endommagés par une surtension au retour du courant, et la page conseille de les débrancher dès le début de la panne."
+          ],
+          "limits": [
+            "La source ne donne pas une distance universelle de génératrice et renvoie au manuel du fabricant; elle ne décrit pas le raccordement permanent d’une génératrice."
+          ]
+        },
+        {
+          "url": "https://pannes.hydroquebec.com/autoproduction/",
+          "label": "Hydro-Québec — autoproduction raccordée au réseau",
+          "scope": "Projets d’autoproduction raccordés au réseau d’Hydro-Québec; clientèles résidentielle et affaires distinguées",
+          "publishedAt": null,
+          "allowedClaims": [
+            "Il ne faut jamais brancher soi-même un équipement d’autoproduction.",
+            "Pour la clientèle résidentielle, le client doit exploiter et posséder les équipements ainsi que l’endroit où ils seront installés.",
+            "Le raccordement au réseau doit obligatoirement être confié à un entrepreneur en électricité membre de la CMEQ, qui soumet la demande à Hydro-Québec."
+          ],
+          "limits": [
+            "Limité à l’autoproduction raccordée au réseau d’Hydro-Québec; l’acceptation du projet, l’essai de conformité et l’autorisation d’Hydro-Québec restent requis.",
+            "Aucun claim de subvention n’est permis."
+          ]
+        },
+        {
+          "url": "https://www.cnesst.gouv.qc.ca/fr/prevention-securite/identifier-corriger-risques/liste-informations-prevention/travail-sur-installations-electriques",
+          "label": "CNESST — travail sur des installations électriques",
+          "scope": "Travaux et chantiers au Québec; responsabilités des employeurs, maîtres d’œuvre et travailleurs",
+          "publishedAt": null,
+          "allowedClaims": [
+            "Le démantèlement de circuits, le déplacement de composants sous tension et le branchement d’un luminaire peuvent mettre un travailleur en contact avec l’électricité.",
+            "L’employeur doit contrôler l’énergie électrique et les travailleurs doivent appliquer les mesures et travailler hors tension lorsque possible.",
+            "En construction ou rénovation d’une installation, le maître d’œuvre doit faire mettre hors tension toutes les pièces accessibles et appliquer une méthode de contrôle comme le cadenassage."
+          ],
+          "limits": [
+            "Exigences de santé-sécurité au travail, non permission donnée à un propriétaire d’exécuter lui-même des travaux; ne remplace pas les règles de licence ni le Code de construction."
+          ]
+        },
+        {
+          "url": "https://www.rbq.gouv.qc.ca/domaines-dintervention/electricite/interpretations-techniques/disjoncteur-differentiel-de-fuite-a-la-terre-obligatoire-sur-les-chantiers-ddft/",
+          "label": "RBQ — DDFT obligatoire sur les chantiers",
+          "scope": "Bâtiments et ouvrages en cours de construction ou de démolition au Québec; entrepreneurs généraux et spécialisés en électricité",
+          "publishedAt": "2007-11-01",
+          "allowedClaims": [
+            "Les prises 15 A et 20 A qui alimentent un bâtiment ou ouvrage en construction ou démolition doivent être protégées par un DDFT de classe A.",
+            "Le DDFT coupe le circuit lors d’une fuite qui pourrait être fatale.",
+            "Le fonctionnement du DDFT doit être vérifié régulièrement au moyen des boutons d’essai et de réarmement."
+          ],
+          "limits": [
+            "Ne pas généraliser cette fiche de chantier à toutes les prises permanentes d’un logement; elle cite le chapitre V du Code de construction du Québec 2010 et doit être lue dans ce cadre."
+          ]
+        },
+        {
+          "url": "https://montreal.ca/demarches/renover-linterieur-dun-batiment",
+          "label": "Ville de Montréal — rénover l’intérieur d’un bâtiment",
+          "scope": "Ville de Montréal; renseignements regroupés par arrondissement et couvrant notamment les logements",
+          "publishedAt": "2026-02-02",
+          "allowedClaims": [
+            "La Ville ne délivre plus de permis municipal pour des travaux strictement d’électricité.",
+            "Les travaux strictement d’électricité doivent néanmoins respecter la réglementation provinciale.",
+            "La RBQ est l’autorité vers laquelle la page renvoie pour les questions d’électricité."
+          ],
+          "limits": [
+            "L’absence de permis municipal d’électricité ne signifie ni absence de règle provinciale ni autorisation de bricolage.",
+            "Un permis peut rester nécessaire si le projet plus large modifie murs, structure, usage ou surface de plancher, selon l’arrondissement."
+          ]
+        }
+      ],
       "allowedTopics": [
         "travaux d’électricité résidentielle relevant directement du service Électricité",
         "prix, sécurité, mise aux normes, panneaux, câblage et permis propres aux travaux électriques résidentiels"
@@ -372,6 +577,96 @@
         "min": 8,
         "max": 14
       },
+      "approvedSources": [
+        {
+          "url": "https://www.info-ex.com/demande/demande-de-localisation/",
+          "label": "Info-Excavation — placer une demande de localisation",
+          "scope": "Service Info-Excavation au Québec; sections distinctes pour propriétaires résidentiels, entreprises et municipalités",
+          "publishedAt": null,
+          "allowedClaims": [
+            "Pour un propriétaire résidentiel, une demande de localisation confirme la présence d’infrastructures de télécommunications, d’électricité, de gaz ou autres dans le sol.",
+            "La demande d’une entreprise indique l’emplacement des infrastructures des membres d’Info-Excavation sur le site des travaux.",
+            "Le croquis placé sur la carte détermine les entreprises membres qui seront avisées."
+          ],
+          "limits": [
+            "Tous les propriétaires d’infrastructures ne sont pas membres d’Info-Excavation; il faut alors les contacter directement.",
+            "Cette source ne soutient que le fonctionnement et les limites du service Info-Excavation, pas une règle juridique générale."
+          ]
+        },
+        {
+          "url": "https://www.info-ex.com/des-distances-qui-font-la-difference/",
+          "label": "Info-Excavation — zone tampon et distance de dégagement",
+          "scope": "Directives de travail d’Info-Excavation à proximité d’infrastructures souterraines au Québec",
+          "publishedAt": "2020-06-02",
+          "allowedClaims": [
+            "La zone tampon est généralement d’un mètre de part et d’autre de l’infrastructure.",
+            "La zone tampon doit être creusée avec des précautions particulières, par exemple excavation douce ou puits d’exploration, afin d’établir l’emplacement de l’infrastructure.",
+            "Pour les pipelines, la zone indiquée est de 30 m de chaque côté, tandis que la distance de dégagement peut varier selon le propriétaire de l’infrastructure."
+          ],
+          "limits": [
+            "Le mot généralement interdit de présenter 1 m comme valeur universelle; la source distingue zone tampon et dégagement.",
+            "La source est retenue pour les directives d’Info-Excavation, non comme texte de loi."
+          ]
+        },
+        {
+          "url": "https://www.cnesst.gouv.qc.ca/fr/prevention-securite/identifier-corriger-risques/liste-informations-prevention/tranchees-excavations-sans-etancon",
+          "label": "CNESST — tranchées et excavations sans étançon",
+          "scope": "Chantiers et milieux de travail au Québec; obligations de l’employeur pour la sécurité des travailleurs",
+          "publishedAt": null,
+          "allowedClaims": [
+            "L’étançonnement est le moyen privilégié pour prévenir l’effondrement; la page énumère quatre situations précises où il n’est pas obligatoire.",
+            "Les matériaux doivent être déposés à plus de 1,2 m du sommet des parois.",
+            "Les véhicules et machines doivent rester à plus de 3 m du sommet, sauf si un étançonnement renforcé a été prévu."
+          ],
+          "limits": [
+            "Ne pas réduire les exceptions d’étançonnement à la seule profondeur; elles dépendent notamment du roc, de la présence de travailleurs, de la pente, du risque de glissement ou d’une attestation d’ingénieur.",
+            "La page informative cède le pas aux lois et règlements."
+          ]
+        },
+        {
+          "url": "https://reglements.ville.quebec.qc.ca/fr/document/rc/R.R.V.Q.%20chapitre%20A-2/20070308",
+          "label": "Ville de Québec — documents pour une demande de certificat de déblai, remblai ou excavation",
+          "scope": "Ville de Québec; contenu d’une demande de certificat d’autorisation pour déblai, remblai ou excavation du sol",
+          "publishedAt": null,
+          "allowedClaims": [
+            "La demande doit inclure un plan à l’échelle montrant notamment topographie, niveaux projetés, talus, accès et proximité d’un cours d’eau ou lac.",
+            "La demande doit inclure un plan de drainage des eaux de surface et, pour un remblai, une description des matériaux.",
+            "La demande doit préciser les mesures de protection environnementale, la durée des travaux et l’utilisation prévue du terrain après les travaux."
+          ],
+          "limits": [
+            "L’article décrit les pièces d’une demande; ne pas en déduire que toute excavation partout au Québec exige le même certificat.",
+            "Les délais d’engazonnement mentionnés ne s’appliquent que dans les situations prévues par l’article."
+          ]
+        },
+        {
+          "url": "https://reglements.ville.quebec.qc.ca/fr/document/rc/R.V.Q.%201400?langcont=fr",
+          "label": "Ville de Québec — règlement d’harmonisation, talus, remblai et déblai",
+          "scope": "Ville de Québec, sous réserve du zonage, des milieux hydriques ou humides et des autres renvois du règlement",
+          "publishedAt": null,
+          "allowedClaims": [
+            "L’article 495 interdit remblai ou déblai dans les cas énumérés, notamment certaines fortes pentes, certains milieux hydriques ou humides, une zone de conservation naturelle et un terrain boisé avant délivrance du permis d’abattage.",
+            "Un remblai d’au moins 1 m avec talus est limité à une pente de 50 % et sa surface doit être ensemencée dans les périodes prescrites.",
+            "Un matériau de remblai ne peut pas être un déchet, rebut, résidu de construction ou démolition, produit dangereux, bois ou sol contaminé; le résidu de brique ou béton n’est admis que déferraillé, concassé et sous 0,30 m de diamètre."
+          ],
+          "limits": [
+            "Les exceptions pour sécurité, décontamination, réhabilitation ou utilité publique sont celles du texte et ne doivent pas être élargies; vérifier la zone et les renvois applicables avant tout claim local."
+          ]
+        },
+        {
+          "url": "https://www.hydroquebec.com/securite/lignes-electriques/permis-interdit.html",
+          "label": "Hydro-Québec — travaux dans l’emprise d’une ligne de transport",
+          "scope": "Emprise d’une ligne de transport d’Hydro-Québec, soit le corridor dégagé sous la ligne; ne vise pas tout terrain résidentiel ni toute ligne de distribution",
+          "publishedAt": null,
+          "allowedClaims": [
+            "Dans l’emprise, modifier l’élévation du sol par creusement ou ajout de matériau est interdit sans le régime d’autorisation décrit.",
+            "Avec une autorisation écrite d’Hydro-Québec, certains usages peuvent être permis, notamment modifier l’élévation du sol ou réaliser certains aménagements.",
+            "La liste des usages pouvant être permis est partielle et Hydro-Québec exige toujours une autorisation d’utilisation pour les travaux ou aménagements dans l’emprise."
+          ],
+          "limits": [
+            "Ne pas généraliser ces règles aux terrains hors emprise ni considérer la liste indicative comme une autorisation automatique."
+          ]
+        }
+      ],
       "allowedTopics": [
         "travaux d’excavation résidentielle eux-mêmes",
         "prix, accès, machinerie, localisation des réseaux, sols, sécurité, déblai, remblai et remise en état directement liés à l’excavation"
@@ -623,6 +918,106 @@
         "min": 8,
         "max": 14
       },
+      "approvedSources": [
+        {
+          "url": "https://www.rbq.gouv.qc.ca/services-en-ligne/licence/determiner-la-licence-requise/liste-des-sous-categories/?cHash=8800c968d8fa2b4c4a6a41739d715e70&tx_gdlr_pi1%5Bexternal%5D=1&tx_gdlr_pi1%5Bsubcat%5D=22",
+          "label": "RBQ — sous-catégorie 4.1, Entrepreneur en structures de maçonnerie",
+          "scope": "Classification de licence québécoise pour le champ de travaux d’un entrepreneur en structures de maçonnerie",
+          "publishedAt": "2026-08-11",
+          "allowedClaims": [
+            "La sous-catégorie 4.1 couvre la maçonnerie structurale et les contre-murs extérieurs en maçonnerie.",
+            "La sous-catégorie 4.1 comprend notamment les ouvrages en brique, pierre et blocs.",
+            "La sous-catégorie 4.1 comprend les cheminées en maçonnerie et les foyers de masse."
+          ],
+          "limits": [
+            "Ce n’est ni un guide de diagnostic ni une règle municipale de permis; ne pas transformer la liste en conseil d’exécution."
+          ]
+        },
+        {
+          "url": "https://www.quebec.ca/emploi/informer-metier-profession/explorer-metiers-professions/72320-briqueteurs-macons-briqueteuses-maconnes",
+          "label": "Gouvernement du Québec — description du métier de briqueteur-maçon",
+          "scope": "Description professionnelle du métier de briqueteur-maçon au Québec",
+          "publishedAt": "2026-06-19",
+          "allowedClaims": [
+            "Les briqueteurs-maçons posent des briques, des blocs de béton et des pierres.",
+            "Les briqueteurs-maçons construisent ou réparent notamment des murs, des cheminées et des foyers.",
+            "Leurs tâches incluent les ouvrages préfabriqués de maçonnerie et certains ouvrages décoratifs."
+          ],
+          "limits": [
+            "Description professionnelle, pas exigence de permis ni recommandation de réparation; à utiliser seulement pour décrire le périmètre concret du service de maçonnerie."
+          ]
+        },
+        {
+          "url": "https://montreal.ca/demarches/reparer-ou-remplacer-un-revetement-exterieur",
+          "label": "Ville de Montréal — section Outremont sur les réparations de maçonnerie",
+          "scope": "Arrondissement d’Outremont; uniquement les travaux de maçonnerie explicitement nommés",
+          "publishedAt": "2026-02-03",
+          "allowedClaims": [
+            "À Outremont, le rejointoiement de brique ou de pierre et la réparation d’une brique éclatée ne demandent pas de permis.",
+            "À Outremont, le remplacement par le même matériau jusqu’à 50 % est dispensé de permis, sauf statut patrimonial.",
+            "À Outremont, un remplacement de plus de 50 % ou un changement de matériau exige un permis."
+          ],
+          "limits": [
+            "Ne jamais généraliser le seuil d’Outremont à Montréal ni au Québec.",
+            "Le reste de la page sur les revêtements n’est pas une source maçonnerie."
+          ]
+        },
+        {
+          "url": "https://www.ville.quebec.qc.ca/citoyens/propriete/docs/patrimoine/guide_tech06.pdf",
+          "label": "Ville de Québec — guide de la maçonnerie de pierre",
+          "scope": "Bâtiments anciens en maçonnerie de pierre, principalement dans le contexte patrimonial de Québec",
+          "publishedAt": null,
+          "allowedClaims": [
+            "Pour une dégradation localisée, la réfection partielle est préférable à la reconstruction complète.",
+            "Une pierre neuve devrait être de même nature et de même finition que la pierre originale.",
+            "Une déformation importante, une injection de coulis ou un mur menaçant de s’effondrer appelle une main-d’œuvre spécialisée et une supervision professionnelle."
+          ],
+          "limits": [
+            "Source technique ancienne de 1989; ne pas l’utiliser pour citer le Code actuel, une obligation de permis ou une recette universelle de mortier."
+          ]
+        },
+        {
+          "url": "https://www.ville.quebec.qc.ca/citoyens/propriete/docs/patrimoine/guide_tech07.pdf",
+          "label": "Ville de Québec — guide de la maçonnerie de brique",
+          "scope": "Murs de brique anciens et entretien patrimonial",
+          "publishedAt": null,
+          "allowedClaims": [
+            "Des joints très attaqués ou évidés doivent être rejointoyés aux endroits touchés.",
+            "Les chantepleures ne doivent pas être bouchées.",
+            "Le jet de sable est dommageable pour la plupart des maçonneries de brique, et un problème structurel ou de fondation devrait être confié à des professionnels expérimentés."
+          ],
+          "limits": [
+            "Les conseils chimiques et détails de construction datent de 1989; ne retenir que les principes prudents autorisés, jamais les présenter comme code courant."
+          ]
+        },
+        {
+          "url": "https://publications-cnrc.canada.ca/eng/view/object/?id=7362f793-48ef-495c-96f0-13b41db6b82f",
+          "label": "CNRC — mortiers de rejointoiement pour maçonneries anciennes",
+          "scope": "Conservation des maçonneries anciennes canadiennes, y compris les propriétés résidentielles anciennes",
+          "publishedAt": "2026-03-10",
+          "allowedClaims": [
+            "Des matériaux ou méthodes de rejointoiement inadéquats peuvent endommager durablement une maçonnerie ancienne.",
+            "Le mortier doit être choisi pour être compatible avec l’assemblage existant.",
+            "Un rejointoiement régulier et bien exécuté contribue à prolonger la vie utile de l’ouvrage."
+          ],
+          "limits": [
+            "Cette source ne constitue ni un devis pour maçonnerie neuve ni une règle locale de permis."
+          ]
+        },
+        {
+          "url": "https://publications-cnrc.canada.ca/eng/view/object/?id=af82c665-1249-48b5-99dc-82d2b00f6fcc",
+          "label": "CNRC — compatibilité des mortiers de restauration",
+          "scope": "Article technique canadien sur les bâtiments anciens et le rejointoiement des maçonneries anciennes",
+          "publishedAt": "2001-04-01",
+          "allowedClaims": [
+            "Les mortiers à liant de chaux sont employés en restauration pour leur compatibilité avec le mortier d’origine.",
+            "Il est préférable que les mouvements produisent des fissures dans les joints, plus faciles à refaire, plutôt que dans les briques ou pierres."
+          ],
+          "limits": [
+            "Ne pas reprendre une proportion de mélange comme prescription universelle ni l’appliquer à une maçonnerie moderne sans diagnostic."
+          ]
+        }
+      ],
       "allowedTopics": [
         "travaux de maçonnerie résidentielle relevant directement du service Maçonnerie",
         "brique, mortier, rejointoiement, efflorescence, gel-dégel et réparation de maçonnerie résidentielle"
@@ -936,6 +1331,94 @@
         "min": 8,
         "max": 14
       },
+      "approvedSources": [
+        {
+          "url": "https://montreal.ca/demarches/reparer-ou-remplacer-un-revetement-exterieur",
+          "label": "Ville de Montréal — règles de revêtement extérieur par arrondissement",
+          "scope": "Arrondissements d’Outremont et de Verdun; chaque claim doit nommer l’arrondissement correspondant",
+          "publishedAt": "2026-02-03",
+          "allowedClaims": [
+            "À Outremont, réparer le parement ou remplacer jusqu’à 50 % par le même matériau est dispensé de permis sauf statut patrimonial; plus de 50 % ou un changement de matériau exige un permis.",
+            "À Verdun, l’entretien, la réparation et le remplacement jusqu’à 50 % par un matériau identique sont dispensés de permis.",
+            "À Verdun, un remplacement supérieur à 50 % ou le remplacement d’un élément architectural particulier exige un permis."
+          ],
+          "limits": [
+            "Aucun seuil ne peut être généralisé à l’ensemble de Montréal; vérifier aussi le statut patrimonial et le PIIA du bâtiment."
+          ]
+        },
+        {
+          "url": "https://www.ville.quebec.qc.ca/docs/reglementation/requis_PIIA_ACL.pdf",
+          "label": "Ville de Québec — documents PIIA pour La Cité-Limoilou",
+          "scope": "Arrondissement de La Cité-Limoilou; seulement les quartiers existants et les zones où le PIIA visé s’applique",
+          "publishedAt": null,
+          "allowedClaims": [
+            "Dans les quartiers existants visés de La Cité-Limoilou, un PIIA peut s’appliquer au remplacement ou à l’installation du revêtement d’une façade principale ou secondaire.",
+            "Le dossier PIIA demande notamment des photos de moins de trois mois, des élévations en couleur et la description des matériaux.",
+            "Le délai annoncé pour le dossier PIIA peut atteindre 60 jours."
+          ],
+          "limits": [
+            "La fiche est un résumé administratif et renvoie aux règlements pour la règle complète; ne pas l’étendre hors des zones visées de La Cité-Limoilou."
+          ]
+        },
+        {
+          "url": "https://reglements.ville.quebec.qc.ca/fr/document/rc/R.V.Q.%201400/20250404",
+          "label": "Ville de Québec — R.V.Q. 1400, article 693, codification au 4 avril 2025",
+          "scope": "Territoire régi par R.V.Q. 1400; version historique arrêtée au 4 avril 2025",
+          "publishedAt": "2025-04-04",
+          "allowedClaims": [
+            "L’article 693 interdit notamment le papier ou carton imitant un matériau naturel comme revêtement extérieur.",
+            "L’article 693 interdit notamment le plastique imitant pierre ou brique, un matériau détérioré et le bardeau d’asphalte ailleurs que sur un toit.",
+            "La partie de fondation visible hors sol doit recevoir un matériau de finition tel qu’un crépi, de la brique ou de la pierre."
+          ],
+          "limits": [
+            "Cette version est historique et arrêtée au 4 avril 2025; pour une publication présentée comme actuelle, confirmer le texte consolidé en vigueur.",
+            "Ne pas extrapoler une grille de zone particulière."
+          ]
+        },
+        {
+          "url": "https://www.ville.quebec.qc.ca/citoyens/propriete/docs/patrimoine/guide_tech09.pdf",
+          "label": "Ville de Québec — revêtements de bois",
+          "scope": "Parements de bois de bâtiments anciens",
+          "publishedAt": null,
+          "allowedClaims": [
+            "Sauf les bardeaux de cèdre, les revêtements de bois doivent être peints ou teints pour les protéger de l’eau et des UV.",
+            "Les trous et fissures doivent être bouchés pour prévenir l’infiltration.",
+            "Une réparation localisée peut suffire lorsque l’atteinte est limitée."
+          ],
+          "limits": [
+            "Ce guide ancien ne prouve ni une obligation réglementaire actuelle, ni la compatibilité d’un produit moderne, ni une fréquence d’entretien universelle."
+          ]
+        },
+        {
+          "url": "https://www.ville.quebec.qc.ca/citoyens/propriete/docs/patrimoine/guide_tech08.pdf",
+          "label": "Ville de Québec — crépis et enduits",
+          "scope": "Crépis et enduits traditionnels de bâtiments anciens dans un contexte patrimonial",
+          "publishedAt": null,
+          "allowedClaims": [
+            "Sur un bâtiment ancien, conserver et réparer le crépi ou l’enduit est privilégié, et son remplacement complet ne devrait être envisagé que s’il est sérieusement endommagé.",
+            "Dégarnir une façade enduite pour exposer la maçonnerie peut retirer une protection conçue pour des pierres moins résistantes.",
+            "Les fissures et décollements devraient être réparés promptement."
+          ],
+          "limits": [
+            "Cette source ne vise ni système d’isolation extérieure, ni pont thermique, ni programme d’aide.",
+            "Guide ancien de 1989; ne pas présenter ses formulations ou produits comme prescriptions modernes."
+          ]
+        },
+        {
+          "url": "https://publications.gc.ca/collections/collection_2017/schl-cmhc/NH15-194-1998-fra.pdf",
+          "label": "SCHL — diagnostic des revêtements extérieurs de maisons",
+          "scope": "Diagnostic de rénovation résidentielle au Canada, chapitre sur la réparation et le remplacement des revêtements extérieurs",
+          "publishedAt": null,
+          "allowedClaims": [
+            "Un défaut visible du revêtement peut signaler un problème sous-jacent de l’enveloppe ou de la structure de soutien.",
+            "Les défaillances peuvent venir du matériau, de la pose ou d’un autre système du bâtiment.",
+            "Le choix d’un revêtement doit tenir compte de l’emplacement et des charges sur le mur."
+          ],
+          "limits": [
+            "Ce guide n’est ni une norme actuelle ni une règle québécoise de permis; ne pas dériver vers les conseils d’isolation générale du reste du guide."
+          ]
+        }
+      ],
       "allowedTopics": [
         "travaux de revêtement extérieur résidentiel relevant directement du service Revêtement extérieur",
         "matériaux, pose, coûts, entretien et règles visant directement le parement résidentiel"
@@ -1042,6 +1525,94 @@
         "min": 8,
         "max": 14
       },
+      "approvedSources": [
+        {
+          "url": "https://montreal.ca/demarches/construire-ou-remplacer-une-terrasse-un-balcon-une-galerie-ou-un-perron?arrondissement=VM",
+          "label": "Ville de Montréal — terrasse, balcon, galerie ou perron à Ville-Marie",
+          "scope": "Arrondissement de Ville-Marie seulement",
+          "publishedAt": "2026-02-11",
+          "allowedClaims": [
+            "À Ville-Marie, une terrasse de moins de 60 cm est dispensée de permis seulement si elle est détachée du bâtiment et sans piscine extérieure.",
+            "À Ville-Marie, une terrasse de plus de 60 cm exige un permis.",
+            "À Ville-Marie, l’entretien ou une réparation mineure d’une terrasse n’exige pas de permis."
+          ],
+          "limits": [
+            "La présence d’une piscine, la fixation au bâtiment, le secteur patrimonial et les normes de construction peuvent changer le résultat.",
+            "Aucun seuil ne doit être présenté comme montréalais ou provincial."
+          ]
+        },
+        {
+          "url": "https://montreal.ca/demarches/construire-ou-remplacer-une-terrasse-un-balcon-une-galerie-ou-un-perron?arrondissement=SO",
+          "label": "Ville de Montréal — terrasse, balcon, galerie ou perron dans Le Sud-Ouest",
+          "scope": "Arrondissement du Sud-Ouest seulement",
+          "publishedAt": "2026-02-11",
+          "allowedClaims": [
+            "Dans Le Sud-Ouest, un permis est requis pour réparer, construire ou remplacer une terrasse résidentielle.",
+            "Dans Le Sud-Ouest, un changement de dimensions ou de matériaux d’une terrasse est assujetti à un PIIA.",
+            "Dans Le Sud-Ouest, une terrasse au sol d’un bâtiment de cinq logements ou plus bénéficie de l’exception indiquée par la page."
+          ],
+          "limits": [
+            "Le Sud-Ouest seulement, avec le type de bâtiment et le PIIA conservés dans la formulation; ne pas reporter cette règle dans un autre arrondissement."
+          ]
+        },
+        {
+          "url": "https://www.ville.quebec.qc.ca/docs/reglementation/104_amenagement_terrasse_toit.pdf",
+          "label": "Ville de Québec — terrasse sur le toit, fiche 104",
+          "scope": "Terrasses sur toit dans la Ville de Québec seulement",
+          "publishedAt": null,
+          "allowedClaims": [
+            "Un permis est requis pour aménager une terrasse sur le toit dans la Ville de Québec.",
+            "Un garde-corps d’au moins 1,07 m est requis pour une terrasse sur le toit dans la Ville de Québec.",
+            "Une terrasse sans mur n’entre pas dans le calcul de la hauteur, tandis qu’une structure rigide permanente ou un mur y entre."
+          ],
+          "limits": [
+            "La grille de spécifications, le bâtiment concerné, la résistance au feu et la capacité portante du toit restent à vérifier; la fiche ne couvre pas une terrasse de cour."
+          ]
+        },
+        {
+          "url": "https://www.v3r.net/services-a-la-population/permis-et-certificats/permis-de-construction",
+          "label": "Ville de Trois-Rivières — permis de construction, section Patio et galerie",
+          "scope": "Ville de Trois-Rivières; section Patio et galerie",
+          "publishedAt": "2026-06-04",
+          "allowedClaims": [
+            "À Trois-Rivières, les patios et galeries doivent respecter les règles de matériaux, de marges de recul et d’écrans d’intimité.",
+            "Le dossier demande un plan complet à l’échelle, un plan d’implantation et le certificat de localisation.",
+            "Un permis de construction autorise seulement les travaux décrits."
+          ],
+          "limits": [
+            "La page est une synthèse sans valeur légale et renvoie aux règlements et à la fiche propre au projet; ne pas confondre avec les règles particulières d’une terrasse de piscine."
+          ]
+        },
+        {
+          "url": "https://www.gatineau.ca/portail/default.aspx?c=fr-CA&p=guichet_municipal%2Freglements_municipaux%2Fterrasses_perrons_balcons_galeries_adjacents_habitation",
+          "label": "Ville de Gatineau — terrasse adjacente à l’habitation",
+          "scope": "Ville de Gatineau; terrasse adjacente à une habitation isolée, avec règles différentes pour les autres types d’habitations",
+          "publishedAt": null,
+          "allowedClaims": [
+            "Pour une habitation isolée à Gatineau, la terrasse doit normalement être à au moins 1 m d’une ligne de terrain.",
+            "Pour un seul logement à Gatineau, le garde-corps minimal est de 0,9 m lorsque le plancher dépasse 0,6 m sans atteindre 1,8 m, puis 1,07 m au-delà de 1,8 m.",
+            "À Gatineau, un permis n’est requis que si le projet est assujetti à un PIIA ou à un règlement de citation patrimoniale."
+          ],
+          "limits": [
+            "Des règles diffèrent pour une habitation jumelée ou contiguë, et des exceptions sont possibles selon servitude, rive, terrain d’angle, zone inondable ou patrimoniale.",
+            "Le copyright 2026 n’est pas une date de révision; revalider avant de publier un seuil."
+          ]
+        },
+        {
+          "url": "https://blainville.ca/storage/app/media/Landing%20page/Formulaires%20et%20depliants%20d-urbanisme/Formulaires/Form_DemPermisBatEqConsAccessoire.pdf",
+          "label": "Ville de Blainville — formulaire de demande de permis pour construction ou équipement accessoire",
+          "scope": "Ville de Blainville; construction, agrandissement ou rénovation d’une construction accessoire attachée comprenant balcon ou terrasse",
+          "publishedAt": "2024-11-04",
+          "allowedClaims": [
+            "Le formulaire couvre la construction, l’agrandissement ou la rénovation d’une construction accessoire attachée comprenant balcon ou terrasse.",
+            "Le formulaire demande le certificat de localisation, le plan d’implantation et deux copies des plans ou un croquis.",
+            "Le tarif indiqué dans le formulaire est de 50 $."
+          ],
+          "limits": [
+            "Source administrative factuelle de Blainville, non un résumé des normes d’implantation ou de garde-corps; le tarif doit être revérifié avant toute publication transactionnelle."
+          ]
+        }
+      ],
       "allowedTopics": [
         "construction et remplacement de terrasses ou patios résidentiels",
         "matériaux, coûts, structure et règles actuelles visant directement une terrasse résidentielle"

@@ -9,6 +9,22 @@ const deepSourceUrlSchema = z
     'Source URL must link to a deep page.',
   );
 
+const approvedSourceUrlSchema = deepSourceUrlSchema.refine(
+  (sourceUrl) => new URL(sourceUrl).protocol === 'https:',
+  'Approved source URL must use HTTPS.',
+);
+
+export const approvedSourceSchema = z
+  .object({
+    url: approvedSourceUrlSchema,
+    label: z.string().min(2),
+    scope: z.string().min(2),
+    publishedAt: dateSchema.nullable(),
+    allowedClaims: z.array(z.string().min(20)).min(1),
+    limits: z.array(z.string().min(10)).min(1),
+  })
+  .strict();
+
 export const factSchema = z
   .object({
     statement: z.string().min(20),
@@ -203,13 +219,27 @@ export const researchPolicySchema = z
       })
       .strict()
       .refine(({ min, max }) => max >= min, 'Maximum fact count must be at least the minimum.'),
+    approvedSources: z.array(approvedSourceSchema).min(1),
     allowedTopics: z.array(z.string().min(10)).min(1),
     excludedTopics: z.array(z.string().min(10)).min(1),
     municipalScopePolicy: z.string().min(20),
     aidPolicy: z.string().min(20),
     currentCodePolicy: z.string().min(20),
   })
-  .strict();
+  .strict()
+  .superRefine(({ approvedSources }, context) => {
+    const seen = new Set<string>();
+    approvedSources.forEach(({ url }, index) => {
+      if (seen.has(url)) {
+        context.addIssue({
+          code: 'custom',
+          path: ['approvedSources', index, 'url'],
+          message: 'Approved source URLs must be unique within a research policy.',
+        });
+      }
+      seen.add(url);
+    });
+  });
 
 export const researchJobSchema = z
   .object({
@@ -268,6 +298,7 @@ export type GeneratedPageInput = z.input<typeof generatedPageSchema>;
 export type GeneratedPage = z.output<typeof generatedPageSchema>;
 export type Manifest = z.infer<typeof manifestSchema>;
 export type GenerationConfig = z.infer<typeof generationConfigSchema>;
+export type ApprovedSource = z.infer<typeof approvedSourceSchema>;
 export type ResearchPolicy = z.infer<typeof researchPolicySchema>;
 export type ResearchJob = z.infer<typeof researchJobSchema>;
 export type WritingJob = z.infer<typeof writingJobSchema>;

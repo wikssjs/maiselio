@@ -119,6 +119,20 @@ function sourceGroundingReason(dossier: Dossier, searchResults: SearchResult[] |
     : 'source_grounding:unmatched_url';
 }
 
+function approvedSourceReason(dossier: Dossier, job: ResearchJob): string | undefined {
+  const approvedSources = job.researchPolicy?.approvedSources;
+  if (!approvedSources) return undefined;
+
+  const byUrl = new Map(approvedSources.map((source) => [canonicalSourceUrl(source.url), source]));
+  for (const fact of dossier.facts) {
+    const approvedSource = byUrl.get(canonicalSourceUrl(fact.sourceUrl));
+    if (!approvedSource) return 'approved_source:not_allowlisted';
+    if (fact.scope !== approvedSource.scope) return 'approved_source:scope_mismatch';
+    if (fact.publishedAt !== approvedSource.publishedAt) return 'approved_source:date_mismatch';
+  }
+  return undefined;
+}
+
 function factBudgetReason(dossier: Dossier, job: ResearchJob): string | undefined {
   const budget = job.researchPolicy?.factBudget;
   if (!budget || (dossier.facts.length >= budget.min && dossier.facts.length <= budget.max)) return undefined;
@@ -222,7 +236,9 @@ export class PerplexityClient {
       throw new PerplexityClientError(`Perplexity returned an invalid dossier for research "${job.id}"${issues}.`);
     }
 
-    dossier = dossierSchema.parse(enrichPublishedDates(dossier, envelope.search_results));
+    if (!job.researchPolicy?.approvedSources) {
+      dossier = dossierSchema.parse(enrichPublishedDates(dossier, envelope.search_results));
+    }
 
     if (dossier.id !== job.id || dossier.kind !== job.kind || dossier.slug !== job.slug) {
       throw new PerplexityClientError(`Perplexity returned a dossier for the wrong job "${job.id}".`);
@@ -232,6 +248,13 @@ export class PerplexityClient {
     if (budgetReason) {
       throw new PerplexityClientError(
         `Perplexity returned a dossier outside the fact budget for research "${job.id}" (${budgetReason}).`,
+      );
+    }
+
+    const approvedReason = approvedSourceReason(dossier, job);
+    if (approvedReason) {
+      throw new PerplexityClientError(
+        `Perplexity returned a source outside the approved policy for research "${job.id}" (${approvedReason}).`,
       );
     }
 

@@ -59,6 +59,11 @@ Règles de preuve :
 - Cette politique prime sur les synonymes du registre et sur toute consigne générale qui entrerait en conflit avec elle.
 - Budget de faits : retourne entre ${policy.factBudget.min} et ${policy.factBudget.max} faits.
 - Return fewer facts rather than fill with adjacent topics; every fact must match allowedTopics and none excludedTopics.
+- Sources officielles approuvées exclusives : utilise exclusivement les approvedSources ci-dessous. N'utilise aucune autre URL, aucun autre document et aucune source secondaire.
+- Pour chaque fait, recopie sourceUrl exactement comme dans l'entrée approvedSources correspondante, sans modifier le domaine, le chemin, la requête ou l'encodage.
+- N'affirme que les allowedClaims de cette même entrée, strictement dans son scope et sous toutes ses limits. Ne combine jamais les claims de deux sources.
+- Recopie le scope et publishedAt exactement comme dans l'entrée correspondante, y compris le littéral null.
+- ApprovedSources (URL, label, scope, publishedAt, allowedClaims, limits) : ${JSON.stringify(policy.approvedSources)}
 - Sujets permis : ${policy.allowedTopics.map((topic) => `« ${topic} »`).join('; ')}.
 - Sujets exclus : ${policy.excludedTopics.map((topic) => `« ${topic} »`).join('; ')}.
 - Portée municipale : ${policy.municipalScopePolicy}

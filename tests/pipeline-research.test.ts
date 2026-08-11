@@ -8,7 +8,7 @@ import { dossierSchema, type Dossier, type ResearchJob } from '../pipeline/domai
 import { buildResearchPrompt, RESEARCH_SYSTEM_PROMPT } from '../pipeline/prompts/research';
 import { buildResearchJobs } from '../pipeline/domain/jobs';
 import config from '../pipeline/config/generation.json';
-import { expectedResearchPolicies } from './fixtures/research-policies';
+import { expectedApprovedSourceUrls, expectedResearchPolicies } from './fixtures/research-policies';
 import { runResearch, runResearchCli, type ResearchRoots } from '../pipeline/scripts/research';
 
 const temporaryDirectories: string[] = [];
@@ -200,6 +200,7 @@ describe('Perplexity HTTP client', () => {
 
   it('adds the job fact budget to the structured response schema', async () => {
     const policyJob = buildResearchJobs(config).find(({ slug }) => slug === 'beton')!;
+    const source = policyJob.researchPolicy!.approvedSources[0]!;
     const dossier = {
       ...validDossier,
       id: policyJob.id,
@@ -207,7 +208,10 @@ describe('Perplexity HTTP client', () => {
       facts: Array.from({ length: 8 }, (_, index) => ({
         ...validDossier.facts[index % validDossier.facts.length]!,
         statement: `Fait béton résidentiel strictement pertinent numéro ${index + 1}.`,
-        sourceUrl: `https://example.com/beton-${index + 1}`,
+        sourceLabel: source.label,
+        sourceUrl: source.url,
+        publishedAt: source.publishedAt,
+        scope: source.scope,
       })),
     };
     const fetchImpl = vi.fn().mockResolvedValue(perplexityResponse(JSON.stringify(dossier)));
@@ -240,6 +244,100 @@ describe('Perplexity HTTP client', () => {
     const client = new PerplexityClient({ apiKey: 'test-key', fetchImpl });
 
     await expect(client.research(policyJob)).rejects.toThrow(/fact_budget:expected_8_to_14/i);
+  });
+
+  it('accepts an exact approved source URL with its exact scope and publication date', async () => {
+    const policyJob = buildResearchJobs(config).find(({ slug }) => slug === 'beton')!;
+    const source = policyJob.researchPolicy!.approvedSources[0]!;
+    const dossier = {
+      ...validDossier,
+      id: policyJob.id,
+      slug: policyJob.slug,
+      facts: Array.from({ length: 8 }, (_, index) => ({
+        ...validDossier.facts[index % validDossier.facts.length]!,
+        statement: `Fait autorisé numéro ${index + 1} sur le béton résidentiel.`,
+        sourceLabel: source.label,
+        sourceUrl: source.url,
+        publishedAt: source.publishedAt,
+        scope: source.scope,
+      })),
+    };
+    const fetchImpl = vi.fn().mockResolvedValue(perplexityResponse(JSON.stringify(dossier)));
+    const client = new PerplexityClient({ apiKey: 'test-key', fetchImpl });
+
+    await expect(client.research(policyJob)).resolves.toEqual(dossier);
+  });
+
+  it('preserves an approved null publication date instead of enriching or editing it', async () => {
+    const policyJob = buildResearchJobs(config).find(({ slug }) => slug === 'beton')!;
+    const source = policyJob.researchPolicy!.approvedSources.find(({ publishedAt }) => publishedAt === null)!;
+    const dossier = {
+      ...validDossier,
+      id: policyJob.id,
+      slug: policyJob.slug,
+      facts: Array.from({ length: 8 }, (_, index) => ({
+        ...validDossier.facts[index % validDossier.facts.length]!,
+        statement: `Fait autorisé sans date numéro ${index + 1} sur le béton résidentiel.`,
+        sourceLabel: source.label,
+        sourceUrl: source.url,
+        publishedAt: source.publishedAt,
+        scope: source.scope,
+      })),
+    };
+    const fetchImpl = vi
+      .fn()
+      .mockResolvedValue(perplexityResponse(JSON.stringify(dossier), 200, [{ url: source.url, last_updated: '2026-08-11' }]));
+    const client = new PerplexityClient({ apiKey: 'test-key', fetchImpl });
+
+    await expect(client.research(policyJob)).resolves.toEqual(dossier);
+  });
+
+  it('rejects a grounded foreign URL outside the approved source allowlist', async () => {
+    const policyJob = buildResearchJobs(config).find(({ slug }) => slug === 'beton')!;
+    const source = policyJob.researchPolicy!.approvedSources[0]!;
+    const dossier = {
+      ...validDossier,
+      id: policyJob.id,
+      slug: policyJob.slug,
+      facts: Array.from({ length: 8 }, (_, index) => ({
+        ...validDossier.facts[index % validDossier.facts.length]!,
+        statement: `Fait étranger numéro ${index + 1} sur le béton résidentiel.`,
+        sourceLabel: source.label,
+        sourceUrl: 'https://example.com/foreign-source',
+        publishedAt: source.publishedAt,
+        scope: source.scope,
+      })),
+    };
+    const fetchImpl = vi.fn().mockResolvedValue(perplexityResponse(JSON.stringify(dossier)));
+    const client = new PerplexityClient({ apiKey: 'test-key', fetchImpl });
+
+    await expect(client.research(policyJob)).rejects.toThrow(/approved_source:not_allowlisted/i);
+  });
+
+  it.each([
+    ['scope', { scope: 'Québec (scope élargi)' }, /approved_source:scope_mismatch/i],
+    ['publishedAt', { publishedAt: null }, /approved_source:date_mismatch/i],
+  ])('rejects an approved source with incompatible %s', async (_field, override, expectedError) => {
+    const policyJob = buildResearchJobs(config).find(({ slug }) => slug === 'beton')!;
+    const source = policyJob.researchPolicy!.approvedSources[0]!;
+    const dossier = {
+      ...validDossier,
+      id: policyJob.id,
+      slug: policyJob.slug,
+      facts: Array.from({ length: 8 }, (_, index) => ({
+        ...validDossier.facts[index % validDossier.facts.length]!,
+        statement: `Fait incompatible numéro ${index + 1} sur le béton résidentiel.`,
+        sourceLabel: source.label,
+        sourceUrl: source.url,
+        publishedAt: source.publishedAt,
+        scope: source.scope,
+        ...override,
+      })),
+    };
+    const fetchImpl = vi.fn().mockResolvedValue(perplexityResponse(JSON.stringify(dossier)));
+    const client = new PerplexityClient({ apiKey: 'test-key', fetchImpl });
+
+    await expect(client.research(policyJob)).rejects.toThrow(expectedError);
   });
 
   it('rejects invalid JSON returned by the API', async () => {
@@ -623,7 +721,7 @@ describe('research prompts', () => {
       const job = buildResearchJobs(config).find((candidate) => candidate.slug === slug)!;
       const prompt = buildResearchPrompt(job);
 
-      expect(job.researchPolicy).toEqual(expectedPolicy);
+      expect(job.researchPolicy).toMatchObject(expectedPolicy);
       expect(prompt).toContain('Politique de recherche propre à ce service');
       expect(prompt).toMatch(/politique.*prime.*synonymes.*consigne générale/is);
       expect(prompt).toMatch(/entre 8 et 14 faits/is);
@@ -635,6 +733,14 @@ describe('research prompts', () => {
       expect(prompt).toContain(expectedPolicy.municipalScopePolicy);
       expect(prompt).toContain(expectedPolicy.aidPolicy);
       expect(prompt).toContain(expectedPolicy.currentCodePolicy);
+      expect(prompt).toContain('Sources officielles approuvées exclusives');
+      for (const source of job.researchPolicy!.approvedSources) {
+        expect(prompt).toContain(source.url);
+        expect(prompt).toContain(source.label);
+        expect(prompt).toContain(source.scope);
+        for (const claim of source.allowedClaims) expect(prompt).toContain(claim);
+        for (const limit of source.limits) expect(prompt).toContain(limit);
+      }
 
       for (const [otherSlug, otherPolicy] of Object.entries(expectedResearchPolicies)) {
         if (otherSlug === slug) continue;
@@ -652,12 +758,30 @@ describe('research prompts', () => {
     expect(job).not.toHaveProperty('researchPolicy');
     expect(prompt).not.toContain('Politique de recherche propre à ce service');
     expect(prompt).not.toContain('Return fewer facts rather than fill with adjacent topics');
+    expect(prompt).not.toContain('Sources officielles approuvées exclusives');
     for (const policy of Object.values(expectedResearchPolicies)) {
       expect(prompt).not.toContain(policy.municipalScopePolicy);
       expect(prompt).not.toContain(policy.aidPolicy);
       expect(prompt).not.toContain(policy.currentCodePolicy);
     }
   });
+
+  it.each(Object.entries(expectedApprovedSourceUrls))(
+    'renders only the expected approved source URLs for service:%s',
+    (slug, expectedUrls) => {
+      const job = buildResearchJobs(config).find((candidate) => candidate.slug === slug)!;
+      const prompt = buildResearchPrompt(job);
+
+      expect(job.researchPolicy!.approvedSources.map(({ url }) => url)).toEqual(expectedUrls);
+      for (const url of expectedUrls) expect(prompt).toContain(url);
+      for (const [otherSlug, otherUrls] of Object.entries(expectedApprovedSourceUrls)) {
+        if (otherSlug === slug) continue;
+        for (const url of otherUrls) {
+          if (!(expectedUrls as readonly string[]).includes(url)) expect(prompt).not.toContain(url);
+        }
+      }
+    },
+  );
 
   it('makes the post-canary concrete exclusions explicit for service:beton', () => {
     const job = buildResearchJobs(config).find(({ slug }) => slug === 'beton')!;

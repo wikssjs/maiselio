@@ -103,3 +103,57 @@ export const expectedResearchPolicies = {
       'Pour une terrasse, utilise seulement l’édition actuellement en vigueur du code applicable; ne présente jamais le CNB 1995 comme règle courante.',
   },
 } as const;
+
+export const expectedApprovedSourceUrls = {
+  beton: [
+    'https://montreal.ca/demarches/obtenir-un-permis-pour-amenager-ou-modifier-un-espace-de-stationnement',
+    'https://montreal.ca/demarches/obtenir-un-permis-pour-amenager-une-entree-charretiere',
+    'https://www.ville.quebec.qc.ca/docs/reglementation/63_RCI_stationnement_isole.pdf',
+    'https://www.ville.quebec.qc.ca/docs/reglementation/68_stationnement_maison_rangee.pdf',
+    'https://www.gatineau.ca/portail/default.aspx?c=fr-CA&p=guichet_municipal%2Freglements_municipaux%2Fagrandissement_allee_stationnement',
+    'https://www.cnesst.gouv.qc.ca/fr/prevention-securite/identifier-corriger-risques/liste-informations-prevention/silice-cristalline',
+  ],
+  electricite: [
+    'https://www.quebec.ca/securite-situations-urgence/securite-incendie/prevenir-incendie/electricite',
+    'https://www.quebec.ca/transport-electrique/aide-financiere-recharge/borne-domicile/travaux-installation-borne',
+    'https://www.hydroquebec.com/residentiel/espace-clients/demande-de-travaux/',
+    'https://www.hydroquebec.com/securite/panne-electricite-regles-securite.html',
+    'https://pannes.hydroquebec.com/autoproduction/',
+    'https://www.cnesst.gouv.qc.ca/fr/prevention-securite/identifier-corriger-risques/liste-informations-prevention/travail-sur-installations-electriques',
+    'https://www.rbq.gouv.qc.ca/domaines-dintervention/electricite/interpretations-techniques/disjoncteur-differentiel-de-fuite-a-la-terre-obligatoire-sur-les-chantiers-ddft/',
+    'https://montreal.ca/demarches/renover-linterieur-dun-batiment',
+  ],
+  excavation: [
+    'https://www.info-ex.com/demande/demande-de-localisation/',
+    'https://www.info-ex.com/des-distances-qui-font-la-difference/',
+    'https://www.cnesst.gouv.qc.ca/fr/prevention-securite/identifier-corriger-risques/liste-informations-prevention/tranchees-excavations-sans-etancon',
+    'https://reglements.ville.quebec.qc.ca/fr/document/rc/R.R.V.Q.%20chapitre%20A-2/20070308',
+    'https://reglements.ville.quebec.qc.ca/fr/document/rc/R.V.Q.%201400?langcont=fr',
+    'https://www.hydroquebec.com/securite/lignes-electriques/permis-interdit.html',
+  ],
+  maconnerie: [
+    'https://www.rbq.gouv.qc.ca/services-en-ligne/licence/determiner-la-licence-requise/liste-des-sous-categories/?cHash=8800c968d8fa2b4c4a6a41739d715e70&tx_gdlr_pi1%5Bexternal%5D=1&tx_gdlr_pi1%5Bsubcat%5D=22',
+    'https://www.quebec.ca/emploi/informer-metier-profession/explorer-metiers-professions/72320-briqueteurs-macons-briqueteuses-maconnes',
+    'https://montreal.ca/demarches/reparer-ou-remplacer-un-revetement-exterieur',
+    'https://www.ville.quebec.qc.ca/citoyens/propriete/docs/patrimoine/guide_tech06.pdf',
+    'https://www.ville.quebec.qc.ca/citoyens/propriete/docs/patrimoine/guide_tech07.pdf',
+    'https://publications-cnrc.canada.ca/eng/view/object/?id=7362f793-48ef-495c-96f0-13b41db6b82f',
+    'https://publications-cnrc.canada.ca/eng/view/object/?id=af82c665-1249-48b5-99dc-82d2b00f6fcc',
+  ],
+  'revetement-exterieur': [
+    'https://montreal.ca/demarches/reparer-ou-remplacer-un-revetement-exterieur',
+    'https://www.ville.quebec.qc.ca/docs/reglementation/requis_PIIA_ACL.pdf',
+    'https://reglements.ville.quebec.qc.ca/fr/document/rc/R.V.Q.%201400/20250404',
+    'https://www.ville.quebec.qc.ca/citoyens/propriete/docs/patrimoine/guide_tech09.pdf',
+    'https://www.ville.quebec.qc.ca/citoyens/propriete/docs/patrimoine/guide_tech08.pdf',
+    'https://publications.gc.ca/collections/collection_2017/schl-cmhc/NH15-194-1998-fra.pdf',
+  ],
+  terrasse: [
+    'https://montreal.ca/demarches/construire-ou-remplacer-une-terrasse-un-balcon-une-galerie-ou-un-perron?arrondissement=VM',
+    'https://montreal.ca/demarches/construire-ou-remplacer-une-terrasse-un-balcon-une-galerie-ou-un-perron?arrondissement=SO',
+    'https://www.ville.quebec.qc.ca/docs/reglementation/104_amenagement_terrasse_toit.pdf',
+    'https://www.v3r.net/services-a-la-population/permis-et-certificats/permis-de-construction',
+    'https://www.gatineau.ca/portail/default.aspx?c=fr-CA&p=guichet_municipal%2Freglements_municipaux%2Fterrasses_perrons_balcons_galeries_adjacents_habitation',
+    'https://blainville.ca/storage/app/media/Landing%20page/Formulaires%20et%20depliants%20d-urbanisme/Formulaires/Form_DemPermisBatEqConsAccessoire.pdf',
+  ],
+} as const;
