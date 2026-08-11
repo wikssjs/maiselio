@@ -99,6 +99,12 @@ export function validateGeneratedPage(
   if (/(?:^|[^a-f0-9])[a-f0-9]{32,128}(?=$|[^a-f0-9])/iu.test(prose)) {
     throw new Error('Generated page contains a bare source hash artifact.');
   }
+  if (/\bhttps?:\/\//iu.test(prose)) {
+    throw new Error('Generated page contains a raw URL in visible prose.');
+  }
+  if (/\b(?:external commuters?|externalCommutePercent|external_commute_percent)\b/iu.test(prose)) {
+    throw new Error('Generated page contains a leaked municipal profile field artifact.');
+  }
 
   const parsed = generatedPageSchema.safeParse(candidate);
   if (!parsed.success) {

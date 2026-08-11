@@ -139,3 +139,42 @@ Scanner     38 HTML pages, 0 errors
 ```
 
 The Minor finding about obsolete unconditional source rules in earlier plan sections remains deferred and recorded in the SDD ledger; it was intentionally excluded from this fix loop.
+
+## Post-gate fix — generated overrides and editorial guards
+
+Four paid generated fixtures were present locally and were treated as immutable inputs. No JSON was edited, no writer or research command was run, and no paid API was called.
+
+The initial full suite reproduced three QA failures (194/197 passed): discovery and launch tests still required the static MVP service title, summary, sections and source labels even though the runtime correctly preferred generated JSON. The test contract now resolves the active generated service/local page when present and checks its rendered title, introduction, sections, safe source URLs, readable labels and dates. Static service and local data remain the asserted fallback only when generated content is absent. Canonical, structured-data, CTA, price-omission, source-safety and crawler assertions remain intact; production rendering was not weakened.
+
+Editorial TDD added 14 expected focused RED failures for missing guards:
+
+```text
+npm.cmd test -- tests/discovery-pages.test.ts tests/launch-seo.test.ts tests/pipeline-writing.test.ts
+Test Files  2 failed, 1 passed
+Tests       15 failed, 50 passed
+```
+
+One failure exposed HTML entity escaping in the corrected source-label assertion; it was fixed by checking decoded visible text. The remaining failures proved that raw `http://` / `https://` strings and known CSV-field leaks were accepted and that the writing prompt lacked explicit language and evidence-completeness rules.
+
+The central generated-page validator now rejects raw URL schemes in title, description, introduction, section headings/bodies, FAQ questions/answers and source labels; URL values remain allowed only in `sources[].url`. It also rejects the narrowly scoped known leaks `external commuters`, `externalCommutePercent` and `external_commute_percent`, avoiding a broad English-language false-positive gate. The writer prompt now requires French Québec only, natural French translations of CSV concepts, complete source coverage for every selected dossier-backed factual or numeric claim, and omission of unsupported or unselected facts.
+
+Final evidence against the unchanged four generated fixtures:
+
+```text
+npm.cmd test -- tests/discovery-pages.test.ts tests/launch-seo.test.ts tests/pipeline-writing.test.ts
+Test Files  3 passed (3)
+Tests       65 passed (65)
+
+npm.cmd test
+Test Files  16 passed (16)
+Tests       208 passed (208)
+
+npx.cmd tsc --noEmit
+exit 0
+
+$env:XDG_CONFIG_HOME=(Join-Path (Get-Location) '.wrangler'); npm.cmd run qa
+Test Files  16 passed (16)
+Tests       208 passed (208)
+Astro       0 errors, 0 warnings, 1 pre-existing hint
+Scanner     38 HTML pages, 0 errors
+```

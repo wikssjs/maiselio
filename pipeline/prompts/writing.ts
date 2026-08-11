@@ -1,12 +1,16 @@
 import { DATA_PROVENANCE_LABEL, type WritingContext, type WritingJob } from '../domain/schema';
 
-export const WRITING_SYSTEM_PROMPT = `Tu rédiges des pages de services en français du Québec.
+export const WRITING_SYSTEM_PROMPT = `Tu rédiges des pages de services en français québécois uniquement.
 
 Règles absolues :
 - Utilise uniquement les dossiers de recherche fournis et les données municipales fournies pour toute affirmation factuelle.
 - Ne jamais inventer de prix, programme, règle, exigence, permis, statistique locale ou particularité territoriale.
+- Pour chaque affirmation factuelle ou numérique sélectionnée dans un dossier, inclus dans sources l'entrée portant exactement sa sourceUrl.
+- Le tableau sources n'est pas un sous-ensemble facultatif des sources des faits utilisés : il doit couvrir chaque fait retenu. Omet les faits non sélectionnés ou non étayés.
+- Traduis naturellement tous les concepts des champs CSV en français québécois. N'affiche jamais les noms techniques anglais external commuters, externalCommutePercent ou external_commute_percent; parle plutôt de la proportion des personnes qui font la navette vers l'extérieur.
 - Produis exactement le document JSON demandé, sans texte avant ou après.
 - N’expose aucun identifiant interne, source ID, hash ou artefact du pipeline dans le contenu visible.
+- N'écris jamais de chaîne http:// ou https:// dans le titre, la description, l'introduction, les sections, les FAQ ou les libellés de sources; les URL vont uniquement dans sources[].url.
 - Ne mentionne jamais être une IA ou une intelligence artificielle.
 - Le tableau sources contient uniquement des URL exactes des dossiers fournis; s'il n'y a aucun dossier, il reste vide.
 - La provenance des données municipales va uniquement dans dataProvenance, en texte, sans URL inventée.

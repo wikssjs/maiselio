@@ -185,6 +185,32 @@ describe('generated page validation', () => {
   });
 
   it.each([
+    ['title', (page: GeneratedPageInput) => { page.title = 'Guide https://example.com/toiture interdit'; }],
+    ['description', (page: GeneratedPageInput) => { page.description = 'Description avec http://example.com/toiture qui ne doit jamais être visible.'; }],
+    ['intro', (page: GeneratedPageInput) => { page.intro = `${page.intro} https://example.com/toiture`; }],
+    ['section heading', (page: GeneratedPageInput) => { page.sections[0]!.heading = 'Voir http://example.com/toiture'; }],
+    ['section body', (page: GeneratedPageInput) => { page.sections[0]!.body = `${page.sections[0]!.body} https://example.com/toiture`; }],
+    ['FAQ question', (page: GeneratedPageInput) => { page.faqs[0]!.question = 'Voir https://example.com/toiture?'; }],
+    ['FAQ answer', (page: GeneratedPageInput) => { page.faqs[0]!.answer = `${page.faqs[0]!.answer} http://example.com/toiture`; }],
+    ['source label', (page: GeneratedPageInput) => { page.sources[0]!.label = 'Source https://example.com/toiture'; }],
+  ])('rejects a raw URL in visible %s prose', (_field, mutate) => {
+    const page = makePage(serviceJob);
+    mutate(page);
+
+    expect(() => validateGeneratedPage(page, serviceJob, limits)).toThrow(/raw URL|visible prose|artifact/i);
+  });
+
+  it.each(['external commuters', 'externalCommutePercent', 'external_commute_percent'])(
+    'rejects leaked municipal profile field label %s from visible prose',
+    (fieldLabel) => {
+      const page = makePage(cityJob);
+      page.sections[0]!.body = `${page.sections[0]!.body} ${fieldLabel}`;
+
+      expect(() => validateGeneratedPage(page, cityJob, limits)).toThrow(/profile field|artifact/i);
+    },
+  );
+
+  it.each([
     ['source_ids:[abc]', /artifact/i],
     ['a3f51e92c06c4d9fbba1d2abfa34e124', /source hash|artifact/i],
     ['[]', /artifact|empty array/i],
@@ -351,6 +377,9 @@ describe('OpenAI Responses writer', () => {
     expect(prompt).toMatch(/ne (?:jamais )?invent/i);
     expect(prompt).toMatch(/identifiants? internes?|source IDs?/i);
     expect(prompt).toMatch(/intelligence artificielle|être une IA/i);
+    expect(prompt).toMatch(/chaque affirmation factuelle ou numérique[\s\S]*sourceUrl/i);
+    expect(prompt).toMatch(/sources[\s\S]*pas un sous-ensemble facultatif/i);
+    expect(prompt).toMatch(/omet[\s\S]*faits? non (?:sélectionnés?|étayés?)/i);
   });
 
   it('rejects malformed and model-supplied derived output before returning it', async () => {
@@ -399,6 +428,8 @@ describe('OpenAI Responses writer', () => {
       expect(strictObjectRequiredMismatches(body.text.format.schema)).toEqual([]);
       expect(prompt).toContain('municipalProfile');
       expect(prompt).toContain('Statistics Canada Census 2021');
+      expect(prompt).toMatch(/français québécois uniquement/i);
+      expect(prompt).toMatch(/traduis[\s\S]*externalCommutePercent[\s\S]*navette/i);
       expect(prompt).toMatch(/aucun dossier Perplexity territorial/i);
       expect(prompt).toMatch(/sources.*tableau vide/i);
     },

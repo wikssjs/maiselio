@@ -2,6 +2,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { beforeAll, describe, expect, it } from 'vitest';
+import { getGeneratedLocalPage, getLocalPages } from '../src/domain/content';
 
 const projectRoot = fileURLToPath(new URL('..', import.meta.url));
 
@@ -73,9 +74,18 @@ describe('launch SEO output', () => {
   it('renders readable local source labels and consultation dates', () => {
     const localPage = builtFile('services/toiture/montreal/index.html');
     const text = visibleText(localPage);
+    const generated = getGeneratedLocalPage('toiture', 'montreal');
+    const fallback = getLocalPages().find(
+      ({ service, territory }) => service === 'toiture' && territory === 'montreal',
+    );
+    const expectedSources = generated?.sources ?? fallback?.sourceUrls ?? [];
 
-    expect(text).toContain('Ville de Montréal — Rénover un toit en pente');
-    expect(text).toContain('Consultée le 10 août 2026');
+    expect(expectedSources.length).toBeGreaterThanOrEqual(2);
+    for (const source of expectedSources) {
+      expect(localPage).toContain(`href="${source.url}"`);
+      expect(text).toContain(source.label);
+      expect(text).toContain('Consultée le 10 août 2026');
+    }
     expect(text).not.toContain('sourceUrls');
     expect(text).not.toContain('consultedAt');
   });

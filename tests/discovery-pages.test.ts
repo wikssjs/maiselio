@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { runInNewContext } from 'node:vm';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { getLocalPages, getServices } from '../src/domain/content';
+import { getGeneratedService, getLocalPages, getServices } from '../src/domain/content';
 
 const projectRoot = fileURLToPath(new URL('..', import.meta.url));
 
@@ -184,10 +184,11 @@ describe('service guide pages', () => {
     for (const service of getServices()) {
       const page = builtServicePage(service.slug);
       const text = visibleText(page);
+      const generated = getGeneratedService(service.slug);
 
-      expect(page).toMatch(new RegExp(`<h1[^>]*>${service.name}</h1>`));
-      expect(text).toContain(service.summary);
-      for (const section of service.sections) {
+      expect(page).toMatch(new RegExp(`<h1[^>]*>${generated?.title ?? service.name}</h1>`));
+      expect(text).toContain(generated?.intro ?? service.summary);
+      for (const section of generated?.sections ?? service.sections) {
         expect(text).toContain(section.heading);
         expect(text).toContain(section.body);
       }
@@ -231,11 +232,13 @@ describe('service guide pages', () => {
   it('omits unsupported prices and keeps named sources readable', () => {
     for (const service of getServices()) {
       const page = builtServicePage(service.slug);
+      const text = visibleText(page);
+      const sources = getGeneratedService(service.slug)?.sources ?? service.sources;
 
       expect(page).not.toContain('data-service-section="prices"');
-      for (const source of service.sources) {
+      for (const source of sources) {
         expect(page).toContain(`href="${source.url}"`);
-        expect(page).toContain(source.label);
+        expect(text).toContain(source.label);
       }
     }
   });
