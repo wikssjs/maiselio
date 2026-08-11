@@ -1,0 +1,72 @@
+---
+interface Props {
+  inverse?: boolean;
+  compact?: boolean;
+}
+
+const { inverse = false, compact = false } = Astro.props;
+---
+
+<span class:list={['brand-logo', { 'brand-logo--inverse': inverse, 'brand-logo--compact': compact }]}>
+  <svg
+    class="brand-logo__symbol"
+    viewBox="0 0 44 44"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <path class="logo-house" d="M5 31V17l17-9 17 9v14" />
+    <path class="logo-check" d="M13 27l6 6 13-14" />
+  </svg>
+  {!compact && <span class="brand-logo__wordmark">Maiselio</span>}
+</span>
+
+<style>
+  .brand-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    color: var(--ink);
+  }
+
+  .brand-logo--inverse {
+    color: var(--white);
+  }
+
+  .brand-logo__symbol {
+    width: 42px;
+    height: 42px;
+    flex: none;
+    overflow: visible;
+  }
+
+  .logo-house,
+  .logo-check {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .logo-house {
+    stroke: currentColor;
+    stroke-width: 3;
+  }
+
+  .logo-check {
+    stroke: var(--coral);
+    stroke-width: 4;
+  }
+
+  .brand-logo__wordmark {
+    font-size: 1.3rem;
+    font-weight: 800;
+    letter-spacing: -0.055em;
+    line-height: 1;
+  }
+
+  @media (max-width: 42rem) {
+    .brand-logo__symbol {
+      width: 36px;
+      height: 36px;
+    }
+  }
+</style>
