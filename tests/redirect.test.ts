@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { getServices } from '../src/domain/content';
 import { buildPartnerUrl } from '../src/domain/redirect';
@@ -44,5 +45,21 @@ describe('GET /soumission/[service]', () => {
     const response = await GET({ params: { service: 'inconnu' } } as never);
 
     expect(response.status).toBe(404);
+  });
+});
+
+describe('Cloudflare Pages redirects', () => {
+  it('publishes one exact 302 redirect for every configured service', () => {
+    const rules = readFileSync(new URL('../public/_redirects', import.meta.url), 'utf8')
+      .trim()
+      .split(/\r?\n/u);
+    const services = getServices();
+
+    expect(rules).toHaveLength(services.length);
+    expect(rules).toEqual(
+      services.map(
+        (service) => `/soumission/${service.slug}/ ${buildPartnerUrl(service).toString()} 302`,
+      ),
+    );
   });
 });
