@@ -97,17 +97,6 @@ const localCount = serviceLinks.filter((link) => link.isLocal).length;
     </div>
   </section>
 
-  <aside class="fallback-note">
-    <div class="site-container note-layout">
-      <p class="eyebrow">Publication progressive</p>
-      <p>
-        Un guide local apparaît ici seulement après son ajout au manifeste éditorial. Aucun lien n’est
-        fabriqué pour compléter automatiquement toutes les combinaisons de services et de villes.
-      </p>
-      <a href="/services/">Voir tous les guides <span aria-hidden="true">→</span></a>
-    </div>
-  </aside>
-
   {generatedContent && <SourceList sources={generatedContent.sources} dataProvenance={generatedContent.dataProvenance} />}
 
   {

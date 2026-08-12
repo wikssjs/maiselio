@@ -174,7 +174,7 @@ describe('generated content repository', () => {
     for (const [path, rendered] of Object.entries(renderedPages)) {
       const text = visibleText(rendered);
       if (path.includes('/regions/') || path.includes('/villes/')) {
-        expect(text).toContain('Statistics Canada Census 2021');
+        expect(text).toContain('Recensement de 2021 — Statistique Canada');
         expect(rendered).not.toMatch(/href="[^"]*Statistics Canada Census 2021/i);
         expect(rendered).not.toContain('href="https://montreal.ca/sujets/renovation-residentielle"');
       } else {
@@ -189,8 +189,10 @@ describe('generated content repository', () => {
       expect(text).not.toMatch(/source_ids|checklist\s*:\s*\[\s*\]|\[\s*\]/i);
     }
     expect(visibleText(renderedPages['dist/services/toiture/montreal/index.html'])).toContain(
-      'Statistics Canada Census 2021',
+      'Recensement de 2021 — Statistique Canada',
     );
+    expect(visibleText(renderedPages['dist/villes/montreal/index.html'])).not.toContain('Publication progressive');
+    expect(visibleText(renderedPages['dist/villes/montreal/index.html'])).not.toContain('manifeste éditorial');
   }, 120_000);
 
   it('leaves simulated production generated content and dist byte-for-byte unchanged', () => {

@@ -16,6 +16,9 @@ interface Props {
 }
 
 const { sources, dataProvenance } = Astro.props;
+const provenanceLabel = dataProvenance?.label === 'Statistics Canada Census 2021'
+  ? 'Recensement de 2021 — Statistique Canada'
+  : dataProvenance?.label;
 const sourcesWithHosts = sources.map((source) => ({
   ...source,
   host: new URL(source.url).hostname.replace(/^www\./, ''),
@@ -39,7 +42,7 @@ const sourcesWithHosts = sources.map((source) => ({
           <h2 id="sources-title">{sourcesWithHosts.length > 0 ? 'Références consultables' : 'Données territoriales'}</h2>
         </div>
         <div class="source-content">
-          {dataProvenance && <p class="data-provenance" data-content-provenance>{dataProvenance.label}</p>}
+          {provenanceLabel && <p class="data-provenance" data-content-provenance>{provenanceLabel}</p>}
           {sourcesWithHosts.length > 0 && (
             <ul>
               {sourcesWithHosts.map((source) => (
