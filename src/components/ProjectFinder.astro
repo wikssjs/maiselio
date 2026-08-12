@@ -1,13 +1,12 @@
 ---
 import { buildPublicServiceSearchIndex } from '../domain/service-search';
-import type { Service, Territory } from '../domain/schema';
+import type { Service } from '../domain/schema';
 
 interface Props {
   services: readonly Service[];
-  territories: readonly Territory[];
 }
 
-const { services, territories } = Astro.props;
+const { services } = Astro.props;
 const publicSearchIndex = buildPublicServiceSearchIndex(services);
 const serializedSearchIndex = JSON.stringify(publicSearchIndex).replaceAll('<', '\\u003c');
 ---
@@ -42,62 +41,10 @@ const serializedSearchIndex = JSON.stringify(publicSearchIndex).replaceAll('<', 
         <p id="project-service-status" class="service-status" role="status" aria-live="polite" aria-atomic="true"></p>
       </div>
     </div>
-    <div class="field">
-      <label for="project-territory">Où se trouve la propriété? <span>(facultatif)</span></label>
-      <select id="project-territory">
-        <option value="">Partout au Québec</option>
-        <optgroup label="Régions">
-          {territories.filter(({ kind }) => kind === 'region').map((territory) => (
-            <option value={territory.slug}>{territory.name}</option>
-          ))}
-        </optgroup>
-        <optgroup label="Villes">
-          {territories.filter(({ kind }) => kind === 'city').map((territory) => (
-            <option value={territory.slug}>{territory.name}</option>
-          ))}
-        </optgroup>
-      </select>
-    </div>
     <button type="submit">Consulter le guide <span aria-hidden="true">→</span></button>
     <script is:inline type="application/json" data-service-search-index set:html={serializedSearchIndex}></script>
   </form>
-  <p class="finder-note">Votre région reste dans ce navigateur et ne modifie pas l’adresse du guide.</p>
 </div>
-
-<script is:inline type="module">
-  document.querySelectorAll('[data-project-finder]').forEach((form) => {
-    if (!(form instanceof HTMLFormElement)) return;
-
-    const territorySelect = form.querySelector('#project-territory');
-    const readRememberedTerritory = () => {
-      try {
-        return sessionStorage.getItem('maiselio:territory');
-      } catch {
-        return null;
-      }
-    };
-    const rememberedTerritory = readRememberedTerritory();
-    if (territorySelect instanceof HTMLSelectElement && rememberedTerritory) {
-      territorySelect.value = rememberedTerritory;
-    }
-
-    const rememberTerritory = () => {
-      if (!(territorySelect instanceof HTMLSelectElement)) return;
-      try {
-        if (territorySelect.value) {
-          sessionStorage.setItem('maiselio:territory', territorySelect.value);
-        } else {
-          sessionStorage.removeItem('maiselio:territory');
-        }
-      } catch {
-        // Storage is optional; the normal GET navigation remains available.
-      }
-    };
-
-    territorySelect?.addEventListener('change', rememberTerritory);
-    form.addEventListener('submit', rememberTerritory);
-  });
-</script>
 
 <script>
   import { initializeServiceComboboxes } from '../domain/service-search-client';
@@ -191,17 +138,11 @@ const serializedSearchIndex = JSON.stringify(publicSearchIndex).replaceAll('<', 
     font-weight: 750;
   }
 
-  label span {
-    color: #52677e;
-    font-weight: 500;
-  }
-
   .combobox {
     position: relative;
   }
 
   input,
-  select,
   button {
     width: 100%;
     min-height: 3.25rem;
@@ -210,7 +151,7 @@ const serializedSearchIndex = JSON.stringify(publicSearchIndex).replaceAll('<', 
   }
 
   input,
-  select {
+  input {
     padding: 0.75rem 0.85rem;
     color: #10243e;
     background: #f6f9fd;
@@ -311,13 +252,6 @@ const serializedSearchIndex = JSON.stringify(publicSearchIndex).replaceAll('<', 
 
   button:hover {
     background: #0d4ed1;
-  }
-
-  .finder-note {
-    margin: 0.85rem 0 0;
-    color: #667990;
-    font-size: 0.76rem;
-    line-height: 1.5;
   }
 
   @media (max-width: 32rem) {

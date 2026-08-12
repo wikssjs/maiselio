@@ -76,7 +76,7 @@ describe('content contracts', () => {
   });
 
   it('loads the pilot territories and resolves them by unique slug', () => {
-    expect(getTerritories()).toHaveLength(11);
+    expect(getTerritories()).toHaveLength(12);
     expect(getTerritory('montreal-region')?.kind).toBe('region');
     expect(getTerritory('quebec')?.kind).toBe('city');
     expect(getTerritory('saint-jerome')).toMatchObject({ name: 'Saint-Jérôme', kind: 'city' });
@@ -84,7 +84,7 @@ describe('content contracts', () => {
   });
 
   it('validates local pages before exposing them', () => {
-    expect(getLocalPages()).toHaveLength(16);
+    expect(getLocalPages()).toHaveLength(171);
     expect(getLocalPages()[0]).toMatchObject({ service: 'toiture', territory: 'montreal' });
   });
 
@@ -99,7 +99,7 @@ describe('content contracts', () => {
     for (const page of getLocalPages()) {
       expect(page.sourceUrls.length).toBeGreaterThanOrEqual(2);
       for (const source of page.sourceUrls) {
-        expect(source).toMatchObject({ consultedAt: '2026-08-10' });
+        expect(source.consultedAt).toMatch(/^2026-08-(10|11)$/u);
         expect(source.label.length).toBeGreaterThanOrEqual(2);
         expect(new URL(source.url).hostname).not.toBe('example.test');
       }

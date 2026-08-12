@@ -1,7 +1,6 @@
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { runInNewContext } from 'node:vm';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { getGeneratedService, getLocalPages, getServices } from '../src/domain/content';
 
@@ -55,10 +54,9 @@ describe('discovery pages', () => {
     expect(homepage).toContain('id="project-service-results" role="listbox"');
     expect(homepage).toContain('role="status"');
     expect(homepage).toContain('aria-live="polite"');
-    expect(homepage).toContain('<label for="project-territory"');
-    expect(homepage).toContain('<select id="project-territory"');
+    expect(homepage).not.toContain('project-territory');
     expect(homepage).toContain('type="submit"');
-    expect(homepage).toContain('sessionStorage');
+    expect(homepage).not.toContain('Votre région reste dans ce navigateur');
     expect(homepage).not.toContain('name="territory"');
   });
 
@@ -79,107 +77,6 @@ describe('discovery pages', () => {
       expect(entry).not.toHaveProperty('sections');
       expect(entry).not.toHaveProperty('sources');
     }
-  });
-
-  it('keeps the normal finder submit available when browser storage rejects the territory', () => {
-    const homepage = builtPage('index');
-    const scripts = [...homepage.matchAll(/<script type="module">([\s\S]*?)<\/script>/g)];
-    const finderScript = scripts.map((match) => match[1]).find((script) => script.includes('[data-project-finder]'));
-    expect(finderScript).toBeDefined();
-
-    let submitHandler: (() => void) | undefined;
-    let storageWriteAttempted = false;
-
-    class FakeSelectElement {
-      value = 'montreal';
-
-      addEventListener() {
-        // The storage regression exercises submit; the change listener remains a real selectable hook.
-      }
-    }
-
-    const territorySelect = new FakeSelectElement();
-    class FakeFormElement {
-      querySelector() {
-        return territorySelect;
-      }
-
-      addEventListener(type: string, handler: () => void) {
-        if (type === 'submit') submitHandler = handler;
-      }
-    }
-
-    runInNewContext(finderScript!, {
-      document: { querySelectorAll: () => [new FakeFormElement()] },
-      HTMLFormElement: FakeFormElement,
-      HTMLSelectElement: FakeSelectElement,
-      FormData: class {
-        get(key: string) {
-          return key === 'service' ? 'toiture' : null;
-        }
-      },
-      sessionStorage: {
-        getItem: () => null,
-        setItem: () => {
-          storageWriteAttempted = true;
-          throw new Error('Storage unavailable');
-        },
-        removeItem: () => undefined,
-      },
-    });
-
-    expect(submitHandler).toBeDefined();
-    expect(() => submitHandler!()).not.toThrow();
-    expect(storageWriteAttempted).toBe(true);
-  });
-
-  it('keeps the finder available when the initial storage read is rejected', () => {
-    const homepage = builtPage('index');
-    const scripts = [...homepage.matchAll(/<script type="module">([\s\S]*?)<\/script>/g)];
-    const finderScript = scripts.map((match) => match[1]).find((script) => script.includes('[data-project-finder]'));
-    expect(finderScript).toBeDefined();
-
-    let submitHandler: (() => void) | undefined;
-
-    class FakeSelectElement {
-      value = 'montreal';
-
-      addEventListener() {
-        // The storage regression exercises submit; the change listener remains a real selectable hook.
-      }
-    }
-
-    const territorySelect = new FakeSelectElement();
-    class FakeFormElement {
-      querySelector() {
-        return territorySelect;
-      }
-
-      addEventListener(type: string, handler: () => void) {
-        if (type === 'submit') submitHandler = handler;
-      }
-    }
-
-    runInNewContext(finderScript!, {
-      document: { querySelectorAll: () => [new FakeFormElement()] },
-      HTMLFormElement: FakeFormElement,
-      HTMLSelectElement: FakeSelectElement,
-      FormData: class {
-        get(key: string) {
-          return key === 'service' ? 'toiture' : null;
-        }
-      },
-      sessionStorage: {
-        getItem: () => {
-          throw new Error('Storage read unavailable');
-        },
-        setItem: () => undefined,
-        removeItem: () => undefined,
-      },
-    });
-
-    expect(submitHandler).toBeDefined();
-    expect(() => submitHandler!()).not.toThrow();
   });
 
   it('keeps only a representative set of service cards on the homepage', () => {

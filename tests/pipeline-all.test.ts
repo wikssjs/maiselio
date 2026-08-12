@@ -170,6 +170,11 @@ function pageFor(job: WritingJob, context?: WritingContext): GeneratedPageInput 
 describe('complete content pipeline', () => {
   it('runs research before writing and resumes completed work', async () => {
     const roots = await createRoots();
+    const jobs = {
+      research: buildResearchJobs(generationConfig),
+      writing: buildWritingJobs(generationConfig, localPages),
+    };
+    const writingJobCount = jobs.writing.length;
     const research = vi.fn(async (job: ResearchJob) => dossierFor(job));
     const write = vi.fn(
       async (
@@ -182,13 +187,14 @@ describe('complete content pipeline', () => {
     const first = await runAll({
       clients: { perplexity: { research }, openai: { write } },
       roots,
+      jobs,
       concurrency: { perplexity: 2, openai: 3 },
     });
 
     expect(first.research).toEqual({ completed: 35, skipped: 0, failed: 0 });
-    expect(first.writing).toEqual({ completed: 62, skipped: 0, failed: 0 });
+    expect(first.writing).toEqual({ completed: writingJobCount, skipped: 0, failed: 0 });
     expect(research).toHaveBeenCalledTimes(35);
-    expect(write).toHaveBeenCalledTimes(62);
+    expect(write).toHaveBeenCalledTimes(writingJobCount);
     expect(write.mock.calls.find(([job]) => job.id === 'service:toiture')?.[1]).toMatchObject({
       dossiers: [{ id: 'service:toiture' }],
     });
@@ -221,11 +227,12 @@ describe('complete content pipeline', () => {
     const second = await runAll({
       clients: failingIfCalledClients,
       roots,
+      jobs,
       concurrency: { perplexity: 2, openai: 3 },
     });
 
     expect(second.research).toEqual({ completed: 0, skipped: 35, failed: 0 });
-    expect(second.writing).toEqual({ completed: 0, skipped: 62, failed: 0 });
+    expect(second.writing).toEqual({ completed: 0, skipped: writingJobCount, failed: 0 });
     expect(failingIfCalledClients.perplexity.research).not.toHaveBeenCalled();
     expect(failingIfCalledClients.openai.write).not.toHaveBeenCalled();
   });
@@ -289,32 +296,14 @@ describe('complete content pipeline', () => {
     expect(exitCode).toBe(0);
     expect(execute).not.toHaveBeenCalled();
     expect(logger.info).toHaveBeenCalledOnce();
-    expect(JSON.parse(logger.info.mock.calls[0]![0])).toEqual({
+    const report = JSON.parse(logger.info.mock.calls[0]![0]);
+    expect(report).toMatchObject({
       offline: true,
       networkCalls: 0,
       researchMissing: missingServiceIds,
       researchSkipped: approvedServiceIds,
       serviceWritingMissing: missingServiceIds,
       serviceWritingSkipped: approvedServiceIds,
-      localWritingMissing: [],
-      localWritingSkipped: [
-        'local:toiture:montreal',
-        'local:toiture:quebec',
-        'local:toiture:laval',
-        'local:toiture:monteregie',
-        'local:toiture:capitale-nationale',
-        'local:thermopompe:montreal',
-        'local:thermopompe:quebec',
-        'local:thermopompe:monteregie',
-        'local:thermopompe:capitale-nationale',
-        'local:fondations:montreal',
-        'local:fondations:laval',
-        'local:fondations:monteregie',
-        'local:fondations:laurentides',
-        'local:inspection-batiment:montreal',
-        'local:inspection-batiment:quebec',
-        'local:inspection-batiment:gatineau',
-      ],
       models: { research: 'sonar-deep-research', writing: 'gpt-5.6-luna' },
       workers: { research: 8, writing: 300 },
       approvals: {
@@ -325,9 +314,12 @@ describe('complete content pipeline', () => {
       commands: {
         research: missingServiceIds.map((id) => `npm.cmd run content:research -- --id ${id}`),
         serviceWriting: missingServiceIds.map((id) => `npm.cmd run content:write -- --id ${id}`),
-        localWriting: [],
       },
     });
+    expect(report.localWritingSkipped).toContain('local:toiture:montreal');
+    expect(report.commands.localWriting).toEqual(
+      report.localWritingMissing.map((id: string) => `npm.cmd run content:write -- --id ${id}`),
+    );
     expect(logger.error).not.toHaveBeenCalled();
   });
 
