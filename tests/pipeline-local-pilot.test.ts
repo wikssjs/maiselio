@@ -7,6 +7,7 @@ import { buildPilotMunicipalProfiles, loadCanonicalMunicipalCsv } from '../pipel
 import { getLocalPageInventory } from '../pipeline/domain/local-inventory';
 import { buildWritingJobs } from '../pipeline/domain/jobs';
 import { buildLocalPilotWritingJobs } from '../pipeline/scripts/write-local-pilot';
+import { buildLocalWaveTwoInventory, buildLocalWaveTwoWritingJobs } from '../pipeline/scripts/write-local-wave-2';
 
 const canonicalCsv = 'C:\\Users\\bellj\\OneDrive\\Desktop\\Programmatic seo\\Empire-PSEO\\MUN_2021_enrichi.csv';
 
@@ -60,5 +61,18 @@ describe('35-page local pilot', () => {
     expect(jobs).toHaveLength(35);
     expect(jobs.every(({ kind }) => kind === 'local')).toBe(true);
     expect(new Set(jobs.map(({ id }) => id).filter((id) => id.startsWith('local:'))).size).toBe(35);
+  });
+
+  it('selects exactly the 140 new combinations for wave two without recalling a pilot pair', () => {
+    const jobs = buildLocalWaveTwoWritingJobs();
+    const waveTwo = buildLocalWaveTwoInventory();
+    const pilotIds = new Set(pilot.map(({ service, territory }) => `local:${service}:${territory}`));
+    expect(waveTwo).toHaveLength(140);
+    expect(jobs).toHaveLength(140);
+    expect(new Set(jobs.map(({ id }) => id)).size).toBe(140);
+    expect(jobs.some(({ id }) => pilotIds.has(id))).toBe(false);
+    for (const service of services) {
+      expect(jobs.filter((job) => job.service === service.slug)).toHaveLength(4);
+    }
   });
 });

@@ -19,6 +19,7 @@
     "content:curate-research": "node --require ./scripts/tsx-windows-user-shim.cjs --import tsx pipeline/scripts/curate-research.ts",
     "content:write": "node --require ./scripts/tsx-windows-user-shim.cjs --import tsx pipeline/scripts/write-content.ts",
     "content:write-local-pilot": "node --require ./scripts/tsx-windows-user-shim.cjs --import tsx pipeline/scripts/write-local-pilot.ts",
+    "content:write-local-wave-2": "node --require ./scripts/tsx-windows-user-shim.cjs --import tsx pipeline/scripts/write-local-wave-2.ts",
     "content:all": "node --require ./scripts/tsx-windows-user-shim.cjs --import tsx pipeline/scripts/generate-all.ts",
     "content:dry-run": "node --require ./scripts/tsx-windows-user-shim.cjs --import tsx pipeline/scripts/generate-all.ts --dry-run",
     "qa": "npm run test && npm run build && node scripts/scan-dist.mjs",
