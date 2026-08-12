@@ -1,0 +1,90 @@
+{
+  "id": "local:chauffage:quebec",
+  "title": "Chauffage résidentiel à Québec : choisir, remplacer et entretenir son système",
+  "description": "À Québec, un système de chauffage bien dimensionné contribue au confort pendant la saison froide. Découvrez les principales options résidentielles, les règles applicables au mazout, les coûts indicatifs de certains systèmes et les points à vérifier avant des travaux.",
+  "intro": "La ville de Québec comptait 549 459 habitants au recensement de 2021, sur un territoire de 452,3 km². La densité atteignait 1 214,8 habitants par kilomètre carré. Le parc résidentiel comprend notamment 136 145 ménages propriétaires, tandis que 30,4 % des logements sont des maisons individuelles non attenantes. Ces caractéristiques peuvent correspondre à des besoins de chauffage variés : remplacement d’une fournaise, amélioration d’un système central ou ajout de chauffage dans certaines pièces. Dans le contexte québécois, la conception doit tenir compte des températures hivernales extrêmes. Un calcul de charge thermique prend aussi en considération l’isolation, l’étanchéité à l’air, l’orientation de la maison et son exposition au vent.",
+  "sections": [
+    {
+      "heading": "Évaluer le besoin avant de choisir un système",
+      "body": "Avant de remplacer un appareil, il faut d’abord déterminer la charge thermique réelle du logement. Un système surdimensionné ou mal adapté peut nuire au confort et ne pas répondre efficacement aux caractéristiques du bâtiment. Les méthodes standardisées utilisées par les professionnels tiennent compte de plusieurs éléments : la qualité de l’isolation, l’étanchéité à l’air, l’orientation de la résidence, l’exposition au vent et les températures hivernales extérieures extrêmes. Cette évaluation est particulièrement pertinente pour une maison individuelle, un logement plus ancien ou une habitation ayant subi des rénovations énergétiques.\n\nLe choix dépend également de l’installation déjà en place. Une fournaise, une chaudière, des plinthes électriques ou un autre système central ne se remplacent pas nécessairement de la même façon. Le propriétaire doit faire vérifier la compatibilité de l’équipement, la distribution de la chaleur et l’état de l’installation électrique ou des conduites. Pour un appareil au gaz, l’équipement utilisé dans l’installation doit être approuvé pour l’usage auquel il est destiné; le Code de construction interdit notamment de vendre, louer ou utiliser un appareil non approuvé dans une telle installation."
+    },
+    {
+      "heading": "Options de chauffage et coûts indicatifs",
+      "body": "Le chauffage électrique par plinthes est souvent présenté comme le mode le moins cher à l’achat et à l’installation initiale. Pour une habitation résidentielle, le coût généralement estimé d’une fournaise électrique se situe entre 2 000 $ et 5 000 $. Les montants réels varient selon la puissance requise, la distribution de chaleur, les travaux électriques et la configuration du bâtiment.\n\nPour une maison chauffée au gaz naturel, l’équipement, le raccordement au réseau et la main-d’œuvre coûtent habituellement entre 4 000 $ et 8 000 $. Il faut aussi prévoir environ 200 $ à 300 $ par année pour la visite annuelle d’un technicien et le remplacement des filtres d’un système au gaz naturel. Le remplacement d’un système au propane se situe généralement entre 4 000 $ et 7 500 $.\n\nLa géothermie représente un investissement beaucoup plus important. Pour une maison de taille moyenne, l’ordre de grandeur mentionné est de 20 000 $ à 50 000 $. Ces montants sont des indications générales pour le Québec et ne constituent pas une soumission pour une résidence située à Québec. Une évaluation sur place demeure nécessaire avant de comparer les solutions."
+    },
+    {
+      "heading": "Ce qu’il faut savoir sur les plinthes électriques",
+      "body": "Lorsque des plinthes électriques sont installées, leur emplacement influence la distribution de la chaleur. Une recommandation courante consiste à les placer le long d’un mur donnant sur l’extérieur, généralement sous les fenêtres, avec un dégagement d’environ 6 pouces devant et au-dessus de l’appareil. Il n’est pas permis d’installer une plinthe électrique directement sous une prise de courant murale.\n\nSi l’installation électrique existante n’est pas adéquate pour le nouveau chauffage, les travaux nécessaires doivent être réalisés par un entrepreneur électricien ayant la qualité de membre de la Corporation des maîtres électriciens du Québec. Cette vérification est importante lorsqu’on ajoute plusieurs appareils, qu’on modifie un circuit ou qu’on convertit un système central vers l’électricité. Le projet doit être évalué en fonction de la capacité de l’installation et de l’emplacement prévu pour chaque appareil."
+    },
+    {
+      "heading": "Remplacer un appareil de chauffage au mazout",
+      "body": "Au Québec, il est interdit d’installer des appareils de chauffage au mazout dans les nouvelles constructions résidentielles. Dans les bâtiments résidentiels existants de trois étages ou moins et d’une superficie maximale de 600 m², il est également interdit de remplacer un appareil au mazout par un appareil fonctionnant avec un combustible fossile, comme le gaz naturel. Le remplacement par un autre combustible fossile demeure interdit même lorsque ce combustible est présenté comme étant d’origine renouvelable.\n\nLes réparations majeures d’un appareil au mazout, notamment le remplacement ou la réparation de la chambre de combustion ou de l’échangeur de chaleur, sont interdites. Lorsqu’une telle réparation devient nécessaire, l’appareil doit être remplacé par un système utilisant une source d’énergie renouvelable, comme l’électricité.\n\nL’entretien reste permis seulement lorsqu’il se limite à l’entretien normal et que l’appareil a moins de 20 ans. Pour un chauffe-eau au mazout, la limite indiquée est de moins de 10 ans. Tous les travaux doivent être effectués par des professionnels qualifiés, notamment des membres de la Corporation des maîtres mécaniciens en tuyauterie du Québec. Les travaux de retrait doivent être déclarés en ligne au moyen du formulaire prévu à cette fin, lequel doit aussi mentionner le retrait du réservoir de mazout. L’entretien et les réparations mineures définis par le règlement ne nécessitent pas de déclaration au gouvernement."
+    },
+    {
+      "heading": "Conversion, biénergie et aide possible",
+      "body": "Lorsqu’une chaudière au gaz naturel arrive en fin de vie, une offre d’Énergir vise les clients équipés d’un système de chauffage central au gaz naturel. Elle peut permettre le remplacement par un modèle plus performant et l’ajout d’une chaudière électrique afin de convertir le système à la biénergie. Pour les travaux admissibles, les subventions mentionnées peuvent couvrir jusqu’à 80 % des coûts.\n\nPour le remplacement d’un appareil au mazout, le gouvernement du Québec mentionne aussi que le programme LogisVert peut offrir une aide financière pouvant aller jusqu’à 15 000 $ pour l’installation d’un système de chauffage central avec accumulateur de chaleur. L’admissibilité dépend du projet et des conditions du programme. Il est donc prudent de vérifier les critères applicables avant de commander l’équipement ou de commencer les travaux.\n\nLes propriétaires de bâtiments résidentiels qui ne sont pas raccordés à un réseau de distribution d’électricité ou qui sont alimentés par un réseau autonome peuvent continuer à installer et à utiliser des appareils au mazout. Cette situation vise notamment les Îles-de-la-Madeleine et certaines communautés éloignées; elle ne doit pas être transposée automatiquement à une résidence raccordée au réseau dans la ville de Québec."
+    },
+    {
+      "heading": "Préparer un projet de chauffage à Québec",
+      "body": "Commencez par faire inspecter l’appareil existant, la distribution de chaleur et l’enveloppe du bâtiment. Demandez ensuite une évaluation de la charge thermique plutôt qu’une simple recommandation basée sur la superficie. Comparez le coût initial, l’entretien, la source d’énergie et les travaux requis pour l’installation.\n\nSi le projet touche le mazout, vérifiez d’abord s’il s’agit d’un entretien normal, d’une réparation mineure, d’une réparation majeure ou d’un retrait complet. La distinction peut modifier les travaux permis et les obligations de déclaration. Si le projet concerne le gaz naturel, assurez-vous que les appareils prévus sont approuvés pour leur usage. Pour les plinthes, faites confirmer l’emplacement, les dégagements et la capacité électrique disponible.\n\nEnfin, conservez les documents liés à l’équipement, aux travaux et aux demandes d’aide financière. Une décision adaptée à la résidence doit combiner confort, sécurité, compatibilité technique et conformité aux règles québécoises applicables."
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Quel système de chauffage coûte le moins cher à installer?",
+      "answer": "Le chauffage électrique par plinthes est souvent considéré comme le mode le moins cher à l’achat et à l’installation initiale. Le coût global dépend toutefois de l’installation électrique, de la puissance nécessaire, de l’isolation et de la distribution de chaleur."
+    },
+    {
+      "question": "Peut-on remplacer un appareil au mazout par une fournaise au gaz naturel?",
+      "answer": "Dans un bâtiment résidentiel existant de trois étages ou moins et d’une superficie maximale de 600 m², le remplacement d’un appareil au mazout par un appareil utilisant un combustible fossile comme le gaz naturel est interdit. Une réparation majeure doit plutôt mener au remplacement par un système utilisant une source d’énergie renouvelable, comme l’électricité."
+    },
+    {
+      "question": "Quel entretien est permis pour un appareil au mazout?",
+      "answer": "L’entretien est permis s’il se limite à l’entretien normal et si l’appareil a moins de 20 ans. Pour un chauffe-eau au mazout, la limite est de moins de 10 ans. Les travaux doivent être réalisés par un professionnel qualifié."
+    },
+    {
+      "question": "Une plinthe électrique peut-elle être installée sous une prise murale?",
+      "answer": "Non. Il n’est pas permis d’installer une plinthe électrique directement sous une prise de courant murale. L’emplacement et les dégagements doivent être vérifiés avant l’installation."
+    }
+  ],
+  "sources": [
+    {
+      "label": "Gouvernement du Québec – Chauffage au mazout résidentiel",
+      "url": "https://www.quebec.ca/habitation-territoire/chauffage-consommation-energie/chauffage-mazout",
+      "consultedAt": "2026-08-11"
+    },
+    {
+      "label": "Légis Québec – Code de construction, chapitre B-1.1, r. 2",
+      "url": "https://www.legisquebec.gouv.qc.ca/fr/document/rc/b-1.1,%20r.%202",
+      "consultedAt": "2026-08-11"
+    },
+    {
+      "label": "Soumission Rénovation – Prix de chauffage : combien coûte votre projet en 2026",
+      "url": "https://soumissionrenovation.ca/fr/blogue/guide-prix-systeme-chauffage",
+      "consultedAt": "2026-08-11"
+    },
+    {
+      "label": "Québec Chauffage – Chauffage résidentiel au Québec : choix et performance",
+      "url": "https://www.quebecchauffage.com/chauffage-residentiel/",
+      "consultedAt": "2026-08-11"
+    },
+    {
+      "label": "Soumission Rénovation – Plinthes électriques : ce qu’il faut savoir",
+      "url": "https://soumissionrenovation.ca/fr/blogue/lessentiel-a-savoir-sur-les-plinthes-electriques",
+      "consultedAt": "2026-08-11"
+    },
+    {
+      "label": "Énergir – Remplacement chaudière",
+      "url": "https://energir.com/fr/remplacement-chaudiere",
+      "consultedAt": "2026-08-11"
+    }
+  ],
+  "kind": "local",
+  "service": "chauffage",
+  "territory": "quebec",
+  "dataProvenance": {
+    "label": "Statistics Canada Census 2021",
+    "censusYear": 2021
+  },
+  "wordCount": 1395
+}

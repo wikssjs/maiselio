@@ -10,12 +10,12 @@ describe('local service routes', () => {
     ]);
   });
 
-  it('publishes the sixteen legacy routes plus the 33 accepted local pilot routes', () => {
+  it('publishes exactly the accepted legacy and two-wave local routes', () => {
     const combinations = getLocalPages()
       .map((page) => `${page.service}:${page.territory}`)
       .sort();
 
-    expect(combinations).toHaveLength(49);
+    expect(combinations).toHaveLength(171);
     expect(combinations).toEqual(expect.arrayContaining([
       'fondations:laurentides',
       'fondations:laval',
@@ -76,10 +76,10 @@ describe('local service routes', () => {
   it('keeps Saint-Jérôme navigation separate from the local-page manifest', () => {
     const routes = buildLocalRoutes(getLocalPages(), getServices(), getTerritories());
 
-    expect(routes.filter((route) => route.territory.slug === 'saint-jerome')).toHaveLength(7);
+    expect(routes.filter((route) => route.territory.slug === 'saint-jerome')).toHaveLength(33);
     expect(getServiceHrefForTerritory('ceramique', 'saint-jerome', routes)).toBe(
       '/services/ceramique/saint-jerome/',
     );
-    expect(getServiceHrefForTerritory('beton', 'saint-jerome', routes)).toBe('/services/beton/');
+    expect(getServiceHrefForTerritory('calfeutrage', 'saint-jerome', routes)).toBe('/services/calfeutrage/');
   });
 });
