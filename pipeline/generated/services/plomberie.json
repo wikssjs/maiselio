@@ -1,0 +1,121 @@
+{
+  "id": "service:plomberie",
+  "title": "Plomberie résidentielle au Québec : travaux, réparations et prévention",
+  "description": "Un service de plomberie résidentielle bien planifié aide à régler les urgences, à remplacer les équipements usés et à protéger la maison contre les fuites, les refoulements et les problèmes de branchement. Voici comment structurer vos travaux, quoi vérifier avant l’intervention et quels éléments peuvent influencer le coût.",
+  "intro": "La plomberie touche directement le confort, la salubrité et la protection d’une résidence. Une fuite sous un évier, un drain qui refoule, un chauffe-eau en fin de vie ou une entrée d’eau non conforme ne se règle pas toujours de la même façon. La bonne intervention dépend de l’emplacement du problème, de l’état des conduites, de l’accessibilité des composants et des exigences applicables à votre municipalité.\n\nPour une réparation ponctuelle comme pour une rénovation plus importante, commencez par faire établir clairement la situation. Un plombier peut évaluer les symptômes, localiser la cause probable, recommander une méthode de réparation et préciser les travaux qui doivent être coordonnés avec la Ville. Dans certains cas, la responsabilité du propriétaire s’étend jusqu’au raccordement municipal; dans d’autres, une autorisation ou une vérification particulière peut être nécessaire. Une approche structurée réduit les mauvaises surprises et aide à préserver votre bâtiment.",
+  "sections": [
+    {
+      "heading": "Quels travaux de plomberie résidentielle prévoir?",
+      "body": "Les travaux de plomberie peuvent être simples ou demander une coordination plus poussée. Une intervention courante peut consister à réparer une fuite, remplacer une robinetterie, débloquer une conduite, corriger une évacuation déficiente ou changer un chauffe-eau. D’autres mandats concernent les conduites d’alimentation, les branchements privés d’eau potable, les collecteurs sanitaires et pluviaux, ou encore les dispositifs destinés à réduire le risque de refoulement.\n\nAvant de commencer, décrivez précisément les symptômes : baisse de pression, eau colorée, odeur persistante, humidité, bruit dans les murs, évacuation lente ou absence d’eau. Notez aussi le moment où le problème survient et les appareils touchés. Une difficulté limitée à un seul appareil ne se traite pas nécessairement comme un problème qui affecte toute la maison.\n\nL’accessibilité compte également. Une conduite dissimulée derrière une finition, un composant installé dans un espace étroit ou un branchement extérieur peuvent demander davantage de préparation. La Régie du bâtiment du Québec rattache l’accessibilité des composants d’une installation de plomberie à une disposition du chapitre Plomberie du Code de construction du Québec. La conception et l’installation doivent donc tenir compte de l’accès requis pour l’entretien et les interventions futures."
+    },
+    {
+      "heading": "Urgence : quoi faire devant une fuite ou un refoulement?",
+      "body": "En présence d’une fuite, la priorité est de limiter les dommages. Éloignez les objets sensibles à l’eau, placez un contenant sous la fuite si la situation le permet et évitez de démonter un composant que vous ne pouvez pas remettre en place. Si l’eau atteint des prises, des appareils électriques ou un panneau, éloignez-vous de la zone à risque et faites intervenir les professionnels appropriés.\n\nUn refoulement d’égout demande une réaction rapide, mais il faut aussi déterminer si le problème vient du bâtiment, du branchement privé ou du réseau public. À Laval, la Ville recommande que la première démarche soit d’appeler un plombier détenant une licence de la Régie du bâtiment du Québec et membre de la Corporation des maîtres mécaniciens en tuyauterie du Québec. Cette recommandation aide à faire évaluer la situation par un intervenant qualifié.\n\nLa protection contre les refoulements peut comprendre des dispositifs de sûreté, dont des clapets antiretour. Laval indique qu’elle exige l’installation de certains dispositifs de ce type et précise qu’en leur absence, elle ne sera pas tenue responsable des dommages causés à l’immeuble ou à son contenu. Le choix, l’emplacement et l’entretien du dispositif doivent être évalués en fonction de la configuration réelle de la maison.\n\nÀ Montréal, une absence d’eau aux robinets pendant une période de gel peut être liée à la tuyauterie gelée. La Ville précise que la partie publique de la conduite peut aussi être en cause et demande alors aux citoyens de composer le 311. Évitez de chauffer une conduite de façon improvisée : une évaluation permet de réduire le risque de bris ou de dégât d’eau au moment du dégel."
+    },
+    {
+      "heading": "Responsabilités liées à l’eau potable et à l’égout à Montréal",
+      "body": "La limite de responsabilité n’est pas toujours évidente pour un propriétaire. À Montréal, les propriétaires sont responsables de la tuyauterie d’alimentation en eau potable à partir de l’intérieur du bâtiment jusqu’à la limite de leur propriété. Ils sont aussi responsables de l’entretien du branchement d’égout complet de leur immeuble jusqu’au point de raccordement à l’égout municipal situé sous la rue.\n\nCette distinction est importante lorsqu’un problème se manifeste à l’extérieur, dans la cour ou près de la chaussée. Avant de faire excaver ou de remplacer une conduite, faites localiser le tronçon concerné et clarifiez le point de raccordement. Une inspection vidéo, lorsque pertinente, peut contribuer à orienter la décision, notamment en cas de blocage récurrent, d’infiltration ou de suspicion de conduite endommagée.\n\nLa manipulation de la valve donnant accès à l’entrée d’eau d’un immeuble est réservée aux personnes employées par la Ville de Montréal. Un propriétaire ne devrait donc pas tenter de manœuvrer lui-même cette valve. Pour une intervention sur l’alimentation, demandez au plombier de préciser quelles opérations relèvent de la propriété privée et quelles communications doivent être faites avec la Ville."
+    },
+    {
+      "heading": "Branchements privés et exigences à Québec",
+      "body": "À Québec, le règlement R.V.Q. 1083 prévoit que l’installation, l’entretien ou la réparation d’un branchement privé d’égout sanitaire, d’égout pluvial ou d’eau potable est effectué par le propriétaire, qui en assume les frais et l’entière responsabilité. Cette règle rend particulièrement importante la planification des travaux extérieurs et la conservation des documents liés aux réparations.\n\nPour une résidence unifamiliale, le même règlement prévoit que le branchement d’eau potable doit avoir un diamètre identique à celui du branchement public d’eau potable. La conduite doit être en cuivre rouge de type K mou, sans joint, ou en un matériau équivalent. Ces paramètres doivent être vérifiés avant de commander les matériaux, surtout lorsqu’un remplacement touche une conduite enfouie ou un raccordement existant.\n\nLe règlement fixe aussi à 150 millimètres le diamètre minimal d’un branchement privé d’égout pluvial relié aux réseaux de la Ville de Québec. Ce type d’exigence ne devrait pas être transposé automatiquement à une autre municipalité : le professionnel doit valider les règles qui s’appliquent à l’adresse du projet.\n\nÀ la fin des travaux de plomberie des collecteurs sanitaire et pluvial, un essai au colorant doit être réalisé afin d’attester que les eaux usées sanitaires du bâtiment sont déversées dans l’égout sanitaire de la rue. Prévoyez cette vérification dans l’échéancier et demandez quels résultats ou documents seront remis après l’essai."
+    },
+    {
+      "heading": "Entrées d’eau en plomb et travaux à Montréal",
+      "body": "Une entrée d’eau en plomb peut devenir un enjeu de conformité et de planification pour un propriétaire montréalais. Lorsque la Ville planifie des travaux de remplacement des entrées d’eau en plomb sur le domaine public, elle remplace aussi la partie privée en plomb ou non conforme, aux frais des propriétaires, conformément au règlement 20-030.\n\nLa Ville de Montréal estime que le montant moyen facturé pour le remplacement par la Ville de la section privée d’une entrée d’eau en plomb se situe entre 1 200 $ et 1 400 $ par mètre linéaire remplacé, selon des données de 2022 à 2025. Ce montant est une indication liée à ce contexte précis; l’état du terrain, la longueur à remplacer et les conditions d’exécution peuvent influencer la facture réelle.\n\nAprès la réception d’un avis de non-conformité, le propriétaire dispose de 24 mois pour remplacer la section privée de son entrée d’eau en plomb. À défaut, il peut être en infraction et s’exposer à des amendes de 500 $ à 2 000 $ pour une personne physique, ou de 1 000 $ à 4 000 $ pour une personne morale. Si vous recevez un avis, faites rapidement confirmer la portion concernée, les travaux attendus et les étapes administratives à respecter."
+    },
+    {
+      "heading": "Autorisations, eaux pluviales et coordination municipale",
+      "body": "Certains travaux exigent une démarche municipale avant l’exécution. À Montréal, une autorisation du Service de l’eau est obligatoire pour toute installation de branchement d’eau à usage domestique de 100 millimètres et plus. Cette autorisation est une condition obligatoire à l’obtention d’un permis de construction ou de transformation.\n\nLa gestion des eaux pluviales peut aussi entrer en jeu. Lorsque, après les travaux, le terrain d’un immeuble comporte plus de 1 000 mètres carrés de surfaces imperméables et que les travaux sont assujettis au règlement 20-030, la Ville exige qu’un système de gestion des eaux pluviales soit prévu.\n\nUne demande jugée incomplète ou non conforme doit être corrigée dans un délai de 60 jours. Selon l’article 122 du règlement 20-030, passé ce délai, la demande peut être refusée et le dossier fermé. Avant de planifier la mobilisation d’une équipe, vérifiez donc les plans demandés, les renseignements techniques et les documents à joindre. La coordination entre le plombier, l’entrepreneur général, l’arpenteur ou le professionnel responsable des plans peut éviter un retard."
+    },
+    {
+      "heading": "Combien coûte un service de plomberie?",
+      "body": "Le prix dépend de la nature du problème, de l’urgence, de la durée du travail, de l’accès aux conduites, des matériaux et des travaux de finition. Pour un service de plomberie résidentiel léger dans la région de Montréal, les taux de référence publiés pour 2025 indiquent un tarif horaire moyen de 110,54 $. Ce taux ne constitue pas automatiquement le prix total d’un mandat : le déplacement, les pièces, les ouvertures et les travaux additionnels peuvent être comptabilisés séparément.\n\nPour le remplacement d’un chauffe-eau de 40 gallons dans le Grand Montréal, un guide de prix mentionne qu’en 2026, certains prix publics observés se situent souvent autour de 900 $ à 1 500 $ avant taxes. La capacité, le modèle, l’adaptation des raccordements et la complexité du remplacement peuvent faire varier le montant.\n\nL’installation d’un clapet antiretour au Québec est généralement évaluée entre 750 $ et 2 500 $, selon la complexité des travaux et l’accessibilité des conduites. Une estimation utile devrait préciser le dispositif prévu, l’endroit de l’installation, les modifications de tuyauterie, les essais et la remise en état.\n\nDemandez une soumission écrite qui distingue la main-d’œuvre, les matériaux, les frais de déplacement, les travaux d’ouverture et de fermeture, ainsi que les interventions imprévues. Vous pourrez ainsi comparer des propositions équivalentes plutôt que de regarder uniquement un taux horaire ou un montant global."
+    },
+    {
+      "heading": "Comment choisir et préparer l’intervention d’un plombier",
+      "body": "Avant la visite, dégagez l’accès aux appareils, aux panneaux, aux trappes et aux endroits où une fuite est visible. Prenez des photos des dommages et rassemblez les factures ou renseignements disponibles sur le chauffe-eau, la pompe, les clapets et les travaux antérieurs. Si le problème est intermittent, notez les heures, les conditions météo et les appareils utilisés au moment où il se produit.\n\nDemandez une explication claire de la cause probable, des options de réparation et des conséquences d’un report. Pour un travail extérieur, faites préciser la longueur approximative de conduite, la méthode de localisation, les excavations, la protection des aménagements et la remise en état. Pour une rénovation, validez aussi l’ordre des travaux avec les autres métiers.\n\nAprès l’intervention, conservez la facture, la description des matériaux, les résultats d’essais et les recommandations d’entretien. Ces documents peuvent être utiles pour une réparation future, une réclamation ou une démarche municipale. Une plomberie durable ne repose pas uniquement sur la pièce remplacée : elle dépend aussi d’une installation accessible, d’un branchement adapté et d’un suivi approprié."
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Quand faut-il appeler un plombier en urgence?",
+      "answer": "Appelez rapidement lorsqu’une fuite ne peut pas être maîtrisée, qu’un refoulement d’égout est en cours, que plusieurs appareils sont touchés ou que l’eau menace les installations électriques et les finis. À Laval, la Ville recommande de commencer par un plombier détenant une licence de la Régie du bâtiment du Québec et membre de la Corporation des maîtres mécaniciens en tuyauterie du Québec pour un problème de refoulement."
+    },
+    {
+      "question": "Qui est responsable d’une conduite d’eau à Montréal?",
+      "answer": "À Montréal, le propriétaire est responsable de la tuyauterie d’alimentation en eau potable à partir de l’intérieur du bâtiment jusqu’à la limite de sa propriété. Pour l’égout, sa responsabilité couvre le branchement complet jusqu’au point de raccordement à l’égout municipal situé sous la rue."
+    },
+    {
+      "question": "Puis-je manipuler la valve d’entrée d’eau moi-même à Montréal?",
+      "answer": "Non. La Ville de Montréal précise que seules les personnes employées par la Ville sont autorisées à manipuler la valve donnant accès à l’entrée d’eau d’un immeuble."
+    },
+    {
+      "question": "Quel budget prévoir pour un chauffe-eau de 40 gallons?",
+      "answer": "Dans le Grand Montréal, certains prix publics observés en 2026 pour le remplacement d’un chauffe-eau de 40 gallons se situent souvent autour de 900 $ à 1 500 $ avant taxes. La soumission réelle dépend notamment du modèle, des raccordements et de l’accessibilité."
+    },
+    {
+      "question": "Un clapet antiretour est-il obligatoire?",
+      "answer": "Les exigences varient selon la municipalité et la situation du bâtiment. Laval indique qu’elle exige certains dispositifs de sûreté, dont des clapets antiretour, et qu’elle ne sera pas tenue responsable de certains dommages en l’absence de ces dispositifs. Faites confirmer l’exigence applicable à votre adresse."
+    },
+    {
+      "question": "Quel délai s’applique à une entrée d’eau en plomb non conforme à Montréal?",
+      "answer": "Après un avis de non-conformité, le propriétaire dispose de 24 mois pour remplacer la section privée de l’entrée d’eau en plomb. Le non-respect peut entraîner une infraction et des amendes prévues pour les personnes physiques ou morales."
+    },
+    {
+      "question": "Une autorisation est-elle nécessaire pour un branchement d’eau à Montréal?",
+      "answer": "Pour une installation de branchement d’eau à usage domestique de 100 millimètres et plus, Montréal exige une autorisation du Service de l’eau. Cette autorisation est une condition obligatoire à l’obtention d’un permis de construction ou de transformation."
+    }
+  ],
+  "sources": [
+    {
+      "label": "RBQ – L’accessibilité des composants d’une installation de plomberie",
+      "url": "https://www.rbq.gouv.qc.ca/domaines-dintervention/plomberie/interpretations-et-directives-techniques/laccessibilite-des-composants-dune-installation-de-plomberie/",
+      "consultedAt": "2026-08-11"
+    },
+    {
+      "label": "Ville de Montréal – Travaux de plomberie et d’égout",
+      "url": "https://montreal.ca/sujets/travaux-de-plomberie-et-degout",
+      "consultedAt": "2026-08-11"
+    },
+    {
+      "label": "Ville de Québec – R.V.Q. 1083, Règlement sur les branchements privés d’eau potable et d’égout",
+      "url": "https://reglements.ville.quebec.qc.ca/fr/showdoc/an/R.V.Q.1083/",
+      "consultedAt": "2026-08-11"
+    },
+    {
+      "label": "Ville de Laval – Accumulations d’eau, infiltrations et refoulements d’égout",
+      "url": "https://www.laval.ca/environnement/eau/accumulation-eau-infiltration-refoulement-egout/",
+      "consultedAt": "2026-08-11"
+    },
+    {
+      "label": "Ville de Montréal – Remplacer son entrée d’eau en plomb : votre responsabilité",
+      "url": "https://montreal.ca/articles/remplacer-son-entree-deau-en-plomb-votre-responsabilite-53006",
+      "consultedAt": "2026-08-11"
+    },
+    {
+      "label": "Ville de Montréal – Demander une autorisation pour la gestion des eaux pluviales ou le branchement d’eau domestique",
+      "url": "https://montreal.ca/demarches/demander-une-autorisation-pour-la-gestion-des-eaux-pluviales-ou-le-branchement-deau-domestique",
+      "consultedAt": "2026-08-11"
+    },
+    {
+      "label": "Plomberie Urgence Montréal – Quel est le prix d’un plombier dans la région de Montréal?",
+      "url": "https://plomberieurgencemontreal.com/blogue/prix-plombier-montreal/",
+      "consultedAt": "2026-08-11"
+    },
+    {
+      "label": "SOS Plombiers – Installation, réparation, remplacement chauffe-eau Grand Montréal",
+      "url": "https://sos-plombiers.com/plomberie/installation-reparation-remplacement-chauffe-eau/",
+      "consultedAt": "2026-08-11"
+    },
+    {
+      "label": "SOS Plombiers – Clapet anti-retour Grand Montréal : installation et prix 2026",
+      "url": "https://sos-plombiers.com/plomberie/installation-clapets-anti-retour/",
+      "consultedAt": "2026-08-11"
+    }
+  ],
+  "kind": "service",
+  "service": "plomberie",
+  "territory": null,
+  "wordCount": 2194
+}

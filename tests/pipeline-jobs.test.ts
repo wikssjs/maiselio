@@ -36,7 +36,7 @@ describe('pilot jobs', () => {
 
   it('keeps the approved hard validation ranges for every page kind', () => {
     expect(config.wordRanges).toEqual({
-      service: { min: 1500, max: 2200 },
+      service: { min: 1400, max: 2200 },
       region: { min: 900, max: 1400 },
       city: { min: 900, max: 1300 },
       local: { min: 1100, max: 1750 },

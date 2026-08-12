@@ -288,7 +288,7 @@ describe('service guide pages', () => {
 
       expect(page).not.toContain('data-service-section="prices"');
       for (const source of sources) {
-        expect(page).toContain(`href="${source.url}"`);
+        expect(page).toContain(`href="${source.url.replaceAll('&', '&amp;')}"`);
         expect(text).toContain(normalizeVisibleText(source.label));
       }
     }

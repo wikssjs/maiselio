@@ -83,10 +83,30 @@ const dataProvenanceProperty = {
   },
 } as const;
 
-export function generatedPageJsonSchemaFor(job: WritingJob) {
+export function generatedPageJsonSchemaFor(job: WritingJob, context?: WritingContext) {
+  const allowedSourceUrls = [
+    ...new Set(
+      (context?.dossiers ?? [])
+        .flatMap(({ facts }) => facts.map(({ sourceUrl }) => sourceUrl))
+        .filter((url) => url.startsWith('https://')),
+    ),
+  ];
+  const sourceProperties = {
+    ...generatedPageProperties.sources,
+    items: {
+      ...generatedPageProperties.sources.items,
+      properties: {
+        ...generatedPageProperties.sources.items.properties,
+        url: allowedSourceUrls.length > 0
+          ? { type: 'string', enum: allowedSourceUrls }
+          : generatedPageProperties.sources.items.properties.url,
+      },
+    },
+  } as const;
+  const contextualProperties = { ...generatedPageProperties, sources: sourceProperties };
   const properties =
     job.kind === 'service'
-      ? generatedPageProperties
+      ? contextualProperties
       : { ...generatedPageProperties, dataProvenance: dataProvenanceProperty };
 
   return {
@@ -130,7 +150,7 @@ export function buildWritingPrompt(
 
   const pageKindInstructions =
     job.kind === 'service'
-      ? `Cette page utilise exactement le dossier Perplexity du service. Cite au moins deux URL distinctes présentes dans ce dossier. N'ajoute pas dataProvenance.`
+      ? `Cette page utilise exactement le dossier Perplexity du service. Cite au moins deux URL distinctes présentes dans ce dossier. Le tableau sources doit contenir uniquement des URL HTTPS présentes dans ce dossier; omets toute source HTTP. N'ajoute pas dataProvenance. Pour respecter la cible de longueur, écris au plus 10 sections, limite chaque corps de section à 160 mots et chaque réponse de FAQ à 80 mots.`
       : job.kind === 'region' || job.kind === 'city'
         ? `Aucun dossier Perplexity territorial n'a recherché ce territoire. Utilise uniquement municipalProfile pour les faits territoriaux, garde sources comme tableau vide et recopie sa provenance dans dataProvenance avec exactement label = municipalProfile.provenanceLabel et censusYear = municipalProfile.censusYear. N'invente aucune URL de recensement.`
         : `Cette page locale combine exactement le dossier Perplexity du service et municipalProfile. Cite au moins deux URL distinctes présentes dans le dossier de service. Recopie aussi la provenance CSV dans dataProvenance avec exactement label = municipalProfile.provenanceLabel et censusYear = municipalProfile.censusYear, sans inventer d'URL de recensement.`;

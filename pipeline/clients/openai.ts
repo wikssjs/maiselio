@@ -110,7 +110,7 @@ export class OpenAIWriter {
               type: 'json_schema',
               name: 'generated_page',
               strict: true,
-              schema: generatedPageJsonSchemaFor(job),
+              schema: generatedPageJsonSchemaFor(job, context),
             },
           },
         }),

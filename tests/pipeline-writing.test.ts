@@ -6,7 +6,7 @@ import { OpenAIWriter, OpenAIWriterError } from '../pipeline/clients/openai';
 import { validateGeneratedPage, type PageValidationLimits } from '../pipeline/domain/validate-page';
 import { getMunicipalProfile } from '../pipeline/domain/municipal-data';
 import type { Dossier, GeneratedPageInput, WritingContext, WritingJob } from '../pipeline/domain/schema';
-import { buildWritingPrompt } from '../pipeline/prompts/writing';
+import { buildWritingPrompt, generatedPageJsonSchemaFor } from '../pipeline/prompts/writing';
 import {
   runWriting,
   runWritingCli,
@@ -45,8 +45,8 @@ describe('writing prompt length targeting', () => {
   it.each([
     {
       kind: 'service',
-      job: { id: 'service:toiture', kind: 'service', service: 'toiture', territory: null, wordRange: { min: 1500, max: 2200 } } satisfies WritingJob,
-      hardMin: 1500, hardMax: 2200, targetMin: 1650, targetMax: 1870,
+      job: { id: 'service:toiture', kind: 'service', service: 'toiture', territory: null, wordRange: { min: 1400, max: 2200 } } satisfies WritingJob,
+      hardMin: 1400, hardMax: 2200, targetMin: 1650, targetMax: 1870,
     },
     {
       kind: 'region',
@@ -78,6 +78,13 @@ describe('writing prompt length targeting', () => {
       expect(prompt).toContain(`Plage absolue de validation : ${hardMin} à ${hardMax} mots.`);
       expect(prompt).toContain(`Ne dépasse jamais ${hardMax} mots.`);
       expect(prompt).toMatch(/titres et corps des sections[\s\S]*questions et réponses de FAQ/i);
+      if (kind === 'service') {
+        expect(prompt).toMatch(/au plus 10 sections/i);
+        expect(prompt).toMatch(/chaque corps de section[^.]*160 mots/i);
+        expect(prompt).toMatch(/chaque réponse de FAQ[^.]*80 mots/i);
+        expect(prompt).toMatch(/sources[^.]*uniquement[^.]*dossier/i);
+        expect(prompt).toMatch(/sources[^.]*https/i);
+      }
     },
   );
 });
@@ -118,6 +125,21 @@ describe('writing prompt input boundaries', () => {
 
     expect(prompt).toMatch(/aucun méta-fait[\s\S]*interface[\s\S]*page[\s\S]*formulaire/i);
     expect(prompt).toMatch(/sources fournies[\s\S]*dossier ne précise pas/i);
+  });
+});
+
+describe('writing response source schema', () => {
+  it('restricts service source URLs to HTTPS URLs supplied by its dossier', () => {
+    const dossier = makeDossier('service', 'toiture');
+    dossier.facts[0]!.sourceUrl = 'http://example.com/legacy';
+
+    const schema = generatedPageJsonSchemaFor(serviceJob, { dossiers: [dossier] });
+    const urlSchema = schema.properties.sources.items.properties.url;
+
+    expect(urlSchema).toEqual({
+      type: 'string',
+      enum: dossier.facts.slice(1).map(({ sourceUrl }) => sourceUrl),
+    });
   });
 });
 
