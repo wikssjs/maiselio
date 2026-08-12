@@ -4,6 +4,16 @@ import { describe, expect, it } from 'vitest';
 const source = (path: string) => readFileSync(new URL(path, import.meta.url), 'utf8');
 
 describe('brand shell', () => {
+  it('publishes the complete favicon set through the shared layout', () => {
+    const layout = source('../src/layouts/BaseLayout.astro');
+
+    expect(layout).toContain('href="/favicon.ico"');
+    expect(layout).toContain('href="/favicon-32x32.png"');
+    expect(layout).toContain('href="/favicon-16x16.png"');
+    expect(layout).toContain('href="/apple-touch-icon.png"');
+    expect(layout).toContain('href="/site.webmanifest"');
+  });
+
   it('renders the reusable Maiselio mark as an accessible decorative SVG', () => {
     const logo = source('../src/components/BrandLogo.astro');
 
