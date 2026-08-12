@@ -6,6 +6,7 @@ import generation from '../pipeline/config/generation.json';
 import { buildPilotMunicipalProfiles, loadCanonicalMunicipalCsv } from '../pipeline/domain/municipal-data';
 import { getLocalPageInventory } from '../pipeline/domain/local-inventory';
 import { buildWritingJobs } from '../pipeline/domain/jobs';
+import { buildLocalPilotWritingJobs } from '../pipeline/scripts/write-local-pilot';
 
 const canonicalCsv = 'C:\\Users\\bellj\\OneDrive\\Desktop\\Programmatic seo\\Empire-PSEO\\MUN_2021_enrichi.csv';
 
@@ -52,5 +53,12 @@ describe('35-page local pilot', () => {
     expect(pilot.map(({ service, territory }) => `/services/${service}/${territory}/`)).toContain(
       '/services/toiture/saint-lin-laurentides/',
     );
+  });
+
+  it('selects only the 35 local pilot jobs for the paid batch', () => {
+    const jobs = buildLocalPilotWritingJobs();
+    expect(jobs).toHaveLength(35);
+    expect(jobs.every(({ kind }) => kind === 'local')).toBe(true);
+    expect(new Set(jobs.map(({ id }) => id).filter((id) => id.startsWith('local:'))).size).toBe(35);
   });
 });
