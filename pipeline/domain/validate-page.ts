@@ -167,7 +167,9 @@ export function validateGeneratedPage(
   }
 
   const proseFields = visibleProseFields(record);
-  const pipelineArtifact = proseFields.find(({ value }) => /\bsource[_ -]?ids?\s*:/iu.test(value) || /\[\s*\]/u.test(value));
+  const pipelineArtifact = proseFields.find(({ value }) =>
+    /\bsource[_ -]?ids?\s*:/iu.test(value) || /\[\s*(?:\d+\s*)?\]/u.test(value),
+  );
   if (pipelineArtifact) {
     throw new GeneratedPageValidationError('pipeline_artifact', pipelineArtifact.path);
   }

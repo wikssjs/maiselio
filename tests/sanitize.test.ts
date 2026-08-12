@@ -34,6 +34,13 @@ describe('sanitizeVisibleContent', () => {
     (fragment) => expect(JSON.stringify(sanitizeVisibleContent(fragment))).not.toContain(fragment),
   );
 
+  it('removes numeric citation markers while preserving ordinary bracketed prose', () => {
+    expect(sanitizeVisibleContent('Texte documenté. [1][ 12 ] Autre fait [2].')).toBe(
+      'Texte documenté. Autre fait.',
+    );
+    expect(sanitizeVisibleContent('Consultez le [guide municipal].')).toBe('Consultez le [guide municipal].');
+  });
+
   it('preserves normal prose, Markdown labels, and human-readable sources', () => {
     const value = 'Selon Statistique Canada, consultez aussi le [guide municipal] avant les travaux.';
 

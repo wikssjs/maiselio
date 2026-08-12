@@ -307,6 +307,16 @@ describe('generated page validation', () => {
     );
   });
 
+  it.each(['[1]', '[2][9]', '[ 12 ]'])(
+    'rejects visible numeric citation markers: %s',
+    (marker) => {
+      const page = makePage(serviceJob);
+      page.sections[0]!.body = `${page.sections[0]!.body} ${marker}`;
+
+      expect(() => validateGeneratedPage(page, serviceJob, limits)).toThrow(/artifact/i);
+    },
+  );
+
   it.each([
     ['title', (page: GeneratedPageInput) => { page.title = 'Guide https://example.com/toiture interdit'; }],
     ['description', (page: GeneratedPageInput) => { page.description = 'Description avec http://example.com/toiture qui ne doit jamais être visible.'; }],

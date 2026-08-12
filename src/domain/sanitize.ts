@@ -10,6 +10,7 @@ const knownArtifactPatterns = [
   /\bsource_ids:\[statscan\]/g,
   /\bchecklist:\[ \]/g,
   /\[soumissionrenovation-6e3daa7c\]/g,
+  /(?:[ \t]*\[[ \t]*\d+[ \t]*\])+/g,
 ];
 
 export type SanitizedJsonValue =
