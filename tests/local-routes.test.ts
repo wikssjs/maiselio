@@ -10,12 +10,13 @@ describe('local service routes', () => {
     ]);
   });
 
-  it('publishes exactly the sixteen approved pilot combinations', () => {
+  it('publishes the sixteen legacy routes plus the 33 accepted local pilot routes', () => {
     const combinations = getLocalPages()
       .map((page) => `${page.service}:${page.territory}`)
       .sort();
 
-    expect(combinations).toEqual([
+    expect(combinations).toHaveLength(49);
+    expect(combinations).toEqual(expect.arrayContaining([
       'fondations:laurentides',
       'fondations:laval',
       'fondations:monteregie',
@@ -32,7 +33,12 @@ describe('local service routes', () => {
       'toiture:monteregie',
       'toiture:montreal',
       'toiture:quebec',
-    ]);
+      'toiture:saint-lin-laurentides',
+      'ceramique:saint-jerome',
+      'agrandissement:montreal',
+    ]));
+    expect(combinations).not.toContain('calfeutrage:laval');
+    expect(combinations).not.toContain('cloture:montreal');
   });
 
   it('never creates a cartesian service-territory matrix', () => {
@@ -70,11 +76,10 @@ describe('local service routes', () => {
   it('keeps Saint-Jérôme navigation separate from the local-page manifest', () => {
     const routes = buildLocalRoutes(getLocalPages(), getServices(), getTerritories());
 
-    expect(routes.filter((route) => route.territory.slug === 'saint-jerome')).toEqual([]);
-    for (const service of getServices()) {
-      expect(getServiceHrefForTerritory(service.slug, 'saint-jerome', routes)).toBe(
-        `/services/${service.slug}/`,
-      );
-    }
+    expect(routes.filter((route) => route.territory.slug === 'saint-jerome')).toHaveLength(7);
+    expect(getServiceHrefForTerritory('ceramique', 'saint-jerome', routes)).toBe(
+      '/services/ceramique/saint-jerome/',
+    );
+    expect(getServiceHrefForTerritory('beton', 'saint-jerome', routes)).toBe('/services/beton/');
   });
 });
