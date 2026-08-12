@@ -97,6 +97,14 @@ describe('discovery pages', () => {
     expect(uniqueServiceLinks.length).toBeLessThan(getServices().length);
   });
 
+  it('lets mobile search results extend over the following homepage section', () => {
+    const homepageSource = readFileSync(new URL('../src/pages/index.astro', import.meta.url), 'utf8');
+
+    expect(homepageSource).toMatch(
+      /@media \(max-width: 52rem\)[\s\S]*?\.hero\s*\{[\s\S]*?z-index:\s*2;[\s\S]*?overflow:\s*visible;/u,
+    );
+  });
+
   it('keeps the approved homepage sections in discovery order', () => {
     const homepage = builtPage('index');
     const sections = [
