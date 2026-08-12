@@ -54,7 +54,7 @@ describe('pilot jobs', () => {
 
     expect(montrealRegion).toMatchObject({ name: 'Région de Montréal' });
     expect(Object.keys(montrealRegion!)).toEqual(['slug', 'name']);
-    expect([...territories.regions, ...territories.cities]).toHaveLength(11);
+    expect([...territories.regions, ...territories.cities]).toHaveLength(12);
     expect([...territories.regions, ...territories.cities].every((territory) => territory.name.length > 0)).toBe(true);
   });
 
@@ -231,9 +231,9 @@ describe('pilot jobs', () => {
     const jobs = buildWritingJobs(config, localPages);
     expect(jobs.filter((job) => job.kind === 'service')).toHaveLength(35);
     expect(jobs.filter((job) => job.kind === 'region')).toHaveLength(5);
-    expect(jobs.filter((job) => job.kind === 'city')).toHaveLength(6);
+    expect(jobs.filter((job) => job.kind === 'city')).toHaveLength(7);
     expect(jobs.filter((job) => job.kind === 'local')).toHaveLength(16);
-    expect(new Set(jobs.map((job) => job.id)).size).toBe(62);
+    expect(new Set(jobs.map((job) => job.id)).size).toBe(63);
     expect(jobs.filter((job) => job.kind === 'local').map((job) => job.id)).toEqual([
       'local:toiture:montreal',
       'local:toiture:quebec',

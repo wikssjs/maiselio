@@ -12,6 +12,7 @@
     { "slug": "laval", "name": "Laval" },
     { "slug": "gatineau", "name": "Gatineau" },
     { "slug": "longueuil", "name": "Longueuil" },
-    { "slug": "saint-jerome", "name": "Saint-Jérôme" }
+    { "slug": "saint-jerome", "name": "Saint-Jérôme" },
+    { "slug": "saint-lin-laurentides", "name": "Saint-Lin–Laurentides" }
   ]
 }

@@ -2,10 +2,10 @@ import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import generationConfig from '../config/generation.json';
-import localPages from '../../src/content/local-pages.json';
 import { OpenAIWriter } from '../clients/openai';
 import { PerplexityClient } from '../clients/perplexity';
 import { buildResearchJobs, buildWritingJobs } from '../domain/jobs';
+import { getLocalPageInventory } from '../domain/local-inventory';
 import {
   dossierSchema,
   generatedPageSchema,
@@ -147,7 +147,7 @@ export async function buildDryRunPlan({
   roots = defaultRunAllRoots,
   jobs = {
     research: buildResearchJobs(generationConfig),
-    writing: buildWritingJobs(generationConfig, localPages),
+    writing: buildWritingJobs(generationConfig, getLocalPageInventory()),
   },
 }: {
   roots?: RunAllRoots;
@@ -206,7 +206,7 @@ export async function runAll({
   concurrency,
   jobs = {
     research: buildResearchJobs(generationConfig),
-    writing: buildWritingJobs(generationConfig, localPages),
+    writing: buildWritingJobs(generationConfig, getLocalPageInventory()),
   },
   force = false,
   logger = console,

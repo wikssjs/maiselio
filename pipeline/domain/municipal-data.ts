@@ -22,7 +22,15 @@ const REQUIRED_HEADERS = [
   'pct_navette_externe',
 ] as const;
 
-const PILOT_CITY_SLUGS = ['montreal', 'quebec', 'laval', 'gatineau', 'longueuil', 'saint-jerome'] as const;
+const PILOT_CITY_SLUGS = [
+  'montreal',
+  'quebec',
+  'laval',
+  'gatineau',
+  'longueuil',
+  'saint-jerome',
+] as const;
+const EXPANDED_CITY_SLUGS = ['saint-lin-laurentides'] as const;
 
 export type MunicipalityRow = {
   name: string;
@@ -251,8 +259,12 @@ export function buildPilotMunicipalProfiles(rows: readonly MunicipalityRow[]): M
     if (!row) throw new Error(`Missing pilot municipality ${slug}.`);
     return cityProfile(row);
   });
+  const expandedCities = EXPANDED_CITY_SLUGS.flatMap((slug) => {
+    const row = rows.find((candidate) => candidate.slug === slug);
+    return row ? [cityProfile(row)] : [];
+  });
   const regions = REGION_PROFILE_SPECS.map((spec) => buildRegionalMunicipalProfile(rows, spec));
-  return [...cities, ...regions].sort(({ slug: left }, { slug: right }) => (left < right ? -1 : left > right ? 1 : 0));
+  return [...cities, ...expandedCities, ...regions].sort(({ slug: left }, { slug: right }) => (left < right ? -1 : left > right ? 1 : 0));
 }
 
 export function getMunicipalProfile(slug: string): MunicipalProfile | undefined {

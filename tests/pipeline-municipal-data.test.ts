@@ -324,7 +324,7 @@ describe('municipal importer', () => {
     });
 
     expect(exitCode).toBe(0);
-    expect(JSON.parse(await readFile(outputPath, 'utf8'))).toHaveLength(11);
+    expect(JSON.parse(await readFile(outputPath, 'utf8'))).toHaveLength(12);
     const sha256After = createHash('sha256').update(await readFile(canonicalMunicipalCsv)).digest('hex');
     expect(sha256After).toBe(sha256Before);
     expect(sha256After).toBe('6cd6762e71ec359cf7835c720a50d9858852979d64e59daa69665c741d8d8b50');

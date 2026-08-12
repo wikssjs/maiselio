@@ -9,5 +9,6 @@
   { "slug": "laval", "name": "Laval", "kind": "city" },
   { "slug": "gatineau", "name": "Gatineau", "kind": "city" },
   { "slug": "longueuil", "name": "Longueuil", "kind": "city" },
-  { "slug": "saint-jerome", "name": "Saint-Jérôme", "kind": "city" }
+  { "slug": "saint-jerome", "name": "Saint-Jérôme", "kind": "city" },
+  { "slug": "saint-lin-laurentides", "name": "Saint-Lin–Laurentides", "kind": "city" }
 ]

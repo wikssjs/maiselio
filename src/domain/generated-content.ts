@@ -11,6 +11,7 @@ export interface GeneratedContentRepository {
   getGeneratedRegion(slug: string): GeneratedRegionPage | undefined;
   getGeneratedCity(slug: string): GeneratedCityPage | undefined;
   getGeneratedLocalPage(service: string, territory: string): GeneratedLocalPage | undefined;
+  getGeneratedLocalPages(): readonly GeneratedLocalPage[];
 }
 
 function deepFreeze<T>(value: T): T {
@@ -79,6 +80,7 @@ export function createGeneratedContentRepository(documents: Readonly<Record<stri
     getGeneratedRegion: (slug: string) => regions.get(slug),
     getGeneratedCity: (slug: string) => cities.get(slug),
     getGeneratedLocalPage: (service: string, territory: string) => localPages.get(`${service}:${territory}`),
+    getGeneratedLocalPages: () => [...localPages.values()],
   });
 }
 
@@ -93,3 +95,4 @@ export const getGeneratedService = generatedContent.getGeneratedService;
 export const getGeneratedRegion = generatedContent.getGeneratedRegion;
 export const getGeneratedCity = generatedContent.getGeneratedCity;
 export const getGeneratedLocalPage = generatedContent.getGeneratedLocalPage;
+export const getGeneratedLocalPages = generatedContent.getGeneratedLocalPages;

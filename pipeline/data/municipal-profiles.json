@@ -185,5 +185,22 @@
     "medianDwellingValue": 300000,
     "externalCommutePercent": 47.9,
     "provenanceLabel": "Statistics Canada Census 2021"
+  },
+  {
+    "slug": "saint-lin-laurentides",
+    "name": "Saint-Lin--Laurentides",
+    "kind": "city",
+    "censusYear": 2021,
+    "population": 24030,
+    "densityPerKm2": 203.2,
+    "areaKm2": 118.3,
+    "ownerHouseholds": 6565,
+    "ownerHouseholdPercent": 70.7,
+    "singleDetachedPercent": 70.2,
+    "pre1981HousingPercent": 26.8,
+    "medianHouseholdIncome": 40400,
+    "medianDwellingValue": 280000,
+    "externalCommutePercent": 75.2,
+    "provenanceLabel": "Statistics Canada Census 2021"
   }
 ]

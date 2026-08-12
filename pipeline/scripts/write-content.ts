@@ -2,10 +2,10 @@ import { readFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import generationConfig from '../config/generation.json';
-import localPages from '../../src/content/local-pages.json';
 import { OpenAIWriter, OpenAIWriterError, type OpenAIWriterOptions } from '../clients/openai';
 import { writeJsonAtomic } from '../domain/files';
 import { buildWritingJobs } from '../domain/jobs';
+import { getLocalPageInventory } from '../domain/local-inventory';
 import { ManifestStore } from '../domain/manifest';
 import { getMunicipalProfile } from '../domain/municipal-data';
 import { runPool } from '../domain/pool';
@@ -259,7 +259,7 @@ function parseArguments(argv: readonly string[]): { id?: string; force: boolean 
 export async function runWritingCli({
   argv = process.argv.slice(2),
   env = process.env,
-  jobs = buildWritingJobs(generationConfig, localPages),
+  jobs = buildWritingJobs(generationConfig, getLocalPageInventory()),
   roots = defaultWritingRoots,
   logger = console,
   clientFactory = (options) => new OpenAIWriter(options),

@@ -1,6 +1,7 @@
 import localPagesData from '../content/local-pages.json';
 import territoriesData from '../content/territories.json';
 import { serviceRegistry } from '../../pipeline/domain/service-registry';
+import { getGeneratedLocalPages } from './generated-content';
 import {
   type LocalPage,
   type Service,
@@ -12,6 +13,7 @@ import {
 export {
   getGeneratedCity,
   getGeneratedLocalPage,
+  getGeneratedLocalPages,
   getGeneratedRegion,
   getGeneratedService,
 } from './generated-content';
@@ -73,7 +75,24 @@ validateLocalPageReferences(parsedLocalPages, serviceRegistry, parsedTerritories
 
 const services = serviceRegistry;
 const territories = deepFreeze(parsedTerritories);
-const localPages = deepFreeze(parsedLocalPages);
+const generatedLocalPages = getGeneratedLocalPages().map((page) => ({
+  service: page.service,
+  territory: page.territory,
+  title: page.title,
+  intro: page.intro,
+  sections: page.sections,
+  sourceUrls: page.sources,
+}));
+const localPages = deepFreeze(
+  localPageSchema.array().parse([
+    ...parsedLocalPages,
+    ...generatedLocalPages.filter(
+      (generated) => !parsedLocalPages.some(
+        (existing) => existing.service === generated.service && existing.territory === generated.territory,
+      ),
+    ),
+  ]),
+);
 
 export function getServices(): readonly Service[] {
   return services;
