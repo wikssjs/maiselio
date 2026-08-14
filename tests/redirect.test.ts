@@ -5,7 +5,7 @@ import { buildPartnerUrl } from '../src/domain/redirect';
 import { GET } from '../src/pages/soumission/[service]';
 
 describe('buildPartnerUrl', () => {
-  it('preserves partner query parameters while forcing the jb campaign', () => {
+  it('preserves partner query parameters while forcing the opaque source and jb campaign', () => {
     const service = {
       ...getServices()[0],
       partnerUrl: 'https://example.test/form?slug=toiture&utm_source=infolettre&utm_campaign=old',
@@ -14,7 +14,7 @@ describe('buildPartnerUrl', () => {
     const url = buildPartnerUrl(service);
 
     expect(url.toString()).toBe(
-      'https://example.test/form?slug=toiture&utm_source=infolettre&utm_campaign=jb',
+      'https://example.test/form?slug=toiture&utm_source=jb01&utm_campaign=jb',
     );
   });
 
@@ -25,7 +25,7 @@ describe('buildPartnerUrl', () => {
     };
 
     expect(buildPartnerUrl(service).toString()).toBe(
-      'https://example.test/form?slug=accueil&utm_campaign=jb#p-0',
+      'https://example.test/form?slug=accueil&utm_source=jb01&utm_campaign=jb#p-0',
     );
   });
 });

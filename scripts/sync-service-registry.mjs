@@ -4,6 +4,7 @@ const registry = JSON.parse(readFileSync(new URL('../pipeline/config/service-reg
 
 const redirectRules = registry.map(({ slug, partnerUrl }) => {
   const target = new URL(partnerUrl);
+  target.searchParams.set('utm_source', 'jb01');
   target.searchParams.set('utm_campaign', 'jb');
   return `/soumission/${slug}/ ${target.toString()} 302`;
 });
